@@ -1,0 +1,118 @@
+{
+  "attachment": "C:/Users/henri/Downloads/MotoristaOPS-Hero-Scroll-V04.html",
+  "sha256": "49fe1e3058b6e53f7bb7e1f5469b9d8d3769ebb840b6360878bee1a0f85f6c8c",
+  "fonts": [
+    "Instrument Sans",
+    "Cormorant Garamond"
+  ],
+  "assets": [
+    {
+      "name": "assets/source-00.woff2",
+      "mime": "font/woff2",
+      "bytes": 57332,
+      "sha256": "8b74e9bc6e415d564a5ffd32125c92ffd50b1635043e77543cb871e0a3cfcaf2"
+    },
+    {
+      "name": "assets/source-01.webp",
+      "mime": "image/webp",
+      "bytes": 94978,
+      "sha256": "de941d3bb8b5137eceeae4ba071745e6a934790cd7c232c3a9c82c5d7fe44aff"
+    },
+    {
+      "name": "assets/source-02.woff2",
+      "mime": "font/woff2",
+      "bytes": 37640,
+      "sha256": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+    },
+    {
+      "name": "assets/source-03.woff2",
+      "mime": "font/woff2",
+      "bytes": 39260,
+      "sha256": "6f2f5c3b1abc3d0bb035a927f66a90ca873f94fc31c4966c8d024142c2036e55"
+    },
+    {
+      "name": "assets/source-04.webp",
+      "mime": "image/webp",
+      "bytes": 76578,
+      "sha256": "568c394044db8bb96158fee575337031986233fc7802b1e8d62971763d21d2bb"
+    },
+    {
+      "name": "assets/source-05.png",
+      "mime": "image/png",
+      "bytes": 2265502,
+      "sha256": "4ce1b1865ee25df42b2623fc93b3ec9520647a384a206749528ca31cc8e718a4"
+    },
+    {
+      "name": "assets/source-06.webp",
+      "mime": "image/webp",
+      "bytes": 203088,
+      "sha256": "2d0854f68698ea9455a85bf27d03e73c8d83ee7e7e251d98f58dc8c74fbaed9c"
+    },
+    {
+      "name": "assets/source-07.webp",
+      "mime": "image/webp",
+      "bytes": 406750,
+      "sha256": "488cc6f4a99a78e5e32f0a36a6ada0b86e93333bc03bcdce6bb5abe0060739ce"
+    },
+    {
+      "name": "assets/source-08.webp",
+      "mime": "image/webp",
+      "bytes": 518912,
+      "sha256": "313f5da129aea670e7b7164dae694a8491690dd1eb8101a9866b6a34cd2cb445"
+    },
+    {
+      "name": "assets/source-09.webp",
+      "mime": "image/webp",
+      "bytes": 328664,
+      "sha256": "922ea45b3351641607ed0327438889f191a7165375ed585900150110ff8256e3"
+    },
+    {
+      "name": "assets/source-10.webp",
+      "mime": "image/webp",
+      "bytes": 416996,
+      "sha256": "375fc010b3af92acff2e717b5fd36ba4e319cc356a2f5a5f34907514491717e3"
+    },
+    {
+      "name": "assets/source-11.webp",
+      "mime": "image/webp",
+      "bytes": 179774,
+      "sha256": "de078c55d3646a5164d7927c36a50ff1122c3335e51b6bead72da4f0ebd0d4fc"
+    },
+    {
+      "name": "assets/source-12.webp",
+      "mime": "image/webp",
+      "bytes": 16250,
+      "sha256": "251d3e47dfe61f10d7186b9b72f0d1384c240bf7f5ea0652d8b8b8366b8341fe"
+    },
+    {
+      "name": "assets/source-13.webp",
+      "mime": "image/webp",
+      "bytes": 13898,
+      "sha256": "d4e81512d36f311b668f89f5b6bc5632291a57f2a2b555ee96a4a66839e551bb"
+    },
+    {
+      "name": "assets/source-14.webp",
+      "mime": "image/webp",
+      "bytes": 15592,
+      "sha256": "19e637352926f0f2084553a6a1753babc8a591c3c9046e38ac8b9d0846cacda3"
+    },
+    {
+      "name": "assets/source-15.webp",
+      "mime": "image/webp",
+      "bytes": 15544,
+      "sha256": "d15d66b490791d43ed9de1f19882569b4dbd35ec67995a51a46bbe6ea6e6338e"
+    },
+    {
+      "name": "assets/source-16.webp",
+      "mime": "image/webp",
+      "bytes": 15722,
+      "sha256": "e45e11acd32d88db6aa441314253979f5845ed3460aa628d782dd46b7fb353aa"
+    },
+    {
+      "name": "assets/source-17.webp",
+      "mime": "image/webp",
+      "bytes": 142644,
+      "sha256": "ab35b1a8460e6d0901356210832cfdd04e5d4492b7f1ec494a7866586c93a154"
+    }
+  ]
+}

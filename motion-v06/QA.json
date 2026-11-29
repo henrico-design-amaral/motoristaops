@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-29",
+  "version": "motion-v06",
+  "reference": "MotoristaOPS-Hero-Scroll-V04.html",
+  "referenceSha256": "49fe1e3058b6e53f7bb7e1f5469b9d8d3769ebb840b6360878bee1a0f85f6c8c",
+  "technicalStatus": "PASS",
+  "humanVisualAcceptance": "PENDING",
+  "browserWidths": [1440, 768, 390, 320],
+  "horizontalPageOverflow": false,
+  "fonts": ["Instrument Sans", "Cormorant Garamond"],
+  "supportingCopyDesktopPx": 17,
+  "serviceCards": 8,
+  "vehicleCards": 5,
+  "reviewCards": 7,
+  "faqColumnsDesktop": 2,
+  "verified": [
+    "menu closes after navigation",
+    "PT EN ES preserve form values",
+    "quick quote transfers route date time category",
+    "quote preview generates encoded WhatsApp link without sending",
+    "carousel advances 1/7 to 2/7",
+    "hero parallax transform changes from 0px to 31.77px",
+    "review parallax transform changes from -1.83px to 6.92px",
+    "portable loads 18 image elements and has no linked scripts or styles",
+    "no browser console errors"
+  ],
+  "reviewedInCode": [
+    "prefers-reduced-motion disables animation and parallax",
+    "runtime preference change cancels entry animations",
+    "passive scroll with requestAnimationFrame and batched reads before writes"
+  ],
+  "assetIntegrity": "All 18 extracted source assets SHA-256 checked by build",
+  "limitations": [
+    "Fleet source photographs are only 282x141; no high-resolution quality claim",
+    "Reduced motion was reviewed in source, not emulated in browser"
+  ],
+  "publicPreview": "https://www.motoristaops.com.br/motion-v06/",
+  "productionPromotion": false
+}

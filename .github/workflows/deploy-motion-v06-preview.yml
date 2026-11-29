@@ -1,0 +1,76 @@
+name: Deploy isolated Motion V06 preview
+on:
+  push:
+    branches: [fix/v06-original-visual-motion]
+    paths:
+      - 'motion-v06/**'
+      - '.github/workflows/deploy-motion-v06-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: motoristaops-motion-v06-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and validate exact source assets
+        working-directory: motion-v06
+        run: npm run build && npm run check
+      - name: Stage only public preview files
+        run: |
+          mkdir -p deploy-public
+          cp motion-v06/index.html motion-v06/reference.css motion-v06/motion.css motion-v06/content.js motion-v06/app.js deploy-public/
+          cp -R motion-v06/assets deploy-public/assets
+          curl -4 -fsSL --retry 2 --max-time 60 https://www.motoristaops.com.br/ -o /tmp/home-before.html
+          curl -4 -fsSL --retry 2 --max-time 60 https://dashboard.motoristaops.com.br/ -o /tmp/dashboard-before.html
+      - name: Install transfer client
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Upload exclusively into motion-v06
+        env:
+          HOSTINGER_HOST: ${{ secrets.HOSTINGER_HOST }}
+          HOSTINGER_USERNAME: ${{ secrets.HOSTINGER_USERNAME }}
+          HOSTINGER_PASSWORD: ${{ secrets.HOSTINGER_PASSWORD }}
+          HOSTINGER_PORT: ${{ secrets.HOSTINGER_PORT }}
+          HOSTINGER_PUBLIC_TARGET_DIR: ${{ secrets.HOSTINGER_PUBLIC_TARGET_DIR }}
+        run: |
+          set -euo pipefail
+          for name in HOSTINGER_HOST HOSTINGER_USERNAME HOSTINGER_PASSWORD HOSTINGER_PORT HOSTINGER_PUBLIC_TARGET_DIR; do
+            test -n "${!name:-}" || { echo "Missing secret: $name" >&2; exit 1; }
+          done
+          TARGET="${HOSTINGER_PUBLIC_TARGET_DIR%/}"
+          if [[ ! "$TARGET" =~ ^[A-Za-z0-9_./-]+$ ]] || [[ "$TARGET" == '/' || "$TARGET" == '.' || "$TARGET" == *'..'* || "${TARGET##*/}" != 'public_html' ]]; then
+            echo "Unsafe target, refusing." >&2; exit 1
+          fi
+          lftp -u "$HOSTINGER_USERNAME,$HOSTINGER_PASSWORD" -p "$HOSTINGER_PORT" "sftp://$HOSTINGER_HOST" <<LFTP
+          set cmd:fail-exit yes
+          set sftp:auto-confirm yes
+          set net:max-retries 2
+          set net:timeout 25
+          cls -1 "$TARGET/motion-v06" || mkdir "$TARGET/motion-v06"
+          mirror -R --verbose deploy-public/ "$TARGET/motion-v06/"
+          bye
+          LFTP
+      - name: Verify preview and unchanged public surfaces
+        run: |
+          set -euo pipefail
+          url="https://www.motoristaops.com.br/motion-v06"
+          curl -4 -fsSL --retry 3 --retry-all-errors --retry-delay 3 --max-time 75 "$url/?audit=$GITHUB_SHA" -o /tmp/preview.html
+          grep -qF 'noindex,nofollow' /tmp/preview.html
+          grep -qF 'class="v06-scene"' /tmp/preview.html
+          grep -qF 'data-review="1"' /tmp/preview.html
+          for file in reference.css motion.css content.js app.js assets/source-00.woff2 assets/source-02.woff2 assets/source-05.png; do
+            curl -4 -fsSL --retry 2 --max-time 60 "$url/$file?audit=$GITHUB_SHA" -o /tmp/preview-asset
+            test -s /tmp/preview-asset
+          done
+          curl -4 -fsSL --retry 2 --max-time 60 https://www.motoristaops.com.br/ -o /tmp/home-after.html
+          curl -4 -fsSL --retry 2 --max-time 60 https://dashboard.motoristaops.com.br/ -o /tmp/dashboard-after.html
+          cmp /tmp/home-before.html /tmp/home-after.html
+          cmp /tmp/dashboard-before.html /tmp/dashboard-after.html
+          echo 'Isolated V06 preview published; homepage and dashboard unchanged.'
