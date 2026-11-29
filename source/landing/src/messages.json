@@ -1050,5 +1050,173 @@
   "Menu": {
     "en": "Menu",
     "es": "Menú"
+  },
+  "uma condução": {
+    "en": "a ride",
+    "es": "un traslado"
+  },
+  "à altura.": {
+    "en": "to match.",
+    "es": "a la altura."
+  },
+  "Transporte executivo em São Paulo para aeroportos, reuniões e viagens programadas. Atendimento direto com Henrico Amaral.": {
+    "en": "Executive transportation in São Paulo for airport transfers, meetings and planned trips. Arrange your ride directly with Henrico Amaral.",
+    "es": "Transporte ejecutivo en São Paulo para aeropuertos, reuniones y viajes programados. Atención directa con Henrico Amaral."
+  },
+  "Vista aérea da Ponte Estaiada e das vias de São Paulo à noite.": {
+    "en": "Aerial view of the Ponte Estaiada bridge and São Paulo roads at night.",
+    "es": "Vista aérea del puente Estaiada y las vías de São Paulo de noche."
+  },
+  "Ponte Estaiada · São Paulo": {
+    "en": "Ponte Estaiada · São Paulo",
+    "es": "Ponte Estaiada · São Paulo"
+  },
+  "Planeje seu trajeto.": {
+    "en": "Plan your ride.",
+    "es": "Planifica tu trayecto."
+  },
+  "Transporte para cada agenda.": {
+    "en": "A ride for every occasion.",
+    "es": "Un traslado para cada agenda."
+  },
+  "Imagem ilustrativa": {
+    "en": "Illustrative image",
+    "es": "Imagen ilustrativa"
+  },
+  "Também sob consulta: viagens intermunicipais, motorista por hora e transporte para consultas e exames.": {
+    "en": "Also available on request: intercity travel, an hourly chauffeur and rides to medical appointments.",
+    "es": "También a consultar: viajes interurbanos, chófer por horas y traslados a citas médicas."
+  },
+  "O SUV cinza da MotoristaOPS atende trajetos com até quatro passageiros. Informe a quantidade e o tamanho das malas para conferir o espaço.": {
+    "en": "The grey MotoristaOPS SUV seats up to four passengers. Tell us the number and size of your bags so we can check the fit.",
+    "es": "El SUV gris de MotoristaOPS admite hasta cuatro pasajeros. Indica la cantidad y el tamaño de las maletas para que comprobemos el espacio."
+  },
+  "Categorias com parceiros": {
+    "en": "Partner vehicle categories",
+    "es": "Categorías de vehículos colaboradores"
+  },
+  "Modelo, lugares, bagagem e disponibilidade são confirmados no orçamento.": {
+    "en": "We confirm the model, seating, luggage capacity and availability when we quote.",
+    "es": "Confirmamos modelo, plazas, espacio para equipaje y disponibilidad al preparar el presupuesto."
+  },
+  "Antes do embarque.": {
+    "en": "Before pickup.",
+    "es": "Antes de subir."
+  },
+  "Do primeiro contato ao desembarque, você fala comigo.": {
+    "en": "From your first message to drop-off, you speak directly with me.",
+    "es": "Desde el primer contacto hasta la llegada, hablas directamente conmigo."
+  },
+  "Eu organizo o roteiro e posso conduzir pessoalmente ou coordenar o atendimento com um parceiro. Você sabe quem vem buscar você antes do embarque.": {
+    "en": "I plan the route and either drive you myself or arrange a partner chauffeur. You know who will meet you before pickup.",
+    "es": "Organizo el itinerario y puedo conducir personalmente o coordinar el servicio con un colaborador. Sabrás quién te recogerá antes de salir."
+  },
+  "Avaliações de passageiros": {
+    "en": "Passenger reviews",
+    "es": "Opiniones de pasajeros"
+  },
+  "Ler avaliações no Google": {
+    "en": "Read reviews on Google",
+    "es": "Leer opiniones en Google"
+  },
+  "Vamos combinar seu próximo trajeto?": {
+    "en": "Shall we plan your next ride?",
+    "es": "¿Planificamos tu próximo trayecto?"
+  },
+  "Contato": {
+    "en": "Contact",
+    "es": "Contacto"
+  },
+  "Fotografia da Ponte Estaiada": {
+    "en": "Ponte Estaiada photograph",
+    "es": "Fotografía del puente Estaiada"
+  },
+  "Traslados de aeroporto": {
+    "en": "Airport transfers",
+    "es": "Traslados al aeropuerto"
+  },
+  "Congonhas, Guarulhos e Viracopos. Combine o terminal, a bagagem e o ponto de encontro.": {
+    "en": "Congonhas, Guarulhos and Viracopos. Confirm your terminal, luggage and meeting point.",
+    "es": "Congonhas, Guarulhos y Viracopos. Acuerda la terminal, el equipaje y el punto de encuentro."
+  },
+  "Agenda corporativa": {
+    "en": "Business travel",
+    "es": "Agenda corporativa"
+  },
+  "Reuniões em endereços diferentes, com horários e paradas alinhados antes do primeiro embarque.": {
+    "en": "Meetings at different addresses, with times and stops agreed before your first pickup.",
+    "es": "Reuniones en distintas direcciones, con horarios y paradas acordados antes del primer traslado."
+  },
+  "Eventos e receptivo": {
+    "en": "Events and guest pickups",
+    "es": "Eventos y recepción"
+  },
+  "Planeje a chegada e combine onde reencontrar seu motorista ao fim do evento.": {
+    "en": "Plan your arrival and agree where to meet your chauffeur after the event.",
+    "es": "Planifica la llegada y acuerda dónde encontrarte con el chófer al terminar el evento."
+  },
+  "Hotel, evento e aeroporto": {
+    "en": "Hotel, event and airport",
+    "es": "Hotel, evento y aeropuerto"
+  },
+  "Integre os trechos da sua estadia em um roteiro, da chegada ao embarque de volta.": {
+    "en": "Connect every leg of your stay, from arrival to your return flight.",
+    "es": "Integra los trayectos de tu estancia, desde la llegada hasta el vuelo de regreso."
+  },
+  "Sedã executivo": {
+    "en": "Executive sedan",
+    "es": "Sedán ejecutivo"
+  },
+  "Sedã premium": {
+    "en": "Premium sedan",
+    "es": "Sedán prémium"
+  },
+  "SUV executivo": {
+    "en": "Executive SUV",
+    "es": "SUV ejecutivo"
+  },
+  "Minivan executiva": {
+    "en": "Executive minivan",
+    "es": "Miniván ejecutiva"
+  },
+  "Van executiva": {
+    "en": "Executive van",
+    "es": "Van ejecutiva"
+  },
+  "Conte o trajeto": {
+    "en": "Share your route",
+    "es": "Cuéntanos tu trayecto"
+  },
+  "Informe de onde sai, para onde vai e quem viaja com você.": {
+    "en": "Tell us your pickup point, destination and who will be travelling with you.",
+    "es": "Indica el origen, el destino y quién viaja contigo."
+  },
+  "Receba a proposta": {
+    "en": "Receive your quote",
+    "es": "Recibe la propuesta"
+  },
+  "Henrico verifica a agenda, o veículo, o valor e as condições.": {
+    "en": "Henrico checks availability, the vehicle, price and terms.",
+    "es": "Henrico comprueba la agenda, el vehículo, el precio y las condiciones."
+  },
+  "Combine o embarque": {
+    "en": "Arrange your pickup",
+    "es": "Acuerda la recogida"
+  },
+  "Com a reserva confirmada, você recebe o ponto de encontro e a identificação de quem vai dirigir.": {
+    "en": "Once your booking is confirmed, you receive your meeting point and chauffeur details.",
+    "es": "Al confirmar la reserva, recibirás el punto de encuentro y los datos de quien conducirá."
+  },
+  "Data, horário e passageiros": {
+    "en": "Date, time and passengers",
+    "es": "Fecha, hora y pasajeros"
+  },
+  "Revisar solicitação": {
+    "en": "Review request",
+    "es": "Revisar solicitud"
+  },
+  "Detalhes do serviço": {
+    "en": "Service details (Portuguese)",
+    "es": "Detalles del servicio (portugués)"
   }
 }

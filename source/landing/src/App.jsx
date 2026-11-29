@@ -1,3 +1,10 @@
+import questions from './faq.json';
+import './styles.css';
+import './landing.css';
+import './refinements.css';
+import './motion.css';
+import './vehicle.css';
+import './locale.css';
 import React, {useState,useEffect,useRef} from 'react';
 import {LocaleProvider,useLocale,LanguageSelector} from './Locale.jsx';
 import {createTranslator} from './i18n.mjs';
@@ -34,18 +41,7 @@ const gallery=[
  ['omoda-rear.webp',_("Design traseiro")],
  ['omoda-light.webp',_("Detalhe dos faróis")]
 ];
-const faq=[
- [_("Como solicito um orçamento?"),_("Envie pelo WhatsApp a data, o horário, os endereços completos de origem e destino, o número de passageiros e a quantidade de bagagens. Informe também se precisa de paradas, espera ou retorno.")],
- [_("Com quanto tempo de antecedência devo agendar?"),_("Entre em contato assim que tiver a data do compromisso. O atendimento depende da disponibilidade da agenda, que será confirmada diretamente na conversa.")],
- [_("Como funciona o atendimento em aeroportos?"),_("Alinhamos aeroporto, terminal, horário, passageiros, bagagens e ponto de encontro. Se houver voo, envie seus dados para organizarmos os detalhes do desembarque.")],
- [_("Posso combinar espera e retorno?"),_("Sim. A espera e o retorno devem ser informados na solicitação, para que o período e as condições sejam incluídos no orçamento.")],
- [_("É possível fazer paradas adicionais?"),_("Sim. Informe as paradas previstas antes de confirmar. Mudanças durante o atendimento dependem da agenda e podem alterar o valor combinado.")],
- [_("Como funciona o serviço por hora?"),_("Definimos um período, o roteiro estimado e as necessidades da sua agenda. O orçamento considera o tempo de disponibilidade e as condições alinhadas previamente.")],
- [_("Vocês fazem viagens para outras cidades?"),_("Sim. Atendo São Paulo e região e realizo deslocamentos intermunicipais mediante planejamento e disponibilidade. Envie o itinerário para consultar.")],
- [_("Como planejar passageiros e bagagem?"),_("O Omoda acomoda até quatro passageiros. Para grupos maiores, informe o total de pessoas e as malas para consultarmos um veículo parceiro.")],
- [_("Como são combinados valor e pagamento?"),_("O valor, a forma de pagamento e as condições de reserva são informados diretamente no orçamento, antes da confirmação do atendimento.")],
- [_("O atendimento inclui assistência médica?"),_("O serviço é de transporte particular. Para idosos ou pessoas com mobilidade reduzida, alinhamos previamente o apoio no embarque e a necessidade de acompanhante. Não inclui atendimento médico ou veículo adaptado.")]
-];
+const faq = questions.map(([question, answer]) => [_(question), _(answer)]);
 
  const [selected,setSelected]=useState(0),[zoom,setZoom]=useState(false),[modalMotion,setModalMotion]=useState(false),[contactVisible,setContactVisible]=useState(false);
  const close=useRef(),trigger=useRef(),dialog=useRef(),page=useRef(),exiting=useRef();

@@ -7,10 +7,17 @@ import {languages} from '../src/i18n.mjs';
 import {localizeDocument,sitemap,RELEASE} from './locale-html.mjs';
 import {seoPages,renderSeoPage} from './seo-pages.mjs';
 import {legalPages,renderLegalPage} from './legal-pages.mjs';
+if (process.argv.includes('--executiva')) process.env.MOPS_LANDING_EDITION = 'executiva';
+const executive = process.env.MOPS_LANDING_EDITION === 'executiva';
 await build();
 await build({build:{ssr:'src/entry-server.jsx',outDir:'.server-build',emptyOutDir:true}});
 const {render}=await import(pathToFileURL(path.resolve('.server-build/entry-server.js')));
-const html=fs.readFileSync('dist/index.html','utf8').replaceAll('\r\n','\n').replace('</head>','<link rel="stylesheet" href="/assets/cookie-consent.css?v=20261123b">\n<script defer src="/assets/site-preferences.js?v=20261123"></script>\n</head>');
+let html=fs.readFileSync('dist/index.html','utf8').replaceAll('\r\n','\n').replace('</head>','<link rel="stylesheet" href="/assets/cookie-consent.css?v=20261123b">\n<script defer src="/assets/site-preferences.js?v=20261123"></script>\n</head>');
+if (executive) {
+  const photo = 'Vista aérea da Ponte Estaiada e das vias de São Paulo à noite.';
+  html = html.replaceAll('/assets/og-motoristaops.jpg?v=20260916', '/assets/ponte-executiva.jpg')
+    .replaceAll('MotoristaOPS — motorista particular em São Paulo. Seu compromisso começa antes do destino.', photo);
+}
 if(!html.includes('<!--app-html-->'))throw Error('Prerender placeholder absent');
 for(const locale of languages){
   const target=path.join('dist',locale.path);
@@ -64,6 +71,10 @@ const mobileHtml=fs.readFileSync(mobilePath,'utf8')
  .replaceAll('__MOPS_FONT_ITALIC__',fontPath('italic'));
 if(mobileHtml.includes('__MOPS_FONT_')||mobileHtml.includes('noindex'))throw Error('Mobile SEO/font release gate failed');
 fs.writeFileSync(mobilePath,mobileHtml);
+// The executive edition serves the same semantic document through the phone router.
+if (executive) {
+  fs.copyFileSync('dist/index.html', mobilePath);
+}
 const files=[];
 const visit=dir=>{for(const n of fs.readdirSync(dir).sort()){const p=path.join(dir,n);if(fs.statSync(p).isDirectory())visit(p);else if(n!=='.htaccess') files.push({path:p.slice(5).split(path.sep).join('/'),bytes:fs.statSync(p).size,sha256:createHash('sha256').update(fs.readFileSync(p)).digest('hex')});}};
 visit('dist');
