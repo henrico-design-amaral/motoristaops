@@ -23,6 +23,11 @@ jobs:
       - name: Build and validate exact source assets
         working-directory: motion-v06
         run: npm run build && npm run check
+      - name: Configure optional Google Places
+        env:
+          MOPS_PLACES_ENABLED: ${{ vars.MOPS_PLACES_ENABLED || 'false' }}
+          MOPS_PLACES_BROWSER_KEY: ${{ secrets.MOPS_PLACES_BROWSER_KEY }}
+        run: node v2/scripts/configure-places.mjs
       - name: Stage only public preview files
         run: |
           mkdir -p deploy-public
