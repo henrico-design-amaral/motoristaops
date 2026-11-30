@@ -1,0 +1,344 @@
+/* V06 — the V04 visual remains the baseline. Motion is a separate, removable layer. */
+:root {
+  --v06-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+html {
+  font-size: 100%;
+}
+main > section {
+  min-width: 0;
+}
+.wrap,
+.review-window {
+  min-width: 0;
+}
+
+/* The two supplied families retain their original roles. Only supporting copy is enlarged. */
+#srail p {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+#vrail .specs li {
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+.field {
+  font-size: 1rem;
+}
+.field input,
+.field select,
+.field textarea {
+  font-size: 1.0625rem;
+}
+.faq summary {
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+.faq details p {
+  font-size: 1.0625rem;
+}
+.v04-head .major a {
+  font-size: 14px;
+}
+.fine {
+  font-size: 0.9375rem;
+}
+
+/* All service and vehicle cards are visible in the document: no tabs, no hidden panels. */
+#srail {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#vrail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  overflow: visible;
+}
+#vrail > .card {
+  min-width: 0;
+}
+.rail-tools {
+  display: none !important;
+}
+.card {
+  height: 100%;
+}
+
+/* Native carousel retained from the accepted V05 behavior, with the softer V04 surfaces. */
+.reviews .review-window {
+  overflow: visible;
+}
+.reviews .review-track {
+  display: flex;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  max-width: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  padding: 8px 2px 22px;
+  scrollbar-width: thin;
+  scrollbar-color: #c79c5b transparent;
+}
+.reviews .quote {
+  flex: 0 0 calc((100% - 40px) / 3);
+  min-width: 0;
+  min-height: 280px;
+  padding: 26px;
+  scroll-snap-align: start;
+  grid-area: auto;
+}
+.quote blockquote {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.quote figcaption strong {
+  font-size: 0.875rem;
+}
+.quote small {
+  font-size: 0.8125rem;
+}
+.reviews .ctrls {
+  justify-content: center;
+}
+.reviews .ctrls output {
+  font-size: 0.9375rem;
+}
+.icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Real background layers move independently; text and controls never drift with the image. */
+.v04-stage {
+  isolation: isolate;
+}
+.hero.v04-hero .hero-bg {
+  top: -40px;
+  bottom: auto;
+  height: calc(100% + 80px);
+  animation: none !important;
+  transform: none;
+  object-position: center 54%;
+}
+.v04-stage:before {
+  background:
+    linear-gradient(
+      180deg,
+      #07070970 0%,
+      #07070900 24%,
+      #07070900 85%,
+      #07070922 100%
+    ),
+    linear-gradient(90deg, #07070965 0%, #07070922 37%, #07070900 67%);
+}
+.v06-scene {
+  position: absolute;
+  z-index: -2;
+  inset: -48px 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.v06-scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% center;
+}
+.reviews:before {
+  inset: 0;
+  transform: none !important;
+  background: linear-gradient(90deg, #101013dc, #171516b8 45%, #12111435);
+}
+
+/* Keep the light request form, warm depth and the original two-column FAQ. */
+.faq .twocol > div + div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+  align-items: start;
+}
+.booking {
+  color: var(--ink);
+}
+.booking .formbox {
+  color: var(--ink);
+}
+.form-status {
+  line-height: 1.6;
+}
+.form-status a {
+  display: inline-flex;
+  padding: 14px 18px;
+  border-radius: 8px;
+  background: var(--ivory);
+  color: var(--ink);
+  font-weight: 600;
+}
+.form-status p {
+  padding-block: 18px;
+}
+
+/* Supplied portrait and quiet personal-service copy remain intact. */
+.about .por {
+  object-position: 50% 26%;
+}
+.about .lede {
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+.about .bodycopy {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* Instant press feedback; motion only on capable hover devices. */
+.btn,
+.v04-primary,
+.v04-submit,
+.icon-btn {
+  transition:
+    transform 160ms var(--v06-ease),
+    background-color 200ms ease;
+}
+.btn:active,
+.v04-primary:active,
+.v04-submit:active,
+.icon-btn:active {
+  transform: scale(0.97);
+}
+.hero .hero-copy,
+.seen .headtext,
+.seen .bio-title {
+  animation: none !important;
+}
+@media (hover: none) {
+  .btn:hover,
+  .card:hover,
+  .icon-btn:hover {
+    transform: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 1199px) and (min-width: 901px) {
+  #vrail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  #vrail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  #vrail > .card {
+    width: auto;
+    flex: none;
+  }
+  #srail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reviews .quote {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+@media (max-width: 850px) {
+  .faq .twocol > div + div {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 650px) {
+  #srail p,
+  #vrail .specs li {
+    font-size: 1rem;
+  }
+  #srail .card-body {
+    padding: 15px;
+  }
+  #srail h3 {
+    font-size: 1.55rem;
+    line-height: 1.06;
+  }
+  #vrail {
+    gap: 12px;
+  }
+  #vrail .card-body {
+    padding: 14px;
+  }
+  #vrail h3 {
+    font-size: 1.2rem;
+    line-height: 1.2;
+  }
+  #vrail .specs li {
+    font-size: 0.9375rem;
+    gap: 7px;
+  }
+  #vrail .specs svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+  }
+  .reviews .quote {
+    flex-basis: 90%;
+    padding: 22px;
+  }
+  .quote blockquote {
+    font-size: 1.0625rem;
+  }
+  .v04-stage:before {
+    background:
+      linear-gradient(0deg, #07070988, #07070922 70%, #07070960),
+      linear-gradient(90deg, #07070970, #07070910 95%);
+  }
+  .hero.v04-hero .hero-bg {
+    object-position: 66% center;
+  }
+  .v04-head .langs button,
+  .v04-eyebrow {
+    font-size: 12px;
+  }
+  .v04-control input,
+  .v04-control select,
+  .v04-empty-label {
+    font-size: 16px;
+  }
+  .about .lede {
+    font-size: 1.25rem;
+  }
+  .formbox .fields {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 365px) {
+  #srail,
+  #vrail {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hero.v04-hero .hero-bg,
+  .v06-scene img {
+    transform: none !important;
+  }
+}
+html.v06-keyboard {
+  scroll-behavior: auto;
+}
+html.v06-keyboard * {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}
