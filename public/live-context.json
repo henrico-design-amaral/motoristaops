@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-12-02T16:26:53.456Z",
+  "collectedAt": "2026-12-03T18:21:20.504Z",
   "expectedRefreshMinutes": 5,
   "status": "live",
   "traffic": {
@@ -14,36 +14,36 @@
     "zones": [
       {
         "name": "Norte",
-        "slowKm": 36,
-        "sharePct": 8
+        "slowKm": 46,
+        "sharePct": 9
       },
       {
         "name": "Oeste",
-        "slowKm": 174,
-        "sharePct": 36
+        "slowKm": 157,
+        "sharePct": 32
       },
       {
         "name": "Centro",
-        "slowKm": 36,
-        "sharePct": 8
+        "slowKm": 46,
+        "sharePct": 9
       },
       {
         "name": "Leste",
-        "slowKm": 103,
-        "sharePct": 21
+        "slowKm": 115,
+        "sharePct": 24
       },
       {
         "name": "Sul",
-        "slowKm": 107,
-        "sharePct": 22
+        "slowKm": 98,
+        "sharePct": 20
       }
     ],
     "busCorridorSpeed": {
-      "centroBairroKmh": 20,
-      "bairroCentroKmh": 19
+      "centroBairroKmh": 0,
+      "bairroCentroKmh": 0
     },
     "derived": {
-      "totalSlowKm": 456,
+      "totalSlowKm": 462,
       "worstZone": "Oeste",
       "pressure": "muito alto"
     },
@@ -57,13 +57,13 @@
       "url": "https://open-meteo.com/",
       "kind": "weather-api"
     },
-    "observedAt": "2026-12-02T13:15",
-    "temperatureC": 27.6,
-    "humidityPct": 58,
-    "precipitationMm": 0.05,
-    "rainMm": 0.03,
+    "observedAt": "2026-12-03T15:15",
+    "temperatureC": 19.5,
+    "humidityPct": 77,
+    "precipitationMm": 0.03,
+    "rainMm": 0,
     "weatherCode": 51,
-    "windKmh": 18,
+    "windKmh": 16.6,
     "raining": true,
     "error": null
   },
