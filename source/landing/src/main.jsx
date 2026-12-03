@@ -1,14 +1,8 @@
 import React from 'react';
 import {createRoot,hydrateRoot} from 'react-dom/client';
-import {App} from './App.jsx';
+import {App} from '#landing-page';
 import {localeFromPath} from './i18n.mjs';
 import {observeContacts,savedPermission,setPermission} from './analytics.mjs';
-import './styles.css';
-import './landing.css';
-import './refinements.css';
-import './motion.css';
-import './vehicle.css';
-import './locale.css';
 const root=document.getElementById('root');
 observeContacts(root);
 window.addEventListener('motoristaops:consent-changed',event=>setPermission(event.detail?.analytics===true,false));
