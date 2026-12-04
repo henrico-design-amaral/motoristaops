@@ -62,3 +62,14 @@
   line-height: 1.4;
 }
 .v04-places-privacy[hidden] { display: none !important; }
+
+.v04-places-privacy .mops-places-privacy {
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: rgba(243,239,228,.78);
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 10px;
+  line-height: 1.4;
+}
