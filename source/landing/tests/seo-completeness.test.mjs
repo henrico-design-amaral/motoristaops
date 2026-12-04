@@ -22,6 +22,10 @@ test('V1 desktop and mobile expose complete indexable social metadata', () => {
   }
 });
 
+test('V1 mobile homepage exposes the same contextual service routes to mobile crawlers', () => {
+  for (const url of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/transporte-eventos/','/servicos/motorista-por-hora/']) assert.ok(mobile.includes('href="'+url+'"'), 'Mobile missing '+url);
+});
+
 test('V1 rendered homepage has one H1 and contextual links to its service landing pages', () => {
   assert.equal((built.match(/<h1(?:\s|>)/gi)||[]).length, 1);
   for (const url of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/transporte-eventos/','/servicos/motorista-por-hora/']) {
