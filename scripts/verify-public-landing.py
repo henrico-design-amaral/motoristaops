@@ -20,6 +20,8 @@ def verify():
         if f['path'].endswith('.woff2'):assert 'font' in headers.get('Content-Type',''),headers.get('Content-Type')
         return f['path']
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool: checked=list(pool.map(check,manifest['files']))
+    missing,missing_headers,missing_url=get(BASE+'seo-release-404-check-'+str(time.time_ns())+'/')
+    raise AssertionError('Expected HTTP 404 for a nonexistent public URL')
     html,headers,_=get(BASE+'?verify='+str(time.time_ns()));html=html.decode()
     assert 'noindex' not in headers.get('X-Robots-Tag','').lower()
     for text in ['name="motoristaops-release" content="landing-2026-11-21-mobile-oficial"','rel="canonical" href="'+BASE+'"','Sua agenda merece','id="o-carro"','id="quem-dirige"','Perguntas frequentes.','Preparar mensagem','Nada é enviado automaticamente.']:
