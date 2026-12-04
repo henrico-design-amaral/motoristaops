@@ -69,7 +69,7 @@ jobs:
           set -euo pipefail
           url="https://www.motoristaops.com.br/v2"
           curl -4 -fsSL --retry 3 --retry-all-errors --retry-delay 3 --max-time 75 "$url/?audit=$GITHUB_SHA" -o /tmp/preview.html
-          grep -qF 'content="index,follow"' /tmp/preview.html
+          grep -qF 'name="robots" content="index,follow' /tmp/preview.html
           ! grep -qi 'noindex' /tmp/preview.html
           grep -qF 'class="v04-stage"' /tmp/preview.html
           grep -qF 'class="v04-form"' /tmp/preview.html
