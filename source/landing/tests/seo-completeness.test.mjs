@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const source = fs.readFileSync('index.html', 'utf8');
+const mobile = fs.readFileSync('public/mobile/index.html', 'utf8');
+const built = fs.existsSync('dist/index.html') ? fs.readFileSync('dist/index.html', 'utf8') : source;
+
+test('V1 desktop and mobile expose complete indexable social metadata', () => {
+  for (const html of [source, mobile]) {
+    assert.match(html, /<title>[^<]+<\/title>/);
+    assert.match(html, /name="description"/);
+    assert.match(html, /name="robots" content="index,follow/i);
+    assert.match(html, /name="googlebot" content="index,follow/i);
+    assert.match(html, /rel="canonical" href="https:\/\/www\.motoristaops\.com\.br\//);
+    for (const key of ['og:title','og:description','og:url','og:image','og:image:alt','twitter:card','twitter:title','twitter:description','twitter:image']) {
+      assert.ok(html.includes('property="'+key+'"') || html.includes('name="'+key+'"'), 'Missing '+key);
+    }
+    const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    assert.ok(ld.length > 0, 'JSON-LD missing');
+    for (const match of ld) assert.doesNotThrow(() => JSON.parse(match[1]));
+  }
+});
+
+test('V1 mobile homepage exposes the same contextual service routes to mobile crawlers', () => {
+  for (const url of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/transporte-eventos/','/servicos/motorista-por-hora/']) assert.ok(mobile.includes('href="'+url+'"'), 'Mobile missing '+url);
+});
+
+test('V1 rendered homepage has one H1 and contextual links to its service landing pages', () => {
+  assert.equal((built.match(/<h1(?:\s|>)/gi)||[]).length, 1);
+  assert.doesNotMatch(built, /lorem ipsum|your title here|replace this text/i);
+  for (const url of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/transporte-eventos/','/servicos/motorista-por-hora/']) {
+    assert.ok(built.includes('href="'+url+'"'), 'Missing '+url);
+  }
+});
+
+test('V1 build excludes source maps and emits a discoverable custom 404', () => {
+  const errorPage = fs.readFileSync('public/404.html','utf8');
+  assert.match(errorPage, /name="robots" content="noindex,follow"/);
+  assert.ok(errorPage.includes('/servicos/transfer-aeroportos/'));
+  if (fs.existsSync('dist/release-manifest.json')) {
+    const manifest = JSON.parse(fs.readFileSync('dist/release-manifest.json','utf8'));
+    assert.ok(manifest.files.some(file=>file.path==='404.html'));
+    assert.ok(manifest.files.every(file=>!file.path.endsWith('.map')));
+    const sitemap = fs.readFileSync('dist/sitemap.xml','utf8');
+    assert.ok(sitemap.includes('<loc>https://www.motoristaops.com.br/v2/</loc>'));
+  }
+});

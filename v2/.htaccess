@@ -1,5 +1,6 @@
 DirectoryIndex index.html
 Options -Indexes
+ErrorDocument 404 /v2/404.html
 <IfModule mod_headers.c>
   Header always set Cache-Control "no-cache, must-revalidate"
   Header always set X-Content-Type-Options "nosniff"

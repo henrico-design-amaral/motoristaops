@@ -1,3 +1,7 @@
+## Superseding SEO decision — 2026-12-04
+
+The earlier noindex observation below records a historical preview state and is no longer the current directive. By explicit operator decision, V2 is now an indexable transition homepage. Current implementation requires `index,follow`, a self canonical at `/v2/`, Open Graph/Twitter metadata, Schema.org entities, inclusion in the root sitemap, and its own custom 404. This superseding note does not claim Google has indexed the URL; that must be checked in Search Console.
+
 # V2 QA
 
 Status: **PASSED**

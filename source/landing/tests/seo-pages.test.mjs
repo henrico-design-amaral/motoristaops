@@ -32,10 +32,14 @@ test('service pages render indexable, unique HTML with consistent brand and real
     assert.ok(!html.includes('fonts.googleapis.com'));
     assert.ok(!html.includes('24 horas garantidas'));
     const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-    assert.deepEqual(ld['@graph'].map(node=>node['@type']),['Organization','Service','WebPage','BreadcrumbList']);
+    assert.deepEqual(ld['@graph'].map(node=>node['@type']),['Organization','Person','WebSite','Service','WebPage','BreadcrumbList']);
     const service = ld['@graph'].find(node=>node['@type']==='Service');
     assert.equal(service.url,BASE+page.path);
     assert.equal(service.provider['@id'],BASE+'/#organization');
+    const organization=ld['@graph'].find(node=>node['@type']==='Organization');
+    assert.equal(organization['@id'],BASE+'/#organization');
+    assert.ok(organization.sameAs.includes('https://www.tiktok.com/@motoristaops'));
+    assert.ok(!JSON.stringify(organization).includes('Rua Mario Latorre'));
     assert.equal(service.areaServed.name,'São Paulo');
     assert.ok(page.path.startsWith('/servicos/') && page.path.endsWith('/'));
     assert.ok((html.match(/data-whatsapp-service=/g)||[]).length===2);
@@ -53,7 +57,8 @@ test('XML sitemap keeps all three home language URLs, service pages and three le
     assert.ok(xml.includes('<loc>'+BASE+page.path+'</loc>'),page.path);
     assert.ok(!xml.includes('<loc>'+BASE+page.path.slice(0,-1)+'</loc>'));
   }
-  assert.equal((xml.match(/<url>/g)||[]).length,10);
+  assert.ok(xml.includes('<loc>'+BASE+'/v2/</loc>'));
+  assert.equal((xml.match(/<url>/g)||[]).length,11);
 });
 
 test('the production build emits four independent pages and one consented click tracker', () => {

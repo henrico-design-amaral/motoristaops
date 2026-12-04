@@ -28,10 +28,12 @@ jobs:
           MOPS_PLACES_ENABLED: ${{ vars.MOPS_PLACES_ENABLED || 'false' }}
           MOPS_PLACES_BROWSER_KEY: ${{ secrets.MOPS_PLACES_BROWSER_KEY }}
         run: node v2/scripts/configure-places.mjs
+      - name: Validate V2 discoverability and metadata
+        run: node v2/scripts/seo-check.mjs
       - name: Stage only public preview files
         run: |
           mkdir -p deploy-public
-          cp v2/index.html v2/.htaccess v2/reference.css v2/motion.css v2/content.js v2/app.js deploy-public/
+          cp v2/index.html v2/.htaccess v2/404.html v2/reference.css v2/motion.css v2/content.js v2/app.js deploy-public/
           cp -R v2/assets deploy-public/assets
           curl -4 -fsSL --retry 2 --max-time 60 https://www.motoristaops.com.br/ -o /tmp/home-before.html
           curl -4 -fsSL --retry 2 --max-time 60 https://dashboard.motoristaops.com.br/ -o /tmp/dashboard-before.html
