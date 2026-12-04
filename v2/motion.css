@@ -692,7 +692,8 @@ html.v06-keyboard * {
 .v04-control input, .v04-control select, .v04-empty-label {
   font-family: "Instrument Sans", sans-serif; font-size: clamp(14px, .82vw, 16px);
 }
-.v04-submit { min-height: 54px; margin-left: 14px; padding: 0 18px; font-size: 14px; white-space: nowrap; }
+.v04-submit { min-height: 36px; margin-left: 14px; padding: 0 12px; gap: 10px; font-size: 13px; white-space: nowrap; }
+.v04-submit svg { width: 16px; height: 16px; }
 .v04-places-privacy {
   position: absolute; z-index: 4; left: var(--v04-edge);
   bottom: 10px;
