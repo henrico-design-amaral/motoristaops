@@ -27,14 +27,14 @@ jobs:
         run: |
           set -euo pipefail
           curl -4 -fsSL --retry 3 --retry-all-errors --retry-delay 2 --max-time 90 "$SOURCE_URL" -o v2/assets/logo-main-approved.webp
-          printf '%s  %s\\n' "$EXPECTED_SHA256" "v2/assets/logo-main-approved.webp" | sha256sum --check -
+          printf '%s  %s\n' "$EXPECTED_SHA256" "v2/assets/logo-main-approved.webp" | sha256sum --check -
           test "$(wc -c < v2/assets/logo-main-approved.webp)" -eq 218734
           python3 - <<'PY'
           from pathlib import Path
           workflow = Path(".github/workflows/deploy-v2-hostinger.yml")
           source = workflow.read_text()
-          start = source.index("      - name: Restore exact original MotoristaOPS logo\\n")
-          end = source.index("      - name: Build and validate exact source assets\\n", start)
+          start = source.index("      - name: Restore exact original MotoristaOPS logo\n")
+          end = source.index("      - name: Build and validate exact source assets\n", start)
           workflow.write_text(source[:start] + source[end:])
           PY
           git config user.name "github-actions[bot]"
@@ -100,7 +100,7 @@ jobs:
             test -s /tmp/preview-asset
           done
           curl -4 -fsSL --retry 2 --max-time 60 "$url/assets/logo-main-approved.webp?audit=$GITHUB_SHA" -o /tmp/logo-main-approved.webp
-          printf '%s  %s\\n' "a2a5d52a563137daa12ba0fb44280d3ecb374c841f53d47beed2bece1ce4bfb9" /tmp/logo-main-approved.webp | sha256sum --check -
+          printf '%s  %s\n' "a2a5d52a563137daa12ba0fb44280d3ecb374c841f53d47beed2bece1ce4bfb9" /tmp/logo-main-approved.webp | sha256sum --check -
           test "$(wc -c < /tmp/logo-main-approved.webp)" -eq 218734
           curl -4 -fsSL --retry 2 --max-time 60 https://www.motoristaops.com.br/ -o /tmp/home-after.html
           curl -4 -fsSL --retry 2 --max-time 60 https://dashboard.motoristaops.com.br/ -o /tmp/dashboard-after.html
