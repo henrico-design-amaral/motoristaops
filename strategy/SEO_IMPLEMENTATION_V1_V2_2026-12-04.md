@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-04  
 **Branch:** `seo-completeness-v1-v2-2026-12-04`  
-**Estado:** `IMPLEMENTED_IN_BRANCH / NOT_DEPLOYED / VALIDATION_PENDING`  
+**Estado:** `IMPLEMENTED_IN_BRANCH / CI_PASS / NOT_DEPLOYED`  
 **Escopo:** `https://www.motoristaops.com.br/` e `https://www.motoristaops.com.br/v2/`
 
 ## Decisão de arquitetura
@@ -55,8 +55,8 @@
 
 ## Requisitos de aceite
 
-- CI V1: Foundation Gate, build, testes de landing e SEO.
-- CI V2: verificação de sintaxe JS, SEO metadata/schema, 404 e limites de bundle.
+- **CI V1: PASS** — Foundation Gate, build, SEO service pages e 50 testes da landing passaram.
+- **CI V2: PASS** — sintaxe JS, SEO metadata/schema, 404 e limites de bundle passaram.
 - Pós-deploy V1: HTTP 200, conteúdo, assets, canonical, sitemap, robots, ausência de noindex, dashboard intacto.
 - Pós-deploy V2: HTTP 200, title/description/canonical/robots, OG/Twitter, JSON-LD, assets e 404.
 - Search Console: inspecionar `/`, `/v2/` e quatro páginas de serviço; confirmar canonical selecionado, descoberta e indexação.
