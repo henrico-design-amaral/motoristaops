@@ -772,3 +772,81 @@ html.v06-keyboard * {
   .hero.v04-hero .hero-bg { transform: none !important; will-change: auto; }
   .v04-mouse-wheel { animation: none; }
 }
+
+
+/* Official MotoristaOPS signature — header sizing and framing lock. */
+:root { --v04-header: 88px; --header: 88px; }
+html { scroll-padding-top: 88px; }
+.sitehead.v04-head {
+  box-sizing: border-box; height: 88px; min-height: 80px;
+  background: #060608;
+  border-top: 1px solid rgba(199,156,91,.72);
+  border-bottom: 1px solid rgba(199,156,91,.55);
+  box-shadow: none;
+}
+.sitehead.v04-head.v04-scrolled,
+.sitehead.v04-head:has(.mobile-menu:not([hidden])) {
+  background: #060608;
+  border-top-color: rgba(199,156,91,.72);
+  border-bottom-color: rgba(199,156,91,.55);
+  box-shadow: 0 8px 24px rgba(0,0,0,.24);
+}
+.v04-head .navrow {
+  box-sizing: border-box; height: 88px; min-height: 80px;
+  padding-top: 0; padding-bottom: 0; align-items: center; border-bottom: 0;
+}
+.v04-head .v04-brand-group {
+  display: flex; align-items: center; gap: clamp(12px,1.1vw,20px); min-width: 0;
+}
+.v04-head .brand {
+  display: flex; align-items: center; justify-content: flex-start;
+  height: 100%; min-height: 80px; margin: 0;
+}
+.v04-head .brand picture { display: flex; align-items: center; }
+.v04-head .brand img {
+  display: block; width: auto; height: 64px; max-height: 64px;
+  max-width: min(32vw,440px); object-fit: contain; object-position: left center;
+}
+.v04-head .v04-region {
+  display: block; flex: 0 0 auto; width: max-content; max-width: none;
+  white-space: nowrap; padding-left: clamp(12px,1.1vw,18px);
+  border-left: 1px solid rgba(243,239,228,.22);
+  font-family: "Instrument Sans",sans-serif; font-size: 10px; line-height: 1;
+  letter-spacing: .08em; color: #aaa49a; text-transform: uppercase;
+}
+.v04-head .v04-region span { white-space: nowrap; }
+.v04-head .major {
+  display: flex; align-items: center; margin-left: auto;
+  gap: clamp(12px,1.15vw,22px); white-space: nowrap;
+}
+.v04-head .major a, .v04-head .langs button {
+  font-family: "Instrument Sans",sans-serif; font-size: 11px;
+  font-weight: 600; letter-spacing: .08em; line-height: 1;
+  text-transform: uppercase; white-space: nowrap;
+}
+.v04-head .major a { padding: 0; }
+.v04-head .langs {
+  display: flex; align-items: center; gap: 8px;
+  margin-left: 14px; padding-left: 14px;
+  border-left: 1px solid rgba(243,239,228,.22);
+}
+.v04-head .langs button { padding: 0; }
+@media (max-width:1240px) and (min-width:1061px) {
+  .v04-head .brand img { height: 60px; max-height: 60px; }
+  .v04-head .major { gap: 12px; }
+  .v04-head .major a { font-size: 10px; }
+  .v04-head .v04-region { font-size: 9px; }
+}
+@media (max-width:1060px) {
+  :root { --v04-header: 80px; --header: 80px; }
+  .sitehead.v04-head, .v04-head .navrow { height: 80px; min-height: 80px; }
+  .v04-head .brand { min-height: 80px; }
+  .v04-head .brand img { height: 54px; max-height: 54px; max-width: min(48vw,360px); }
+  .v04-head .v04-region { display: none; }
+}
+@media (max-width:550px) {
+  :root { --v04-header: 80px; --header: 80px; }
+  .sitehead.v04-head, .v04-head .navrow { height: 80px; min-height: 80px; }
+  .v04-head .brand { min-height: 80px; }
+  .v04-head .brand img { height: 46px; max-height: 46px; max-width: min(58vw,270px); }
+}
