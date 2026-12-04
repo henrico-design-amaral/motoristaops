@@ -34,6 +34,13 @@ test('V1 rendered homepage has one H1 and contextual links to its service landin
   }
 });
 
+test('V1 deployment uploads the custom 404 before enabling its rewrite', () => {
+  const deploy = fs.readFileSync('../../scripts/deploy-landing.sh','utf8');
+  const errorUpload = deploy.indexOf('put source/landing/dist/404.html -o "$TARGET/404.html"');
+  const htaccessUpload = deploy.indexOf('put source/landing/dist/.htaccess -o "$TARGET/.htaccess"');
+  assert.ok(errorUpload >= 0 && htaccessUpload > errorUpload);
+});
+
 test('V1 build excludes source maps and emits a discoverable custom 404', () => {
   const errorPage = fs.readFileSync('public/404.html','utf8');
   assert.match(errorPage, /name="robots" content="noindex,follow"/);
