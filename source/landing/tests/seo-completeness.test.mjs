@@ -28,6 +28,7 @@ test('V1 mobile homepage exposes the same contextual service routes to mobile cr
 
 test('V1 rendered homepage has one H1 and contextual links to its service landing pages', () => {
   assert.equal((built.match(/<h1(?:\s|>)/gi)||[]).length, 1);
+  assert.doesNotMatch(built, /lorem ipsum|your title here|replace this text/i);
   for (const url of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/transporte-eventos/','/servicos/motorista-por-hora/']) {
     assert.ok(built.includes('href="'+url+'"'), 'Missing '+url);
   }
