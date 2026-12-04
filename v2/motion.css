@@ -487,7 +487,7 @@ html.v06-keyboard * {
   max-width: 760px;
   color: #f3efe4;
   font-family: "Instrument Sans", sans-serif;
-  font-size: clamp(19px, 1.12vw, 23px);
+  font-size: clamp(19px, 1vw, 21px);
   font-weight: 400;
   line-height: 1.48;
 }
@@ -601,7 +601,7 @@ html.v06-keyboard * {
 }
 .v04-head .brand picture, .v04-head .brand img { display: block; }
 .v04-head .brand img {
-  width: clamp(174px, 9.1vw, 188px);
+  width: clamp(174px, 8.8vw, 180px);
   height: auto; max-width: none; object-fit: contain;
 }
 .v04-head .v04-region {
@@ -656,7 +656,7 @@ html.v06-keyboard * {
   width: max-content; max-width: 100%;
   margin: clamp(18px, 1.2vw, 24px) 0 clamp(18px, 1.3vw, 26px);
   color: #f3efe4; font-family: "Instrument Serif", Georgia, serif;
-  font-size: clamp(58px, 3.15vw, 68px); font-style: normal; font-weight: 400;
+  font-size: clamp(58px, 3.1vw, 64px); font-style: normal; font-weight: 400;
   letter-spacing: -.025em; line-height: .99;
 }
 .hero.v04-hero .hero-copy h1 > span { display: block; white-space: nowrap; }
@@ -673,20 +673,20 @@ html.v06-keyboard * {
 .v04-form {
   position: absolute; z-index: 5; left: var(--v04-edge); right: var(--v04-edge);
   bottom: clamp(150px, 17.75vh, 176px); margin: 0; min-height: 0;
-  padding: 15px clamp(18px, 1.15vw, 24px) 14px;
+  padding: 16px clamp(18px, 1.15vw, 24px) 16px;
   background: #f3efe4; color: #151518; border: 1px solid #94754638;
   border-radius: 11px; box-shadow: 0 15px 30px #07070926;
 }
 .v04-form h2 {
   margin: 0 0 10px; font-family: "Instrument Sans", sans-serif;
-  font-size: clamp(21px, 1.12vw, 24px); font-weight: 650;
+  font-size: clamp(22px, 1.12vw, 23px); font-weight: 650;
   line-height: 1.05; letter-spacing: -.025em;
 }
 .v04-formgrid {
   display: grid; grid-template-columns: 1.1fr 1.1fr .9fr .93fr 1.05fr auto;
   align-items: center; gap: 0;
 }
-.v04-field { height: 48px; }
+.v04-field { height: 50px; }
 .v04-fieldlabel { font-size: 11px; margin-bottom: 5px; }
 .v04-control input, .v04-control select, .v04-empty-label {
   font-family: "Instrument Sans", sans-serif; font-size: clamp(14px, .82vw, 16px);
