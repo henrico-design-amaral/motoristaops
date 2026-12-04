@@ -1,7 +1,6 @@
 // Adapt the existing shared Places integration to both V2 quote forms.
 import { enhancePlacesFields } from './places-autocomplete.js';
 const forms = [...document.querySelectorAll('#hero-orcamento,.formbox')];
-const privacyMount = document.querySelector('#places-privacy-note');
 const groups = forms.map(form => ({
   form,
   privacyMount: form.id === 'hero-orcamento' ? document.querySelector('#places-privacy-note') : null,
