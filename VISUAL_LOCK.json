@@ -59,15 +59,18 @@
   },
   "typography": {
     "locked": [
-      "Instrument Sans is the only permitted type family across MotoristaOPS production surfaces",
-      "Allowed weights/variants: Regular, Medium/Semibold, Bold, ExtraBold and legitimate Instrument Sans variants",
+      "Instrument Sans is the default type family across MotoristaOPS production surfaces",
+      "Instrument Serif is permitted only for the approved MotoristaOPS V2 hero H1: Roman first line and Italic second line",
+      "Navigation, interface, body, forms, labels, controls and all other production text remain Instrument Sans",
+      "Allowed Instrument Sans weights/variants: Regular, Medium/Semibold, Bold, ExtraBold and legitimate Instrument Sans variants",
       "Typography embedded in exact official logo/signature assets is protected artwork and is never retyped"
     ],
     "bounded": [
-      "Size, weight, tracking and line breaks may vary only within Instrument Sans and approved format/master rules"
+      "Instrument Serif scope is limited to the V2 hero H1; it is not a general display family",
+      "Size, weight, tracking and line breaks may vary only within Instrument Sans and the approved V2 hero Instrument Serif exception"
     ],
     "forbidden": [
-      "any non-Instrument Sans typeface outside exact official identity artwork",
+      "any non-Instrument Sans typeface outside the approved V2 hero H1 and exact official identity artwork",
       "provider-default or substitute fonts",
       "Light/Thin for reading text",
       "generative rendering of final branded text"

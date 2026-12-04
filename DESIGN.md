@@ -32,10 +32,12 @@ Não existe Brand Book V12. Qualquer menção antiga a V12 é erro legado e deve
 
 ## Typography
 
-- **Instrument Sans is the only permitted type family across MotoristaOPS production surfaces.**
+- **Instrument Sans is the default type family across MotoristaOPS production surfaces.**
+- **Approved V2 hero exception:** Instrument Serif is permitted only for the V2 hero's two-line editorial H1. Use Roman for the first line and Italic for the second line.
+- Navigation, interface, body copy, forms, labels, controls and all other production text remain Instrument Sans.
 - Use Regular, Medium/Semibold, Bold, ExtraBold and legitimate variants of Instrument Sans according to function and legibility.
 - Avoid Light/Thin for reading text.
-- Do not introduce Bebas Neue, substitute display families, provider-default fonts or any other typeface.
+- Do not introduce Bebas Neue, substitute display families, provider-default fonts or any other typeface. Instrument Serif must not be used outside the approved V2 hero H1 without a separate approval.
 - Lettering embedded inside an exact official logo/signature asset is protected artwork and must never be retyped or treated as an alternate font family.
 
 ## Color
