@@ -32,8 +32,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add v2/assets/logo-main-approved.webp
-          git commit -m "Restore exact original MotoristaOPS transparent logo"
-          git push origin HEAD:main
+          if ! git diff --cached --quiet; then
+            git commit -m "Restore exact original MotoristaOPS transparent logo"
+            git push origin HEAD:main
+          else
+            echo "Exact approved V2 logo already present; no commit needed."
+          fi
       - name: Build and validate exact source assets
         working-directory: motion-v06
         run: npm run build && npm run check
