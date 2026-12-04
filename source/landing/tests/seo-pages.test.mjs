@@ -57,7 +57,8 @@ test('XML sitemap keeps all three home language URLs, service pages and three le
     assert.ok(xml.includes('<loc>'+BASE+page.path+'</loc>'),page.path);
     assert.ok(!xml.includes('<loc>'+BASE+page.path.slice(0,-1)+'</loc>'));
   }
-  assert.equal((xml.match(/<url>/g)||[]).length,10);
+  assert.ok(xml.includes('<loc>'+BASE+'/v2/</loc>'));
+  assert.equal((xml.match(/<url>/g)||[]).length,11);
 });
 
 test('the production build emits four independent pages and one consented click tracker', () => {
