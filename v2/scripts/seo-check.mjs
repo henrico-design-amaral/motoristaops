@@ -33,5 +33,10 @@ for (const url of ["/servicos/transfer-aeroportos/","/servicos/transporte-corpor
 }
 assert.doesNotMatch(html, /lorem ipsum|placeholder text|your title here/i, "Placeholder copy found");
 assert.doesNotMatch(html, /sourceMappingURL=/i, "Source map reference found");
+for (const file of ["app.js","content.js"]) {
+  const source = fs.readFileSync(new URL("../"+file, import.meta.url), "utf8");
+  assert.doesNotMatch(source, /sourceMappingURL=/i, file+" source map reference found");
+  assert.ok(fs.statSync(new URL("../"+file, import.meta.url)).size < 150000, file+" exceeded the public JS size budget");
+}
 assert.equal((html.match(/<html\b/gi)||[]).length,1);
 console.log("MotoristaOPS V2 SEO gate: PASS");
