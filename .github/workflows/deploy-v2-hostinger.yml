@@ -29,17 +29,9 @@ jobs:
           curl -4 -fsSL --retry 3 --retry-all-errors --retry-delay 2 --max-time 90 "$SOURCE_URL" -o v2/assets/logo-main-approved.webp
           printf '%s  %s\n' "$EXPECTED_SHA256" "v2/assets/logo-main-approved.webp" | sha256sum --check -
           test "$(wc -c < v2/assets/logo-main-approved.webp)" -eq 218734
-          python3 - <<'PY'
-          from pathlib import Path
-          workflow = Path(".github/workflows/deploy-v2-hostinger.yml")
-          source = workflow.read_text()
-          start = source.index("      - name: Restore exact original MotoristaOPS logo\n")
-          end = source.index("      - name: Build and validate exact source assets\n", start)
-          workflow.write_text(source[:start] + source[end:])
-          PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add v2/assets/logo-main-approved.webp .github/workflows/deploy-v2-hostinger.yml
+          git add v2/assets/logo-main-approved.webp
           git commit -m "Restore exact original MotoristaOPS transparent logo"
           git push origin HEAD:main
       - name: Build and validate exact source assets
