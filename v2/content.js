@@ -579,7 +579,7 @@ window.MOPS_CONTENT = {
     ["Dúvidas", "FAQ", "Preguntas"],
     ["Orçamento", "Quote", "Presupuesto"],
     ["Solicitar orçamento", "Request a quote", "Solicitar presupuesto"],
-    ["São Paulo e região", "São Paulo and region", "São Paulo y región"],
+    ["São Paulo e região metropolitana", "São Paulo metropolitan area", "São Paulo y región metropolitana"],
     [
       "Chauffeur & Transporte Executivo",
       "Chauffeur & Executive Transport",

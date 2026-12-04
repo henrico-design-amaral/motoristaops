@@ -309,7 +309,7 @@
         ),
       ]);
     for (const [el, offset] of changes)
-      el.style.transform = `translate3d(0,${offset.toFixed(2)}px,0) scale(1.08)`;
+      el.style.transform = el === heroImage ? `translate3d(0,${offset.toFixed(2)}px,0) scale(1.08)` : `translate3d(0,${offset.toFixed(2)}px,0)`;
   }
   function schedule() {
     if (!pending) pending = requestAnimationFrame(paint);
