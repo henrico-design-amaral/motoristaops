@@ -850,3 +850,136 @@ html { scroll-padding-top: 88px; }
   .v04-head .brand { min-height: 80px; }
   .v04-head .brand img { height: 46px; max-height: 46px; max-width: min(58vw,270px); }
 }
+
+
+/* 2026-12-04 restrained interaction polish.
+   Reference mechanics: Tesla photo-first subtraction; MotionSites timing and states;
+   skills.sh accessibility/polish review. MotoristaOPS tokens and structure remain authoritative. */
+:root {
+  --mops-motion-fast: 180ms;
+  --mops-motion-standard: 330ms;
+  --mops-motion-ease: cubic-bezier(.22, 1, .36, 1);
+}
+.sitehead.v04-head {
+  transition:
+    background-color var(--mops-motion-standard) var(--mops-motion-ease),
+    border-color var(--mops-motion-standard) var(--mops-motion-ease),
+    box-shadow var(--mops-motion-standard) var(--mops-motion-ease);
+}
+.v04-head .major a {
+  position: relative;
+  transition: color var(--mops-motion-fast) ease;
+}
+.v04-head .major a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -7px;
+  left: 0;
+  height: 1px;
+  background: #c79c5b;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--mops-motion-standard) var(--mops-motion-ease);
+}
+.v04-head .major a.v04-nav-quote::after { background: #c79c5b; }
+.v04-head .langs button {
+  min-width: 24px;
+  min-height: 32px;
+  transition: color var(--mops-motion-fast) ease, border-color var(--mops-motion-fast) ease;
+}
+.v04-head .burger,
+.v04-head .mobile-menu a {
+  transition: color var(--mops-motion-fast) ease, background-color var(--mops-motion-fast) ease;
+}
+.v04-field {
+  transition:
+    background-color var(--mops-motion-fast) ease,
+    border-color var(--mops-motion-fast) ease;
+}
+.v04-field:focus-within {
+  background-color: rgba(199, 156, 91, .075);
+  border-right-color: rgba(199, 156, 91, .72);
+}
+.v04-field:focus-within .v04-fieldicon { color: #c79c5b; }
+.v04-primary,
+.v04-submit {
+  transition:
+    color var(--mops-motion-fast) ease,
+    background-color var(--mops-motion-fast) ease,
+    border-color var(--mops-motion-fast) ease,
+    box-shadow var(--mops-motion-fast) ease,
+    transform var(--mops-motion-fast) ease;
+}
+.v04-primary svg,
+.v04-submit svg {
+  transition: transform var(--mops-motion-standard) var(--mops-motion-ease);
+}
+.wa-float {
+  transition:
+    transform var(--mops-motion-standard) var(--mops-motion-ease),
+    box-shadow var(--mops-motion-standard) var(--mops-motion-ease);
+}
+.v04-head a:focus-visible,
+.v04-head button:focus-visible,
+.v04-primary:focus-visible,
+.v04-submit:focus-visible,
+.wa-float:focus-visible {
+  outline: 2px solid #c79c5b;
+  outline-offset: 4px;
+}
+.v04-head .mobile-menu a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+@media (hover: hover) and (pointer: fine) {
+  .v04-head .major a:hover::after,
+  .v04-head .major a:focus-visible::after { transform: scaleX(1); }
+  .v04-head .major a:hover { color: #f3efe4; }
+  .v04-head .langs button:hover { color: #f3efe4; }
+  .v04-head .mobile-menu a:hover { color: #c79c5b; }
+  .v04-primary:hover,
+  .v04-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(7, 7, 9, .16);
+  }
+  .v04-primary:hover svg,
+  .v04-submit:hover svg { transform: translateX(3px); }
+  .wa-float:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .28);
+  }
+}
+.v04-primary:active,
+.v04-submit:active,
+.wa-float:active { transform: translateY(0) scale(.985); }
+@media (max-width: 650px) {
+  .v04-head .langs button {
+    min-width: 32px;
+    min-height: 44px;
+  }
+  .v04-head .burger {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sitehead.v04-head,
+  .v04-head .major a,
+  .v04-head .major a::after,
+  .v04-head .langs button,
+  .v04-head .burger,
+  .v04-head .mobile-menu a,
+  .v04-field,
+  .v04-primary,
+  .v04-submit,
+  .v04-primary svg,
+  .v04-submit svg,
+  .wa-float {
+    transition: none !important;
+  }
+  .v04-primary:active,
+  .v04-submit:active,
+  .wa-float:active { transform: none; }
+}

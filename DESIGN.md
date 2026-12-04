@@ -21,6 +21,18 @@ This file is the executable visual resolver for MotoristaOPS. It does not create
 
 Não existe Brand Book V12. Qualquer menção antiga a V12 é erro legado e deve ser ignorada; Brand Book V2 é a autoridade de marca.
 
+## External reference adaptation — 2026-12-04
+
+External sources inform implementation technique only; they do not replace MotoristaOPS identity, approved copy, logo assets, typography, palette or layout decisions.
+
+- **skills.sh / Design & UI:** use critique and polish as a final-pass checklist for hierarchy, spacing, contrast, motion, accessibility and responsive behavior.
+- **getdesign.md / DESIGN.md:** use the structured method (visual intent, tokens, component states, layout and responsive rules), not another brand's visual identity. Its catalog describes independent analyses, not official source-of-truth brand systems.
+- **Tesla on getdesign.md:** adapt only the useful mechanism for this project: photography-led presentation, full-viewport image and restrained interface chrome. Do not import Tesla's typography, colors or component styling.
+- **21st.dev:** its component catalog is useful for discovery, but V2 is a static HTML/CSS/JS implementation. Do not introduce React/Tailwind components or new dependencies for small refinements.
+- **MotionSites:** specify motion by purpose, duration, easing, interaction state and responsive behavior. Prefer subtle transitions and clear hover/focus/pressed states over decorative animation.
+
+The 2026-12-04 V2 polish is intentionally limited to interaction feedback, form focus, navigation states and reduced-motion handling. Preserve page content, structure, identity assets and section layout.
+ 
 ## Identity and point of view
 
 - Canonical public name: **MotoristaOPS**.
