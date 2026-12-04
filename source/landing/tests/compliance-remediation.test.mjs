@@ -48,7 +48,8 @@ test('all three legal pages are indexable and accessible from both home variants
     for(const url of ['/privacidade/','/termos-de-uso/','/cancelamento/']) assert.ok(html.includes('href="'+url+'"'),url);
   }
   const sitemap=get('dist/sitemap.xml');
-  assert.equal((sitemap.match(/<loc>/g)||[]).length,10);
+  assert.equal((sitemap.match(/<loc>/g)||[]).length,11);
+  assert.ok(sitemap.includes('<loc>https://www.motoristaops.com.br/v2/</loc>'));
   assert.ok(sitemap.includes('<loc>https://www.motoristaops.com.br/cancelamento/</loc>'));
 });
 
