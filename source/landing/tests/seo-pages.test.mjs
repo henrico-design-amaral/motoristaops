@@ -32,7 +32,7 @@ test('service pages render indexable, unique HTML with consistent brand and real
     assert.ok(!html.includes('fonts.googleapis.com'));
     assert.ok(!html.includes('24 horas garantidas'));
     const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-    assert.deepEqual(ld['@graph'].map(node=>node['@type']),['Organization','Person','Service','WebPage','BreadcrumbList']);
+    assert.deepEqual(ld['@graph'].map(node=>node['@type']),['Organization','Person','WebSite','Service','WebPage','BreadcrumbList']);
     const service = ld['@graph'].find(node=>node['@type']==='Service');
     assert.equal(service.url,BASE+page.path);
     assert.equal(service.provider['@id'],BASE+'/#organization');
