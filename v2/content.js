@@ -116,7 +116,7 @@ window.MOPS_CONTENT = {
     ["Pontualidade", "Punctuality", "Puntualidad"],
     ["Alto padrão de conforto", "Premium comfort", "Confort de alto nivel"],
     ["Atendimento direto", "Direct assistance", "Atención directa"],
-    ["São Paulo e região", "São Paulo and region", "São Paulo y región"],
+    ["São Paulo e região metropolitana", "São Paulo and metropolitan area", "São Paulo y región metropolitana"],
     [
       "Quem cuida da sua reserva",
       "Your booking contact",

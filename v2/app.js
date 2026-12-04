@@ -295,7 +295,7 @@
     if (h.bottom >= 0 && h.top <= height)
       changes.push([
         heroImage,
-        Math.max(-32, Math.min(32, (-h.top / h.height) * 32)),
+        Math.max(-72, Math.min(72, (-h.top / h.height) * 72)),
       ]);
     if (r.bottom >= 0 && r.top <= height)
       changes.push([
@@ -309,7 +309,7 @@
         ),
       ]);
     for (const [el, offset] of changes)
-      el.style.transform = `translate3d(0,${offset.toFixed(2)}px,0)`;
+      el.style.transform = `translate3d(0,${offset.toFixed(2)}px,0) scale(1.08)`;
   }
   function schedule() {
     if (!pending) pending = requestAnimationFrame(paint);

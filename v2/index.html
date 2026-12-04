@@ -105,9 +105,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://www.motoristaops.com.br/v2/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="reference.css" />
     <link rel="stylesheet" href="motion.css" />
   <link rel="stylesheet" href="assets/places-autocomplete.css" />
@@ -119,12 +116,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <header class="sitehead v04-head">
       <div class="wrap navrow">
         <div class="v04-brand-group">
-          <a class="brand" href="#inicio" aria-label="MotoristaOPS"
-            ><img
-              src="/assets/logo-horizontal.webp"
-              alt="MotoristaOPS"
-              decoding="async"
-          /></a>
+          <a class="brand" href="#inicio" aria-label="MotoristaOPS">
+            <picture>
+              <source media="(max-width: 650px)" srcset="assets/logo-mobile-approved.webp" />
+              <img src="assets/logo-main-approved.webp" alt="MotoristaOPS por Henrico Amaral" width="360" height="89" decoding="async" />
+            </picture>
+          </a>
           <div class="v04-region">
             <span data-l="179">São Paulo e região</span>
           </div>
@@ -200,9 +197,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </p>
           </div>
         </div>
-        <a class="v04-scroll-cue" href="#servicos" aria-label="Rolar para explorar">
-          <span class="v04-scroll-line" aria-hidden="true"></span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
+        <a class="v04-scroll-cue" href="#servicos" aria-label="Role para explorar o conteúdo">
+          <span class="v04-mouse" aria-hidden="true"><span class="v04-mouse-wheel"></span></span>
         </a>
         <form
           class="v04-form"
