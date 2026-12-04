@@ -1,0 +1,37 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+
+const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const count = (pattern) => [...html.matchAll(pattern)].length;
+const head = html.match(/<head[\s\S]*?<\/head>/i)?.[0] ?? "";
+const body = html.match(/<body[\s\S]*?<\/body>/i)?.[0] ?? "";
+const title = head.match(/<title>([^<]+)<\/title>/i)?.[1] ?? "";
+const description = head.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1] ?? "";
+const canonical = head.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1] ?? "";
+const robots = head.match(/<meta\s+name="robots"\s+content="([^"]+)"/i)?.[1] ?? "";
+
+assert.ok(title.length >= 20, "V2 title missing or too short");
+assert.ok(description.length >= 70, "V2 meta description missing or too short");
+assert.equal(canonical, "https://www.motoristaops.com.br/v2/", "V2 canonical mismatch");
+assert.match(robots, /index,follow/i, "V2 must remain indexable");
+assert.doesNotMatch(head, /noindex/i, "V2 must not contain noindex");
+assert.equal(count(/<h1(?:\s|>)/gi), 1, "V2 must contain exactly one H1");
+for (const tag of ['og:title','og:description','og:url','og:image','og:image:alt','twitter:card','twitter:title','twitter:description','twitter:image']) {
+  assert.ok(head.includes('property="'+tag+'"') || head.includes('name="'+tag+'"'), "Missing "+tag);
+}
+const image = head.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i)?.[1] ?? "";
+assert.match(image, /^https:\/\/www\.motoristaops\.com\.br\//, "OG image must use the production domain");
+const ld = head.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1];
+assert.ok(ld, "JSON-LD missing");
+const graph = JSON.parse(ld);
+assert.ok(graph["@graph"].some(node => node["@type"] === "Organization"), "Organization schema missing");
+assert.ok(graph["@graph"].some(node => node["@type"] === "Person"), "Person schema missing");
+assert.ok(graph["@graph"].some(node => node["@type"] === "Service"), "Service schema missing");
+assert.ok(graph["@graph"].some(node => node["@type"] === "WebPage"), "WebPage schema missing");
+for (const url of ["/servicos/transfer-aeroportos/","/servicos/transporte-corporativo/","/servicos/motorista-por-hora/","/servicos/transporte-eventos/"]) {
+  assert.ok(body.includes('href="'+url+'"'), "Missing internal service link "+url);
+}
+assert.doesNotMatch(html, /lorem ipsum|placeholder text|your title here/i, "Placeholder copy found");
+assert.doesNotMatch(html, /sourceMappingURL=/i, "Source map reference found");
+assert.equal((html.match(/<html\b/gi)||[]).length,1);
+console.log("MotoristaOPS V2 SEO gate: PASS");
