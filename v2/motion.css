@@ -376,7 +376,7 @@ html.v06-keyboard * {
 .v04-brand-group {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 1.1vw, 20px);
+  gap: 8px;
   flex: 0 0 auto;
   min-width: 0;
 }
@@ -394,7 +394,7 @@ html.v06-keyboard * {
   flex: 0 0 auto;
   max-width: none;
   width: max-content;
-  padding-left: clamp(12px, 1.1vw, 20px);
+  padding-left: 12px;
   border-left: 1px solid #f3efe435;
   color: #a6a39e;
   font-family: "Instrument Sans", sans-serif;
@@ -584,24 +584,25 @@ html.v06-keyboard * {
 
 /* MotoristaOPS V2 — exact first-fold composition from the supplied desktop reference. */
 :root {
-  --v04-header: 76px;
-  --header: 76px;
-  --v04-edge: clamp(24px, 2.3vw, 48px);
+  --v04-header: 72px;
+  --header: 72px;
+  --v04-edge: clamp(24px, 2.65vw, 54px);
+  --v04-copy-edge: clamp(24px, 2.05vw, 42px);
 }
 .sitehead.v04-head {
-  height: 76px;
+  height: 72px;
   background: #070709;
   border-bottom: 1px solid #151518;
   box-shadow: none;
 }
-.v04-head .navrow { height: 76px; gap: clamp(12px, 1.2vw, 22px); }
+.v04-head .navrow { height: 72px; gap: clamp(12px, 1.2vw, 22px); }
 .v04-brand-group {
   display: flex; align-items: center; gap: clamp(12px, 1.1vw, 20px);
   flex: 0 0 auto; min-width: 0;
 }
 .v04-head .brand picture, .v04-head .brand img { display: block; }
 .v04-head .brand img {
-  width: clamp(174px, 8.8vw, 180px);
+  width: 168px;
   height: auto; max-width: none; object-fit: contain;
 }
 .v04-head .v04-region {
@@ -644,8 +645,8 @@ html.v06-keyboard * {
 .v04-stage:before { background: rgba(7, 7, 9, .60); }
 .hero.v04-hero .hero-copy {
   position: relative; z-index: 1; width: auto;
-  max-width: min(1180px, calc(100% - 2 * var(--v04-edge)));
-  margin: 0 0 0 var(--v04-edge);
+  max-width: min(1180px, calc(100% - 2 * var(--v04-copy-edge)));
+  margin: 0 0 0 var(--v04-copy-edge);
   padding-top: clamp(164px, 17.8vh, 184px); text-align: left;
 }
 .v04-eyebrow {
@@ -672,13 +673,13 @@ html.v06-keyboard * {
 }
 .v04-form {
   position: absolute; z-index: 5; left: var(--v04-edge); right: var(--v04-edge);
-  bottom: clamp(150px, 17.75vh, 176px); margin: 0; min-height: 0;
-  padding: 16px clamp(18px, 1.15vw, 24px) 16px;
+  bottom: clamp(42px, 5.85vh, 58px); margin: 0; min-height: 134px;
+  padding: 18px clamp(18px, 1.15vw, 24px) 18px;
   background: #f3efe4; color: #151518; border: 1px solid #94754638;
   border-radius: 11px; box-shadow: 0 15px 30px #07070926;
 }
 .v04-form h2 {
-  margin: 0 0 10px; font-family: "Instrument Sans", sans-serif;
+  margin: 0 0 12px; font-family: "Instrument Sans", sans-serif;
   font-size: clamp(22px, 1.12vw, 23px); font-weight: 650;
   line-height: 1.05; letter-spacing: -.025em;
 }
@@ -686,15 +687,15 @@ html.v06-keyboard * {
   display: grid; grid-template-columns: 1.1fr 1.1fr .9fr .93fr 1.05fr auto;
   align-items: center; gap: 0;
 }
-.v04-field { height: 50px; }
+.v04-field { height: 54px; }
 .v04-fieldlabel { font-size: 11px; margin-bottom: 5px; }
 .v04-control input, .v04-control select, .v04-empty-label {
   font-family: "Instrument Sans", sans-serif; font-size: clamp(14px, .82vw, 16px);
 }
-.v04-submit { min-height: 44px; padding: 0 18px; font-size: 14px; white-space: nowrap; }
+.v04-submit { min-height: 54px; margin-left: 14px; padding: 0 18px; font-size: 14px; white-space: nowrap; }
 .v04-places-privacy {
   position: absolute; z-index: 4; left: var(--v04-edge);
-  bottom: clamp(132px, 14.2vh, 144px);
+  bottom: 10px;
   width: min(520px, calc(100% - 2 * var(--v04-edge)));
   color: rgba(243,239,228,.78); font-family: "Instrument Sans", sans-serif;
   font-size: 10px; line-height: 1.4;
@@ -702,7 +703,7 @@ html.v06-keyboard * {
 .v04-places-privacy[hidden] { display: none !important; }
 .v04-scroll-cue {
   position: absolute; z-index: 6; left: 50%;
-  bottom: clamp(82px, 9.5vh, 96px);
+  bottom: 10px;
   display: grid; place-items: center; width: 42px; height: 54px;
   transform: translateX(-50%); color: #f3efe4; opacity: .9;
 }
@@ -730,13 +731,13 @@ html.v06-keyboard * {
   .v04-head .major a { font-size: 10px; }
 }
 @media (max-width: 1060px) {
-  :root { --v04-header: 76px; }
-  .v04-head .brand img { width: 170px; }
+  :root { --v04-header: 72px; }
+  .v04-head .brand img { width: 168px; }
   .v04-head .v04-region { display: none; }
 }
 @media (max-width: 650px) {
   .sitehead.v04-head, .v04-head .navrow { height: 68px; }
-  :root { --v04-header: 68px; }
+  :root { --v04-header: 68px; --v04-edge: 24px; --v04-copy-edge: 24px; }
   .v04-head .brand img { width: 156px; }
   .hero.v04-hero { height: auto; min-height: 100svh; }
   .v04-stage {
