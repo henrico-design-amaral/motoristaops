@@ -426,3 +426,9 @@ html.v06-keyboard * {
     animation: none;
   }
 }
+
+.sitehead.v04-head {
+  background: #070709;
+  border-bottom: 1px solid #151518;
+  box-shadow: none;
+}
