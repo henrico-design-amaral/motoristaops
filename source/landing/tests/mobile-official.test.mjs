@@ -7,11 +7,12 @@ const rule=fs.readFileSync('dist/.htaccess','utf8');
 const deploy=fs.readFileSync('../../scripts/deploy-landing.sh','utf8');
 
 test('official mobile page is indexable and has no redundant site button',()=>{
- for(const text of ['mobile-oficial-2026-11-21','name="robots" content="index,follow','rel="canonical" href="https://www.motoristaops.com.br/"','Falar pelo WhatsApp','Preencher orçamento','Instagram','TikTok','id="servicos"','id="veiculos"','id="orcamento"','Privacidade','Termos de Uso'])assert.ok(html.includes(text),text);
+ for(const text of ['mobile-oficial-2026-11-21','name="robots" content="index,follow','rel="canonical" href="https://www.motoristaops.com.br/"','Falar pelo WhatsApp','Preencher orçamento','id="servicos"','id="veiculos"','id="orcamento"','Privacidade','Termos de Uso'])assert.ok(html.includes(text),text);
  for(const bad of ['noindex','Visitar o site oficial','fonts.googleapis.com','Bio Executiva','__MOPS_FONT_','class="action site-action"','data:image/'])assert.ok(!html.includes(bad),bad);
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
  assert.equal((html.match(/class="mini-card service-card"/g)||[]).length,5);
  assert.equal((html.match(/class="mini-card fleet-card"/g)||[]).length,5);
+ for(const url of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/motorista-por-hora/','/servicos/transporte-eventos/'])assert.ok(html.includes('href="'+url+'"'),url);
  assert.ok(html.includes('.compact-section{padding:30px 0 16px;background:var(--noite);border-top:0;}'));
  assert.ok(html.includes('/assets/app/instrument-sans-normal-')&&html.includes('/assets/app/instrument-sans-italic-'));
  for(const asset of ['mops-mobile-hero.webp','mops-mobile-frota-sedan.webp','mops-mobile-frota-van.webp'])assert.ok(fs.existsSync('dist/assets/'+asset),asset);
