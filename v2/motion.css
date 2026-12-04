@@ -344,106 +344,28 @@ html.v06-keyboard * {
 }
 
 
-/* Hero revision — Instrument Sans interface + Instrument Serif editorial display. */
-.hero.v04-hero,
-.sitehead.v04-head {
-  font-family: "Instrument Sans", sans-serif;
-}
-.hero.v04-hero .hero-copy h1 {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-size: clamp(54px, 5.05vw, 92px);
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 0.98;
-  max-width: 900px;
-}
-.hero.v04-hero .hero-copy h1 > .v04-accent {
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-}
-.hero.v04-hero .hero-copy > p {
-  max-width: 700px;
-}
-.v04-stage:before {
-  background: rgba(7, 7, 9, 0.60);
-}
-.v04-head .brand img {
-  width: clamp(132px, 10.5vw, 178px);
-}
 .wa-float {
   top: auto;
   bottom: max(22px, env(safe-area-inset-bottom));
   right: max(22px, env(safe-area-inset-right));
   z-index: 30;
 }
-.v04-scroll-cue {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: 20px;
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  width: 44px;
-  height: 48px;
-  color: #F3EFE4;
-  opacity: .9;
-  transform: translateX(-50%);
-}
-.v04-scroll-cue svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  animation: v04-scroll-nudge 1.8s ease-in-out infinite;
-}
-.v04-scroll-line {
-  display: block;
-  width: 1px;
-  height: 17px;
-  background: #F3EFE4;
-  opacity: .72;
-}
-@keyframes v04-scroll-nudge {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(5px); }
-}
-@media (max-width: 650px) {
-  .hero.v04-hero .hero-copy h1 {
-    font-size: clamp(42px, 10vw, 58px);
-    line-height: 1;
-  }
-  .v04-scroll-cue {
-    bottom: 12px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .v04-scroll-cue svg {
-    animation: none;
-  }
-}
-
 .sitehead.v04-head {
   background: #070709;
   border-bottom: 1px solid #151518;
   box-shadow: none;
 }
 
-
 /* Approved hero correction: Helvetica-style sans, compact uppercase navigation and visible image parallax. */
 .hero.v04-hero,
 .sitehead.v04-head {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Helvetica Neue", Helvetica, "Arial Narrow", Arial, sans-serif;
   font-stretch: semi-condensed;
 }
 .sitehead.v04-head .major a,
 .sitehead.v04-head .langs button,
 .sitehead.v04-head .mobile-menu a {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Helvetica Neue", Helvetica, "Arial Narrow", Arial, sans-serif;
   font-size: 11px;
   font-stretch: semi-condensed;
   font-weight: 600;
@@ -456,7 +378,7 @@ html.v06-keyboard * {
 .v04-head .brand img { width: clamp(150px, 13.2vw, 190px); height: auto; }
 .v04-region span {
   display: block; white-space: nowrap;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Helvetica Neue", Helvetica, "Arial Narrow", Arial, sans-serif;
   font-size: clamp(8px, .62vw, 10px);
   font-stretch: semi-condensed; font-weight: 500;
   letter-spacing: .065em; text-transform: uppercase;
@@ -464,18 +386,18 @@ html.v06-keyboard * {
 .hero.v04-hero .hero-copy { max-width: clamp(760px, 76vw, 1320px); }
 .hero.v04-hero .hero-copy h1 {
   max-width: 1280px; width: 100%;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Helvetica Neue", Helvetica, "Arial Narrow", Arial, sans-serif;
   font-size: clamp(48px, 3.5vw, 66px);
   font-stretch: semi-condensed; font-weight: 500;
   letter-spacing: -.035em; line-height: 1.02;
 }
 .hero.v04-hero .hero-copy h1 > span { display: block; white-space: nowrap; }
 .hero.v04-hero .hero-copy h1 > .v04-accent {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Helvetica Neue", Helvetica, "Arial Narrow", Arial, sans-serif;
   font-style: normal; font-weight: 600; letter-spacing: -.04em;
 }
 .hero.v04-hero .hero-copy > p {
-  max-width: 760px; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  max-width: 760px; font-family: "Helvetica Neue", Helvetica, "Arial Narrow", Arial, sans-serif;
   font-stretch: semi-condensed;
 }
 .v04-stage:before { background: rgba(7, 7, 9, .60); }
