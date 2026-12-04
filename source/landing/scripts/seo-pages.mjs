@@ -179,6 +179,7 @@ export function renderSeoPage(page,cssHref) {
  const schema={"@context":"https://schema.org","@graph":[
   {"@type":"Organization","@id":BASE+"/#organization",name:"MotoristaOPS",url:BASE+"/",logo:BASE+"/assets/logo-horizontal.webp",telephone:"+5511988329725",founder:{"@id":BASE+"/#henrico"},sameAs:["https://www.instagram.com/motoristaops/","https://www.tiktok.com/@motoristaops","https://maps.app.goo.gl/aCAXYqSYsQDSt7teA"],areaServed:{"@type":"City",name:"São Paulo"}},
   {"@type":"Person","@id":BASE+"/#henrico",name:"Henrico Amaral",url:BASE+"/#quem-dirige",sameAs:["https://www.instagram.com/motoristaops/","https://www.tiktok.com/@motoristaops"]},
+  {"@type":"WebSite","@id":BASE+"/#website",url:BASE+"/",name:"MotoristaOPS",publisher:{"@id":BASE+"/#organization"},inLanguage:"pt-BR"},
   {"@type":"Service","@id":url+"#service",name:page.name,serviceType:page.name,description:page.description,areaServed:{"@type":"City",name:"São Paulo"},provider:{"@id":BASE+"/#organization"},url},
   {"@type":"WebPage","@id":url+"#webpage",url,name:page.title,description:page.description,inLanguage:"pt-BR",isPartOf:{"@id":BASE+"/#website"},about:{"@id":url+"#service"}},
   {"@type":"BreadcrumbList","@id":url+"#breadcrumb",itemListElement:[{"@type":"ListItem",position:1,name:"MotoristaOPS",item:BASE+"/"},{"@type":"ListItem",position:2,name:page.name,item:url}]}
