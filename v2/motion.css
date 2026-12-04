@@ -465,7 +465,7 @@ html.v06-keyboard * {
 .hero.v04-hero .hero-copy h1 {
   max-width: 1280px; width: 100%;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: clamp(48px, 3.8vw, 72px);
+  font-size: clamp(48px, 3.5vw, 66px);
   font-stretch: semi-condensed; font-weight: 500;
   letter-spacing: -.035em; line-height: 1.02;
 }
@@ -506,7 +506,7 @@ html.v06-keyboard * {
 .v04-primary:hover svg, .v04-submit:hover svg { transform: translateX(4px); }
 @media (max-width: 1120px) and (min-width: 901px) {
   .hero.v04-hero .hero-copy { max-width: 88vw; }
-  .hero.v04-hero .hero-copy h1 { font-size: clamp(42px, 4.1vw, 50px); }
+  .hero.v04-hero .hero-copy h1 { font-size: clamp(42px, 3.9vw, 48px); }
 }
 @media (max-width: 900px) {
   .v04-head .brand img { width: clamp(138px, 25vw, 170px); }
@@ -523,4 +523,19 @@ html.v06-keyboard * {
 @media (prefers-reduced-motion: reduce) {
   .hero.v04-hero .hero-bg { transform: none !important; will-change: auto; }
   .v04-mouse-wheel { animation: none; }
+}
+
+/* Keep the metropolitan-area label on one line at every viewport width. */
+@media (max-width: 900px) {
+  .v04-brand-group { gap: 8px; }
+  .v04-region span {
+    max-width: none;
+    white-space: nowrap;
+    font-size: 8px;
+    letter-spacing: .025em;
+  }
+}
+@media (max-width: 420px) {
+  .v04-head .brand img { width: 126px; }
+  .v04-region span { font-size: 7px; letter-spacing: 0; }
 }
