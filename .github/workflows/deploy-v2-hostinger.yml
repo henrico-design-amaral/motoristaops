@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: motoristaops-v2-preview
+  group: motoristaops-public-landing
   cancel-in-progress: false
 jobs:
   preview:
