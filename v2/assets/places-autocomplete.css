@@ -45,3 +45,20 @@
 .v2-address-anchor>.mops-places-mount{display:block;position:absolute;top:100%;inset-inline:0;z-index:100}
 .v2-address-anchor .mops-places-privacy{padding:8px;background:#F3EFE4;color:#151518;border-radius:6px;font-family:Instrument,sans-serif}
 .v04-quote,.v04-fields,.v04-qwrap{overflow:visible}
+
+/* Google Maps disclosure sits outside the booking card, within the Hero fold. */
+.v04-places-privacy {
+  position: absolute;
+  z-index: 4;
+  left: var(--v04-edge);
+  bottom: clamp(132px, 14.2vh, 144px);
+  width: min(520px, calc(100% - 2 * var(--v04-edge)));
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: rgba(243,239,228,.78);
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.v04-places-privacy[hidden] { display: none !important; }

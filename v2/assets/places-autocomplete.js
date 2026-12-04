@@ -109,7 +109,7 @@ function plainPredictionText(prediction) {
     ? String(prediction.text.toString()).trim() : '';
 }
 
-export function attachPlacesField({input,mount,locale='pt',config,onSelect=()=>{},loader=loadPlacesLibrary,showPrivacy=true}) {
+export function attachPlacesField({input,mount,privacyMount=null,locale='pt',config,onSelect=()=>{},loader=loadPlacesLibrary,showPrivacy=true}) {
   if (!input || !mount || !isValidPlacesConfig(config)) return ()=>{};
   const t=COPY[languageCode(locale)];
   const id='mops-place-list-'+(++controlSequence);
@@ -134,7 +134,8 @@ export function attachPlacesField({input,mount,locale='pt',config,onSelect=()=>{
   notice.className='mops-places-privacy';
   notice.textContent=t.privacy;
   notice.hidden=!showPrivacy;
-  mount.append(box,live,notice);
+  mount.append(box,live);
+  (privacyMount||mount).append(notice);
 
   let destroyed=false,querySequence=0,timer=null,token=null,options=[],active=-1,composing=false,applying=false;
 
@@ -303,9 +304,9 @@ export function attachPlacesField({input,mount,locale='pt',config,onSelect=()=>{
   };
 }
 
-export async function enhancePlacesFields(fields,{locale='pt',onSelect=()=>{},readConfig=readPlacesConfig,loader=loadPlacesLibrary}={}) {
+export async function enhancePlacesFields(fields,{locale='pt',onSelect=()=>{},readConfig=readPlacesConfig,loader=loadPlacesLibrary,privacyMount=null}={}) {
   const config=await readConfig();
   if(!config)return()=>{};
-  const cleanups=fields.map((field,index)=>attachPlacesField({...field,locale,config,onSelect,loader,showPrivacy:index===0}));
+  const cleanups=fields.map((field,index)=>attachPlacesField({...field,privacyMount,locale,config,onSelect,loader,showPrivacy:index===0}));
   return ()=>cleanups.forEach(dispose=>dispose());
 }
