@@ -43,6 +43,18 @@
       "sha256": "a83dd10bc8410bfbe40cb358ff4a66bfe544e9beac27067a0a8301d87b25c7af"
     },
     {
+      "name": "assets/source-05-4k.webp",
+      "mime": "image/webp",
+      "bytes": 2474312,
+      "sha256": "e3a04529b298b5e62dc91b7b80b00b4d8c296f4e75995b049bbfb9f5c16595f5",
+      "derived_from": {
+        "drive_file_id": "1yepDNNSzWWNgCZdLSTkGgFmqPD_rQ8yC",
+        "source_sha256": "fb42c5ef74e942ebf73b90b3c2f98b2defbbb1d937b7067279c6425811eedfb7",
+        "dimensions": "3840x2160"
+      },
+      "transform": "WebP quality 95, method 6; source pixels remain preserved in Drive PNG"
+    },
+    {
       "name": "assets/source-06.webp",
       "mime": "image/webp",
       "bytes": 203088,
