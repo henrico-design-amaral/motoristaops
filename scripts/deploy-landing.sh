@@ -34,6 +34,7 @@ mirror --reverse --verbose source/landing/dist/termos-de-uso "$TARGET/termos-de-
 mirror --reverse --verbose source/landing/dist/cancelamento "$TARGET/cancelamento"
 put source/landing/dist/robots.txt -o "$TARGET/robots.txt"
 put source/landing/dist/sitemap.xml -o "$TARGET/sitemap.xml"
+put source/landing/dist/404.html -o "$TARGET/404.html"
 put source/landing/dist/.htaccess -o "$TARGET/.htaccess"
 put source/landing/dist/release-manifest.json -o "$TARGET/release-manifest.json"
 put -e source/landing/dist/index.html -o "$TARGET/index.html"
