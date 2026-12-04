@@ -7,7 +7,7 @@ on:
       - '.github/workflows/deploy-v2-hostinger.yml'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: motoristaops-public-landing
   cancel-in-progress: false
@@ -20,20 +20,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Restore exact original MotoristaOPS logo
-        env:
-          SOURCE_URL: "https://pikaso.cdnpk.net/private/production/6266735690/3969411345.webp?token=exp=1796774400~hmac=06e0fdc2cc30d48b8b55152f5b2185c7f5f58270e30abc06f6f433fed39861ba"
-          EXPECTED_SHA256: "a2a5d52a563137daa12ba0fb44280d3ecb374c841f53d47beed2bece1ce4bfb9"
-        run: |
-          set -euo pipefail
-          curl -4 -fsSL --retry 3 --retry-all-errors --retry-delay 2 --max-time 90 "$SOURCE_URL" -o v2/assets/logo-main-approved.webp
-          printf '%s  %s\n' "$EXPECTED_SHA256" "v2/assets/logo-main-approved.webp" | sha256sum --check -
-          test "$(wc -c < v2/assets/logo-main-approved.webp)" -eq 218734
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add v2/assets/logo-main-approved.webp
-          git commit -m "Restore exact original MotoristaOPS transparent logo"
-          git push origin HEAD:main
       - name: Build and validate exact source assets
         working-directory: motion-v06
         run: npm run build && npm run check
@@ -87,13 +73,13 @@ jobs:
           ! grep -qi 'noindex' /tmp/preview.html
           grep -qF 'class="v06-scene"' /tmp/preview.html
           grep -qF 'data-review="1"' /tmp/preview.html
-          for file in reference.css motion.css content.js app.js assets/logo-main-approved.webp assets/logo-mobile-approved.webp assets/places-autocomplete.js assets/places-autocomplete.css assets/places-v2.js assets/source-00.woff2 assets/source-02.woff2 assets/source-05.png assets/source-05-4k.webp; do
+          for file in reference.css motion.css content.js app.js assets/logo-main-original-4k.webp assets/logo-mobile-approved.webp assets/places-autocomplete.js assets/places-autocomplete.css assets/places-v2.js assets/source-00.woff2 assets/source-02.woff2 assets/source-05.png assets/source-05-4k.webp; do
             curl -4 -fsSL --retry 2 --max-time 60 "$url/$file?audit=$GITHUB_SHA" -o /tmp/preview-asset
             test -s /tmp/preview-asset
           done
-          curl -4 -fsSL --retry 2 --max-time 60 "$url/assets/logo-main-approved.webp?audit=$GITHUB_SHA" -o /tmp/logo-main-approved.webp
-          printf '%s  %s\n' "a2a5d52a563137daa12ba0fb44280d3ecb374c841f53d47beed2bece1ce4bfb9" /tmp/logo-main-approved.webp | sha256sum --check -
-          test "$(wc -c < /tmp/logo-main-approved.webp)" -eq 218734
+          curl -4 -fsSL --retry 2 --max-time 60 "$url/assets/logo-main-original-4k.webp?audit=$GITHUB_SHA" -o /tmp/logo-main-original-4k.webp
+          printf '%s  %s\n' "a2a5d52a563137daa12ba0fb44280d3ecb374c841f53d47beed2bece1ce4bfb9" /tmp/logo-main-original-4k.webp | sha256sum --check -
+          test "$(wc -c < /tmp/logo-main-original-4k.webp)" -eq 218734
           curl -4 -fsSL --retry 2 --max-time 60 https://www.motoristaops.com.br/ -o /tmp/home-after.html
           curl -4 -fsSL --retry 2 --max-time 60 https://dashboard.motoristaops.com.br/ -o /tmp/dashboard-after.html
           cmp /tmp/home-before.html /tmp/home-after.html
