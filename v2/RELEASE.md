@@ -42,3 +42,12 @@ Escopo aprovado:
 - Alteração restrita à V2 desktop; o roteador e o HTML mobile oficial não entram no escopo.
 
 QA de produção e aceite visual devem ser registrados após execução do deploy.
+
+
+## 05/12/2026 — estrutura de serviços e frota alinhada ao HTML de referência
+
+- Serviços: oito cards em grade de cinco colunas no desktop, com trilho horizontal abaixo de 901px.
+- Frota: cinco categorias em cinco colunas no desktop, com o mesmo comportamento horizontal em telas menores.
+- Cards de serviço retomam imagem, símbolo, título, descrição e indicador de navegação do modelo anexado.
+- Instrument Serif nos títulos dos cards; Instrument Sans no texto de apoio.
+- Mobile oficial segue fora do escopo.

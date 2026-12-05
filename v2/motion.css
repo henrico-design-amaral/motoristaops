@@ -1396,3 +1396,109 @@ main section .section-heading h2,
     transform: none !important;
   }
 }
+
+
+/* 2026-12-05 — match the attached service and fleet grid structure. */
+@media (min-width: 901px) {
+  #srail,
+  #vrail {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(10px, 1.1vw, 20px);
+    overflow: visible;
+  }
+  #srail > .card,
+  #vrail > .card {
+    width: auto;
+    min-width: 0;
+    height: 100%;
+  }
+  #srail > .card {
+    border: 1px solid #c9b99d77;
+    border-radius: 16px;
+    background: linear-gradient(152deg, #fffaf4, #f1e4d4);
+    box-shadow: 0 7px 25px #44351f0e;
+    color: var(--ink);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  #srail > .card:hover {
+    transform: translateY(-5px);
+  }
+  #srail img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.76;
+    object-fit: cover;
+  }
+  #srail .card-body {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: clamp(14px, 1.45vw, 20px) clamp(12px, 1.2vw, 17px) 48px;
+  }
+  #srail .service-symbol {
+    display: block;
+    width: 28px;
+    height: 28px;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  #srail h3 {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: clamp(1.05rem, 1.25vw, 1.32rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+  }
+  #srail p {
+    margin: .7em 0 0;
+    font-size: clamp(.8rem, .9vw, .92rem);
+    line-height: 1.45;
+  }
+  #srail .roundarr {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--night);
+  }
+}
+@media (max-width: 900px) {
+  #srail,
+  #vrail {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    padding: 5px 3px 14px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) transparent;
+  }
+  #srail > .card,
+  #vrail > .card {
+    flex: 0 0 clamp(230px, 38vw, 340px);
+    height: auto;
+    scroll-snap-align: start;
+  }
+}
+@media (max-width: 650px) {
+  #srail > .card,
+  #vrail > .card {
+    flex-basis: 82%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #srail > .card {
+    transition: none !important;
+  }
+  #srail > .card:hover {
+    transform: none !important;
+  }
+}
