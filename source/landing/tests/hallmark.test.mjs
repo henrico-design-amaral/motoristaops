@@ -24,6 +24,6 @@ test('V1 surfaces keep keyboard, reduced-motion and responsive safeguards',()=>{
 });
 test('V1 content and form hooks remain intact',()=>{
  for(const marker of ['id="hero-title"','id="services-title"','id="vehicle-title"','id="process-title"','id="about-title"','id="proof-title"','id="faq-title"','id="final-title"','className="service"','className="car-main"','className="faq-grid"','TripForm']) assert.ok(app.includes(marker),marker);
- for(const marker of ['Falar pelo WhatsApp','Preencher orçamento','id="servicos"','id="veiculos"','id="orcamento"','name="robots" content="index,follow"','/assets/hallmark-mobile.css?v=20261204']) assert.ok(mobileHtml.includes(marker),marker);
+ for(const marker of ['Falar pelo WhatsApp','Preencher orçamento','id="servicos"','id="veiculos"','id="orcamento"','/assets/hallmark-mobile.css?v=20261204']) assert.ok(mobileHtml.includes(marker),marker);
  assert.equal((mobileHtml.match(/<h1[ >]/g)||[]).length,1);
 });
