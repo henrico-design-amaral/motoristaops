@@ -9,7 +9,7 @@
 - `https://www.motoristaops.com.br/v2/404-release-check/`: HTTP 404 with custom page and `noindex,follow`.
 - Deployment verification confirmed the homepage and dashboard remained unchanged by the isolated V2 upload.
 - Search Console indexation is not verified. Eligibility via robots/canonical/sitemap is not proof of actual Google indexing.
-- Browser-console and full visual QA were not completed in this execution; the current interaction runtime did not provide Playwright.
+- Production Playwright QA workflow `47458034763` passed: V2 desktop and mobile each returned HTTP 200, one H1, no horizontal overflow, zero console errors and zero page errors. Four service pages and both custom 404 routes also passed. This is functional/responsive QA at 390 px and 1440 px, not a full manual visual review.
 
 # V2 QA
 
