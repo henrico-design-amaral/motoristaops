@@ -3,7 +3,10 @@
   "sha256": "49fe1e3058b6e53f7bb7e1f5469b9d8d3769ebb840b6360878bee1a0f85f6c8c",
   "fonts": [
     "Instrument Sans",
-    "Cormorant Garamond"
+    "Instrument Serif"
+  ],
+  "legacy_unused_fonts": [
+    "Cormorant Garamond source assets retained for provenance; not loaded by production CSS"
   ],
   "assets": [
     {

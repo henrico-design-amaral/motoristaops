@@ -264,3 +264,8 @@ O operador aprovou três composições-base da identidade, mantendo escudo, lett
 
 **Escopo da exceção explícita:** esta decisão modifica a seleção/composição das variantes e suprime os elementos citados; **não** altera o design do escudo, letras, fonte embutida, cores nem autoriza geração/reconstrução por IA. Aplicações definitivas exigem master derivado fiel, registrado em pasta oficial, QA visual e aceite antes de publicação. As composições estão aprovadas como sistema; os arquivos visuais existentes ainda requerem verificação de fidelidade técnica. Resolução e rastreabilidade: [strategy/LOGO_APPLICATIONS_2026-11-14.md](strategy/LOGO_APPLICATIONS_2026-11-14.md). Essa decisão de 14/11 supera, neste escopo estrito, a imutabilidade do lockup descrita no reposicionamento de 13/11.
 
+
+
+## Hallmark adoption — 2026-12-04
+
+Hallmark is a design-craft and audit reference only, not a theme or brand source. Its hierarchy, composition, responsive, accessibility and motion techniques may inform V1 and V2 where consistent with the MotoristaOPS Brand Book V2 and this file. Do not import Hallmark palettes, fonts, logos, photography, component frameworks or dependencies. Preserve approved copy, section meaning, assets, routes, forms, Google Places, consent, analytics and SEO. Instrument Sans remains the interface family; Instrument Serif is reserved exclusively for the approved two-line V2 hero H1 (Roman first line, Italic second line). The V2 hero retains the uniform 60% Noite photo veil, original photography, parallax and scroll cue.

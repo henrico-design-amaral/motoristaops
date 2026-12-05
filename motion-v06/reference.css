@@ -1,10 +1,4 @@
 /* V04 source block 1: retained in cascade order for visual fidelity. */
-@font-face {
-  font-family: Instrument;
-  src: url(assets/source-00.woff2) format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-}
 :root {
   --night: #070709;
   --ink: #151518;
@@ -15,7 +9,7 @@
   --cream: #fbf6ed;
   --edge: clamp(20px, 4.15vw, 76px);
   --header: 82px;
-  font-family: Instrument, "Segoe UI", sans-serif;
+  font-family: "Instrument Sans", sans-serif;
   color: var(--ink);
   background: var(--night);
   font-synthesis: style;
@@ -1360,24 +1354,14 @@ h2 {
 }
 
 /* V04 source block 5: retained in cascade order for visual fidelity. */
-@font-face {
-  font-family: Cormorant Garamond;
-  src: url(assets/source-02.woff2) format("woff2");
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
+h1 {
+  font-family: "Instrument Serif", serif;
+  font-weight: 600;
+  letter-spacing: -0.034em;
+  line-height: 1.02;
 }
-@font-face {
-  font-family: Cormorant Garamond;
-  src: url(assets/source-03.woff2) format("woff2");
-  font-weight: 300 700;
-  font-style: italic;
-  font-display: swap;
-}
-h1,
-h2,
-.service h3 {
-  font-family: "Cormorant Garamond", Garamond, serif;
+h2, .service h3 {
+  font-family: "Instrument Sans", sans-serif;
   font-weight: 600;
   letter-spacing: -0.034em;
   line-height: 1.02;
@@ -2062,7 +2046,7 @@ main > .hero.v04-hero {
 .sitehead.v04-head,
 .hero.v04-hero h1,
 .hero.v04-hero h2 {
-  font-family: Instrument, sans-serif;
+  font-family: "Instrument Sans", sans-serif;
   font-synthesis: none;
 }
 .v04-eyebrow {

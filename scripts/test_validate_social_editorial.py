@@ -31,9 +31,17 @@ BASE = {
         "derived_brand_tones": False,
         "brand_colors_used": ["#F3EFE4", "#151518", "#C79C5B"],
     },
+    "inheritance": {
+        "current_canon_loaded": True,
+        "approved_elements_reused_not_recreated": True,
+        "new_format_invented": False,
+        "new_visual_family_invented": False,
+        "missing_asset_improvised": False,
+    },
     "vehicle": {
         "current_model": "Omoda 5 Luxury",
         "current_color": "cinza",
+        "other_vehicle_visible": False,
         "shown": False,
         "official_real_asset": False,
         "ai_generated": False,
@@ -88,6 +96,8 @@ BASE = {
         "reference_fidelity_verified_when_applicable": True,
         "cta_whatsapp_rule_verified": True,
         "legacy_format_reference_absent": True,
+        "canonical_inheritance_verified": True,
+        "video_qa_verified_when_applicable": True,
     },
 }
 
@@ -170,7 +180,7 @@ def main():
 
     other_engine = copy.deepcopy(BASE)
     other_engine["production"]["engine"] = "other"
-    expect_fail(other_engine, "alternate generator blocked", "production.engine must be gpt_images")
+    expect_fail(other_engine, "alternate generator blocked", "produção estática deve usar gpt_images; Magnific é fallback extraordinário")
 
     magnific = copy.deepcopy(BASE)
     magnific["production"].update({

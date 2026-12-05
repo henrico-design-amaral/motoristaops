@@ -9,6 +9,7 @@ import './refinements.css';
 import './motion.css';
 import './vehicle.css';
 import './locale.css';
+import './hallmark.css';
 const root=document.getElementById('root');
 observeContacts(root);
 window.addEventListener('motoristaops:consent-changed',event=>setPermission(event.detail?.analytics===true,false));
