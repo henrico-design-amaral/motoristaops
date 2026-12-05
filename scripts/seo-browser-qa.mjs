@@ -91,7 +91,10 @@ for (const [index, item] of pages.entries()) {
       assert.equal(data.serviceItemCount, 6, item.name+' must show six service items');
       assert.equal(data.serviceIconCount, 6, item.name+' must render six Lucide icons');
       assert.equal(data.serviceBandTitle, 'Serviços disponíveis', item.name+' services band title');
-      assert.ok(data.serviceIconStrokes.length === 6 && serviceIconStrokes.every(width => width === '1.75'), item.name+' Lucide stroke must be 1.75');
+      assert.ok(data.serviceIconStrokes.length === 6 && data.serviceIconStrokes.every(width => width === '1.75'), item.name+' Lucide stroke must be 1.75');
+      assert.ok(data.serviceIconSizes.length === 6 && data.serviceIconSizes.every(size => size === '24px'), item.name+' Lucide icons must be 24px');
+      assert.ok(data.serviceIconAriaHidden.length === 6 && data.serviceIconAriaHidden.every(value => value === 'true'), item.name+' Lucide icons must be aria-hidden');
+
       assert.equal(data.lucideScriptCount, 1, item.name+' pinned Lucide runtime');
       assert.equal(data.heroTextAlign, 'center', item.name+' hero copy must be centered');
       assert.ok(data.heroCtaCount >= 1, item.name+' direct hero WhatsApp CTA');
