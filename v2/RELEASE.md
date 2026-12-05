@@ -32,7 +32,7 @@ Critérios de sucesso:
 
 ## 05/12/2026 — serviços e contato direto sem formulários
 
-**Status: DRAFT — CI PASS (PR #185, workflow 47543276259); QA visual e aceite pendentes; sem deploy.**
+**Status: DRAFT — CI PASS (PR #185, workflow 47543500596); QA visual e aceite pendentes; sem deploy.**
 
 O candidato altera somente a V2 desktop:
 - Hero com textos centralizados e CTA direto ao WhatsApp.
