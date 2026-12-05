@@ -1,6 +1,7 @@
 /* Hallmark-informed mobile refinement; approved content and wiring remain unchanged. */
 :root { --mops-motion-fast: 160ms; --mops-motion-ease: cubic-bezier(.22,1,.36,1); }
 html, body { overflow-x: clip; }
+*, *::before, *::after { box-shadow: none !important; }
 body { font-synthesis: none; }
 .top { border-bottom: 1px solid rgba(199,156,91,.34); padding-top: 16px; padding-bottom: 12px; }
 .brand img { width: 180px; }
