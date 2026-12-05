@@ -39,6 +39,7 @@ const mime = {
   ".webp": "image/webp",
   ".png": "image/png",
   ".woff2": "font/woff2",
+  ".ttf": "font/ttf",
 };
 portable = portable.replace(
   /assets\/[\w.-]+/g,

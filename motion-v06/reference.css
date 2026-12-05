@@ -1355,7 +1355,7 @@ h2 {
 
 /* V04 source block 5: retained in cascade order for visual fidelity. */
 h1 {
-  font-family: "Instrument Serif", serif;
+  font-family: "Instrument Serif", Georgia, serif;
   font-weight: 600;
   letter-spacing: -0.034em;
   line-height: 1.02;

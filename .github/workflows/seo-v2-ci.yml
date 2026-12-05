@@ -1,8 +1,14 @@
-name: Verify MotoristaOPS V2 discoverability
+name: Verify MotoristaOPS V2 desktop release
 on:
   pull_request:
     paths:
       - 'v2/**'
+      - 'motion-v06/**'
+      - 'source/landing/scripts/mobile-router.php'
+      - 'source/landing/tests/mobile-official.test.mjs'
+      - 'scripts/verify-public-landing.py'
+      - 'scripts/seo-browser-qa.mjs'
+      - '.github/workflows/seo-browser-qa.yml'
       - '.github/workflows/seo-v2-ci.yml'
   workflow_dispatch:
 permissions:
@@ -10,17 +16,32 @@ permissions:
 jobs:
   verify-v2:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate indexable V2 metadata, schema, internal links and 404
+      - name: Build and validate portable Motion V06 source assets
+        working-directory: motion-v06
+        run: npm run build && npm run check
+      - name: Validate V2 JavaScript, metadata, schema, assets and mobile isolation
         run: |
+          node --check scripts/seo-browser-qa.mjs
           node --check v2/app.js
           node --check v2/content.js
           node v2/scripts/seo-check.mjs
-          grep -qF 'name="robots" content="noindex,follow"' v2/404.html
+          grep -qF 'name="motoristaops-desktop-release" content="v2-desktop-2026-12-05"' v2/index.html
+          grep -qF "dirname(__DIR__) . '/v2/index.html'" source/landing/scripts/mobile-router.php
+          grep -qF "\$mobileDocument = __DIR__ . '/index.html';" source/landing/scripts/mobile-router.php
+          ! grep -qi 'fonts.googleapis.com' v2/index.html
+          ! grep -qi 'fonts.googleapis.com' motion-v06/template.html
+          test -s v2/assets/InstrumentSerif-Regular.ttf
+          test -s v2/assets/InstrumentSerif-Italic.ttf
+          test -s motion-v06/assets/InstrumentSerif-Regular.ttf
+          test -s motion-v06/assets/InstrumentSerif-Italic.ttf
+          grep -qF 'Instrument Serif' third-party-licenses/InstrumentSerif-OFL.txt
+          grep -qF 'mobile-oficial-2026-11-21' source/landing/public/mobile/index.html
+          ! grep -qi 'v2-desktop-2026-12-05' source/landing/public/mobile/index.html
           grep -qF 'ErrorDocument 404 /v2/404.html' v2/.htaccess
           ! grep -qi 'noindex' v2/index.html

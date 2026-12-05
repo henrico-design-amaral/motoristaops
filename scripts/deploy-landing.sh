@@ -12,6 +12,12 @@ test -s source/landing/dist/release-manifest.json
 # Existing dashboard is read, never downloaded as a backup and never written.
 dashboard_html="$(curl -4 -fsSL --retry 3 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 60 https://dashboard.motoristaops.com.br/)"
 grep -qF 'Plano operacional' <<<"$dashboard_html"
+# The desktop router may switch only after the V2 desktop document is live.
+desktop_v2_html="$(curl -4 -fsSL --retry 3 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 60 "https://www.motoristaops.com.br/v2/index.html?cutover-preflight=$(date +%s)")"
+grep -qF 'name="motoristaops-desktop-release" content="v2-desktop-2026-12-05"' <<<"$desktop_v2_html" || {
+  echo 'Refusing to switch the desktop router: the approved V2 release is not live.' >&2
+  exit 1
+}
 lftp -u "$HOSTINGER_USERNAME,$HOSTINGER_PASSWORD" -p "$HOSTINGER_PORT" "sftp://$HOSTINGER_HOST" <<LFTP
 set cmd:fail-exit yes
 set sftp:auto-confirm yes

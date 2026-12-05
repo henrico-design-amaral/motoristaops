@@ -1,9 +1,8 @@
 name: MotoristaOPS production browser QA
 on:
-  push:
-    paths:
-      - '.github/workflows/seo-browser-qa.yml'
-      - 'scripts/seo-browser-qa.mjs'
+  workflow_run:
+    workflows: ['Deploy official MotoristaOPS V2 desktop']
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,10 +11,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   browser-qa:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -23,5 +25,13 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright
           npx playwright install --with-deps chromium
-      - name: Verify deployed V1, V2, mobile route, service pages, 404 and console
+      - name: Verify V2 desktop, official mobile, service pages, 404 and console
         run: node scripts/seo-browser-qa.mjs
+      - name: Upload rendered desktop and mobile evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: motoristaops-production-browser-qa
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 14

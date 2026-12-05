@@ -1,9 +1,13 @@
-name: Deploy official MotoristaOPS V2
+name: Deploy official MotoristaOPS V2 desktop
 on:
   push:
     branches: [main]
     paths:
       - 'v2/**'
+      - 'motion-v06/**'
+      - 'source/landing/scripts/mobile-router.php'
+      - 'source/landing/tests/mobile-official.test.mjs'
+      - 'scripts/verify-public-landing.py'
       - '.github/workflows/deploy-v2-hostinger.yml'
   workflow_dispatch:
 permissions:
@@ -12,15 +16,15 @@ concurrency:
   group: motoristaops-public-landing
   cancel-in-progress: false
 jobs:
-  preview:
+  deploy-desktop-v2:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build and validate exact source assets
+      - name: Build and validate the exact Motion V06 source and local fonts
         working-directory: motion-v06
         run: npm run build && npm run check
       - name: Configure optional Google Places
@@ -28,18 +32,29 @@ jobs:
           MOPS_PLACES_ENABLED: ${{ vars.MOPS_PLACES_ENABLED || 'false' }}
           MOPS_PLACES_BROWSER_KEY: ${{ secrets.MOPS_PLACES_BROWSER_KEY }}
         run: node v2/scripts/configure-places.mjs
-      - name: Validate V2 discoverability and metadata
-        run: node v2/scripts/seo-check.mjs
-      - name: Stage only public preview files
+      - name: Validate V2 metadata, typography, links and layout
         run: |
-          mkdir -p deploy-public
+          node --check v2/app.js
+          node --check v2/content.js
+          node v2/scripts/seo-check.mjs
+          grep -qF 'name="motoristaops-desktop-release" content="v2-desktop-2026-12-05"' v2/index.html
+          grep -qF "dirname(__DIR__) . '/v2/index.html'" source/landing/scripts/mobile-router.php
+          ! grep -qi 'fonts.googleapis.com' v2/index.html
+          test -s v2/assets/InstrumentSerif-Regular.ttf
+          test -s v2/assets/InstrumentSerif-Italic.ttf
+      - name: Stage V2 desktop files and the device router
+        run: |
+          mkdir -p deploy-public deploy-router/mobile
           cp v2/index.html v2/.htaccess v2/404.html v2/reference.css v2/motion.css v2/content.js v2/app.js deploy-public/
           cp -R v2/assets deploy-public/assets
-          curl -4 -fsSL --retry 2 --max-time 60 https://www.motoristaops.com.br/ -o /tmp/home-before.html
+          cp source/landing/scripts/mobile-router.php deploy-router/mobile/router.php
+          IPHONE_UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
+          curl -4 -fsSL --retry 2 --max-time 60 https://www.motoristaops.com.br/ -o /tmp/desktop-before.html
+          curl -4 -fsSL --retry 2 --max-time 60 -A "$IPHONE_UA" https://www.motoristaops.com.br/ -o /tmp/mobile-before.html
           curl -4 -fsSL --retry 2 --max-time 60 https://dashboard.motoristaops.com.br/ -o /tmp/dashboard-before.html
       - name: Install transfer client
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-      - name: Upload exclusively into v2
+      - name: Publish V2 assets, then switch only the desktop router
         env:
           HOSTINGER_HOST: ${{ secrets.HOSTINGER_HOST }}
           HOSTINGER_USERNAME: ${{ secrets.HOSTINGER_USERNAME }}
@@ -62,23 +77,34 @@ jobs:
           set net:timeout 25
           cls -1 "$TARGET/v2" || mkdir "$TARGET/v2"
           mirror -R --verbose deploy-public/ "$TARGET/v2/"
+          put deploy-router/mobile/router.php -o "$TARGET/mobile/router.php"
           bye
           LFTP
-      - name: Verify preview and unchanged public surfaces
+      - name: Verify desktop cutover and byte-identical official mobile
         run: |
           set -euo pipefail
-          url="https://www.motoristaops.com.br/v2"
-          curl -4 -fsSL --retry 3 --retry-all-errors --retry-delay 3 --max-time 75 "$url/?audit=$GITHUB_SHA" -o /tmp/preview.html
-          grep -qF 'name="robots" content="index,follow' /tmp/preview.html
-          ! grep -qi 'noindex' /tmp/preview.html
-          grep -qF 'class="v04-stage"' /tmp/preview.html
-          grep -qF 'class="v04-form"' /tmp/preview.html
-          grep -qF 'logo-main-original-4k.webp' /tmp/preview.html
-          grep -qF 'data-review="1"' /tmp/preview.html
-          for file in reference.css motion.css content.js app.js assets/logo-main-original-4k.webp assets/logo-mobile-approved.webp assets/places-autocomplete.js assets/places-autocomplete.css assets/places-v2.js assets/source-00.woff2 assets/source-02.woff2 assets/source-05.png assets/source-05-4k.webp; do
-            curl -4 -fsSL --retry 2 --max-time 60 "$url/$file?audit=$GITHUB_SHA" -o /tmp/preview-asset
+          IPHONE_UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
+          curl -4 -fsSL --retry 3 --retry-all-errors --retry-delay 3 --max-time 75 "https://www.motoristaops.com.br/?audit=$GITHUB_SHA" -o /tmp/desktop-after.html
+          curl -4 -fsSL --retry 3 --retry-all-errors --retry-delay 3 --max-time 75 -A "$IPHONE_UA" "https://www.motoristaops.com.br/?audit=$GITHUB_SHA" -o /tmp/mobile-after.html
+          curl -4 -fsSL --retry 3 --retry-all-errors --retry-delay 3 --max-time 75 "https://www.motoristaops.com.br/v2/index.html?audit=$GITHUB_SHA" -o /tmp/v2-file.html
+          curl -4 -fsSL --retry 3 --retry-all-errors --retry-delay 3 --max-time 75 "https://www.motoristaops.com.br/v2/?audit=$GITHUB_SHA" -o /tmp/v2-route.html
+          grep -qF 'name="motoristaops-desktop-release" content="v2-desktop-2026-12-05"' /tmp/desktop-after.html
+          grep -qF 'rel="canonical" href="https://www.motoristaops.com.br/"' /tmp/desktop-after.html
+          grep -qF 'class="foot v2-footer"' /tmp/desktop-after.html
+          grep -qF 'class="wa-float"' /tmp/desktop-after.html
+          ! grep -qi 'id="atendimento"' /tmp/desktop-after.html
+          ! grep -qi 'mobile-oficial-2026-11-21' /tmp/desktop-after.html
+          cmp /tmp/desktop-after.html /tmp/v2-file.html
+          cmp /tmp/v2-file.html /tmp/v2-route.html
+          grep -qF 'mobile-oficial-2026-11-21' /tmp/mobile-after.html
+          ! grep -qF 'v2-desktop-2026-12-05' /tmp/mobile-after.html
+          cmp /tmp/mobile-before.html /tmp/mobile-after.html
+          for file in reference.css motion.css content.js app.js assets/logo-main-original-4k.webp assets/logo-main-approved.webp assets/logo-mobile-approved.webp assets/favicon.svg assets/InstrumentSerif-Regular.ttf assets/InstrumentSerif-Italic.ttf assets/places-autocomplete.js assets/places-autocomplete.css assets/places-v2.js assets/source-00.woff2 assets/source-02.woff2 assets/source-05.png assets/source-05-4k.webp; do
+            curl -4 -fsSL --retry 2 --max-time 60 "https://www.motoristaops.com.br/v2/$file?audit=$GITHUB_SHA" -o /tmp/preview-asset
             test -s /tmp/preview-asset
           done
+          curl -4 -fsSL --retry 2 --max-time 60 "https://www.motoristaops.com.br/v2/assets/favicon.svg?audit=$GITHUB_SHA" -o /tmp/v2-favicon.svg
+          grep -qF '36ca9cfadcfb8ad34ed358b229624ab9c043aca1' /tmp/v2-favicon.svg
           curl -4 -fsSL --retry 2 --max-time 60 "https://www.motoristaops.com.br/assets/og-motoristaops-2026-12.jpg?audit=$GITHUB_SHA" -o /tmp/og-motoristaops-2026-12.jpg
           python - <<'PY'
           from pathlib import Path
@@ -89,11 +115,9 @@ jobs:
           assert len(data)>50000, "OG image response unexpectedly small"
           print("Approved first-party OG image reachable:", "JPEG" if jpeg else "optimized WebP", len(data), "bytes")
           PY
-          curl -4 -fsSL --retry 2 --max-time 60 "$url/assets/logo-main-original-4k.webp?audit=$GITHUB_SHA" -o /tmp/logo-main-original-4k.webp
+          curl -4 -fsSL --retry 2 --max-time 60 "https://www.motoristaops.com.br/v2/assets/logo-main-original-4k.webp?audit=$GITHUB_SHA" -o /tmp/logo-main-original-4k.webp
           printf '%s  %s\n' "a2a5d52a563137daa12ba0fb44280d3ecb374c841f53d47beed2bece1ce4bfb9" /tmp/logo-main-original-4k.webp | sha256sum --check -
           test "$(wc -c < /tmp/logo-main-original-4k.webp)" -eq 218734
-          curl -4 -fsSL --retry 2 --max-time 60 https://www.motoristaops.com.br/ -o /tmp/home-after.html
           curl -4 -fsSL --retry 2 --max-time 60 https://dashboard.motoristaops.com.br/ -o /tmp/dashboard-after.html
-          cmp /tmp/home-before.html /tmp/home-after.html
           cmp /tmp/dashboard-before.html /tmp/dashboard-after.html
-          echo 'Official V2 published; homepage and dashboard unchanged.'
+          echo 'Desktop V2 is live at /; the official mobile response is byte-identical; dashboard unchanged.'

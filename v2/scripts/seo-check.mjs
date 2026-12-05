@@ -12,7 +12,10 @@ const robots = head.match(/<meta\s+name="robots"\s+content="([^"]+)"/i)?.[1] ?? 
 
 assert.ok(title.length >= 20, "V2 title missing or too short");
 assert.ok(description.length >= 70, "V2 meta description missing or too short");
-assert.equal(canonical, "https://www.motoristaops.com.br/v2/", "V2 canonical mismatch");
+assert.equal(canonical, "https://www.motoristaops.com.br/", "Desktop V2 must canonicalize to the official root URL");
+assert.ok(head.includes('name="motoristaops-desktop-release" content="v2-desktop-2026-12-05"'), "Desktop release marker missing");
+assert.ok(head.includes('property="og:url" content="https://www.motoristaops.com.br/"'), "Desktop Open Graph URL must be the official root URL");
+assert.doesNotMatch(head, /fonts.googleapis.com|fonts.gstatic.com/, "Instrument Serif must be self-hosted");
 assert.match(robots, /index,follow/i, "V2 must remain indexable");
 assert.doesNotMatch(head, /noindex/i, "V2 must not contain noindex");
 assert.equal(count(/<h1(?:\s|>)/gi), 1, "V2 must contain exactly one H1");
@@ -47,6 +50,18 @@ assert.match(motionCss, /font-family:\s*"Instrument Serif"/, "V2 hero must use t
 assert.match(motionCss, /background:\s*rgba\(7,7,9,\.60\)/, "V2 hero needs the approved 60% Noite veil");
 assert.match(motionCss, /min-height:\s*80px/, "V2 header must remain at least 80px high");
 assert.ok(html.includes("logo-main-original-4k.webp"), "V2 must retain the exact official logo asset");
+assert.ok(html.includes("logo-main-approved.webp"), "V2 footer must use the approved principal signature");
+assert.ok(head.includes('href="/v2/assets/favicon.svg?v=20261205"'), "V2 must use the current crest favicon");
+assert.ok(!body.includes('id="atendimento"') && !body.includes('href="#atendimento"'), "The removed atendimento section and anchor must not return");
+assert.ok(body.includes('class="foot v2-footer"'), "The responsive V2 footer is missing");
+assert.ok(body.includes('href="/privacidade/"') && body.includes('href="/termos-de-uso/"') && body.includes('href="/cancelamento/"'), "V2 footer legal links are incomplete");
+assert.ok(body.includes('href="https://wa.me/5511988329725?text='), "WhatsApp contact link is missing");
+assert.ok(motionCss.includes(".wa-float { display: flex"), "Floating WhatsApp must be visible");
+assert.ok(motionCss.includes(".wa-float.is-hidden"), "Floating WhatsApp must hide while the quote section is visible");
+assert.ok(!/Cormorant Garamond|Garamond|Bebas Neue/i.test(referenceCss + motionCss), "Legacy display fonts must not be active in V2");
+assert.ok((referenceCss + motionCss).includes('font-family: "Instrument Serif", Georgia, serif'), "Instrument Serif must use Georgia as its serif fallback");
+assert.ok(referenceCss.includes('url("assets/InstrumentSerif-Regular.ttf")'), "Regular Instrument Serif must be self-hosted");
+assert.ok(referenceCss.includes('url("assets/InstrumentSerif-Italic.ttf")'), "Italic Instrument Serif must be self-hosted");
 assert.match(motionCss, /prefers-reduced-motion:\s*reduce/, "Reduced motion support missing");
 assert.match(motionCss, /:focus-visible/, "Visible keyboard focus missing");
 assert.doesNotMatch(motionCss, /transition\s*:\s*all\b/i, "Broad transition:all is prohibited");

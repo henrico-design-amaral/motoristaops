@@ -34,3 +34,60 @@ Evidence:
 - `qa/literal-reference-1086x1448.png`
 - `qa/comparison-literal-1086x1448.png`
 - `../design-qa.md`
+
+
+## 2026-12-05 — refinamento da superfície V2
+
+**Status: PENDENTE — alterações preparadas no branch; deploy e QA ainda não comprovados.**
+
+Escopo:
+- Remoção de `#atendimento` somente da V2 e remoção da âncora correspondente no rodapé.
+- Rodapé responsivo inspirado na landing principal, com assinatura aprovada, navegação válida, telefone, WhatsApp, Google, Instagram, TikTok, links legais e identificação empresarial.
+- WhatsApp flutuante visível fora do formulário e oculto enquanto `#orcamento` estiver no viewport.
+- Favicon compartilhada com brasão derivado por viewport SVG não destrutiva do master mobile aprovado.
+- Fallbacks editoriais V2 padronizados em `"Instrument Serif", Georgia, serif`; Instrument Sans preservada na interface.
+
+Gates a comprovar:
+- [ ] `v2/scripts/seo-check.mjs` PASS
+- [ ] Workflow V2 PASS e deploy exclusivo em `/v2/`
+- [ ] Workflow da landing PASS e favicon pública HTTP 200
+- [ ] Landing principal e dashboard preservados
+- [ ] QA visual desktop e mobile, incluindo rodapé, botão flutuante, favicon e formulário
+
+Não marcar como publicado ou aprovado antes das evidências acima.
+
+
+## 2026-12-05 — cutover desktop V2
+
+**Status: RELEASE CANDIDATE — aguardando CI, deploy e QA visual.**
+
+### Escopo
+- V2 assume a resposta desktop de `https://www.motoristaops.com.br/`.
+- `/v2/` continua sendo o namespace de arquivos e verificação; canonical, OG URL e Schema.org apontam para a raiz.
+- O roteador PHP seleciona V2 para desktop e mantém `/mobile/index.html` para smartphones.
+- A favicon do brasão é exclusiva de V2 em `/v2/assets/favicon.svg`; a favicon compartilhada da home mobile permanece intacta.
+- Instrument Serif Regular/Italic local, com licença OFL 1.1, sem dependência de Google Fonts.
+
+### Gates obrigatórios
+- [ ] Motion V06 `npm run build && npm run check` PASS, sem stylesheet ou script externo no HTML portátil.
+- [ ] V2 SEO gate PASS: canonical raiz, release marker, JSON-LD, links, favicon local, fonts locais, uma H1 e ausência de `#atendimento`.
+- [ ] Router PHP: desktop aponta para `/v2/index.html`; smartphone continua apontando para `/mobile/index.html`.
+- [ ] Deploy V2: assets publicados primeiro, roteador atualizado depois.
+- [ ] Resposta desktop da raiz idêntica a `/v2/index.html`.
+- [ ] Resposta mobile da raiz byte-idêntica antes/depois e ao `mobile/index.html`.
+- [ ] Dashboard byte-idêntico antes/depois.
+- [ ] QA visual desktop em 1440, 1280, 1024 e 768 px; inspecionar hero, header, seções, formulário, rodapé, favicon e botão WhatsApp.
+- [ ] Sem erros de console/rede, overflow horizontal ou links quebrados.
+- [ ] Aceite humano de voz/fotografia não se aplica a esta entrega; não há vídeo ou mídia gerada.
+
+A V2 não deve ser marcada como publicada enquanto o workflow de deploy/cutover não terminar com `success`. Não marcar como visualmente aprovada antes da inspeção de renderização.
+
+
+### Browser QA automation after the desktop cutover
+After a successful V2 deployment, `.github/workflows/seo-browser-qa.yml` runs Playwright against:
+- Desktop V2 at 1440, 1280, 1024 and 768 px.
+- Official mobile home at 390 px using an iPhone User-Agent; it must remain the compact mobile revision, not V2.
+- The `/v2/` namespace alias and all service pages.
+- Root and V2 custom 404 pages.
+
+The browser run checks canonical URLs, release markers, H1, SEO metadata, overflow, console/page errors, local Instrument Serif requests, WhatsApp visibility outside the quote form and automatic hiding while the form is visible. Full-page screenshots and a JSON result are uploaded as the `motoristaops-production-browser-qa` artifact for manual inspection. Automated browser success is not human visual approval.
