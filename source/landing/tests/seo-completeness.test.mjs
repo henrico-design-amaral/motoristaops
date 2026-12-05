@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 
 const source = fs.readFileSync('index.html', 'utf8');
 const mobile = fs.readFileSync('public/mobile/index.html', 'utf8');
@@ -39,6 +40,15 @@ test('V1 deployment uploads the custom 404 before enabling its rewrite', () => {
   const errorUpload = deploy.indexOf('put source/landing/dist/404.html -o "$TARGET/404.html"');
   const htaccessUpload = deploy.indexOf('put source/landing/dist/.htaccess -o "$TARGET/.htaccess"');
   assert.ok(errorUpload >= 0 && htaccessUpload > errorUpload);
+});
+
+test('the approved first-party OG image is shipped byte-for-byte in the V1 release', () => {
+  const file='dist/assets/og-motoristaops-2026-12.jpg';
+  assert.ok(fs.existsSync(file), 'Approved OG image missing from V1 build');
+  const bytes=fs.readFileSync(file);
+  assert.equal(bytes.length,165515);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),'cebd5650b996838486be14e08a6b8904f814d2de02cfbe9f9b8ab7608aefdb43');
+  for(const html of [source,mobile]) assert.ok(html.includes('https://www.motoristaops.com.br/assets/og-motoristaops-2026-12.jpg'));
 });
 
 test('V1 build excludes source maps and emits a discoverable custom 404', () => {
