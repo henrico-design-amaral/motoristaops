@@ -1,8 +1,10 @@
 # MotoristaOPS — implementação de SEO V1 + V2
 
 **Data:** 2026-12-04  
-**Branch:** `seo-completeness-v1-v2-2026-12-04`  
-**Estado:** `IMPLEMENTED_IN_BRANCH / CI_PASS / NOT_DEPLOYED`  
+**Branch de implementação:** `seo-completeness-v1-v2-2026-12-04`  
+**Deploy V1:** GitHub Actions run `47456551963` — success  
+**Deploy V2:** GitHub Actions run `47455641160` — success  
+**Estado:** `DEPLOYED_V1_V2 / CI_PASS / PRODUCTION_HTTP_VERIFIED`  
 **Escopo:** `https://www.motoristaops.com.br/` e `https://www.motoristaops.com.br/v2/`
 
 ## Decisão de arquitetura
@@ -44,22 +46,32 @@
 - Novo workflow `seo-v2-ci.yml` executa essas verificações em pull requests.
 - `seo-pages-ci.yml` foi ajustado para permitir alterações apenas no head/JSON-LD da homepage, mantendo bloqueio de alterações de layout/estilo nessa rota.
 
+## Validação em produção
+
+- V1 e V2 respondem HTTP 200 com title, canonical, robots, H1 único e OG/Twitter apontando para `https://www.motoristaops.com.br/assets/og-motoristaops-2026-12.jpg`.
+- As quatro páginas de serviço respondem HTTP 200, cada uma com title, canonical próprio, `index,follow`, OG image e um H1.
+- `/robots.txt` responde HTTP 200 e declara `Allow: /` e o sitemap.
+- `/sitemap.xml` responde HTTP 200 e lista as três homepages linguísticas, quatro páginas de serviço, três páginas legais e `/v2/`.
+- Rotas inexistentes nas duas superfícies respondem HTTP 404 com a página personalizada e `noindex,follow`.
+- O JPEG OG aprovado (1200×630; 165.515 bytes; SHA-256 `cebd5650b996838486be14e08a6b8904f814d2de02cfbe9f9b8ab7608aefdb43`) é verificado no build e publicado sob o domínio MotoristaOPS. Hostinger pode negociar JPEG ou WebP conforme o cabeçalho Accept; por isso foi removido o `og:image:type` fixo.
+- V1: Foundation Gate e 52 testes passaram. A verificação de produção confirmou 58 arquivos publicados byte a byte, SEO/canonical, remoção dos assets antigos e marcadores do dashboard intactos. O bundle JavaScript total medido no build foi 325.522 bytes em cinco arquivos; maior arquivo: 298.960 bytes.
+- V2: workflow de publicação passou com verificação dos metadados, JSON-LD, imagem OG first-party, assets e homepage/dashboard inalterados.
+
 ## Pendências e limitações
 
-1. **Nova imagem Open Graph recebida, mas ainda não versionada no GitHub.** O arquivo JPEG preparado está em 1200×630; o transporte binário para o repositório não está disponível neste runtime. Por isso, os metadados da branch continuam apontando para o asset OG existente em `/assets/og-motoristaops.jpg`. Não declarar a nova imagem publicada.
-2. **Deploy não executado.** As alterações estão em branch e precisam passar pelos workflows antes de integração.
-3. **Indexação real não comprovada.** Canonical, robots e sitemap tornam a página elegível, mas não comprovam inclusão no índice do Google. Search Console não foi consultado nesta execução.
-4. **Console do navegador e QA visual integral não executados.** Os gates estáticos não substituem teste real em browser.
-5. **Core Web Vitals/PSI/CrUX não medidos nesta execução.** O build registra tamanho dos bundles V1; a V2 tem budget por arquivo. Nenhuma melhoria de performance é declarada sem medição.
-6. **Open Graph efetivo em WhatsApp/LinkedIn não foi inspecionado após deploy.** A presença do markup não garante o preview do cache das plataformas.
+1. **Indexação real não comprovada.** Canonical, robots e sitemap tornam as páginas elegíveis, mas não comprovam inclusão no índice do Google. A busca pública `site:motoristaops.com.br` não retornou resultados nesta verificação; isso não substitui o relatório Pages/URL Inspection do Search Console.
+2. **Console do navegador e QA visual integral não executados.** A tentativa de QA automatizado em browser não pôde ser executada porque o runtime de interação não disponibilizou Playwright. A validação HTTP/HTML e os gates CI passaram.
+3. **Core Web Vitals/PSI/CrUX não medidos nesta execução.** O tamanho de bundle é baseline de build, não uma métrica de experiência de campo.
+4. **Preview real em WhatsApp/LinkedIn não foi inspecionado após deploy.** O markup e o asset foram confirmados, mas cache e renderização final dos aplicativos precisam de validação externa.
 
 ## Requisitos de aceite
 
-- **CI V1: PASS** — Foundation Gate, build, SEO service pages e 50 testes da landing passaram.
-- **CI V2: PASS** — sintaxe JS, SEO metadata/schema, 404 e limites de bundle passaram.
-- Pós-deploy V1: HTTP 200, conteúdo, assets, canonical, sitemap, robots, ausência de noindex, dashboard intacto.
-- Pós-deploy V2: HTTP 200, title/description/canonical/robots, OG/Twitter, JSON-LD, assets e 404.
-- Search Console: inspecionar `/`, `/v2/` e quatro páginas de serviço; confirmar canonical selecionado, descoberta e indexação.
+- **CI V1: PASS** — Foundation Gate, build, 52 testes e verificação de 58 arquivos publicados.
+- **CI V2: PASS** — sintaxe JS, SEO metadata/schema, 404 e limites de bundle.
+- **Deploy V1: PASS** — run `47456551963`.
+- **Deploy V2: PASS** — run `47455641160`.
+- **HTTP/SEO: PASS** — páginas, sitemap, robots, imagem OG e 404 confirmados em produção.
+- **Ainda necessário:** Search Console para confirmar canonical escolhido e indexação real; PSI/CrUX para Core Web Vitals; teste visual/console em navegador real; preview social em WhatsApp/LinkedIn.
 - Após a substituição definitiva da V1 pela V2, reconciliar canonical/sitemap e redirecionar a URL antiga conforme a arquitetura final aprovada.
 
 ## Não objetivos desta mudança
