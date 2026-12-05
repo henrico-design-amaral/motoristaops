@@ -23,7 +23,7 @@ Escopo: somente a superfície desktop V2. A home mobile oficial permanece byte a
 
 ## Tipografia — pendência explícita
 - O Brand Book V2 e os arquivos atuais definem Instrument Sans e a exceção Instrument Serif já aplicada à Hero.
-- O pedido menciona DiscoverSands; a família pública mais próxima encontrada é Discover Sans, mas não há arquivo correspondente no repositório ou Drive aprovado.
+- O pedido menciona DiscoverSands; a família pública mais próxima encontrada é Discover Sans, descrita em materiais externos da Discover/PULSE como tipografia customizada da marca; não há arquivo correspondente no repositório ou Drive aprovado.
 - Não incorporar uma fonte sem arquivo original e confirmação de licença. Até lá, manter a tipografia V2 aprovada; não simular Discover Sans com outra família.
 - A mudança tipográfica só será aplicada após recebimento do arquivo licenciado e confirmação de que DiscoverSands significa Discover Sans.
 
@@ -44,5 +44,5 @@ Escopo: somente a superfície desktop V2. A home mobile oficial permanece byte a
 - Deploy exclusivo V2 somente após aceite do operador.
 
 ## Composição dos serviços — correção da leitura do anexo
-A prancha de serviços anexada apresenta seis itens em uma faixa horizontal, nesta ordem: Aeroportos, Rodoviárias, Litoral, Interior, Eventos e Reuniões. A implementação usa essa estrutura, com seis ícones Lucide outline de 32 px e rótulos, sem descrições adicionais ou faixa horizontal de seis itens.
+A prancha de serviços anexada apresenta seis itens em uma faixa horizontal, nesta ordem: Aeroportos, Rodoviárias, Litoral, Interior, Eventos e Reuniões. A implementação usa essa estrutura, com seis ícones Lucide outline de 24 px e rótulos, sem descrições adicionais ou faixa horizontal de seis itens.
 
