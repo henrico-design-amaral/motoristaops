@@ -2,7 +2,7 @@
 Data: 2026-12-05
 Projeto: MotoristaOPS
 Autoridade: solicitação explícita do operador
-Estado: OPERATOR_REQUESTED / PR em rascunho
+Estado: OPERATOR_REQUESTED / PR #185 em rascunho; CI PASS; QA visual pendente
 Escopo: somente a superfície desktop V2. A home mobile oficial permanece byte a byte fora desta alteração.
 
 ## Referências analisadas
@@ -44,5 +44,5 @@ Escopo: somente a superfície desktop V2. A home mobile oficial permanece byte a
 - Deploy exclusivo V2 somente após aceite do operador.
 
 ## Composição dos serviços — correção da leitura do anexo
-A prancha de serviços anexada apresenta seis itens em uma faixa horizontal, nesta ordem: Aeroportos, Rodoviárias, Litoral, Interior, Eventos e Reuniões. A implementação usa essa estrutura, com seis ícones Lucide outline de 24 px e rótulos, sem descrições adicionais ou faixa horizontal de seis itens.
+A prancha de serviços anexada apresenta seis itens em uma faixa horizontal, nesta ordem: Aeroportos, Rodoviárias, Litoral, Interior, Eventos e Reuniões. A implementação usa essa estrutura, com seis ícones Lucide outline de 24 px e rótulos, sem descrições adicionais.
 
