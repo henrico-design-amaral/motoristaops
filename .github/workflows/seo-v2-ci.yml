@@ -7,6 +7,8 @@ on:
       - 'source/landing/scripts/mobile-router.php'
       - 'source/landing/tests/mobile-official.test.mjs'
       - 'scripts/verify-public-landing.py'
+      - 'scripts/seo-browser-qa.mjs'
+      - '.github/workflows/seo-browser-qa.yml'
       - '.github/workflows/seo-v2-ci.yml'
   workflow_dispatch:
 permissions:
@@ -25,6 +27,7 @@ jobs:
         run: npm run build && npm run check
       - name: Validate V2 JavaScript, metadata, schema, assets and mobile isolation
         run: |
+          node --check scripts/seo-browser-qa.mjs
           node --check v2/app.js
           node --check v2/content.js
           node v2/scripts/seo-check.mjs
