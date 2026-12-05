@@ -9,6 +9,7 @@ RewriteCond %{REQUEST_URI} ^/$
 RewriteRule ^$ mobile/router.php [L]
 DirectoryIndex index.html
 AddDefaultCharset UTF-8
+AddType text/javascript .js .mjs
 AddType image/webp .webp
 AddType image/svg+xml .svg
 AddType font/woff2 .woff2
