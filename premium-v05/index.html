@@ -1,0 +1,2343 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#070709" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      name="description"
+      content="Transporte executivo em São Paulo para aeroportos, reuniões, eventos e viagens programadas. Atendimento coordenado por Henrico Amaral."
+    />
+    <title>MotoristaOPS — Chegue bem. Em qualquer agenda.</title>
+    <link
+      rel="preload"
+      href="assets/source-00.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/hero.webp"
+      as="image"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <noscript
+      ><style>
+        .service-panel[hidden],
+        .vehicle-panel[hidden] {
+          display: grid !important;
+          margin-top: 24px;
+        }
+        .service-selector,
+        .vehicle-selector,
+        .quick-booking,
+        .booking-form {
+          display: none !important;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <a class="skip" href="#conteudo"
+      ><span data-copy="6">Pular para o conteúdo</span></a
+    >
+    <!-- Fixed navigation stays compact; native disclosure supplies keyboard behavior. -->
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="MotoristaOPS — início"
+        ><img
+          src="assets/source-04.webp"
+          width="908"
+          height="246"
+          alt="MotoristaOPS por Henrico Amaral"
+      /></a>
+      <nav class="desktop-nav" aria-label="Principal">
+        <a href="#servicos"><span data-copy="171">Serviços</span></a
+        ><a href="#veiculos"><span data-copy="172">Veículos</span></a
+        ><a href="#como-funciona"><span data-copy="173">Como funciona</span></a
+        ><a href="#atendimento"><span data-copy="174">Quem atende</span></a
+        ><a href="#duvidas"><span data-copy="176">Dúvidas</span></a>
+      </nav>
+      <div class="header-actions">
+        <div class="languages" role="group" aria-label="Idioma">
+          <button
+            type="button"
+            data-lang="0"
+            aria-pressed="true"
+            aria-label="Português"
+          >
+            PT</button
+          ><button
+            type="button"
+            data-lang="1"
+            aria-pressed="false"
+            aria-label="English"
+          >
+            EN</button
+          ><button
+            type="button"
+            data-lang="2"
+            aria-pressed="false"
+            aria-label="Español"
+          >
+            ES
+          </button>
+        </div>
+        <a class="header-quote" href="#orcamento"
+          ><span data-copy="178">Solicitar orçamento</span
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+        ></a>
+      </div>
+      <details class="mobile-nav">
+        <summary aria-label="Abrir navegação">
+          <span></span><span></span>
+        </summary>
+        <nav aria-label="Menu móvel">
+          <a href="#servicos"><span data-copy="171">Serviços</span></a
+          ><a href="#veiculos"><span data-copy="172">Veículos</span></a
+          ><a href="#como-funciona"
+            ><span data-copy="173">Como funciona</span></a
+          ><a href="#atendimento"><span data-copy="174">Quem atende</span></a
+          ><a href="#duvidas"><span data-copy="176">Dúvidas</span></a
+          ><a href="#orcamento"
+            ><span data-copy="178">Solicitar orçamento</span></a
+          >
+        </nav>
+      </details>
+      <div class="reading-progress" aria-hidden="true"></div>
+    </header>
+    <main id="conteudo">
+      <!-- Hero: supplied photograph, real HTML copy, deliberate one-time choreography. -->
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="hero-image">
+          <img
+            src="assets/hero.webp"
+            width="1672"
+            height="941"
+            alt=""
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <div class="hero-inner page-width">
+          <p class="eyebrow hero-enter">
+            <span data-copy="180">Chauffeur &amp; Transporte Executivo</span>
+          </p>
+          <h1 id="hero-title">
+            <span class="line-mask"
+              ><span class="hero-line"
+                ><span data-copy="181">Chegue bem.</span></span
+              ></span
+            ><span class="line-mask"
+              ><span class="hero-line accent"
+                ><span data-copy="182">Em qualquer agenda.</span></span
+              ></span
+            >
+          </h1>
+          <div class="hero-bottom hero-enter">
+            <p>
+              <span data-copy="183"
+                >Traslados para aeroportos, reuniões, eventos e viagens
+                programadas, com atendimento coordenado por Henrico e parceiros
+                selecionados.</span
+              >
+            </p>
+            <a class="button button-gold" href="#orcamento"
+              ><span data-copy="178">Solicitar orçamento</span
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+            ></a>
+          </div>
+          <div class="hero-meta hero-enter">
+            <span><span data-copy="179">São Paulo e região</span></span
+            ><a href="#servicos"
+              ><span
+                data-text='["Conheça a experiência","Discover the experience","Descubra la experiencia"]'
+                >Conheça a experiência</span
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+        </div>
+        <!-- Quick request is in normal flow: never layered over functional fields. -->
+        <form
+          class="quick-booking page-width"
+          id="quick-booking"
+          aria-label="Solicite seu transporte"
+        >
+          <label
+            ><span data-copy="188">Origem</span
+            ><input
+              name="origem"
+              autocomplete="off"
+              required
+              maxlength="200"
+              placeholder="Local de partida"
+          /></label>
+          <label
+            ><span data-copy="189">Destino</span
+            ><input
+              name="destino"
+              autocomplete="off"
+              required
+              maxlength="200"
+              placeholder="Local de chegada"
+          /></label>
+          <label
+            ><span data-copy="190">Data</span><input type="date" name="data"
+          /></label>
+          <label
+            ><span data-copy="191">Horário</span><input type="time" name="hora"
+          /></label>
+          <button class="button button-gold" type="submit">
+            <span
+              data-text='["Planejar trajeto","Plan my journey","Planificar trayecto"]'
+              >Planejar trajeto</span
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14m-7-7 7 7-7 7" />
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <!-- Services: native buttons + ARIA tabs, with one photographic story at a time. -->
+      <section
+        class="services section-light"
+        id="servicos"
+        aria-labelledby="services-title"
+      >
+        <div class="page-width">
+          <header class="section-head">
+            <p class="eyebrow">
+              <span class="chapter">01</span
+              ><span data-copy="23">Nossos serviços</span>
+            </p>
+            <h2>
+              <span id="services-title"
+                ><span
+                  data-text='["Sua agenda muda.&lt;br>O cuidado permanece.","Your plans change.&lt;br>The care stays.","Su agenda cambia.&lt;br>El cuidado permanece."]'
+                  >Sua agenda muda.<br />O cuidado permanece.</span
+                ></span
+              >
+            </h2>
+          </header>
+          <div class="services-layout">
+            <div class="service-stage">
+              <article
+                class="service-panel"
+                id="service-panel-0"
+                role="tabpanel"
+                aria-labelledby="service-tab-0"
+              >
+                <img
+                  src="assets/source-06.webp"
+                  alt=""
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="service-caption">
+                  <span class="index">01 / 08</span>
+                  <h3><span data-copy="92">Traslados para aeroportos</span></h3>
+                  <p>
+                    <span data-copy="93"
+                      >Pontualidade, conforto e tranquilidade na ida e na
+                      volta.</span
+                    >
+                  </p>
+                  <a class="text-link" href="#orcamento" data-service="1"
+                    ><span data-copy="178">Solicitar orçamento</span
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+                  ></a>
+                </div>
+              </article>
+              <article
+                class="service-panel"
+                id="service-panel-1"
+                role="tabpanel"
+                aria-labelledby="service-tab-1"
+                hidden
+              >
+                <img
+                  src="assets/source-07.webp"
+                  alt=""
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="service-caption">
+                  <span class="index">02 / 08</span>
+                  <h3><span data-copy="94">Agenda corporativa</span></h3>
+                  <p>
+                    <span data-copy="95"
+                      >Mobilidade inteligente para compromissos e reuniões de
+                      negócios.</span
+                    >
+                  </p>
+                  <a class="text-link" href="#orcamento" data-service="2"
+                    ><span data-copy="178">Solicitar orçamento</span
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+                  ></a>
+                </div>
+              </article>
+              <article
+                class="service-panel"
+                id="service-panel-2"
+                role="tabpanel"
+                aria-labelledby="service-tab-2"
+                hidden
+              >
+                <img
+                  src="assets/source-08.webp"
+                  alt=""
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="service-caption">
+                  <span class="index">03 / 08</span>
+                  <h3><span data-copy="104">Motorista à disposição</span></h3>
+                  <p>
+                    <span data-copy="105"
+                      >Flexibilidade e dedicação total pelo tempo que você
+                      precisar.</span
+                    >
+                  </p>
+                  <a class="text-link" href="#orcamento" data-service="7"
+                    ><span data-copy="178">Solicitar orçamento</span
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+                  ></a>
+                </div>
+              </article>
+              <article
+                class="service-panel"
+                id="service-panel-3"
+                role="tabpanel"
+                aria-labelledby="service-tab-3"
+                hidden
+              >
+                <img
+                  src="assets/source-09.webp"
+                  alt=""
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="service-caption">
+                  <span class="index">04 / 08</span>
+                  <h3><span data-copy="96">Eventos e receptivo</span></h3>
+                  <p>
+                    <span data-copy="97"
+                      >Transporte elegante para eventos corporativos, sociais e
+                      ocasiões especiais.</span
+                    >
+                  </p>
+                  <a class="text-link" href="#orcamento" data-service="3"
+                    ><span data-copy="178">Solicitar orçamento</span
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+                  ></a>
+                </div>
+              </article>
+              <article
+                class="service-panel"
+                id="service-panel-4"
+                role="tabpanel"
+                aria-labelledby="service-tab-4"
+                hidden
+              >
+                <img
+                  src="assets/source-10.webp"
+                  alt=""
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="service-caption">
+                  <span class="index">05 / 08</span>
+                  <h3><span data-copy="102">Viagens programadas</span></h3>
+                  <p>
+                    <span data-copy="103"
+                      >Deslocamentos planejados com conforto, segurança e
+                      suporte dedicado.</span
+                    >
+                  </p>
+                  <a class="text-link" href="#orcamento" data-service="6"
+                    ><span data-copy="178">Solicitar orçamento</span
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+                  ></a>
+                </div>
+              </article>
+              <article
+                class="service-panel"
+                id="service-panel-5"
+                role="tabpanel"
+                aria-labelledby="service-tab-5"
+                hidden
+              >
+                <img
+                  src="assets/source-08.webp"
+                  alt=""
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="service-caption">
+                  <span class="index">06 / 08</span>
+                  <h3>
+                    <span data-copy="98">Hotel · evento · aeroporto</span>
+                  </h3>
+                  <p><span data-copy="99">Uma agenda, vários destinos</span></p>
+                  <a class="text-link" href="#orcamento" data-service="4"
+                    ><span data-copy="178">Solicitar orçamento</span
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+                  ></a>
+                </div>
+              </article>
+              <article
+                class="service-panel"
+                id="service-panel-6"
+                role="tabpanel"
+                aria-labelledby="service-tab-6"
+                hidden
+              >
+                <img
+                  src="assets/source-11.webp"
+                  alt=""
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="service-caption">
+                  <span class="index">07 / 08</span>
+                  <h3><span data-copy="100">Consultas e exames</span></h3>
+                  <p><span data-copy="101">Cuidado também no trajeto</span></p>
+                  <a class="text-link" href="#orcamento" data-service="5"
+                    ><span data-copy="178">Solicitar orçamento</span
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+                  ></a>
+                </div>
+              </article>
+              <article
+                class="service-panel"
+                id="service-panel-7"
+                role="tabpanel"
+                aria-labelledby="service-tab-7"
+                hidden
+              >
+                <img
+                  src="assets/source-11.webp"
+                  alt=""
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="service-caption">
+                  <span class="index">08 / 08</span>
+                  <h3><span data-copy="106">Idosos e acompanhamento</span></h3>
+                  <p><span data-copy="107">Mais tempo e atenção</span></p>
+                  <a class="text-link" href="#orcamento" data-service="8"
+                    ><span data-copy="178">Solicitar orçamento</span
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+                  ></a>
+                </div>
+              </article>
+            </div>
+            <div
+              class="service-selector"
+              role="tablist"
+              aria-label="Serviços"
+              aria-orientation="vertical"
+            >
+              <button
+                type="button"
+                role="tab"
+                id="service-tab-0"
+                aria-controls="service-panel-0"
+                aria-selected="true"
+                tabindex="0"
+              >
+                <span class="index">01</span
+                ><span data-copy="92">Traslados para aeroportos</span
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="service-tab-1"
+                aria-controls="service-panel-1"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <span class="index">02</span
+                ><span data-copy="94">Agenda corporativa</span
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="service-tab-2"
+                aria-controls="service-panel-2"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <span class="index">03</span
+                ><span data-copy="104">Motorista à disposição</span
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="service-tab-3"
+                aria-controls="service-panel-3"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <span class="index">04</span
+                ><span data-copy="96">Eventos e receptivo</span
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="service-tab-4"
+                aria-controls="service-panel-4"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <span class="index">05</span
+                ><span data-copy="102">Viagens programadas</span
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="service-tab-5"
+                aria-controls="service-panel-5"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <span class="index">06</span
+                ><span data-copy="98">Hotel · evento · aeroporto</span
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="service-tab-6"
+                aria-controls="service-panel-6"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <span class="index">07</span
+                ><span data-copy="100">Consultas e exames</span
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="service-tab-7"
+                aria-controls="service-panel-7"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <span class="index">08</span
+                ><span data-copy="106">Idosos e acompanhamento</span
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category photos stay thumbnails; no fake high-resolution enlargement. -->
+      <section
+        class="vehicles section-dark"
+        id="veiculos"
+        aria-labelledby="vehicles-title"
+      >
+        <div class="page-width">
+          <header class="section-head">
+            <p class="eyebrow">
+              <span class="chapter">02</span
+              ><span data-copy="45">Nossa frota</span>
+            </p>
+            <h2>
+              <span id="vehicles-title"
+                ><span
+                  data-text='["O espaço certo.&lt;br>Para o seu momento.","The right space.&lt;br>For your moment.","El espacio adecuado.&lt;br>Para su momento."]'
+                  >O espaço certo.<br />Para o seu momento.</span
+                ></span
+              >
+            </h2>
+          </header>
+          <div
+            class="vehicle-selector"
+            role="tablist"
+            aria-label="Categorias de veículos"
+          >
+            <button
+              id="vehicle-tab-0"
+              type="button"
+              role="tab"
+              aria-controls="vehicle-panel-0"
+              aria-selected="true"
+              tabindex="0"
+            >
+              <span data-copy="28">Sedan executivo</span></button
+            ><button
+              id="vehicle-tab-1"
+              type="button"
+              role="tab"
+              aria-controls="vehicle-panel-1"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span data-copy="32">Sedan premium</span></button
+            ><button
+              id="vehicle-tab-2"
+              type="button"
+              role="tab"
+              aria-controls="vehicle-panel-2"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span data-copy="36">SUV executivo</span></button
+            ><button
+              id="vehicle-tab-3"
+              type="button"
+              role="tab"
+              aria-controls="vehicle-panel-3"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span data-copy="40">Minivan executiva</span></button
+            ><button
+              id="vehicle-tab-4"
+              type="button"
+              role="tab"
+              aria-controls="vehicle-panel-4"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span data-copy="44">Van executiva</span>
+            </button>
+          </div>
+          <div class="vehicle-stage">
+            <article
+              class="vehicle-panel"
+              id="vehicle-panel-0"
+              role="tabpanel"
+              aria-labelledby="vehicle-tab-0"
+            >
+              <div class="vehicle-visual">
+                <span class="vehicle-word" aria-hidden="true">SEDAN</span
+                ><img
+                  src="assets/source-12.webp"
+                  width="282"
+                  height="141"
+                  alt="Sedan executivo — imagem de referência"
+                  loading="lazy"
+                /><span class="vehicle-image-note"
+                  ><span
+                    data-text='["Imagem de referência","Reference image","Imagen de referencia"]'
+                    >Imagem de referência</span
+                  ></span
+                >
+              </div>
+              <div class="vehicle-detail">
+                <p class="eyebrow">
+                  <span data-text='["Categoria","Category","Categoría"]'
+                    >Categoria</span
+                  >
+                  / 01
+                </p>
+                <h3><span data-copy="28">Sedan executivo</span></h3>
+                <ul>
+                  <li><span data-copy="156">Até 3 passageiros</span></li>
+                  <li><span data-copy="157">Até 2 malas</span></li>
+                  <li><span data-copy="158">Conforto e discrição</span></li>
+                </ul>
+                <a
+                  class="button button-light"
+                  href="#orcamento"
+                  data-vehicle="1"
+                  ><span
+                    data-text='["Consultar esta categoria","Enquire about this category","Consultar esta categoría"]'
+                    >Consultar esta categoria</span
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+                ></a>
+              </div>
+            </article>
+            <article
+              class="vehicle-panel"
+              id="vehicle-panel-1"
+              role="tabpanel"
+              aria-labelledby="vehicle-tab-1"
+              hidden
+            >
+              <div class="vehicle-visual">
+                <span class="vehicle-word" aria-hidden="true">PREMIUM</span
+                ><img
+                  src="assets/source-13.webp"
+                  width="282"
+                  height="141"
+                  alt="Sedan premium — imagem de referência"
+                  loading="lazy"
+                /><span class="vehicle-image-note"
+                  ><span
+                    data-text='["Imagem de referência","Reference image","Imagen de referencia"]'
+                    >Imagem de referência</span
+                  ></span
+                >
+              </div>
+              <div class="vehicle-detail">
+                <p class="eyebrow">
+                  <span data-text='["Categoria","Category","Categoría"]'
+                    >Categoria</span
+                  >
+                  / 02
+                </p>
+                <h3><span data-copy="32">Sedan premium</span></h3>
+                <ul>
+                  <li><span data-copy="159">Até 3 passageiros</span></li>
+                  <li><span data-copy="160">Até 2–3 malas</span></li>
+                  <li>
+                    <span data-copy="161">Mais espaço e sofisticação</span>
+                  </li>
+                </ul>
+                <a
+                  class="button button-light"
+                  href="#orcamento"
+                  data-vehicle="2"
+                  ><span
+                    data-text='["Consultar esta categoria","Enquire about this category","Consultar esta categoría"]'
+                    >Consultar esta categoria</span
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+                ></a>
+              </div>
+            </article>
+            <article
+              class="vehicle-panel"
+              id="vehicle-panel-2"
+              role="tabpanel"
+              aria-labelledby="vehicle-tab-2"
+              hidden
+            >
+              <div class="vehicle-visual">
+                <span class="vehicle-word" aria-hidden="true">SUV</span
+                ><img
+                  src="assets/source-14.webp"
+                  width="282"
+                  height="141"
+                  alt="SUV executivo — imagem de referência"
+                  loading="lazy"
+                /><span class="vehicle-image-note"
+                  ><span
+                    data-text='["Imagem de referência","Reference image","Imagen de referencia"]'
+                    >Imagem de referência</span
+                  ></span
+                >
+              </div>
+              <div class="vehicle-detail">
+                <p class="eyebrow">
+                  <span data-text='["Categoria","Category","Categoría"]'
+                    >Categoria</span
+                  >
+                  / 03
+                </p>
+                <h3><span data-copy="36">SUV executivo</span></h3>
+                <ul>
+                  <li><span data-copy="162">Até 5 passageiros</span></li>
+                  <li><span data-copy="163">Até 4 malas</span></li>
+                  <li>
+                    <span data-copy="164"
+                      >Espaço, versatilidade e alto conforto</span
+                    >
+                  </li>
+                </ul>
+                <a
+                  class="button button-light"
+                  href="#orcamento"
+                  data-vehicle="3"
+                  ><span
+                    data-text='["Consultar esta categoria","Enquire about this category","Consultar esta categoría"]'
+                    >Consultar esta categoria</span
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+                ></a>
+              </div>
+            </article>
+            <article
+              class="vehicle-panel"
+              id="vehicle-panel-3"
+              role="tabpanel"
+              aria-labelledby="vehicle-tab-3"
+              hidden
+            >
+              <div class="vehicle-visual">
+                <span class="vehicle-word" aria-hidden="true">MINIVAN</span
+                ><img
+                  src="assets/source-15.webp"
+                  width="282"
+                  height="141"
+                  alt="Minivan executiva — imagem de referência"
+                  loading="lazy"
+                /><span class="vehicle-image-note"
+                  ><span
+                    data-text='["Imagem de referência","Reference image","Imagen de referencia"]'
+                    >Imagem de referência</span
+                  ></span
+                >
+              </div>
+              <div class="vehicle-detail">
+                <p class="eyebrow">
+                  <span data-text='["Categoria","Category","Categoría"]'
+                    >Categoria</span
+                  >
+                  / 04
+                </p>
+                <h3><span data-copy="40">Minivan executiva</span></h3>
+                <ul>
+                  <li><span data-copy="165">Até 6 passageiros</span></li>
+                  <li><span data-copy="166">Até 6 malas</span></li>
+                  <li>
+                    <span data-copy="167"
+                      >Ideal para grupos, com conforto premium</span
+                    >
+                  </li>
+                </ul>
+                <a
+                  class="button button-light"
+                  href="#orcamento"
+                  data-vehicle="4"
+                  ><span
+                    data-text='["Consultar esta categoria","Enquire about this category","Consultar esta categoría"]'
+                    >Consultar esta categoria</span
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+                ></a>
+              </div>
+            </article>
+            <article
+              class="vehicle-panel"
+              id="vehicle-panel-4"
+              role="tabpanel"
+              aria-labelledby="vehicle-tab-4"
+              hidden
+            >
+              <div class="vehicle-visual">
+                <span class="vehicle-word" aria-hidden="true">VAN</span
+                ><img
+                  src="assets/source-16.webp"
+                  width="282"
+                  height="141"
+                  alt="Van executiva — imagem de referência"
+                  loading="lazy"
+                /><span class="vehicle-image-note"
+                  ><span
+                    data-text='["Imagem de referência","Reference image","Imagen de referencia"]'
+                    >Imagem de referência</span
+                  ></span
+                >
+              </div>
+              <div class="vehicle-detail">
+                <p class="eyebrow">
+                  <span data-text='["Categoria","Category","Categoría"]'
+                    >Categoria</span
+                  >
+                  / 05
+                </p>
+                <h3><span data-copy="44">Van executiva</span></h3>
+                <ul>
+                  <li><span data-copy="168">Até 15 passageiros</span></li>
+                  <li><span data-copy="169">Até 10 malas</span></li>
+                  <li>
+                    <span data-copy="170"
+                      >Alta capacidade com conforto e segurança</span
+                    >
+                  </li>
+                </ul>
+                <a
+                  class="button button-light"
+                  href="#orcamento"
+                  data-vehicle="5"
+                  ><span
+                    data-text='["Consultar esta categoria","Enquire about this category","Consultar esta categoría"]'
+                    >Consultar esta categoria</span
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+                ></a>
+              </div>
+            </article>
+          </div>
+          <p class="fine">
+            <span data-copy="154"
+              >Imagens e capacidades de referência. A MotoristaOPS atende com
+              veículo da operação e parceiros. Henrico confirma modelo, lugares
+              e espaço para malas em conjunto, conforme o trajeto e a
+              disponibilidade.</span
+            >
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="process section-light"
+        id="como-funciona"
+        aria-labelledby="process-title"
+      >
+        <div class="page-width">
+          <header class="section-head">
+            <p class="eyebrow">
+              <span class="chapter">03</span
+              ><span data-copy="173">Como funciona</span>
+            </p>
+            <h2>
+              <span id="process-title"
+                ><span
+                  data-text='["Menos imprevistos.&lt;br>Mais tranquilidade.","Fewer surprises.&lt;br>More peace of mind.","Menos imprevistos.&lt;br>Más tranquilidad."]'
+                  >Menos imprevistos.<br />Mais tranquilidade.</span
+                ></span
+              >
+            </h2>
+          </header>
+          <ol class="process-list">
+            <li>
+              <span class="step-number">01</span>
+              <h3>
+                <span
+                  data-text='["Conte seus planos.","Tell us your plans.","Cuéntenos sus planes."]'
+                  >Conte seus planos.</span
+                >
+              </h3>
+              <p>
+                <span data-copy="117"
+                  >Envie pelo WhatsApp a data, o horário, os endereços completos
+                  de origem e destino, o número de passageiros e a quantidade de
+                  bagagens. Informe também se precisa de paradas, espera ou
+                  retorno.</span
+                >
+              </p>
+            </li>
+            <li>
+              <span class="step-number">02</span>
+              <h3>
+                <span
+                  data-text='["Acerte os detalhes.","Agree on the details.","Acuerde los detalles."]'
+                  >Acerte os detalhes.</span
+                >
+              </h3>
+              <p>
+                <span data-copy="65"
+                  >Envie a data, o horário e o roteiro pelo WhatsApp. Eu
+                  verifico a disponibilidade e combino com você o valor, o
+                  veículo e quem vai dirigir.</span
+                >
+              </p>
+            </li>
+            <li>
+              <span class="step-number">03</span>
+              <h3>
+                <span
+                  data-text='["Siga com tranquilidade.","Travel with peace of mind.","Viaje con tranquilidad."]'
+                  >Siga com tranquilidade.</span
+                >
+              </h3>
+              <p>
+                <span
+                  data-text='["Na confirmação da reserva, você sabe quem vai buscar você.","When your booking is confirmed, you know who will pick you up.","Al confirmar la reserva, sabe quién le recogerá."]'
+                  >Na confirmação da reserva, você sabe quem vai buscar
+                  você.</span
+                >
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section
+        class="about section-light"
+        id="atendimento"
+        aria-labelledby="about-title"
+      >
+        <div class="page-width about-layout">
+          <figure class="portrait">
+            <img
+              src="assets/source-17.webp"
+              width="600"
+              height="750"
+              alt="Henrico Amaral"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              Henrico Amaral
+              <span><span data-copy="179">São Paulo e região</span></span>
+            </figcaption>
+          </figure>
+          <div class="about-copy">
+            <p class="eyebrow">
+              <span class="chapter">04</span
+              ><span data-copy="53">Quem cuida da sua reserva</span>
+            </p>
+            <h2 id="about-title">
+              <span data-copy="54"
+                >Do primeiro contato ao desembarque, você fala comigo.</span
+              >
+            </h2>
+            <p class="body-copy">
+              <span data-copy="55"
+                >Eu recebo seu pedido, planejo o roteiro e combino os detalhes
+                com você. Posso dirigir pessoalmente ou organizar o trajeto com
+                um motorista parceiro. Na confirmação da reserva, você sabe quem
+                vai buscar você.</span
+              >
+            </p>
+            <p class="signature-line">
+              <span data-copy="56"
+                >Levando pessoas. Cuidando de histórias.</span
+              >
+            </p>
+            <a
+              class="text-link"
+              href="https://wa.me/5511988329725"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><span data-copy="12">Falar no WhatsApp</span
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="reviews section-dark"
+        id="avaliacoes"
+        aria-labelledby="reviews-title"
+      >
+        <div class="page-width">
+          <header class="section-head">
+            <p class="eyebrow">
+              <span class="chapter">05</span
+              ><span data-copy="59">Avaliações Google</span>
+            </p>
+            <h2>
+              <span id="reviews-title"
+                ><span
+                  data-text='["Quem viaja,&lt;br>conta a história.","Those who travel&lt;br>tell the story.","Quien viaja&lt;br>cuenta la historia."]'
+                  >Quem viaja,<br />conta a história.</span
+                ></span
+              >
+            </h2>
+            <div class="review-controls">
+              <button
+                type="button"
+                data-review-step="-1"
+                aria-label="Avaliação anterior"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7" />
+                </svg></button
+              ><button
+                type="button"
+                data-review-step="1"
+                aria-label="Próxima avaliação"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </header>
+          <div
+            class="review-track"
+            tabindex="0"
+            aria-label="Avaliações de clientes"
+          >
+            <figure class="quote" id="review-0">
+              <div class="stars" aria-label="5 de 5">★★★★★</div>
+              <blockquote lang="pt-BR">
+                “Bom atendimento, cordialidade e pontualidade, super recomendo
+                de olhos fechados”
+              </blockquote>
+              <figcaption>
+                <span class="initials" aria-hidden="true">TB</span
+                ><span
+                  ><strong>THAÍS BARBOSA</strong
+                  ><small
+                    ><span data-copy="57">Avaliação no Google</span></small
+                  ></span
+                >
+              </figcaption>
+            </figure>
+            <figure class="quote" id="review-1">
+              <div class="stars" aria-label="5 de 5">★★★★★</div>
+              <blockquote lang="pt-BR">
+                “Eu sempre opto pelo Henrique quando eu vou em festivais em São
+                Paulo ele levar eu e a minha esposa e amigos, no final do
+                festival, deixar cada um em casa. Ele é sempre pontual e
+                seguro!”
+              </blockquote>
+              <figcaption>
+                <span class="initials" aria-hidden="true">RM</span
+                ><span
+                  ><strong>RICARDO MELO</strong
+                  ><small
+                    ><span data-copy="57">Avaliação no Google</span></small
+                  ></span
+                >
+              </figcaption>
+            </figure>
+            <figure class="quote" id="review-2">
+              <div class="stars" aria-label="5 de 5">★★★★★</div>
+              <blockquote lang="pt-BR">
+                “Excelente profissional! Recomendo sempre, pontualidade,
+                flexibilidade, organização e limpeza do veículo. Cuidadoso no
+                trânsito e ótimo papo.”
+              </blockquote>
+              <figcaption>
+                <span class="initials" aria-hidden="true">DS</span
+                ><span
+                  ><strong>DANI STEFANINI</strong
+                  ><small
+                    ><span data-copy="57">Avaliação no Google</span></small
+                  ></span
+                >
+              </figcaption>
+            </figure>
+            <figure class="quote" id="review-3">
+              <div class="stars" aria-label="5 de 5">★★★★★</div>
+              <blockquote lang="pt-BR">
+                “Carro confortável e super limpo, motorista pontual e bem
+                dinâmico, super indico !”
+              </blockquote>
+              <figcaption>
+                <span class="initials" aria-hidden="true">TA</span
+                ><span
+                  ><strong>THAMARA ALESSANDRA</strong
+                  ><small
+                    ><span data-copy="57">Avaliação no Google</span></small
+                  ></span
+                >
+              </figcaption>
+            </figure>
+            <figure class="quote" id="review-4">
+              <div class="stars" aria-label="5 de 5">★★★★★</div>
+              <blockquote lang="pt-BR">
+                “Excelente profissional, super pontual e cuidadoso no trânsito.”
+              </blockquote>
+              <figcaption>
+                <span class="initials" aria-hidden="true">FJ</span
+                ><span
+                  ><strong>FERNANDA JOSIAS</strong
+                  ><small
+                    ><span data-copy="57">Avaliação no Google</span></small
+                  ></span
+                >
+              </figcaption>
+            </figure>
+            <figure class="quote" id="review-5">
+              <div class="stars" aria-label="5 de 5">★★★★★</div>
+              <blockquote lang="pt-BR">
+                “Muito boa. Fechamos um pacote de duas datas…”
+              </blockquote>
+              <figcaption>
+                <span class="initials" aria-hidden="true">IA</span
+                ><span
+                  ><strong>IDALVA ALEXANDRINO</strong
+                  ><small
+                    ><span data-copy="57">Avaliação no Google</span></small
+                  ></span
+                >
+              </figcaption>
+            </figure>
+            <figure class="quote" id="review-6">
+              <div class="stars" aria-label="5 de 5">★★★★★</div>
+              <blockquote lang="pt-BR">
+                “Excelente experiência e ótima relação custo x benefício.
+                Pontualidade, segurança através de muito cuidado ao volante,…”
+              </blockquote>
+              <figcaption>
+                <span class="initials" aria-hidden="true">RV</span
+                ><span
+                  ><strong>RENATA VILLARROEL</strong
+                  ><small
+                    ><span data-copy="57">Avaliação no Google</span></small
+                  ></span
+                >
+              </figcaption>
+            </figure>
+          </div>
+          <p class="review-origin">
+            <span
+              data-text='["Depoimentos publicados no Google, preservados no idioma original.","Reviews published on Google, kept in their original language.","Reseñas publicadas en Google, conservadas en su idioma original."]'
+              >Depoimentos publicados no Google, preservados no idioma
+              original.</span
+            >
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="faq section-light"
+        id="duvidas"
+        aria-labelledby="faq-title"
+      >
+        <div class="page-width faq-layout">
+          <div>
+            <header class="section-head">
+              <p class="eyebrow">
+                <span class="chapter">06</span
+                ><span data-copy="70">Dúvidas frequentes</span>
+              </p>
+              <h2>
+                <span id="faq-title"
+                  ><span
+                    data-text='["Antes de ir,&lt;br>tudo claro.","Before you go,&lt;br>everything clear.","Antes de salir,&lt;br>todo claro."]'
+                    >Antes de ir,<br />tudo claro.</span
+                  ></span
+                >
+              </h2>
+            </header>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>
+                <span class="index">01</span
+                ><span data-copy="116">Como solicito um orçamento?</span
+                ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5v14"></path>
+                </svg>
+              </summary>
+              <p>
+                <span data-copy="117"
+                  >Envie pelo WhatsApp a data, o horário, os endereços completos
+                  de origem e destino, o número de passageiros e a quantidade de
+                  bagagens. Informe também se precisa de paradas, espera ou
+                  retorno.</span
+                >
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span class="index">02</span
+                ><span data-copy="118"
+                  >Com quanto tempo de antecedência devo agendar?</span
+                ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5v14"></path>
+                </svg>
+              </summary>
+              <p>
+                <span data-copy="119"
+                  >Entre em contato assim que tiver a data do compromisso. O
+                  atendimento depende da disponibilidade da agenda, que será
+                  confirmada diretamente na conversa.</span
+                >
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span class="index">03</span
+                ><span data-copy="120"
+                  >Como funciona o atendimento em aeroportos?</span
+                ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5v14"></path>
+                </svg>
+              </summary>
+              <p>
+                <span data-copy="121"
+                  >Alinhamos aeroporto, terminal, horário, passageiros, bagagens
+                  e ponto de encontro. Se houver voo, envie seus dados para
+                  organizarmos os detalhes do desembarque.</span
+                >
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span class="index">04</span
+                ><span data-copy="122">Posso combinar espera e retorno?</span
+                ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5v14"></path>
+                </svg>
+              </summary>
+              <p>
+                <span data-copy="123"
+                  >Sim. A espera e o retorno devem ser informados na
+                  solicitação, para que o período e as condições sejam incluídos
+                  no orçamento.</span
+                >
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span class="index">05</span
+                ><span data-copy="124"
+                  >É possível fazer paradas adicionais?</span
+                ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5v14"></path>
+                </svg>
+              </summary>
+              <p>
+                <span data-copy="125"
+                  >Sim. Informe as paradas previstas antes de confirmar.
+                  Mudanças durante o atendimento dependem da agenda e podem
+                  alterar o valor combinado.</span
+                >
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span class="index">06</span
+                ><span data-copy="126">Como funciona o serviço por hora?</span
+                ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5v14"></path>
+                </svg>
+              </summary>
+              <p>
+                <span data-copy="127"
+                  >Definimos um período, o roteiro estimado e as necessidades da
+                  sua agenda. O orçamento considera o tempo de disponibilidade e
+                  as condições alinhadas previamente.</span
+                >
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span class="index">07</span
+                ><span data-copy="128"
+                  >Vocês fazem viagens para outras cidades?</span
+                ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5v14"></path>
+                </svg>
+              </summary>
+              <p>
+                <span data-copy="129"
+                  >Sim. Atendo São Paulo e região e realizo deslocamentos
+                  intermunicipais mediante planejamento e disponibilidade. Envie
+                  o itinerário para consultar.</span
+                >
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span class="index">08</span
+                ><span data-copy="130"
+                  >Como planejar passageiros e bagagem?</span
+                ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5v14"></path>
+                </svg>
+              </summary>
+              <p>
+                <span data-copy="155"
+                  >Informe quantas pessoas vão viajar e a quantidade e o tamanho
+                  das malas. Henrico verifica a configuração do veículo e
+                  confirma o espaço antes da reserva.</span
+                >
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span class="index">09</span
+                ><span data-copy="132"
+                  >Como são combinados valor e pagamento?</span
+                ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5v14"></path>
+                </svg>
+              </summary>
+              <p>
+                <span data-copy="133"
+                  >O valor, a forma de pagamento e as condições de reserva são
+                  informados diretamente no orçamento, antes da confirmação do
+                  atendimento.</span
+                >
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span class="index">10</span
+                ><span data-copy="134"
+                  >O atendimento inclui assistência médica?</span
+                ><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M5 12h14"></path>
+                  <path d="M12 5v14"></path>
+                </svg>
+              </summary>
+              <p>
+                <span data-copy="135"
+                  >O serviço é de transporte particular. Para idosos ou pessoas
+                  com mobilidade reduzida, alinhamos previamente o apoio no
+                  embarque e a necessidade de acompanhante. Não inclui
+                  atendimento médico ou veículo adaptado.</span
+                >
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Complete request: native validation, preserved input, explicit review before WhatsApp. -->
+      <section
+        class="booking section-dark"
+        id="orcamento"
+        aria-labelledby="booking-title"
+      >
+        <div class="page-width booking-layout">
+          <div class="booking-intro">
+            <p class="eyebrow">
+              <span class="chapter">07</span
+              ><span data-copy="82">Solicite um orçamento</span>
+            </p>
+            <h2 id="booking-title">
+              <span data-copy="83">Vamos planejar o seu próximo trajeto?</span>
+            </h2>
+            <p>
+              <span data-copy="84"
+                >Informe os detalhes e receba uma proposta personalizada, com a
+                qualidade e a confiança da MotoristaOPS.</span
+              >
+            </p>
+            <a class="contact-line" href="tel:+5511988329725"
+              >(11) 98832-9725
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+            ></a>
+            <p class="fine">
+              <span data-copy="196"
+                >Disponibilidade e condições confirmadas no atendimento.</span
+              >
+            </p>
+            <noscript
+              ><p>
+                <a class="text-link" href="https://wa.me/5511988329725"
+                  >Falar diretamente no WhatsApp
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+                ></a></p
+            ></noscript>
+          </div>
+          <form class="booking-form" id="booking-form">
+            <fieldset>
+              <legend>
+                <span data-text='["Seu trajeto","Your journey","Su trayecto"]'
+                  >Seu trajeto</span
+                >
+              </legend>
+              <div class="fields">
+                <label class="field"
+                  ><span data-copy="72">Nome completo (opcional)</span
+                  ><input
+                    name="nome"
+                    type="text"
+                    autocomplete="name"
+                    maxlength="100" /></label
+                ><label class="field"
+                  ><span data-copy="73">E-mail (opcional)</span
+                  ><input
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    maxlength="160" /></label
+                ><label class="field"
+                  ><span data-copy="74">Data do serviço (opcional)</span
+                  ><input name="data" type="date" /></label
+                ><label class="field"
+                  ><span data-copy="75">Horário (opcional)</span
+                  ><input name="hora" type="time" /></label
+                ><label class="field"
+                  ><span data-copy="76">Origem</span
+                  ><input
+                    name="origem"
+                    type="text"
+                    required
+                    maxlength="200"
+                    autocomplete="off" /></label
+                ><label class="field"
+                  ><span data-copy="77">Destino</span
+                  ><input
+                    name="destino"
+                    type="text"
+                    required
+                    maxlength="200"
+                    autocomplete="off" /></label
+                ><label class="field"
+                  ><span data-copy="78">Passageiros</span
+                  ><input
+                    name="pax"
+                    type="number"
+                    required
+                    min="1"
+                    max="99"
+                    step="1"
+                    inputmode="numeric" /></label
+                ><label class="field"
+                  ><span data-copy="79">Malas</span
+                  ><input
+                    name="malas"
+                    type="number"
+                    required
+                    min="0"
+                    max="99"
+                    step="1"
+                    inputmode="numeric" /></label
+                ><label class="field"
+                  ><span data-copy="80">Serviço</span
+                  ><select name="servico">
+                    <option value="0">Quero orientação</option>
+                    <option value="1">Traslados para aeroportos</option>
+                    <option value="2">Agenda corporativa</option>
+                    <option value="3">Eventos e receptivo</option>
+                    <option value="4">Hotel · evento · aeroporto</option>
+                    <option value="5">Consultas e exames</option>
+                    <option value="6">Viagens programadas</option>
+                    <option value="7">Motorista à disposição</option>
+                    <option value="8">Idosos e acompanhamento</option>
+                  </select></label
+                ><label class="field"
+                  ><span data-copy="81">Veículo</span
+                  ><select name="veiculo">
+                    <option value="0">
+                      Preciso de ajuda para escolher o veículo
+                    </option>
+                    <option value="1">Sedan executivo</option>
+                    <option value="2">Sedan premium</option>
+                    <option value="3">SUV executivo</option>
+                    <option value="4">Minivan executiva</option>
+                    <option value="5">Van executiva</option>
+                  </select></label
+                ><label class="field field-wide"
+                  ><span data-copy="136">Detalhes do trajeto (opcional)</span
+                  ><textarea
+                    name="detalhes"
+                    maxlength="800"
+                    rows="2"
+                  ></textarea>
+                </label>
+              </div>
+            </fieldset>
+            <button class="button button-gold review-submit" type="submit">
+              <span data-copy="137">Revisar orçamento</span
+              ><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </button>
+            <p class="form-help">
+              <span data-copy="138"
+                >Revise a mensagem antes de abrir o WhatsApp. A reserva depende
+                de confirmação.</span
+              >
+            </p>
+            <div
+              class="message-review"
+              hidden
+              tabindex="-1"
+              role="region"
+              aria-label="Revisão da mensagem"
+            >
+              <h3>
+                <span
+                  data-text='["Sua mensagem está pronta.","Your message is ready.","Su mensaje está listo."]'
+                  >Sua mensagem está pronta.</span
+                >
+              </h3>
+              <p class="message-text"></p>
+              <a
+                class="button button-light whatsapp-send"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><span
+                  data-text='["Continuar no WhatsApp","Continue on WhatsApp","Continuar en WhatsApp"]'
+                  >Continuar no WhatsApp</span
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-7-7 7 7-7 7" /></svg
+              ></a>
+            </div>
+            <p id="form-status" class="sr" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer page-width">
+      <a class="brand" href="#inicio" aria-label="Voltar ao início"
+        ><img
+          src="assets/source-04.webp"
+          width="908"
+          height="246"
+          alt="MotoristaOPS por Henrico Amaral"
+          loading="lazy"
+      /></a>
+      <p><span data-copy="56">Levando pessoas. Cuidando de histórias.</span></p>
+      <a
+        href="https://www.instagram.com/motoristaops/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Instagram
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14m-7-7 7 7-7 7" /></svg></a
+      ><a href="#inicio"
+        ><span data-text='["Voltar ao topo","Back to top","Volver arriba"]'
+          >Voltar ao topo</span
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14m-7-7 7 7 7-7" /></svg
+      ></a>
+    </footer>
+    <script id="source-content" type="application/json">
+      {
+        "copy": [
+          ["Serviços", "Services", "Servicios"],
+          ["Veículos", "Vehicles", "Vehículos"],
+          ["Quem atende", "Your contact", "Quién le atiende"],
+          ["Avaliações", "Reviews", "Reseñas"],
+          ["Contato", "Contact", "Contacto"],
+          ["Solicitar Orçamento", "Request a quote", "Solicitar presupuesto"],
+          ["Pular para o conteúdo", "Skip to content", "Ir al contenido"],
+          ["Mobilidade executiva", "Executive mobility", "Movilidad ejecutiva"],
+          [
+            "com conforto, discrição",
+            "with comfort, discretion",
+            "con confort, discreción"
+          ],
+          ["e", "and", "y"],
+          ["previsibilidade.", "predictability.", "previsibilidad."],
+          [
+            "Carros executivos sob consulta, atendimento direto e soluções para aeroportos, compromissos, eventos e viagens programadas em São Paulo.",
+            "Executive cars on request, direct assistance and transport for airports, appointments, events and scheduled trips in São Paulo.",
+            "Autos ejecutivos bajo consulta, atención directa y soluciones para aeropuertos, compromisos, eventos y viajes programados en São Paulo."
+          ],
+          ["Falar no WhatsApp", "Chat on WhatsApp", "Hablar por WhatsApp"],
+          [
+            "Traslados para aeroportos",
+            "Airport transfers",
+            "Traslados a aeropuertos"
+          ],
+          [
+            "Pontualidade, conforto e tranquilidade na ida e na volta.",
+            "Punctual, comfortable transfers in both directions.",
+            "Puntualidad, confort y tranquilidad en la ida y la vuelta."
+          ],
+          ["Agenda corporativa", "Corporate travel", "Agenda corporativa"],
+          [
+            "Mobilidade inteligente para compromissos e reuniões de negócios.",
+            "Planned transport for appointments and business meetings.",
+            "Movilidad para compromisos y reuniones de negocios."
+          ],
+          [
+            "Motorista à disposição",
+            "Chauffeur by the hour",
+            "Chofer a disposición"
+          ],
+          [
+            "Flexibilidade e dedicação total pelo tempo que você precisar.",
+            "A dedicated driver for the time you need.",
+            "Flexibilidad y dedicación durante el tiempo que necesite."
+          ],
+          ["Eventos e receptivo", "Events and arrivals", "Eventos y recepción"],
+          [
+            "Transporte elegante para eventos corporativos, sociais e ocasiões especiais.",
+            "Elegant transportation for business events, gatherings and special occasions.",
+            "Transporte elegante para eventos corporativos, sociales y ocasiones especiales."
+          ],
+          ["Viagens programadas", "Scheduled trips", "Viajes programados"],
+          [
+            "Deslocamentos planejados com conforto, segurança e suporte dedicado.",
+            "Planned journeys with comfort, safety and dedicated support.",
+            "Viajes planificados con confort, seguridad y atención dedicada."
+          ],
+          ["Nossos serviços", "Our services", "Nuestros servicios"],
+          [
+            "Soluções completas de mobilidade executiva.",
+            "Complete executive mobility solutions.",
+            "Soluciones integrales de movilidad ejecutiva."
+          ],
+          ["Até 3 passageiros", "Up to 3 passengers", "Hasta 3 pasajeros"],
+          ["Até 2 malas", "Up to 2 bags", "Hasta 2 maletas"],
+          [
+            "Conforto e discrição",
+            "Comfort and discretion",
+            "Confort y discreción"
+          ],
+          ["Sedan executivo", "Executive sedan", "Sedán ejecutivo"],
+          ["Até 3 passageiros", "Up to 3 passengers", "Hasta 3 pasajeros"],
+          ["Até 2–3 malas", "Up to 2–3 bags", "Hasta 2–3 maletas"],
+          [
+            "Mais espaço e sofisticação",
+            "Extra room and refinement",
+            "Más espacio y sofisticación"
+          ],
+          ["Sedan premium", "Premium sedan", "Sedán premium"],
+          ["Até 5 passageiros", "Up to 5 passengers", "Hasta 5 pasajeros"],
+          ["Até 4 malas", "Up to 4 bags", "Hasta 4 maletas"],
+          [
+            "Espaço, versatilidade e alto conforto",
+            "Space, versatility and comfort",
+            "Espacio, versatilidad y confort"
+          ],
+          ["SUV executivo", "Executive SUV", "SUV ejecutivo"],
+          ["Até 6 passageiros", "Up to 6 passengers", "Hasta 6 pasajeros"],
+          ["Até 6 malas", "Up to 6 bags", "Hasta 6 maletas"],
+          [
+            "Ideal para grupos, com conforto premium",
+            "Premium comfort for groups",
+            "Ideal para grupos, con confort premium"
+          ],
+          ["Minivan executiva", "Executive minivan", "Minivan ejecutiva"],
+          ["Até 15 passageiros", "Up to 15 passengers", "Hasta 15 pasajeros"],
+          ["Até 10 malas", "Up to 10 bags", "Hasta 10 maletas"],
+          [
+            "Alta capacidade com conforto e segurança",
+            "Room for larger groups to travel comfortably",
+            "Mayor capacidad con confort y seguridad"
+          ],
+          ["Van executiva", "Executive van", "Van ejecutiva"],
+          ["Nossa frota", "Our fleet", "Nuestra flota"],
+          [
+            "Veículos de alto padrão para cada necessidade.",
+            "Premium vehicles for every need.",
+            "Vehículos de alto nivel para cada necesidad."
+          ],
+          [
+            "Imagens e capacidades ilustrativas por categoria. Henrico confirma o modelo disponível e o espaço para passageiros e malas antes da reserva.",
+            "Images and capacities illustrate each category. Henrico confirms the available model and room for passengers and bags before booking.",
+            "Imágenes y capacidades ilustrativas por categoría. Henrico confirma el modelo disponible y el espacio para pasajeros y maletas antes de la reserva."
+          ],
+          [
+            "Segurança e discrição",
+            "Safety and discretion",
+            "Seguridad y discreción"
+          ],
+          ["Pontualidade", "Punctuality", "Puntualidad"],
+          [
+            "Alto padrão de conforto",
+            "Premium comfort",
+            "Confort de alto nivel"
+          ],
+          ["Atendimento direto", "Direct assistance", "Atención directa"],
+          ["São Paulo e região", "São Paulo and region", "São Paulo y región"],
+          [
+            "Quem cuida da sua reserva",
+            "Your booking contact",
+            "Quién gestiona su reserva"
+          ],
+          [
+            "Do primeiro contato ao desembarque, você fala comigo.",
+            "From the first message to drop-off, you can reach me directly.",
+            "Desde el primer contacto hasta la llegada, puede hablar directamente conmigo."
+          ],
+          [
+            "Eu recebo seu pedido, planejo o roteiro e combino os detalhes com você. Posso dirigir pessoalmente ou organizar o trajeto com um motorista parceiro. Na confirmação da reserva, você sabe quem vai buscar você.",
+            "I take your request, plan the route and agree on the details with you. I may drive personally or arrange a partner driver. When we confirm the booking, you will know who is picking you up.",
+            "Recibo su solicitud, planifico el recorrido y acordamos los detalles. Puedo conducir personalmente o coordinar el servicio con un conductor asociado. Al confirmar la reserva, sabrá quién irá a buscarle."
+          ],
+          [
+            "Levando pessoas. Cuidando de histórias.",
+            "Driving people. Caring for their stories.",
+            "Llevando personas. Cuidando historias."
+          ],
+          ["Avaliação no Google", "Google review", "Reseña en Google"],
+          ["Avaliação no Google", "Google review", "Reseña en Google"],
+          ["Avaliações Google", "Google reviews", "Reseñas de Google"],
+          [
+            "A confiança de quem já viajou com a",
+            "Trusted by those who have travelled with",
+            "La confianza de quienes ya viajaron con"
+          ],
+          [
+            "Ver avaliações no Google",
+            "Read reviews on Google",
+            "Ver reseñas en Google"
+          ],
+          [
+            "Quais regiões são atendidas?",
+            "Which areas do you serve?",
+            "¿Qué regiones atienden?"
+          ],
+          [
+            "São Paulo e região metropolitana. Para viagens programadas, envie a origem e o destino para consultar o atendimento.",
+            "São Paulo and its metropolitan area. For scheduled trips, send your pickup and destination to check availability.",
+            "São Paulo y su región metropolitana. Para viajes programados, indique el origen y destino para consultar disponibilidad."
+          ],
+          [
+            "Como funciona o agendamento?",
+            "How do I book?",
+            "¿Cómo hago una reserva?"
+          ],
+          [
+            "Envie a data, o horário e o roteiro pelo WhatsApp. Eu verifico a disponibilidade e combino com você o valor, o veículo e quem vai dirigir.",
+            "Send the date, time and route via WhatsApp. I check availability and confirm the price, vehicle and driver with you.",
+            "Envíe fecha, hora y recorrido por WhatsApp. Verifico la disponibilidad y confirmo el precio, el vehículo y el conductor."
+          ],
+          [
+            "Posso solicitar um veículo específico?",
+            "Can I request a specific vehicle?",
+            "¿Puedo solicitar un vehículo específico?"
+          ],
+          [
+            "Sim. Indique sua preferência no pedido. O modelo e o espaço para malas são confirmados antes da reserva.",
+            "Yes. Tell me your preference. The model and luggage space are confirmed before booking.",
+            "Sí. Indique su preferencia. El modelo y el espacio para maletas se confirman antes de la reserva."
+          ],
+          [
+            "Há disponibilidade para eventos e grupos?",
+            "Can you accommodate events and groups?",
+            "¿Hay disponibilidad para eventos y grupos?"
+          ],
+          [
+            "Atendimento sob consulta. Informe o número de passageiros e malas, o local do evento e se deseja combinar a volta.",
+            "Subject to availability. Share the passenger and bag count, event location and whether you need a return trip.",
+            "Servicio sujeto a disponibilidad. Indique pasajeros, maletas, lugar del evento y si necesita el regreso."
+          ],
+          ["Dúvidas frequentes", "Before you travel", "Antes de viajar"],
+          [
+            "Perguntas frequentes.",
+            "Frequently asked questions.",
+            "Preguntas frecuentes."
+          ],
+          [
+            "Nome completo (opcional)",
+            "Full name (optional)",
+            "Nombre completo (opcional)"
+          ],
+          [
+            "E-mail (opcional)",
+            "Email (optional)",
+            "Correo electrónico (opcional)"
+          ],
+          [
+            "Data do serviço (opcional)",
+            "Service date (optional)",
+            "Fecha del servicio (opcional)"
+          ],
+          ["Horário (opcional)", "Time (optional)", "Horario (opcional)"],
+          ["Origem", "Pickup", "Origen"],
+          ["Destino", "Destination", "Destino"],
+          ["Passageiros", "Passengers", "Pasajeros"],
+          ["Malas", "Bags", "Maletas"],
+          ["Serviço", "Service", "Servicio"],
+          ["Veículo", "Vehicle", "Vehículo"],
+          [
+            "Solicite um orçamento",
+            "Request a quote",
+            "Solicite un presupuesto"
+          ],
+          [
+            "Vamos planejar o seu próximo trajeto?",
+            "Shall we plan your next trip?",
+            "¿Planeamos su próximo viaje?"
+          ],
+          [
+            "Informe os detalhes e receba uma proposta personalizada, com a qualidade e a confiança da MotoristaOPS.",
+            "Share the details for a personal proposal from MotoristaOPS.",
+            "Cuéntenos los detalles y reciba una propuesta personalizada de MotoristaOPS."
+          ],
+          [
+            "Solicitar Orçamento pelo WhatsApp",
+            "Request a quote on WhatsApp",
+            "Solicitar presupuesto por WhatsApp"
+          ],
+          ["Dúvidas", "FAQ", "Preguntas"],
+          ["Dúvidas", "FAQ", "Preguntas"],
+          ["Dúvidas", "FAQ", "Preguntas"],
+          [
+            "Mobilidade executiva com conforto, discrição",
+            "Executive travel with comfort, discretion",
+            "Movilidad ejecutiva con confort, discreción"
+          ],
+          ["e previsibilidade.", "and peace of mind.", "y previsibilidad."],
+          [
+            "Carros executivos sob consulta, atendimento direto e soluções para aeroportos, compromissos, eventos e viagens programadas em São Paulo.",
+            "Executive vehicles on request and direct service for airport transfers, appointments, events and planned trips in São Paulo.",
+            "Vehículos ejecutivos bajo consulta y atención directa para aeropuertos, compromisos, eventos y viajes programados en São Paulo."
+          ],
+          [
+            "Traslados para aeroportos",
+            "Airport transfers",
+            "Traslados a aeropuertos"
+          ],
+          [
+            "Pontualidade, conforto e tranquilidade na ida e na volta.",
+            "Comfort and peace of mind on both legs of your journey.",
+            "Puntualidad, confort y tranquilidad a la ida y a la vuelta."
+          ],
+          ["Agenda corporativa", "Corporate travel", "Agenda corporativa"],
+          [
+            "Mobilidade inteligente para compromissos e reuniões de negócios.",
+            "Transportation for appointments and business meetings.",
+            "Movilidad para compromisos y reuniones de negocios."
+          ],
+          [
+            "Eventos e receptivo",
+            "Events and guest pickup",
+            "Eventos y recepción"
+          ],
+          [
+            "Transporte elegante para eventos corporativos, sociais e ocasiões especiais.",
+            "Executive transport for corporate functions, social events and special occasions.",
+            "Transporte ejecutivo para eventos corporativos, sociales y ocasiones especiales."
+          ],
+          [
+            "Hotel · evento · aeroporto",
+            "Hotel · event · airport",
+            "Hotel · evento · aeropuerto"
+          ],
+          [
+            "Uma agenda, vários destinos",
+            "One schedule, several destinations",
+            "Una agenda, varios destinos"
+          ],
+          [
+            "Consultas e exames",
+            "Medical appointments and tests",
+            "Consultas y exámenes médicos"
+          ],
+          [
+            "Cuidado também no trajeto",
+            "Care along the way, too",
+            "Cuidado también en el trayecto"
+          ],
+          ["Viagens programadas", "Planned trips", "Viajes programados"],
+          [
+            "Deslocamentos planejados com conforto, segurança e suporte dedicado.",
+            "Planned journeys with comfort, safety and dedicated support.",
+            "Viajes planificados con confort, seguridad y atención dedicada."
+          ],
+          [
+            "Motorista à disposição",
+            "Chauffeur by the hour",
+            "Chofer a disposición"
+          ],
+          [
+            "Flexibilidade e dedicação total pelo tempo que você precisar.",
+            "Flexible, dedicated service for the time you need.",
+            "Flexibilidad y atención durante el tiempo que necesites."
+          ],
+          [
+            "Idosos e acompanhamento",
+            "Older passengers and extra support",
+            "Personas mayores y acompañamiento"
+          ],
+          [
+            "Mais tempo e atenção",
+            "Extra time and attention",
+            "Más tiempo y atención"
+          ],
+          [
+            "Parceiros · Sob consulta",
+            "Partners · On request",
+            "Colaboradores · Bajo consulta"
+          ],
+          [
+            "Parceiros · Sob consulta",
+            "Partners · On request",
+            "Colaboradores · Bajo consulta"
+          ],
+          [
+            "Omoda 5 Luxury · Operação MotoristaOPS",
+            "Omoda 5 Luxury · MotoristaOPS vehicle",
+            "Omoda 5 Luxury · Vehículo MotoristaOPS"
+          ],
+          [
+            "Até quatro passageiros",
+            "Up to four passengers",
+            "Hasta cuatro pasajeros"
+          ],
+          [
+            "Parceiros · Sob consulta",
+            "Partners · On request",
+            "Colaboradores · Bajo consulta"
+          ],
+          [
+            "Parceiros · Sob consulta",
+            "Partners · On request",
+            "Colaboradores · Bajo consulta"
+          ],
+          [
+            "Veículos de alto padrão para cada necessidade.",
+            "Executive vehicles for every travel need.",
+            "Vehículos de alta gama para cada necesidad."
+          ],
+          [
+            "O Omoda é o SUV da nossa operação. As demais imagens ilustram categorias de parceiros. Confirmamos modelo, lugares e bagagem no orçamento.",
+            "The Omoda is our own SUV. Other images illustrate partner categories. Model, seats and luggage space are confirmed in your quote.",
+            "El Omoda es nuestro SUV. Las demás imágenes ilustran categorías de colaboradores. Confirmamos modelo, plazas y equipaje en el presupuesto."
+          ],
+          [
+            "Como solicito um orçamento?",
+            "How do I request a quote?",
+            "¿Cómo solicito un presupuesto?"
+          ],
+          [
+            "Envie pelo WhatsApp a data, o horário, os endereços completos de origem e destino, o número de passageiros e a quantidade de bagagens. Informe também se precisa de paradas, espera ou retorno.",
+            "Send the date, time, full pickup and destination addresses, number of passengers and amount of luggage via WhatsApp. Let me know if you need stops, waiting time or a return trip.",
+            "Envía por WhatsApp la fecha, la hora, las direcciones completas de origen y destino, el número de pasajeros y la cantidad de equipaje. Indica también si necesitas paradas, espera o regreso."
+          ],
+          [
+            "Com quanto tempo de antecedência devo agendar?",
+            "How far ahead should I book?",
+            "¿Con cuánta antelación debo reservar?"
+          ],
+          [
+            "Entre em contato assim que tiver a data do compromisso. O atendimento depende da disponibilidade da agenda, que será confirmada diretamente na conversa.",
+            "Get in touch as soon as you know the date of your appointment. The service is subject to availability, which will be confirmed directly in our conversation.",
+            "Ponte en contacto en cuanto sepas la fecha de tu compromiso. El servicio depende de la disponibilidad de la agenda, que se confirmará directamente en la conversación."
+          ],
+          [
+            "Como funciona o atendimento em aeroportos?",
+            "How do airport transfers work?",
+            "¿Cómo funcionan los traslados al aeropuerto?"
+          ],
+          [
+            "Alinhamos aeroporto, terminal, horário, passageiros, bagagens e ponto de encontro. Se houver voo, envie seus dados para organizarmos os detalhes do desembarque.",
+            "We agree on the airport, terminal, time, passengers, luggage and meeting point. If you have a flight, send the details so we can plan your arrival.",
+            "Acordamos el aeropuerto, la terminal, el horario, los pasajeros, el equipaje y el punto de encuentro. Si tienes un vuelo, envía sus datos para organizar los detalles de tu llegada."
+          ],
+          [
+            "Posso combinar espera e retorno?",
+            "Can I arrange waiting time and a return trip?",
+            "¿Puedo acordar espera y regreso?"
+          ],
+          [
+            "Sim. A espera e o retorno devem ser informados na solicitação, para que o período e as condições sejam incluídos no orçamento.",
+            "Yes. Include waiting time and the return trip in your request so the time and terms can be included in your quote.",
+            "Sí. Indica la espera y el regreso en la solicitud para que el período y las condiciones se incluyan en el presupuesto."
+          ],
+          [
+            "É possível fazer paradas adicionais?",
+            "Can I add extra stops?",
+            "¿Es posible añadir paradas?"
+          ],
+          [
+            "Sim. Informe as paradas previstas antes de confirmar. Mudanças durante o atendimento dependem da agenda e podem alterar o valor combinado.",
+            "Yes. Tell me about planned stops before confirming. Changes during the service depend on availability and may affect the agreed price.",
+            "Sí. Indica las paradas previstas antes de confirmar. Los cambios durante el servicio dependen de la agenda y pueden modificar el precio acordado."
+          ],
+          [
+            "Como funciona o serviço por hora?",
+            "How does the hourly service work?",
+            "¿Cómo funciona el servicio por horas?"
+          ],
+          [
+            "Definimos um período, o roteiro estimado e as necessidades da sua agenda. O orçamento considera o tempo de disponibilidade e as condições alinhadas previamente.",
+            "We agree on a time period, an estimated itinerary and your schedule needs. The quote takes account of the time reserved and the terms agreed in advance.",
+            "Definimos un período, el itinerario estimado y las necesidades de tu agenda. El presupuesto considera el tiempo de disponibilidad y las condiciones acordadas previamente."
+          ],
+          [
+            "Vocês fazem viagens para outras cidades?",
+            "Do you offer trips to other cities?",
+            "¿Realizan viajes a otras ciudades?"
+          ],
+          [
+            "Sim. Atendo São Paulo e região e realizo deslocamentos intermunicipais mediante planejamento e disponibilidade. Envie o itinerário para consultar.",
+            "Yes. I serve São Paulo and the surrounding area, and offer intercity trips subject to planning and availability. Send your itinerary to enquire.",
+            "Sí. Atiendo São Paulo y alrededores, y realizo viajes entre ciudades según planificación y disponibilidad. Envía el itinerario para consultar."
+          ],
+          [
+            "Como planejar passageiros e bagagem?",
+            "How should I plan for passengers and luggage?",
+            "¿Cómo planifico los pasajeros y el equipaje?"
+          ],
+          [
+            "O Omoda acomoda até quatro passageiros. Para grupos maiores, informe o total de pessoas e as malas para consultarmos um veículo parceiro.",
+            "The Omoda seats up to four passengers. For larger groups, tell us your party size and luggage so we can check partner vehicles.",
+            "El Omoda admite hasta cuatro pasajeros. Para grupos mayores, indícanos el número de personas y las maletas para consultar un vehículo de un colaborador."
+          ],
+          [
+            "Como são combinados valor e pagamento?",
+            "How are the price and payment agreed?",
+            "¿Cómo se acuerdan el precio y el pago?"
+          ],
+          [
+            "O valor, a forma de pagamento e as condições de reserva são informados diretamente no orçamento, antes da confirmação do atendimento.",
+            "The price, payment method and booking terms are provided directly in your quote, before the service is confirmed.",
+            "El precio, la forma de pago y las condiciones de reserva se informan directamente en el presupuesto, antes de confirmar el servicio."
+          ],
+          [
+            "O atendimento inclui assistência médica?",
+            "Does the service include medical assistance?",
+            "¿El servicio incluye asistencia médica?"
+          ],
+          [
+            "O serviço é de transporte particular. Para idosos ou pessoas com mobilidade reduzida, alinhamos previamente o apoio no embarque e a necessidade de acompanhante. Não inclui atendimento médico ou veículo adaptado.",
+            "This is a private transport service. For older passengers or people with reduced mobility, we agree in advance on boarding support and whether a companion is needed. Medical care and an adapted vehicle are not included.",
+            "El servicio es de transporte privado. Para personas mayores o con movilidad reducida, acordamos previamente el apoyo al subir al vehículo y la necesidad de acompañante. No incluye atención médica ni vehículo adaptado."
+          ],
+          [
+            "Detalhes do trajeto (opcional)",
+            "Trip details (optional)",
+            "Detalles del traslado (opcional)"
+          ],
+          ["Revisar orçamento", "Review request", "Revisar solicitud"],
+          [
+            "Revise a mensagem antes de abrir o WhatsApp. A reserva depende de confirmação.",
+            "Review the message before opening WhatsApp. Booking requires confirmation.",
+            "Revisa el mensaje antes de abrir WhatsApp. La reserva requiere confirmación."
+          ],
+          [
+            "Para reuniões e transfers",
+            "For meetings and transfers",
+            "Para reuniones y traslados"
+          ],
+          [
+            "Cabine para viagens individuais ou a dois.",
+            "A cabin for solo trips or a party of two.",
+            "Cabina para viajar a solas o en pareja."
+          ],
+          [
+            "Vai ao aeroporto? Informe o tamanho das malas.",
+            "Flying? Let us know your suitcase sizes.",
+            "¿Vas al aeropuerto? Indica el tamaño de las maletas."
+          ],
+          [
+            "Para receber convidados",
+            "For hosting guests",
+            "Para recibir invitados"
+          ],
+          [
+            "Uma opção para quem prioriza o conforto no banco traseiro.",
+            "An option for guests who value rear-seat comfort.",
+            "Una opción para quienes priorizan la comodidad en el asiento trasero."
+          ],
+          [
+            "Consulte o modelo e o acabamento disponíveis.",
+            "Ask about available models and interiors.",
+            "Consulta el modelo y el acabado disponibles."
+          ],
+          [
+            "Para quem precisa de espaço",
+            "For trips needing extra space",
+            "Para quienes necesitan espacio"
+          ],
+          [
+            "SUV de maior porte. Consulte a configuração de sete lugares, incluindo o motorista.",
+            "A larger SUV. Ask about a seven-seat layout, including the driver.",
+            "SUV de mayor tamaño. Consulta la configuración de siete plazas, incluido el conductor."
+          ],
+          [
+            "Com a terceira fileira em uso, sobra menos espaço para malas.",
+            "Using the third row leaves less luggage space.",
+            "Con la tercera fila en uso, queda menos espacio para maletas."
+          ],
+          [
+            "Para famílias e pequenos grupos",
+            "For families and small groups",
+            "Para familias y grupos pequeños"
+          ],
+          [
+            "Viajem juntos entre hotel, aeroporto ou evento.",
+            "Travel together between your hotel, airport or event.",
+            "Viajen juntos entre el hotel, el aeropuerto o el evento."
+          ],
+          [
+            "Informe se levam carrinho de bebê ou malas grandes.",
+            "Tell us about strollers or large suitcases.",
+            "Indica si llevan cochecito de bebé o maletas grandes."
+          ],
+          [
+            "Para equipes e eventos",
+            "For teams and events",
+            "Para equipos y eventos"
+          ],
+          [
+            "Planeje o embarque do grupo em um ou mais pontos.",
+            "Plan group pickup at one or more stops.",
+            "Organiza la recogida del grupo en uno o varios puntos."
+          ],
+          [
+            "Informe o total de pessoas, malas e volumes especiais.",
+            "Share the headcount, bags and oversized items.",
+            "Indica cuántas personas, maletas y bultos especiales viajan."
+          ],
+          [
+            "Imagens e capacidades de referência. A MotoristaOPS atende com veículo da operação e parceiros. Henrico confirma modelo, lugares e espaço para malas em conjunto, conforme o trajeto e a disponibilidade.",
+            "Images and capacities are illustrative. MotoristaOPS arranges trips with its own vehicle and partners. Henrico confirms the model, seats and luggage space together for your itinerary and date.",
+            "Imágenes y capacidades orientativas. MotoristaOPS coordina traslados con vehículo propio y colaboradores. Henrico confirma el modelo, las plazas y el espacio para maletas según el trayecto y la disponibilidad."
+          ],
+          [
+            "Informe quantas pessoas vão viajar e a quantidade e o tamanho das malas. Henrico verifica a configuração do veículo e confirma o espaço antes da reserva.",
+            "Share the number of passengers and the number and size of bags. Henrico checks the vehicle layout and confirms the space before booking.",
+            "Indica cuántas personas viajan y la cantidad y el tamaño de las maletas. Henrico verifica la configuración y confirma el espacio antes de reservar."
+          ],
+          ["Até 3 passageiros", "Up to 3 passengers", "Hasta 3 pasajeros"],
+          ["Até 2 malas", "Up to 2 bags", "Hasta 2 maletas"],
+          [
+            "Conforto e discrição",
+            "Comfort and discretion",
+            "Confort y discreción"
+          ],
+          ["Até 3 passageiros", "Up to 3 passengers", "Hasta 3 pasajeros"],
+          ["Até 2–3 malas", "Up to 2–3 bags", "Hasta 2–3 maletas"],
+          [
+            "Mais espaço e sofisticação",
+            "Extra room and refinement",
+            "Más espacio y sofisticación"
+          ],
+          ["Até 5 passageiros", "Up to 5 passengers", "Hasta 5 pasajeros"],
+          ["Até 4 malas", "Up to 4 bags", "Hasta 4 maletas"],
+          [
+            "Espaço, versatilidade e alto conforto",
+            "Space, versatility and comfort",
+            "Espacio, versatilidad y confort"
+          ],
+          ["Até 6 passageiros", "Up to 6 passengers", "Hasta 6 pasajeros"],
+          ["Até 6 malas", "Up to 6 bags", "Hasta 6 maletas"],
+          [
+            "Ideal para grupos, com conforto premium",
+            "Premium comfort for groups",
+            "Ideal para grupos, con confort premium"
+          ],
+          ["Até 15 passageiros", "Up to 15 passengers", "Hasta 15 pasajeros"],
+          ["Até 10 malas", "Up to 10 bags", "Hasta 10 maletas"],
+          [
+            "Alta capacidade com conforto e segurança",
+            "Room for larger groups to travel comfortably",
+            "Mayor capacidad con confort y seguridad"
+          ],
+          ["Serviços", "Services", "Servicios"],
+          ["Veículos", "Vehicles", "Vehículos"],
+          ["Como funciona", "How it works", "Cómo funciona"],
+          ["Quem atende", "Your contact", "Quién le atiende"],
+          ["Avaliações", "Reviews", "Reseñas"],
+          ["Dúvidas", "FAQ", "Preguntas"],
+          ["Orçamento", "Quote", "Presupuesto"],
+          ["Solicitar orçamento", "Request a quote", "Solicitar presupuesto"],
+          ["São Paulo e região", "São Paulo and region", "São Paulo y región"],
+          [
+            "Chauffeur & Transporte Executivo",
+            "Chauffeur & Executive Transport",
+            "Chófer y transporte ejecutivo"
+          ],
+          ["Chegue bem.", "Arrive well.", "Llegue bien."],
+          [
+            "Em qualquer agenda.",
+            "Whatever your schedule.",
+            "En cualquier agenda."
+          ],
+          [
+            "Traslados para aeroportos, reuniões, eventos e viagens programadas, com atendimento coordenado por Henrico e parceiros selecionados.",
+            "Airport transfers, meetings, events and scheduled trips, with service coordinated by Henrico and selected partners.",
+            "Traslados a aeropuertos, reuniones, eventos y viajes programados, con atención coordinada por Henrico y colaboradores seleccionados."
+          ],
+          ["Aeroportos", "Airports", "Aeropuertos"],
+          ["Reuniões", "Meetings", "Reuniones"],
+          ["Eventos", "Events", "Eventos"],
+          [
+            "Solicite seu transporte",
+            "Request your transport",
+            "Solicite su transporte"
+          ],
+          ["Origem", "Pickup", "Origen"],
+          ["Destino", "Destination", "Destino"],
+          ["Data", "Date", "Fecha"],
+          ["Horário", "Time", "Hora"],
+          ["Categoria", "Category", "Categoría"],
+          ["Selecionar data", "Select date", "Seleccionar fecha"],
+          ["Selecionar horário", "Select time", "Seleccionar hora"],
+          ["Selecionar veículo", "Select vehicle", "Seleccionar vehículo"],
+          [
+            "Disponibilidade e condições confirmadas no atendimento.",
+            "Availability and conditions confirmed during consultation.",
+            "Disponibilidad y condiciones confirmadas durante la atención."
+          ]
+        ],
+        "selectCopy": {
+          "servico": [
+            ["Quero orientação", "Please advise", "Quiero orientación"],
+            [
+              "Traslados para aeroportos",
+              "Airport transfers",
+              "Traslados a aeropuertos"
+            ],
+            ["Agenda corporativa", "Corporate travel", "Agenda corporativa"],
+            [
+              "Eventos e receptivo",
+              "Events and guest pickup",
+              "Eventos y recepción"
+            ],
+            [
+              "Hotel · evento · aeroporto",
+              "Hotel · event · airport",
+              "Hotel · evento · aeropuerto"
+            ],
+            [
+              "Consultas e exames",
+              "Medical appointments and tests",
+              "Consultas y exámenes médicos"
+            ],
+            ["Viagens programadas", "Planned trips", "Viajes programados"],
+            [
+              "Motorista à disposição",
+              "Chauffeur by the hour",
+              "Chofer a disposición"
+            ],
+            [
+              "Idosos e acompanhamento",
+              "Older passengers and extra support",
+              "Personas mayores y acompañamiento"
+            ]
+          ],
+          "veiculo": [
+            [
+              "Preciso de ajuda para escolher o veículo",
+              "Help me choose a vehicle",
+              "Necesito ayuda para elegir"
+            ],
+            ["Sedan executivo", "Executive sedan", "Sedán ejecutivo"],
+            ["Sedan premium", "Premium sedan", "Sedán premium"],
+            ["SUV executivo", "Executive SUV", "SUV ejecutivo"],
+            ["Minivan executiva", "Executive minivan", "Minivan ejecutiva"],
+            ["Van executiva", "Executive van", "Van ejecutiva"]
+          ]
+        }
+      }
+    </script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
