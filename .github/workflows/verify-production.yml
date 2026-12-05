@@ -2,7 +2,7 @@ name: Verify MotoristaOPS production
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ['Deploy MotoristaOPS landing only']
+    workflows: ['Deploy MotoristaOPS landing only', 'Deploy official MotoristaOPS V2 desktop']
     types: [completed]
 permissions:
   contents: read

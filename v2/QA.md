@@ -81,3 +81,13 @@ Não marcar como publicado ou aprovado antes das evidências acima.
 - [ ] Aceite humano de voz/fotografia não se aplica a esta entrega; não há vídeo ou mídia gerada.
 
 A V2 não deve ser marcada como publicada enquanto o workflow de deploy/cutover não terminar com `success`. Não marcar como visualmente aprovada antes da inspeção de renderização.
+
+
+### Browser QA automation after the desktop cutover
+After a successful V2 deployment, `.github/workflows/seo-browser-qa.yml` runs Playwright against:
+- Desktop V2 at 1440, 1280, 1024 and 768 px.
+- Official mobile home at 390 px using an iPhone User-Agent; it must remain the compact mobile revision, not V2.
+- The `/v2/` namespace alias and all service pages.
+- Root and V2 custom 404 pages.
+
+The browser run checks canonical URLs, release markers, H1, SEO metadata, overflow, console/page errors, local Instrument Serif requests, WhatsApp visibility outside the quote form and automatic hiding while the form is visible. Full-page screenshots and a JSON result are uploaded as the `motoristaops-production-browser-qa` artifact for manual inspection. Automated browser success is not human visual approval.
