@@ -179,7 +179,7 @@ export function renderSeoPage(page,cssHref) {
  const schema={"@context":"https://schema.org","@graph":[
   {"@type":"Organization","@id":BASE+"/#organization",name:"MotoristaOPS",url:BASE+"/",logo:BASE+"/assets/logo-horizontal.webp",telephone:"+5511988329725",founder:{"@id":BASE+"/#henrico"},sameAs:["https://www.instagram.com/motoristaops/","https://www.tiktok.com/@motoristaops","https://maps.app.goo.gl/aCAXYqSYsQDSt7teA"],areaServed:{"@type":"City",name:"São Paulo"}},
   {"@type":"Person","@id":BASE+"/#henrico",name:"Henrico Amaral",url:BASE+"/#quem-dirige",sameAs:["https://www.instagram.com/motoristaops/","https://www.tiktok.com/@motoristaops"]},
-  {"@type":"ImageObject","@id":BASE+"/#primaryimage",url:"https://fb44fdf0-179a-4085-9bf3-4bf38bc6efa6.sandbox.floot.app/_cdn/static/6ed3b04d-0acc-4fe6-9120-96d529f17370-og-motoristaops-2026-12.jpg",contentUrl:"https://fb44fdf0-179a-4085-9bf3-4bf38bc6efa6.sandbox.floot.app/_cdn/static/6ed3b04d-0acc-4fe6-9120-96d529f17370-og-motoristaops-2026-12.jpg",encodingFormat:"image/jpeg",width:1200,height:630,caption:"MotoristaOPS — Chauffeur e transporte executivo em São Paulo e região.",representativeOfPage:true},
+  {"@type":"ImageObject","@id":BASE+"/#primaryimage",url:"https://www.motoristaops.com.br/assets/og-motoristaops-2026-12.jpg",contentUrl:"https://www.motoristaops.com.br/assets/og-motoristaops-2026-12.jpg",encodingFormat:"image/jpeg",width:1200,height:630,caption:"MotoristaOPS — Chauffeur e transporte executivo em São Paulo e região.",representativeOfPage:true},
   {"@type":"WebSite","@id":BASE+"/#website",url:BASE+"/",name:"MotoristaOPS",publisher:{"@id":BASE+"/#organization"},inLanguage:"pt-BR"},
   {"@type":"Service","@id":url+"#service",name:page.name,serviceType:page.name,description:page.description,areaServed:{"@type":"City",name:"São Paulo"},provider:{"@id":BASE+"/#organization"},url},
   {"@type":"WebPage","@id":url+"#webpage",url,name:page.title,description:page.description,inLanguage:"pt-BR",isPartOf:{"@id":BASE+"/#website"},about:{"@id":url+"#service"}},
@@ -207,11 +207,11 @@ export function renderSeoPage(page,cssHref) {
 <meta property="og:title" content="${esc(page.title)}">
 <meta property="og:description" content="${esc(page.description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="https://fb44fdf0-179a-4085-9bf3-4bf38bc6efa6.sandbox.floot.app/_cdn/static/6ed3b04d-0acc-4fe6-9120-96d529f17370-og-motoristaops-2026-12.jpg">
+<meta property="og:image" content="https://www.motoristaops.com.br/assets/og-motoristaops-2026-12.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(page.title)}">
 <meta name="twitter:description" content="${esc(page.description)}">
-<meta name="twitter:image" content="https://fb44fdf0-179a-4085-9bf3-4bf38bc6efa6.sandbox.floot.app/_cdn/static/6ed3b04d-0acc-4fe6-9120-96d529f17370-og-motoristaops-2026-12.jpg">
+<meta name="twitter:image" content="https://www.motoristaops.com.br/assets/og-motoristaops-2026-12.jpg">
 <link rel="stylesheet" href="${esc(cssHref)}">
 <link rel="stylesheet" href="/assets/cookie-consent.css?v=20261123b">
 <style>
