@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "collectedAt": "2026-12-05T08:58:31.908Z",
+  "collectedAt": "2026-12-05T17:48:00.860Z",
   "expectedRefreshMinutes": 5,
   "status": "live",
   "traffic": {
@@ -14,58 +14,58 @@
     "zones": [
       {
         "name": "Norte",
-        "slowKm": 3,
-        "sharePct": 19
+        "slowKm": 106,
+        "sharePct": 13
       },
       {
         "name": "Oeste",
-        "slowKm": 2,
-        "sharePct": 12
+        "slowKm": 137,
+        "sharePct": 16
       },
       {
         "name": "Centro",
-        "slowKm": 25,
-        "sharePct": 19
+        "slowKm": 106,
+        "sharePct": 13
       },
       {
         "name": "Leste",
-        "slowKm": 7,
-        "sharePct": 44
+        "slowKm": 269,
+        "sharePct": 32
       },
       {
         "name": "Sul",
-        "slowKm": 1,
-        "sharePct": 6
+        "slowKm": 236,
+        "sharePct": 28
       }
     ],
     "busCorridorSpeed": {
-      "centroBairroKmh": 29,
-      "bairroCentroKmh": 25
+      "centroBairroKmh": 18,
+      "bairroCentroKmh": 19
     },
     "derived": {
-      "totalSlowKm": 38,
-      "worstZone": "Centro",
-      "pressure": "baixo"
+      "totalSlowKm": 854,
+      "worstZone": "Leste",
+      "pressure": "muito alto"
     },
     "error": null
   },
   "weather": {
-    "status": "live",
+    "status": "unavailable",
     "source": {
       "id": "open-meteo",
       "label": "Open-Meteo · São Paulo",
       "url": "https://open-meteo.com/",
       "kind": "weather-api"
     },
-    "observedAt": "2026-12-05T05:45",
-    "temperatureC": 16.1,
-    "humidityPct": 91,
-    "precipitationMm": 0,
-    "rainMm": 0,
-    "weatherCode": 3,
-    "windKmh": 8.8,
-    "raining": false,
-    "error": null
+    "observedAt": null,
+    "temperatureC": null,
+    "humidityPct": null,
+    "precipitationMm": null,
+    "rainMm": null,
+    "weatherCode": null,
+    "windKmh": null,
+    "raining": null,
+    "error": "Weather HTTP 429"
   },
   "airport": {
     "status": "source-live",
