@@ -26,6 +26,7 @@ def verify():
         else:
             assert actual_hash==f['sha256'],f['path']+' hash mismatch'
         if f['path'].endswith('.woff2'):assert 'font' in headers.get('Content-Type',''),headers.get('Content-Type')
+        if f['path'].endswith(('.js','.mjs')):assert headers.get('Content-Type','').split(';')[0] in ('text/javascript','application/javascript'),(f['path'],headers.get('Content-Type'))
         return f['path']
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool: checked=list(pool.map(check,manifest['files']))
     try:
