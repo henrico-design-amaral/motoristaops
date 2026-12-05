@@ -65,6 +65,8 @@ for (const [index, item] of pages.entries()) {
       serviceIconCount: document.querySelectorAll('.services-band-grid svg').length,
       serviceBandTitle: document.querySelector('.services-band-title')?.innerText.trim() || '',
       serviceIconStrokes: [...document.querySelectorAll('.services-band-grid svg')].map(svg => svg.getAttribute('stroke-width')),
+      serviceIconSizes: [...document.querySelectorAll('.services-band-grid svg')].map(svg => getComputedStyle(svg).width),
+      serviceIconAriaHidden: [...document.querySelectorAll('.services-band-grid svg')].map(svg => svg.getAttribute('aria-hidden')),
       lucideScriptCount: document.querySelectorAll('script[src*="lucide@0.574.0"]').length,
       heroTextAlign: document.querySelector('.hero-copy') ? getComputedStyle(document.querySelector('.hero-copy')).textAlign : '',
       heroCtaCount: document.querySelectorAll('.hero-primary-cta[href^="https://wa.me/"]').length,
