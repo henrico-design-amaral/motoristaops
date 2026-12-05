@@ -58,7 +58,11 @@ for (const [index, item] of pages.entries()) {
       instrumentSerifLoaded: document.fonts.check('16px "Instrument Serif"'),
       atendimentoCount: document.querySelectorAll('#atendimento').length,
       footerCount: document.querySelectorAll('.v2-footer').length,
-      floatingWhatsAppCount: document.querySelectorAll('.wa-float').length
+      floatingWhatsAppCount: document.querySelectorAll('.wa-float').length,
+      formCount: document.querySelectorAll('form').length,
+      bookingSectionCount: document.querySelectorAll('#orcamento').length,
+      heroQuoteCtaCount: document.querySelectorAll('.v04-hero-cta').length,
+      headerContactCount: document.querySelectorAll('.v04-nav-contact').length
     }));
     assert.ok(data.title.length >= 20, item.name+' title');
     assert.equal(data.h1.length, 1, item.name+' must have exactly one H1');
@@ -79,21 +83,34 @@ for (const [index, item] of pages.entries()) {
       for (const path of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/motorista-por-hora/','/servicos/transporte-eventos/']) {
         assert.ok(await page.locator('a[href="'+path+'"]').count() > 0, item.name+' missing internal link '+path);
       }
+      assert.equal(data.formCount, 0, item.name+' V2 must not contain forms');
+      assert.equal(data.bookingSectionCount, 0, item.name+' quote section must be removed');
+      assert.equal(data.heroQuoteCtaCount, 1, item.name+' must have one direct hero quote CTA');
+      assert.equal(data.headerContactCount, 2, item.name+' desktop and mobile nav must offer Fale conosco');
       const float = page.locator('.wa-float');
-      const opacity = () => float.evaluate(element => getComputedStyle(element).opacity);
-      assert.equal(await opacity(), '0', item.name+' WhatsApp must not overlap the hero quote form');
+      assert.ok(await float.isVisible(), item.name+' floating WhatsApp must be visible');
+      const boxes = await page.evaluate(() => {
+        const floating = document.querySelector('.wa-float').getBoundingClientRect();
+        const cta = document.querySelector('.v04-hero-cta').getBoundingClientRect();
+        return {
+          floating: { left: floating.left, right: floating.right, top: floating.top, bottom: floating.bottom },
+          cta: { left: cta.left, right: cta.right, top: cta.top, bottom: cta.bottom }
+        };
+      });
+      const overlaps = boxes.floating.left < boxes.cta.right &&
+        boxes.floating.right > boxes.cta.left &&
+        boxes.floating.top < boxes.cta.bottom &&
+        boxes.floating.bottom > boxes.cta.top;
+      assert.equal(overlaps, false, item.name+' floating WhatsApp must not overlap the hero quote CTA');
       await page.locator('#servicos').evaluate(element => element.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(450);
-      assert.ok(Number(await opacity()) > 0.9, item.name+' WhatsApp should be visible between contact sections');
-      await page.locator('#orcamento').evaluate(element => element.scrollIntoView({ block: 'start' }));
-      await page.waitForTimeout(450);
-      assert.equal(await opacity(), '0', item.name+' WhatsApp should hide while the quote form is visible');
+      assert.ok(await float.isVisible(), item.name+' WhatsApp should remain visible at services');
       await page.locator('.v2-footer').evaluate(element => element.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(450);
-      assert.equal(await opacity(), '0', item.name+' WhatsApp should not compete with the footer contact');
+      assert.ok(await float.isVisible(), item.name+' WhatsApp should remain visible at the footer');
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(450);
-      assert.equal(await opacity(), '0', item.name+' WhatsApp should remain hidden while the hero quote form is visible');
+      assert.ok(await float.isVisible(), item.name+' WhatsApp should remain visible at the hero');
       assert.ok(fontResponses.length >= 1, item.name+' must request the self-hosted Instrument Serif font');
       for (const font of fontResponses) {
         assert.equal(font.status, 200, item.name+' font HTTP status: '+font.url);
