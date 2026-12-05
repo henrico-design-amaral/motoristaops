@@ -66,6 +66,33 @@
     });
     contactExclusionSections.forEach((section) => contactObserver.observe(section));
   }
+  const MotoristaIconSystem = {
+    names: {
+      airport: "plane",
+      "bus-terminal": "bus",
+      coast: "tree-palm",
+      inland: "map-pin",
+      event: "calendar-days",
+      meeting: "briefcase"
+    },
+    render() {
+      $("[data-mo-icon]").forEach((node) => {
+        const name = this.names[node.dataset.moIcon];
+        if (name) node.setAttribute("data-lucide", name);
+      });
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons({
+          attrs: {
+            class: "mo-icon-svg",
+            fill: "none",
+            "stroke-width": "1.75",
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }
+        });
+      }
+    }
+  };
   function translate(n) {
     language = n;
     document.documentElement.lang = langCodes[n];
@@ -86,7 +113,6 @@
           : ["Avaliação anterior", "Previous review", "Reseña anterior"][n],
       ),
     );
-    $(".form-status").replaceChildren();
   }
   $$("[data-lang]").forEach((b) =>
     b.addEventListener("click", () => translate(langs.indexOf(b.dataset.lang))),
@@ -195,6 +221,7 @@
     animated.clear();
     schedule();
   });
+  MotoristaIconSystem.render();
   translate(0);
   schedule();
   syncReview();
