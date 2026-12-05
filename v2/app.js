@@ -50,23 +50,31 @@
     $("#orcamento"),
     $(".v2-footer"),
   ].filter(Boolean);
-  if (
-    floatingContact &&
-    contactExclusionSections.length &&
-    "IntersectionObserver" in window
-  ) {
-    const activeExclusionSections = new Set();
-    const contactObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) activeExclusionSections.add(entry.target);
-        else activeExclusionSections.delete(entry.target);
+  if (floatingContact && contactExclusionSections.length) {
+    let contactLayoutFrame = 0;
+    const updateFloatingContact = () => {
+      contactLayoutFrame = 0;
+      const floatRect = floatingContact.getBoundingClientRect();
+      const overlapsContactSection = contactExclusionSections.some((section) => {
+        const rect = section.getBoundingClientRect();
+        return (
+          floatRect.left < rect.right &&
+          floatRect.right > rect.left &&
+          floatRect.top < rect.bottom &&
+          floatRect.bottom > rect.top
+        );
       });
-      const hidden = activeExclusionSections.size > 0;
-      floatingContact.classList.toggle("is-hidden", hidden);
-      floatingContact.setAttribute("aria-hidden", String(hidden));
-      floatingContact.tabIndex = hidden ? -1 : 0;
-    });
-    contactExclusionSections.forEach((section) => contactObserver.observe(section));
+      floatingContact.classList.toggle("is-hidden", overlapsContactSection);
+      floatingContact.setAttribute("aria-hidden", String(overlapsContactSection));
+      floatingContact.tabIndex = overlapsContactSection ? -1 : 0;
+    };
+    const scheduleFloatingContactUpdate = () => {
+      if (contactLayoutFrame) return;
+      contactLayoutFrame = requestAnimationFrame(updateFloatingContact);
+    };
+    window.addEventListener("scroll", scheduleFloatingContactUpdate, { passive: true });
+    window.addEventListener("resize", scheduleFloatingContactUpdate);
+    updateFloatingContact();
   }
   function translate(n) {
     language = n;
