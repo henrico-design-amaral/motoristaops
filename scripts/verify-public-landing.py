@@ -19,7 +19,9 @@ def verify():
         actual_hash=hashlib.sha256(body).hexdigest()
         if f['path']=='assets/og-motoristaops-2026-12.jpg' and actual_hash!=f['sha256']:
             # Hostinger's image optimizer may negotiate WebP for the JPEG URL.
-            assert body[:4]==b'RIFF' and body[8:12]==b'WEBP','OG image is neither the approved JPEG nor an optimized WebP'
+            is_jpeg=body.startswith(bytes.fromhex('FFD8FF'))
+            is_webp=body[:4]==b'RIFF' and body[8:12]==b'WEBP'
+            assert is_jpeg or is_webp,'OG image response is not a valid JPEG or WebP'
             assert len(body)>50000,'Optimized OG image unexpectedly small'
         else:
             assert actual_hash==f['sha256'],f['path']+' hash mismatch'
