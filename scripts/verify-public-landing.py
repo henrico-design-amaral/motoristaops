@@ -39,8 +39,10 @@ def verify():
         raise AssertionError('Expected HTTP 404 for a nonexistent public URL')
     html_bytes,headers,_=get(BASE+'?verify='+str(time.time_ns()));html=html_bytes.decode()
     assert 'noindex' not in headers.get('X-Robots-Tag','').lower()
-    for text in ['name="motoristaops-desktop-release" content="v2-desktop-2026-12-05"','rel="canonical" href="'+BASE+'"','class="v04-stage"','class="v04-form"','id="veiculos"','id="orcamento"','class="foot v2-footer"','class="wa-float"','logo-main-original-4k.webp']:
+    for text in ['name="motoristaops-desktop-release" content="v2-desktop-2026-12-05"','rel="canonical" href="'+BASE+'"','class="v04-stage"','class="v04-hero-cta"','class="v04-nav-contact"','id="veiculos"','class="foot v2-footer"','class="wa-float"','Atendimento disponível','Atendimento 24 horas','logo-main-original-4k.webp']:
         assert text in html,text
+    for removed in ['<form','class="v04-form"','id="orcamento"','href="#orcamento"']:
+        assert removed not in html,('desktop removed form/quote marker',removed)
     v2_bytes,_,_=get(BASE+'v2/index.html?verify='+str(time.time_ns()))
     assert html_bytes==v2_bytes,'Desktop root must serve the exact published V2 document'
     for bad in ['noindex','/temp/','landing-v3','fonts.googleapis.com','mobile-oficial-2026-11-21','id="atendimento"']:
@@ -75,7 +77,7 @@ def verify():
     desktop_vary=headers.get('Vary','').lower()
     desktop_cache=headers.get('Cache-Control','').lower()
     assert 'user-agent' in desktop_vary or 'no-store' in desktop_cache,('Desktop response must either Vary or be non-cacheable',desktop_vary,desktop_cache)
-    for marker in ['id="veiculos"','href="#veiculos"','href="#orcamento"','href="/privacidade/"','href="/termos-de-uso/"','href="/cancelamento/"','class="foot v2-footer"']:
+    for marker in ['id="veiculos"','href="#veiculos"','href="https://wa.me/5511988329725?text=','href="/privacidade/"','href="/termos-de-uso/"','href="/cancelamento/"','class="foot v2-footer"']:
         assert marker in html,marker
     for name in ['hero-claude.avif','hero-omoda-56c0068f8b55.avif','logo-claude.avif','service-cards.webp','henrico-profile.webp']:
         try:get(BASE+'assets/'+name+'?verify='+str(time.time_ns()))
