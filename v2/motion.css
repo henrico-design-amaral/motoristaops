@@ -1272,17 +1272,17 @@ h1, h2, h3 { text-wrap: balance; } p { text-wrap: pretty; }
 }
 .mo-icon {
   display: grid;
-  width: 32px;
-  height: 32px;
-  flex: 0 0 32px;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
   place-items: center;
   color: var(--gold);
 }
 .mo-icon svg,
 .mo-icon-svg {
   display: block;
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
   stroke-width: 1.75;
 }
 .service-item:hover .service-item-label,
