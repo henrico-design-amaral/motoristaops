@@ -1,0 +1,27 @@
+name: MotoristaOPS production browser QA
+on:
+  push:
+    paths:
+      - '.github/workflows/seo-browser-qa.yml'
+      - 'scripts/seo-browser-qa.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: motoristaops-production-browser-qa
+  cancel-in-progress: false
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Verify deployed V1, V2, mobile route, service pages, 404 and console
+        run: node scripts/seo-browser-qa.mjs
