@@ -75,7 +75,7 @@ jobs:
           grep -qF 'class="v04-form"' /tmp/preview.html
           grep -qF 'logo-main-original-4k.webp' /tmp/preview.html
           grep -qF 'data-review="1"' /tmp/preview.html
-          for file in reference.css motion.css content.js app.js assets/logo-main-original-4k.webp assets/logo-main-approved.webp assets/logo-mobile-approved.webp assets/places-autocomplete.js assets/places-autocomplete.css assets/places-v2.js assets/source-00.woff2 assets/source-02.woff2 assets/source-05.png assets/source-05-4k.webp; do
+          for file in reference.css motion.css content.js app.js assets/logo-main-original-4k.webp assets/logo-main-approved.webp assets/logo-mobile-approved.webp assets/favicon.svg assets/places-autocomplete.js assets/places-autocomplete.css assets/places-v2.js assets/source-00.woff2 assets/source-02.woff2 assets/source-05.png assets/source-05-4k.webp; do
             curl -4 -fsSL --retry 2 --max-time 60 "$url/$file?audit=$GITHUB_SHA" -o /tmp/preview-asset
             test -s /tmp/preview-asset
           done

@@ -1,6 +1,6 @@
 # MotoristaOPS V2 — landing pública
 
-A V2 é a página pública em `https://www.motoristaops.com.br/v2/`, implementada em HTML, CSS e JavaScript estáticos.
+A V2 é a versão desktop em desenvolvimento, publicada como preview isolado em `https://www.motoristaops.com.br/v2/`. Após aceite e cutover, deverá substituir a experiência desktop V1 na rota `/`, sem substituir a home mobile oficial.
 
 ## Estrutura
 - `index.html`: estrutura semântica, navegação, conteúdo, formulário e metadados.
@@ -13,7 +13,7 @@ A V2 é a página pública em `https://www.motoristaops.com.br/v2/`, implementad
 - Usar somente os masters aprovados `logo-main-approved.webp` e `logo-mobile-approved.webp`.
 - Instrument Sans permanece na interface, navegação, corpo, formulários e controles.
 - As declarações editoriais Instrument Serif usam `"Instrument Serif", Georgia, serif`.
-- A favicon compartilhada usa o brasão do master mobile por viewport SVG; o arquivo-fonte não é alterado.
+- A favicon exclusiva da V2 usa o brasão do master mobile por viewport SVG; o arquivo-fonte não é alterado e a home mobile oficial continua usando sua favicon original.
 
 ## Superfície V2 — 05/12/2026
 - A seção `#atendimento` foi removida somente da V2.

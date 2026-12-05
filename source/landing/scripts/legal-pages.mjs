@@ -162,7 +162,7 @@ export function renderLegalPage(page, cssHref) {
     '<title>'+esc(page.title)+'</title>',
     '<meta name="description" content="'+esc(page.description)+'">',
     '<link rel="canonical" href="'+url+'">',
-    '<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261205">',
+    '<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">',
     '<meta property="og:type" content="website"><meta property="og:site_name" content="MotoristaOPS">',
     '<meta property="og:title" content="'+esc(page.title)+'">',
     '<meta property="og:description" content="'+esc(page.description)+'">',

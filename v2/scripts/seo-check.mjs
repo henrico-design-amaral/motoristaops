@@ -48,7 +48,7 @@ assert.match(motionCss, /background:\s*rgba\(7,7,9,\.60\)/, "V2 hero needs the a
 assert.match(motionCss, /min-height:\s*80px/, "V2 header must remain at least 80px high");
 assert.ok(html.includes("logo-main-original-4k.webp"), "V2 must retain the exact official logo asset");
 assert.ok(html.includes("logo-main-approved.webp"), "V2 footer must use the approved principal signature");
-assert.ok(head.includes('href="/assets/favicon.svg?v=20261205"'), "V2 must use the current crest favicon");
+assert.ok(head.includes('href="/v2/assets/favicon.svg?v=20261205"'), "V2 must use the current crest favicon");
 assert.ok(!body.includes('id="atendimento"') && !body.includes('href="#atendimento"'), "The removed atendimento section and anchor must not return");
 assert.ok(body.includes('class="foot v2-footer"'), "The responsive V2 footer is missing");
 assert.ok(body.includes('href="/privacidade/"') && body.includes('href="/termos-de-uso/"') && body.includes('href="/cancelamento/"'), "V2 footer legal links are incomplete");
