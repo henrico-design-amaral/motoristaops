@@ -1,5 +1,5 @@
 // Adapt the existing shared Places integration to both V2 quote forms.
-import { enhancePlacesFields } from './places-autocomplete.js?v=20261205-50km';
+import { enhancePlacesFields } from './places-autocomplete.js?v=20261205-selection';
 const forms = [...document.querySelectorAll('#hero-orcamento,.formbox')];
 const groups = forms.map(form => ({
   form,
