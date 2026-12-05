@@ -8,6 +8,7 @@
   --mops-motion-layout: 300ms; --mops-motion-ease: cubic-bezier(.22,1,.36,1);
 }
 html, body { overflow-x: clip; }
+*, *::before, *::after { box-shadow: none !important; }
 html { scroll-padding-top: 88px; }
 body { font-family: "Instrument Sans", sans-serif; font-synthesis: none; text-rendering: optimizeLegibility; }
 h1, h2, h3 { text-wrap: balance; }
@@ -33,7 +34,7 @@ select:focus-visible, summary:focus-visible {
 .service {
   display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
   grid-template-rows: auto auto 1fr auto auto; align-items: start; gap: 8px 20px;
-  min-height: 260px; padding: 28px 0; border-top: 1px solid rgba(199,156,91,.35);
+  min-height: 260px; padding: 28px 0; border-top: 1px solid rgba(199,156,91,.35); background: transparent; border-radius: 0; box-shadow: none;
 }
 .service-image-link {
   grid-column: 1; grid-row: 1 / span 5; align-self: stretch; min-height: 0;
