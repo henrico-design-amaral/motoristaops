@@ -53,7 +53,7 @@
 - `/robots.txt` responde HTTP 200 e declara `Allow: /` e o sitemap.
 - `/sitemap.xml` responde HTTP 200 e lista as três homepages linguísticas, quatro páginas de serviço, três páginas legais e `/v2/`.
 - Rotas inexistentes nas duas superfícies respondem HTTP 404 com a página personalizada e `noindex,follow`.
-- O JPEG OG aprovado (1200×630; 165.515 bytes; SHA-256 `cebd5650b996838486be14e08a6b8904f814d2de02cfbe9f9b8ab7608aefdb43`) é verificado no build e publicado sob o domínio MotoristaOPS. Hostinger pode negociar JPEG ou WebP conforme o cabeçalho Accept; por isso foi removido o `og:image:type` fixo.
+- O JPEG OG aprovado (1200×630; 165.515 bytes; SHA-256 `cebd5650b996838486be14e08a6b8904f814d2de02cfbe9f9b8ab7608aefdb43`) é obtido da origem de armazenamento público Floot durante o build, verificado por SHA-256 e publicado sob o domínio MotoristaOPS. Hostinger negocia JPEG ou WebP conforme o cabeçalho Accept; por isso foi removido o `og:image:type` fixo. O URL público de origem é uma dependência de build e deve permanecer disponível.
 - V1: Foundation Gate e 52 testes passaram. A verificação de produção confirmou 58 arquivos publicados byte a byte, SEO/canonical, remoção dos assets antigos e marcadores do dashboard intactos. O bundle JavaScript total medido no build foi 325.522 bytes em cinco arquivos; maior arquivo: 298.960 bytes.
 - V2: workflow de publicação passou com verificação dos metadados, JSON-LD, imagem OG first-party, assets e homepage/dashboard inalterados.
 
