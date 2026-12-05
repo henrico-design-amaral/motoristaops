@@ -80,15 +80,20 @@ for (const [index, item] of pages.entries()) {
         assert.ok(await page.locator('a[href="'+path+'"]').count() > 0, item.name+' missing internal link '+path);
       }
       const float = page.locator('.wa-float');
-      assert.ok(await float.isVisible(), item.name+' WhatsApp should be visible outside the form');
-      await page.locator('#orcamento').scrollIntoViewIfNeeded();
-      await page.waitForTimeout(250);
-      const hiddenOpacity = await float.evaluate(element => getComputedStyle(element).opacity);
-      assert.equal(hiddenOpacity, '0', item.name+' WhatsApp should hide while the quote form is visible');
+      const opacity = () => float.evaluate(element => getComputedStyle(element).opacity);
+      assert.equal(await opacity(), '0', item.name+' WhatsApp must not overlap the hero quote form');
+      await page.locator('#servicos').evaluate(element => element.scrollIntoView({ block: 'start' }));
+      await page.waitForTimeout(450);
+      assert.ok(Number(await opacity()) > 0.9, item.name+' WhatsApp should be visible between contact sections');
+      await page.locator('#orcamento').evaluate(element => element.scrollIntoView({ block: 'start' }));
+      await page.waitForTimeout(450);
+      assert.equal(await opacity(), '0', item.name+' WhatsApp should hide while the quote form is visible');
+      await page.locator('.v2-footer').evaluate(element => element.scrollIntoView({ block: 'start' }));
+      await page.waitForTimeout(450);
+      assert.equal(await opacity(), '0', item.name+' WhatsApp should not compete with the footer contact');
       await page.evaluate(() => window.scrollTo(0, 0));
-      await page.waitForTimeout(250);
-      const visibleOpacity = await float.evaluate(element => getComputedStyle(element).opacity);
-      assert.ok(Number(visibleOpacity) > 0.9, item.name+' WhatsApp should return outside the quote form');
+      await page.waitForTimeout(450);
+      assert.equal(await opacity(), '0', item.name+' WhatsApp should remain hidden while the hero quote form is visible');
       assert.ok(fontResponses.length >= 1, item.name+' must request the self-hosted Instrument Serif font');
       for (const font of fontResponses) {
         assert.equal(font.status, 200, item.name+' font HTTP status: '+font.url);
