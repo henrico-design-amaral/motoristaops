@@ -40,7 +40,6 @@ for (const file of ["app.js","content.js"]) {
   assert.ok(fs.statSync(new URL("../"+file, import.meta.url)).size < 150000, file+" exceeded the public JS size budget");
 }
 assert.equal((html.match(/<html\b/gi)||[]).length,1);
-
 const referenceCss = fs.readFileSync(new URL("../reference.css", import.meta.url), "utf8");
 const motionCss = fs.readFileSync(new URL("../motion.css", import.meta.url), "utf8");
 assert.doesNotMatch(referenceCss + motionCss, /Cormorant Garamond|Bebas Neue/i, "Only approved Instrument families may be used");
@@ -52,5 +51,6 @@ assert.match(motionCss, /prefers-reduced-motion:\s*reduce/, "Reduced motion supp
 assert.match(motionCss, /:focus-visible/, "Visible keyboard focus missing");
 assert.doesNotMatch(motionCss, /transition\s*:\s*all\b/i, "Broad transition:all is prohibited");
 assert.match(motionCss, /box-shadow:\s*none !important/, "Decorative component shadows are prohibited");
+
 
 console.log("MotoristaOPS V2 SEO + Hallmark design gate: PASS");
