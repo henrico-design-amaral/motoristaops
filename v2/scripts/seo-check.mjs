@@ -20,7 +20,7 @@ for (const tag of ['og:title','og:description','og:url','og:image','og:image:alt
   assert.ok(head.includes('property="'+tag+'"') || head.includes('name="'+tag+'"'), "Missing "+tag);
 }
 const image = head.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i)?.[1] ?? "";
-assert.match(image, /^https:\/\/www\.motoristaops\.com\.br\//, "OG image must use the production domain");
+assert.equal(image, "https://fb44fdf0-179a-4085-9bf3-4bf38bc6efa6.sandbox.floot.app/_cdn/static/6ed3b04d-0acc-4fe6-9120-96d529f17370-og-motoristaops-2026-12.jpg", "OG image must use the approved public asset");
 const ld = head.match(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1];
 assert.ok(ld, "JSON-LD missing");
 const graph = JSON.parse(ld);
@@ -28,6 +28,7 @@ assert.ok(graph["@graph"].some(node => node["@type"] === "Organization"), "Organ
 assert.ok(graph["@graph"].some(node => node["@type"] === "Person"), "Person schema missing");
 assert.ok(graph["@graph"].some(node => node["@type"] === "Service"), "Service schema missing");
 assert.ok(graph["@graph"].some(node => node["@type"] === "WebPage"), "WebPage schema missing");
+assert.ok(graph["@graph"].some(node => node["@type"] === "ImageObject" && node.width === 1200 && node.height === 630), "Primary OG ImageObject missing");
 for (const url of ["/servicos/transfer-aeroportos/","/servicos/transporte-corporativo/","/servicos/motorista-por-hora/","/servicos/transporte-eventos/"]) {
   assert.ok(body.includes('href="'+url+'"'), "Missing internal service link "+url);
 }
