@@ -58,7 +58,7 @@ console.log(
       htmlBytes: Buffer.byteLength(html),
       portableBytes: Buffer.byteLength(portable),
       sourceAssetsUnmodified: true,
-      fonts: ["Instrument Sans", "Cormorant Garamond"],
+      fonts: ["Instrument Sans", "Instrument Serif"],
     },
     null,
     2,
