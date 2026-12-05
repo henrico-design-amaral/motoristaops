@@ -59,6 +59,10 @@ for (const [index, item] of pages.entries()) {
       atendimentoCount: document.querySelectorAll('#atendimento').length,
       footerCount: document.querySelectorAll('.v2-footer').length,
       floatingWhatsAppCount: document.querySelectorAll('.wa-float').length,
+      serviceGridDisplay: getComputedStyle(document.querySelector('#srail')).display,
+      serviceGridColumns: getComputedStyle(document.querySelector('#srail')).gridTemplateColumns.split(' ').length,
+      fleetGridDisplay: getComputedStyle(document.querySelector('#vrail')).display,
+      fleetGridColumns: getComputedStyle(document.querySelector('#vrail')).gridTemplateColumns.split(' ').length,
       formCount: document.querySelectorAll('form').length,
       bookingSectionCount: document.querySelectorAll('#orcamento').length,
       heroQuoteCtaCount: document.querySelectorAll('.v04-hero-cta').length,
@@ -87,6 +91,13 @@ for (const [index, item] of pages.entries()) {
       assert.equal(data.bookingSectionCount, 0, item.name+' quote section must be removed');
       assert.equal(data.heroQuoteCtaCount, 1, item.name+' must have one direct hero quote CTA');
       assert.equal(data.headerContactCount, 2, item.name+' desktop and mobile nav must offer Fale conosco');
+      if (data.viewport > 900) {
+        assert.equal(data.serviceGridColumns, 5, item.name+' services must use the five-column desktop grid');
+        assert.equal(data.fleetGridColumns, 5, item.name+' fleet must use the five-column desktop grid');
+      } else {
+        assert.equal(data.serviceGridDisplay, 'flex', item.name+' services must use the horizontal rail below 901px');
+        assert.equal(data.fleetGridDisplay, 'flex', item.name+' fleet must use the horizontal rail below 901px');
+      }
       const float = page.locator('.wa-float');
       assert.ok(await float.isVisible(), item.name+' floating WhatsApp must be visible');
       const boxes = await page.evaluate(() => {
