@@ -45,15 +45,28 @@
     if (e.matches) closeMenu();
   });
   const floatingContact = $(".wa-float");
-  const quoteSection = $("#orcamento");
-  if (floatingContact && quoteSection && "IntersectionObserver" in window) {
-    const quoteObserver = new IntersectionObserver(([entry]) => {
-      const hidden = entry.isIntersecting;
+  const contactExclusionSections = [
+    $(".v04-form"),
+    $("#orcamento"),
+    $(".v2-footer"),
+  ].filter(Boolean);
+  if (
+    floatingContact &&
+    contactExclusionSections.length &&
+    "IntersectionObserver" in window
+  ) {
+    const activeExclusionSections = new Set();
+    const contactObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) activeExclusionSections.add(entry.target);
+        else activeExclusionSections.delete(entry.target);
+      });
+      const hidden = activeExclusionSections.size > 0;
       floatingContact.classList.toggle("is-hidden", hidden);
       floatingContact.setAttribute("aria-hidden", String(hidden));
       floatingContact.tabIndex = hidden ? -1 : 0;
     });
-    quoteObserver.observe(quoteSection);
+    contactExclusionSections.forEach((section) => contactObserver.observe(section));
   }
   function translate(n) {
     language = n;
