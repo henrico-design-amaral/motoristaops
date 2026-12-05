@@ -61,7 +61,11 @@ for (const [index, item] of pages.entries()) {
       floatingWhatsAppCount: document.querySelectorAll('.wa-float').length,
       formCount: document.querySelectorAll('form').length,
       placesScriptCount: document.querySelectorAll('script[src*="places-v2.js"],link[href*="places-autocomplete.css"]').length,
-      serviceTileCount: document.querySelectorAll('.service-tile').length,
+      serviceItemCount: document.querySelectorAll('.service-item').length,
+      serviceIconCount: document.querySelectorAll('.services-band-grid svg').length,
+      serviceBandTitle: document.querySelector('.services-band-title')?.innerText.trim() || '',
+      serviceIconStrokes: [...document.querySelectorAll('.services-band-grid svg')].map(svg => svg.getAttribute('stroke-width')),
+      lucideScriptCount: document.querySelectorAll('script[src*="lucide@0.574.0"]').length,
       heroTextAlign: document.querySelector('.hero-copy') ? getComputedStyle(document.querySelector('.hero-copy')).textAlign : '',
       heroCtaCount: document.querySelectorAll('.hero-primary-cta[href^="https://wa.me/"]').length,
       contactCtaCount: document.querySelectorAll('#orcamento .contact-cta[href^="https://wa.me/"]').length
@@ -82,7 +86,11 @@ for (const [index, item] of pages.entries()) {
       assert.equal(data.floatingWhatsAppCount, 1, item.name+' floating WhatsApp');
       assert.equal(data.formCount, 0, item.name+' must not contain forms');
       assert.equal(data.placesScriptCount, 0, item.name+' must not load Google Places');
-      assert.equal(data.serviceTileCount, 6, item.name+' must show six service tiles');
+      assert.equal(data.serviceItemCount, 6, item.name+' must show six service items');
+      assert.equal(data.serviceIconCount, 6, item.name+' must render six Lucide icons');
+      assert.equal(data.serviceBandTitle, 'Serviços disponíveis', item.name+' services band title');
+      assert.ok(data.serviceIconStrokes.every(width => width === '1.75'), item.name+' Lucide stroke must be 1.75');
+      assert.equal(data.lucideScriptCount, 1, item.name+' pinned Lucide runtime');
       assert.equal(data.heroTextAlign, 'center', item.name+' hero copy must be centered');
       assert.ok(data.heroCtaCount >= 1, item.name+' direct hero WhatsApp CTA');
       assert.ok(data.contactCtaCount >= 1, item.name+' direct contact WhatsApp CTA');
