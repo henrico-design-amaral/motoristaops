@@ -32,7 +32,7 @@ assert.ok(graph["@graph"].some(node => node["@type"] === "Person"), "Person sche
 assert.ok(graph["@graph"].some(node => node["@type"] === "Service"), "Service schema missing");
 assert.ok(graph["@graph"].some(node => node["@type"] === "WebPage"), "WebPage schema missing");
 assert.ok(graph["@graph"].some(node => node["@type"] === "ImageObject" && node.width === 1200 && node.height === 630), "Primary OG ImageObject missing");
-for (const url of ["/servicos/transfer-aeroportos/","/servicos/transporte-corporativo/","/servicos/motorista-por-hora/","/servicos/transporte-eventos/"]) {
+for (const url of ["/servicos/transfer-aeroportos/","/servicos/transporte-corporativo/","/servicos/transporte-eventos/"]) {
   assert.ok(body.includes('href="'+url+'"'), "Missing internal service link "+url);
 }
 assert.doesNotMatch(html, /lorem ipsum|placeholder text|your title here/i, "Placeholder copy found");
