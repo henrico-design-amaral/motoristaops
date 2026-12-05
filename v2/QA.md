@@ -95,7 +95,7 @@ The browser run checks canonical URLs, release markers, H1, SEO metadata, overfl
 
 ## 2026-12-05 — serviços e contato direto sem formulários
 
-**Status: PENDENTE — PR em rascunho; não publicado. CI e inspeção visual ainda não comprovados.**
+**Status: CI PASS — PR #185 (workflow 47543276259). QA visual e aceite humano PENDENTES; não publicado.**
 
 Escopo exclusivo da V2 desktop:
 - Seção de serviços organizada em seis categorias, faixa horizontal de seis itens, baseada na prancha de serviços recebida como referência pontual.
@@ -109,11 +109,11 @@ Escopo exclusivo da V2 desktop:
 
 Tipografia:
 - Instrument Sans e Instrument Serif permanecem conforme a configuração V2 atualmente aprovada.
-- Discover Sans não foi encontrado no repositório nem no acervo de assets consultado. A incorporação depende do arquivo de fonte licenciado e da confirmação do nome/família. Não há substituição simulada.
+- Discover Sans não foi encontrado no repositório nem no acervo de assets consultado. Materiais externos da Discover/PULSE descrevem a família com nome semelhante como tipografia customizada da marca; a incorporação depende do arquivo licenciado e da confirmação do nome/família. Não há substituição simulada.
 
 Gates pendentes:
 - [ ] node v2/scripts/seo-check.mjs PASS
-- [ ] CI do PR PASS
+- [x] CI do PR #185 PASS — workflow 47543276259
 - [ ] QA Playwright desktop PASS após preview/deploy controlado
 - [ ] Inspeção visual dos estados Hero, serviços, contato, footer e botão flutuante
 - [ ] Verificação de ausência de formulários e de chamadas Google Places
@@ -125,4 +125,4 @@ Não considerar a V2 atualizada em produção nem visualmente aprovada até a ev
 
 
 ### Correção da referência visual — 2026-12-05
-A prancha 11 anexada mostra uma faixa horizontal com seis itens, nesta ordem: Aeroportos, Rodoviárias, Litoral, Interior, Eventos e Reuniões. A composição desta revisão segue a referência: título “Serviços disponíveis”, seis ícones outline Lucide de 24 px e rótulos, com divisores finos. A matriz 3 × 2 anterior foi descartada antes da publicação.
+A prancha 11 anexada mostra uma faixa horizontal com seis itens, nesta ordem: Aeroportos, Rodoviárias, Litoral, Interior, Eventos e Reuniões. A composição desta revisão segue a referência: título “Serviços disponíveis”, seis ícones outline Lucide de 24 px e rótulos, com divisores finos. A composição em matriz foi descartada antes da publicação.
