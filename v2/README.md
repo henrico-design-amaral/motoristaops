@@ -22,7 +22,7 @@ A V2 é a versão desktop oficial em substituição à experiência desktop V1 n
 - O WhatsApp flutuante fica oculto enquanto a Hero, a seção de contato direto ou o rodapé estiverem visíveis.
 - O canonical, Open Graph e Schema.org apontam para a URL desktop oficial na raiz.
 - A V2 não carrega a integração Google Places. Nenhum envio automático ou reserva é criado pelo site.
-- A seção de serviços apresenta seis itens em uma faixa horizontal, com ícones Lucide outline de 32 px, rótulos e divisores finos; cada item leva à página correspondente ou ao WhatsApp.
+- A seção de serviços apresenta seis itens em uma faixa horizontal, com ícones Lucide outline de 24 px, rótulos e divisores finos; cada item leva à página correspondente ou ao WhatsApp.
 
 ## Separação desktop/mobile
 - `source/landing/scripts/mobile-router.php` mantém `/mobile/index.html` para User-Agents de smartphone.
