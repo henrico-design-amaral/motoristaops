@@ -98,7 +98,7 @@ The browser run checks canonical URLs, release markers, H1, SEO metadata, overfl
 **Status: PENDENTE — PR em rascunho; não publicado. CI e inspeção visual ainda não comprovados.**
 
 Escopo exclusivo da V2 desktop:
-- Seção de serviços organizada em seis categorias, matriz 3 × 2, baseada na prancha de serviços recebida como referência pontual.
+- Seção de serviços organizada em seis categorias, faixa horizontal de seis itens, baseada na prancha de serviços recebida como referência pontual.
 - Remoção dos formulários da Hero e da seção de orçamento.
 - Remoção do carregamento de Google Places na V2.
 - Textos da Hero centralizados e CTA principal direcionando ao WhatsApp.
@@ -122,3 +122,7 @@ Gates pendentes:
 - [ ] Aceite humano do resultado antes de qualquer publicação
 
 Não considerar a V2 atualizada em produção nem visualmente aprovada até a evidência dos gates acima.
+
+
+### Correção da referência visual — 2026-12-05
+A prancha de serviços anexada apresenta uma faixa horizontal com seis itens, e não uma matriz 3 × 2. A composição desta revisão segue a referência: título “Serviços disponíveis”, seis ícones outline Lucide e rótulos, com divisores finos. A matriz anterior foi descartada antes da publicação.
