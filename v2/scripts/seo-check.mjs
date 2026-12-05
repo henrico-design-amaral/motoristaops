@@ -32,7 +32,7 @@ assert.ok(graph["@graph"].some(node => node["@type"] === "Person"), "Person sche
 assert.ok(graph["@graph"].some(node => node["@type"] === "Service"), "Service schema missing");
 assert.ok(graph["@graph"].some(node => node["@type"] === "WebPage"), "WebPage schema missing");
 assert.ok(graph["@graph"].some(node => node["@type"] === "ImageObject" && node.width === 1200 && node.height === 630), "Primary OG ImageObject missing");
-for (const url of ["/servicos/transfer-aeroportos/","/servicos/transporte-corporativo/","/servicos/motorista-por-hora/","/servicos/transporte-eventos/"]) {
+for (const url of ["/servicos/transfer-aeroportos/","/servicos/transporte-corporativo/","/servicos/transporte-eventos/"]) {
   assert.ok(body.includes('href="'+url+'"'), "Missing internal service link "+url);
 }
 assert.doesNotMatch(html, /lorem ipsum|placeholder text|your title here/i, "Placeholder copy found");
@@ -52,12 +52,27 @@ assert.match(motionCss, /min-height:\s*80px/, "V2 header must remain at least 80
 assert.ok(html.includes("logo-main-original-4k.webp"), "V2 must retain the exact official logo asset");
 assert.ok(html.includes("logo-main-approved.webp"), "V2 footer must use the approved principal signature");
 assert.ok(head.includes('href="/v2/assets/favicon.svg?v=20261205"'), "V2 must use the current crest favicon");
+assert.doesNotMatch(head + body, /places-v2\.js|places-autocomplete\.css|places-privacy-note|hero-orcamento/i, "V2 must not load Google Places or retain form remnants");
+assert.doesNotMatch(body, /<form\b/i, "V2 must not contain forms");
+assert.equal(count(/class="service-item"/g), 6, "V2 must contain exactly six service items");
+for (const service of ["aeroportos","rodoviarias","litoral","interior","eventos","reunioes"]) assert.ok(body.includes('data-service="'+service+'"'), "Missing service item "+service);
+assert.ok(body.includes("hero-primary-cta") && body.includes("contact-cta"), "Direct WhatsApp CTAs must replace both forms");
+assert.ok(body.includes('class="services-band"') && body.includes('class="services-band-grid"'), "V2 services band is missing");
+assert.equal(count(/data-mo-icon="/g), 6, "V2 must contain six semantic Lucide icons");
+assert.match(html, /lucide@0\.574\.0\/dist\/umd\/lucide\.min\.js/, "Pinned Lucide runtime is missing");
+assert.ok(motionCss.includes(".services-band") && motionCss.includes(".contact-card"), "New services and contact layouts must be styled");
+const appSource = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
+assert.match(appSource, /MotoristaIconSystem/, "Semantic MotoristaOPS icon system missing");
+assert.match(appSource, /lucide\.createIcons/, "Lucide renderer missing");
+assert.doesNotMatch(body, /services-matrix|service-tile/, "Old service matrix must not return");
+
+
 assert.ok(!body.includes('id="atendimento"') && !body.includes('href="#atendimento"'), "The removed atendimento section and anchor must not return");
 assert.ok(body.includes('class="foot v2-footer"'), "The responsive V2 footer is missing");
 assert.ok(body.includes('href="/privacidade/"') && body.includes('href="/termos-de-uso/"') && body.includes('href="/cancelamento/"'), "V2 footer legal links are incomplete");
 assert.ok(body.includes('href="https://wa.me/5511988329725?text='), "WhatsApp contact link is missing");
 assert.ok(motionCss.includes(".wa-float { display: flex"), "Floating WhatsApp must be visible");
-assert.ok(motionCss.includes(".wa-float.is-hidden"), "Floating WhatsApp must hide while the quote section is visible");
+assert.ok(motionCss.includes(".wa-float.is-hidden"), "Floating WhatsApp must hide while the hero, contact CTA or footer is visible");
 assert.ok(!/Cormorant Garamond|Garamond|Bebas Neue/i.test(referenceCss + motionCss), "Legacy display fonts must not be active in V2");
 assert.ok((referenceCss + motionCss).includes('font-family: "Instrument Serif", Georgia, serif'), "Instrument Serif must use Georgia as its serif fallback");
 assert.ok(referenceCss.includes('url("assets/InstrumentSerif-Regular.ttf")'), "Regular Instrument Serif must be self-hosted");

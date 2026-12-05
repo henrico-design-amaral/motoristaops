@@ -58,7 +58,19 @@ for (const [index, item] of pages.entries()) {
       instrumentSerifLoaded: document.fonts.check('16px "Instrument Serif"'),
       atendimentoCount: document.querySelectorAll('#atendimento').length,
       footerCount: document.querySelectorAll('.v2-footer').length,
-      floatingWhatsAppCount: document.querySelectorAll('.wa-float').length
+      floatingWhatsAppCount: document.querySelectorAll('.wa-float').length,
+      formCount: document.querySelectorAll('form').length,
+      placesScriptCount: document.querySelectorAll('script[src*="places-v2.js"],link[href*="places-autocomplete.css"]').length,
+      serviceItemCount: document.querySelectorAll('.service-item').length,
+      serviceIconCount: document.querySelectorAll('.services-band-grid svg').length,
+      serviceBandTitle: document.querySelector('.services-band-title')?.innerText.trim() || '',
+      serviceIconStrokes: [...document.querySelectorAll('.services-band-grid svg')].map(svg => svg.getAttribute('stroke-width')),
+      serviceIconSizes: [...document.querySelectorAll('.services-band-grid svg')].map(svg => getComputedStyle(svg).width),
+      serviceIconAriaHidden: [...document.querySelectorAll('.services-band-grid svg')].map(svg => svg.getAttribute('aria-hidden')),
+      lucideScriptCount: document.querySelectorAll('script[src*="lucide@0.574.0"]').length,
+      heroTextAlign: document.querySelector('.hero-copy') ? getComputedStyle(document.querySelector('.hero-copy')).textAlign : '',
+      heroCtaCount: document.querySelectorAll('.hero-primary-cta[href^="https://wa.me/"]').length,
+      contactCtaCount: document.querySelectorAll('#orcamento .contact-cta[href^="https://wa.me/"]').length
     }));
     assert.ok(data.title.length >= 20, item.name+' title');
     assert.equal(data.h1.length, 1, item.name+' must have exactly one H1');
@@ -74,26 +86,39 @@ for (const [index, item] of pages.entries()) {
       assert.equal(data.atendimentoCount, 0, item.name+' removed atendimento section');
       assert.equal(data.footerCount, 1, item.name+' V2 footer');
       assert.equal(data.floatingWhatsAppCount, 1, item.name+' floating WhatsApp');
+      assert.equal(data.formCount, 0, item.name+' must not contain forms');
+      assert.equal(data.placesScriptCount, 0, item.name+' must not load Google Places');
+      assert.equal(data.serviceItemCount, 6, item.name+' must show six service items');
+      assert.equal(data.serviceIconCount, 6, item.name+' must render six Lucide icons');
+      assert.equal(data.serviceBandTitle, 'Serviços disponíveis', item.name+' services band title');
+      assert.ok(data.serviceIconStrokes.length === 6 && data.serviceIconStrokes.every(width => width === '1.75'), item.name+' Lucide stroke must be 1.75');
+      assert.ok(data.serviceIconSizes.length === 6 && data.serviceIconSizes.every(size => size === '24px'), item.name+' Lucide icons must be 24px');
+      assert.ok(data.serviceIconAriaHidden.length === 6 && data.serviceIconAriaHidden.every(value => value === 'true'), item.name+' Lucide icons must be aria-hidden');
+
+      assert.equal(data.lucideScriptCount, 1, item.name+' pinned Lucide runtime');
+      assert.equal(data.heroTextAlign, 'center', item.name+' hero copy must be centered');
+      assert.ok(data.heroCtaCount >= 1, item.name+' direct hero WhatsApp CTA');
+      assert.ok(data.contactCtaCount >= 1, item.name+' direct contact WhatsApp CTA');
       assert.equal(data.favicon, '/v2/assets/favicon.svg?v=20261205', item.name+' V2-only crest favicon');
       assert.ok(data.instrumentSerifLoaded, item.name+' local Instrument Serif font must load');
-      for (const path of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/motorista-por-hora/','/servicos/transporte-eventos/']) {
+      for (const path of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/transporte-eventos/']) {
         assert.ok(await page.locator('a[href="'+path+'"]').count() > 0, item.name+' missing internal link '+path);
       }
       const float = page.locator('.wa-float');
       const opacity = () => float.evaluate(element => getComputedStyle(element).opacity);
-      assert.equal(await opacity(), '0', item.name+' WhatsApp must not overlap the hero quote form');
+      assert.equal(await opacity(), '0', item.name+' WhatsApp must not overlap the centered hero CTA');
       await page.locator('#servicos').evaluate(element => element.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(450);
       assert.ok(Number(await opacity()) > 0.9, item.name+' WhatsApp should be visible between contact sections');
       await page.locator('#orcamento').evaluate(element => element.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(450);
-      assert.equal(await opacity(), '0', item.name+' WhatsApp should hide while the quote form is visible');
+      assert.equal(await opacity(), '0', item.name+' WhatsApp should hide while the direct contact CTA is visible');
       await page.locator('.v2-footer').evaluate(element => element.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(450);
       assert.equal(await opacity(), '0', item.name+' WhatsApp should not compete with the footer contact');
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(450);
-      assert.equal(await opacity(), '0', item.name+' WhatsApp should remain hidden while the hero quote form is visible');
+      assert.equal(await opacity(), '0', item.name+' WhatsApp should remain hidden while the hero CTA is visible');
       assert.ok(fontResponses.length >= 1, item.name+' must request the self-hosted Instrument Serif font');
       for (const font of fontResponses) {
         assert.equal(font.status, 200, item.name+' font HTTP status: '+font.url);
