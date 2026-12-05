@@ -51,3 +51,22 @@ QA de produção e aceite visual devem ser registrados após execução do deplo
 - Cards de serviço retomam imagem, símbolo, título, descrição e indicador de navegação do modelo anexado.
 - Instrument Serif nos títulos dos cards; Instrument Sans no texto de apoio.
 - Mobile oficial segue fora do escopo.
+
+
+## QA técnico de produção — 05/12/2026
+
+**Resultado: PASS — publicação desktop V2 verificada.**
+
+- Deploy V2 desktop: workflow GitHub Actions concluído com sucesso.
+- Browser QA de produção: PASS — execução #10; evidência arquivada no artifact `motoristaops-production-browser-qa`.
+- Verificação pública: PASS — manifesto, arquivos publicados, canonical SEO, desktop root idêntico a `/v2/index.html`, assets, dashboard e roteamento mobile conferidos.
+- Viewports desktop V2: 1440, 1280, 1024 e 768 px — HTTP 200, um H1, sem overflow horizontal, Instrument Serif carregada, zero erros de console e de página.
+- Mobile oficial: 390 px — HTTP 200, sem overflow, zero erros; HTML conferido byte a byte com `mobile/index.html`.
+- Serviços e frota: 8 serviços e 5 categorias; cinco colunas acima de 900 px e trilho horizontal até 900 px.
+- Formulários: zero elementos `form`; seção `#orcamento` e referências internas removidas da V2 desktop.
+- CTAs: Hero, header e cards direcionam ao WhatsApp com mensagens contextuais.
+- Inspeção visual: capturas de 1440, 1024 e 768 px revisadas.
+
+**Limite de validação:** o texto “Atendimento 24 horas” foi publicado conforme solicitação. A QA técnica verifica presença e funcionamento do link, não a capacidade operacional de responder ou prestar serviço durante todas as 24 horas. Essa disponibilidade deve corresponder à operação real.
+
+**Aceite humano final:** conteúdo e promessa de atendimento 24 horas permanecem sujeitos à confirmação operacional do responsável pela marca.
