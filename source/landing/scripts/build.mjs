@@ -7,6 +7,28 @@ import {languages} from '../src/i18n.mjs';
 import {localizeDocument,sitemap,RELEASE} from './locale-html.mjs';
 import {seoPages,renderSeoPage} from './seo-pages.mjs';
 import {legalPages,renderLegalPage} from './legal-pages.mjs';
+
+// Keep the approved OG card first-party in production. The binary is fetched
+// only when absent or mismatched, then verified byte-for-byte before Vite copies it.
+const ogPath='public/assets/og-motoristaops-2026-12.jpg';
+const ogUrl='https://fb44fdf0-179a-4085-9bf3-4bf38bc6efa6.sandbox.floot.app/_cdn/static/6ed3b04d-0acc-4fe6-9120-96d529f17370-og-motoristaops-2026-12.jpg';
+const ogSha256='cebd5650b996838486be14e08a6b8904f814d2de02cfbe9f9b8ab7608aefdb43';
+const ogBytes=165515;
+const hasApprovedOg=()=>{
+ if(!fs.existsSync(ogPath))return false;
+ const bytes=fs.readFileSync(ogPath);
+ return bytes.length===ogBytes&&createHash('sha256').update(bytes).digest('hex')===ogSha256;
+};
+if(!hasApprovedOg()){
+ const response=await fetch(ogUrl,{signal:AbortSignal.timeout(60000)});
+ if(!response.ok)throw new Error('Approved OG image download failed: HTTP '+response.status);
+ const contentType=(response.headers.get('content-type')||'').toLowerCase();
+ if(!contentType.includes('image/jpeg'))throw new Error('Approved OG image is not served as image/jpeg');
+ const bytes=Buffer.from(await response.arrayBuffer());
+ if(bytes.length!==ogBytes||createHash('sha256').update(bytes).digest('hex')!==ogSha256)
+   throw new Error('Approved OG image integrity check failed');
+ fs.writeFileSync(ogPath,bytes);
+}
 await build();
 await build({build:{ssr:'src/entry-server.jsx',outDir:'.server-build',emptyOutDir:true}});
 const {render}=await import(pathToFileURL(path.resolve('.server-build/entry-server.js')));
