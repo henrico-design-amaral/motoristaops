@@ -54,10 +54,13 @@ assert.ok(html.includes("logo-main-approved.webp"), "V2 footer must use the appr
 assert.ok(head.includes('href="/v2/assets/favicon.svg?v=20261205"'), "V2 must use the current crest favicon");
 assert.doesNotMatch(head + body, /places-v2\.js|places-autocomplete\.css|places-privacy-note|hero-orcamento/i, "V2 must not load Google Places or retain form remnants");
 assert.doesNotMatch(body, /<form\b/i, "V2 must not contain forms");
-assert.equal(count(/class="service-tile"/g), 6, "V2 must contain exactly six service tiles");
-for (const service of ["aeroportos","rodoviarias","litoral","interior","eventos","reunioes"]) assert.ok(body.includes('data-service="'+service+'"'), "Missing service tile "+service);
+assert.equal(count(/class="service-item"/g), 6, "V2 must contain exactly six service items");
+for (const service of ["aeroportos","rodoviarias","litoral","interior","eventos","reunioes"]) assert.ok(body.includes('data-service="'+service+'"'), "Missing service item "+service);
 assert.ok(body.includes("hero-primary-cta") && body.includes("contact-cta"), "Direct WhatsApp CTAs must replace both forms");
-assert.ok(motionCss.includes(".services-matrix") && motionCss.includes(".contact-card"), "New services and contact layouts must be styled");
+assert.ok(body.includes('class="services-band"') && body.includes('class="services-band-grid"'), "V2 services band is missing");
+assert.equal(count(/data-mo-icon="/g), 6, "V2 must contain six semantic Lucide icons");
+assert.match(html, /lucide@0\.574\.0\/dist\/umd\/lucide\.min\.js/, "Pinned Lucide runtime is missing");
+assert.ok(motionCss.includes(".services-band") && motionCss.includes(".contact-card"), "New services and contact layouts must be styled");
 
 assert.ok(!body.includes('id="atendimento"') && !body.includes('href="#atendimento"'), "The removed atendimento section and anchor must not return");
 assert.ok(body.includes('class="foot v2-footer"'), "The responsive V2 footer is missing");
