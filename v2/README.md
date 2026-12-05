@@ -7,7 +7,7 @@ A V2 é a versão desktop oficial em substituição à experiência desktop V1 n
 - `reference.css` e `motion.css`: identidade visual, layout responsivo, estados e movimento.
 - `content.js`: conteúdo em português, inglês e espanhol.
 - `app.js`: menu, idiomas, carrosséis, motion e interações; não contém lógica de formulário.
-- `assets/`: fontes locais, fotografias, logos aprovados e favicon exclusiva da V2. Google Places não é carregado na V2.
+- `assets/`: fontes locais, fotografias, logos aprovados e favicon exclusiva da V2. Google Places não é carregado na V2. Lucide 0.574.0 é carregado em versão fixa para a faixa de serviços.
 
 ## Identidade e tipografia
 - Usar somente os masters aprovados `logo-main-original-4k.webp`, `logo-main-approved.webp` e `logo-mobile-approved.webp` nos contextos previstos.
@@ -22,7 +22,7 @@ A V2 é a versão desktop oficial em substituição à experiência desktop V1 n
 - O WhatsApp flutuante fica oculto enquanto a Hero, a seção de contato direto ou o rodapé estiverem visíveis.
 - O canonical, Open Graph e Schema.org apontam para a URL desktop oficial na raiz.
 - A V2 não carrega a integração Google Places. Nenhum envio automático ou reserva é criado pelo site.
-- A seção de serviços apresenta seis categorias em uma matriz 3 × 2, com ícones, descrições curtas e links diretos.
+- A seção de serviços apresenta seis itens em uma faixa horizontal, com ícones Lucide outline de 32 px, rótulos e divisores finos; cada item leva à página correspondente ou ao WhatsApp.
 
 ## Separação desktop/mobile
 - `source/landing/scripts/mobile-router.php` mantém `/mobile/index.html` para User-Agents de smartphone.
@@ -38,4 +38,4 @@ A V2 é a versão desktop oficial em substituição à experiência desktop V1 n
 - A publicação só está concluída após o workflow confirmar a V2 na raiz desktop, a resposta mobile byte-idêntica e o dashboard inalterado. QA visual desktop continua sendo um gate separado.
 
 
-Tipografia pendente: Discover Sans não foi encontrado nos assets oficiais do projeto. Até o recebimento do arquivo licenciado e confirmação da família pretendida, a V2 preserva Instrument Sans e a exceção Instrument Serif já registrada.
+Tipografia pendente: Discover Sans não foi encontrado nos assets oficiais do projeto. O nome identifica uma família customizada para a marca Discover/PULSE; a aplicação depende do arquivo licenciado e da confirmação do uso. Até lá, a V2 preserva Instrument Sans e a exceção Instrument Serif já registrada.
