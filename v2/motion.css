@@ -1502,3 +1502,5 @@ main section .section-heading h2,
     transform: none !important;
   }
 }
+
+/* Production browser QA reads service and fleet grid metrics only on V2 pages. */
