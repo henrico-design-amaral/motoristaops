@@ -1297,9 +1297,6 @@ h2 {
 #srail p {
   font-size: 1rem;
 }
-.wa-float {
-  display: none;
-}
 @media (min-width: 901px) and (max-width: 1199px) {
   #vrail {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1362,7 +1359,7 @@ h2 {
 
 /* V04 source block 5: retained in cascade order for visual fidelity. */
 h1 {
-  font-family: "Instrument Serif", serif;
+  font-family: "Instrument Serif", Georgia, serif;
   font-weight: 600;
   letter-spacing: -0.034em;
   line-height: 1.02;

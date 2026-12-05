@@ -44,6 +44,17 @@
   matchMedia("(min-width:1061px)").addEventListener("change", (e) => {
     if (e.matches) closeMenu();
   });
+  const floatingContact = $(".wa-float");
+  const quoteSection = $("#orcamento");
+  if (floatingContact && quoteSection && "IntersectionObserver" in window) {
+    const quoteObserver = new IntersectionObserver(([entry]) => {
+      const hidden = entry.isIntersecting;
+      floatingContact.classList.toggle("is-hidden", hidden);
+      floatingContact.setAttribute("aria-hidden", String(hidden));
+      floatingContact.tabIndex = hidden ? -1 : 0;
+    });
+    quoteObserver.observe(quoteSection);
+  }
   function translate(n) {
     language = n;
     document.documentElement.lang = langCodes[n];

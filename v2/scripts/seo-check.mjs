@@ -47,6 +47,16 @@ assert.match(motionCss, /font-family:\s*"Instrument Serif"/, "V2 hero must use t
 assert.match(motionCss, /background:\s*rgba\(7,7,9,\.60\)/, "V2 hero needs the approved 60% Noite veil");
 assert.match(motionCss, /min-height:\s*80px/, "V2 header must remain at least 80px high");
 assert.ok(html.includes("logo-main-original-4k.webp"), "V2 must retain the exact official logo asset");
+assert.ok(html.includes("logo-main-approved.webp"), "V2 footer must use the approved principal signature");
+assert.ok(head.includes('href="/assets/favicon.svg?v=20261205"'), "V2 must use the current crest favicon");
+assert.ok(!body.includes('id="atendimento"') && !body.includes('href="#atendimento"'), "The removed atendimento section and anchor must not return");
+assert.ok(body.includes('class="foot v2-footer"'), "The responsive V2 footer is missing");
+assert.ok(body.includes('href="/privacidade/"') && body.includes('href="/termos-de-uso/"') && body.includes('href="/cancelamento/"'), "V2 footer legal links are incomplete");
+assert.ok(body.includes('href="https://wa.me/5511988329725?text='), "WhatsApp contact link is missing");
+assert.ok(motionCss.includes(".wa-float { display: flex"), "Floating WhatsApp must be visible");
+assert.ok(motionCss.includes(".wa-float.is-hidden"), "Floating WhatsApp must hide while the quote section is visible");
+assert.ok(!/Cormorant Garamond|Garamond|Bebas Neue/i.test(referenceCss + motionCss), "Legacy display fonts must not be active in V2");
+assert.ok((referenceCss + motionCss).includes('font-family: "Instrument Serif", Georgia, serif'), "Instrument Serif must use Georgia as its serif fallback");
 assert.match(motionCss, /prefers-reduced-motion:\s*reduce/, "Reduced motion support missing");
 assert.match(motionCss, /:focus-visible/, "Visible keyboard focus missing");
 assert.doesNotMatch(motionCss, /transition\s*:\s*all\b/i, "Broad transition:all is prohibited");

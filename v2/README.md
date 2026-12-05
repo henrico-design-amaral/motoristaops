@@ -1,15 +1,28 @@
-# MotoristaOPS V2 — literal reference implementation
+# MotoristaOPS V2 — landing pública
 
-This isolated preview follows the operator's current explicit decision: the attached image is the complete visual truth for `/v2/`, with no redesign or interpretation.
+A V2 é a página pública em `https://www.motoristaops.com.br/v2/`, implementada em HTML, CSS e JavaScript estáticos.
 
-## Implementation
+## Estrutura
+- `index.html`: estrutura semântica, navegação, conteúdo, formulário e metadados.
+- `reference.css` e `motion.css`: identidade visual, layout responsivo, estados e movimento.
+- `content.js`: conteúdo em português, inglês e espanhol.
+- `app.js`: menu, idiomas, formulários, carrosséis, motion e interações.
+- `assets/`: fontes, fotografias, logos aprovados e integração Google Places.
 
-- `index.html` provides the document structure, accessibility labels, internal navigation hotspots, WhatsApp links, and a progressively interactive form layer.
-- `assets/motoristaops-v2-reference.png` is the only visible design layer in the initial state.
-- The artboard keeps the exact 1086:1448 ratio and scales proportionally with the browser width.
-- Current approved state (2026-12-04): `/v2/` is indexable with its own self-referencing canonical, complete social metadata and Schema.org entity graph. The root sitemap includes `/v2/` while it remains a public transition version.
-- The public homepage and dashboard are outside this deployment scope.
+## Identidade e tipografia
+- Usar somente os masters aprovados `logo-main-approved.webp` e `logo-mobile-approved.webp`.
+- Instrument Sans permanece na interface, navegação, corpo, formulários e controles.
+- As declarações editoriais Instrument Serif usam `"Instrument Serif", Georgia, serif`.
+- A favicon compartilhada usa o brasão do master mobile por viewport SVG; o arquivo-fonte não é alterado.
 
-## Verification
+## Superfície V2 — 05/12/2026
+- A seção `#atendimento` foi removida somente da V2.
+- O rodapé passou a concentrar navegação válida, contato, redes, links legais e identificação empresarial.
+- O WhatsApp flutuante fica oculto enquanto o formulário de orçamento está visível.
+- A landing principal e o dashboard continuam fora do escopo do deploy V2.
 
-The deploy workflow refuses an altered source asset by checking SHA-256 and PNG dimensions before upload. Because Hostinger may rewrite lossless PNG metadata, the post-CDN gate decodes both files and requires zero pixel difference. Browser evidence and the iteration history are recorded in `../design-qa.md`.
+## Verificação e publicação
+- Gate local/CI: `node v2/scripts/seo-check.mjs`.
+- Deploy: `.github/workflows/deploy-v2-hostinger.yml`.
+- O workflow publica exclusivamente em `/v2/`, verifica os assets e compara a landing principal e o dashboard antes/depois.
+- Evidência de publicação e QA visual deve ser registrada em `QA.md`. Elegibilidade para indexação não comprova indexação efetiva.

@@ -200,7 +200,7 @@ export function renderSeoPage(page,cssHref) {
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 <link rel="canonical" href="${url}">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=20261205">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MotoristaOPS">
 <meta property="og:locale" content="pt_BR">

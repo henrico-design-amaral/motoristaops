@@ -34,3 +34,24 @@ Evidence:
 - `qa/literal-reference-1086x1448.png`
 - `qa/comparison-literal-1086x1448.png`
 - `../design-qa.md`
+
+
+## 2026-12-05 — refinamento da superfície V2
+
+**Status: PENDENTE — alterações preparadas no branch; deploy e QA ainda não comprovados.**
+
+Escopo:
+- Remoção de `#atendimento` somente da V2 e remoção da âncora correspondente no rodapé.
+- Rodapé responsivo inspirado na landing principal, com assinatura aprovada, navegação válida, telefone, WhatsApp, Google, Instagram, TikTok, links legais e identificação empresarial.
+- WhatsApp flutuante visível fora do formulário e oculto enquanto `#orcamento` estiver no viewport.
+- Favicon compartilhada com brasão derivado por viewport SVG não destrutiva do master mobile aprovado.
+- Fallbacks editoriais V2 padronizados em `"Instrument Serif", Georgia, serif`; Instrument Sans preservada na interface.
+
+Gates a comprovar:
+- [ ] `v2/scripts/seo-check.mjs` PASS
+- [ ] Workflow V2 PASS e deploy exclusivo em `/v2/`
+- [ ] Workflow da landing PASS e favicon pública HTTP 200
+- [ ] Landing principal e dashboard preservados
+- [ ] QA visual desktop e mobile, incluindo rodapé, botão flutuante, favicon e formulário
+
+Não marcar como publicado ou aprovado antes das evidências acima.
