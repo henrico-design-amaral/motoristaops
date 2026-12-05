@@ -1,0 +1,33 @@
+/* Hallmark-informed mobile refinement; approved content and wiring remain unchanged. */
+:root { --mops-motion-fast: 160ms; --mops-motion-ease: cubic-bezier(.22,1,.36,1); }
+html, body { overflow-x: clip; }
+*, *::before, *::after { box-shadow: none !important; }
+body { font-synthesis: none; }
+.top { border-bottom: 1px solid rgba(199,156,91,.34); padding-top: 16px; padding-bottom: 12px; }
+.brand img { width: 180px; }
+.region { letter-spacing: .08em; }
+.hero { height: clamp(300px,78vw,340px); }
+.hero:after { background: linear-gradient(180deg,rgba(7,7,9,.36) 0%,rgba(7,7,9,.62) 56%,rgba(7,7,9,.94) 100%); }
+.eyebrow { letter-spacing: .1em; }
+h1 { letter-spacing: -.04em; line-height: 1.05; }
+.action, .social, .mini-card, .form-submit, #open-whatsapp, #preview { border-radius: 8px; box-shadow: none; }
+.action { min-height: 64px; transition: transform var(--mops-motion-fast) var(--mops-motion-ease), border-color var(--mops-motion-fast) ease; }
+.action.main, .action.form-action { border-color: rgba(7,7,9,.14); }
+.action.site-action { border-color: rgba(199,156,91,.42); }
+.social { min-height: 100px; border-color: rgba(199,156,91,.32); transition: border-color var(--mops-motion-fast) ease, transform var(--mops-motion-fast) var(--mops-motion-ease); }
+.mini-card { border-color: rgba(199,156,91,.32); transition: border-color var(--mops-motion-fast) ease, transform var(--mops-motion-fast) var(--mops-motion-ease); }
+.mini-card:hover, .mini-card:focus-visible, .social:hover, .social:focus-visible { border-color: var(--champagne); }
+.compact-section { padding-top: 32px; }
+.compact-header h2 { line-height: 1.12; }
+.quote { margin-top: 26px; border-top: 1px solid rgba(199,156,91,.32); }
+.field input, .field select, .field textarea { border-radius: 8px; min-height: 48px; }
+.form-submit, #open-whatsapp { min-height: 52px; }
+#preview { border-color: var(--sombra); }
+.foot { border-top: 1px solid rgba(199,156,91,.32); }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--champagne); outline-offset: 3px; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .action:active, .social:active, .mini-card:active { transform: none !important; }
+}

@@ -7,7 +7,7 @@
   "humanVisualAcceptance": "PENDING",
   "browserWidths": [1440, 768, 390, 320],
   "horizontalPageOverflow": false,
-  "fonts": ["Instrument Sans", "Cormorant Garamond"],
+  "fonts": ["Instrument Sans", "Instrument Serif"],
   "supportingCopyDesktopPx": 17,
   "serviceCards": 8,
   "vehicleCards": 5,

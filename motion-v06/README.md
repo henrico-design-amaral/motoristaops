@@ -17,7 +17,7 @@ Com Node.js instalado, `npm run build` gera `index.html` e `MotoristaOPS-Motion-
 
 ## Decisões desta superfície — 29/11/2026
 
-O operador confirmou duas famílias: Instrument Sans como base e Cormorant Garamond nos títulos editoriais do exemplo. Essa autorização vale para esta revisão da landing, sem alterar a identidade das demais superfícies. A família Instrument Sans conserva o alias CSS `Instrument` do arquivo original.
+O operador definiu Instrument Sans como família de toda a interface e Instrument Serif exclusivamente para o H1 editorial de duas linhas da hero V2: primeira linha Roman, segunda Italic. Essa decisão substitui a referência anterior a Cormorant Garamond; a fonte antiga permanece apenas como asset histórico não utilizado.
 
 Serviços e frota usam grades com todos os cartões disponíveis na página. O carrossel nativo de avaliações mantém o comportamento aprovado, sem reprodução automática. Dúvidas seguem em duas colunas no computador, com formulário claro em seção independente. O retrato e a composição discreta de atendimento permanecem os do anexo.
 

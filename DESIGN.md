@@ -31,7 +31,7 @@ External sources inform implementation technique only; they do not replace Motor
 - **21st.dev:** its component catalog is useful for discovery, but V2 is a static HTML/CSS/JS implementation. Do not introduce React/Tailwind components or new dependencies for small refinements.
 - **MotionSites:** specify motion by purpose, duration, easing, interaction state and responsive behavior. Prefer subtle transitions and clear hover/focus/pressed states over decorative animation.
 
-The 2026-12-04 V2 polish is intentionally limited to interaction feedback, form focus, navigation states and reduced-motion handling. Preserve page content, structure, identity assets and section layout.
+The 2026-12-04 Hallmark-informed pass applies to both V1 and V2. It may refine hierarchy, composition, spacing, surface treatment, component states and responsive behavior while preserving approved copy, section meaning, identity assets, service data, URLs, form wiring, autocomplete, consent, analytics, SEO and route behavior. Hallmark is an external craft/audit reference only; it does not import another theme, palette, type family, component framework or asset. The latest approved V2 exception remains Instrument Serif Roman/Italic for the two-line hero H1 only; all other production text is Instrument Sans.
  
 ## Identity and point of view
 

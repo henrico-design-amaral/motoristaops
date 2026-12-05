@@ -462,7 +462,7 @@ html.v06-keyboard * {
   max-width: 100%;
   margin: clamp(18px, 1.2vw, 24px) 0 clamp(18px, 1.3vw, 26px);
   color: #f3efe4;
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Instrument Serif", serif;
   font-size: clamp(58px, 3.9vw, 80px);
   font-style: normal;
   font-weight: 400;
@@ -476,7 +476,7 @@ html.v06-keyboard * {
 .hero.v04-hero .hero-copy h1 > .v04-accent {
   display: block;
   color: #c79c5b;
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Instrument Serif", serif;
   font-size: 1em;
   font-style: italic;
   font-weight: 400;
@@ -656,13 +656,13 @@ html.v06-keyboard * {
 .hero.v04-hero .hero-copy h1 {
   width: max-content; max-width: 100%;
   margin: clamp(18px, 1.2vw, 24px) 0 clamp(18px, 1.3vw, 26px);
-  color: #f3efe4; font-family: "Instrument Serif", Georgia, serif;
+  color: #f3efe4; font-family: "Instrument Serif", serif;
   font-size: clamp(58px, 3.1vw, 64px); font-style: normal; font-weight: 400;
   letter-spacing: -.025em; line-height: .99;
 }
 .hero.v04-hero .hero-copy h1 > span { display: block; white-space: nowrap; }
 .hero.v04-hero .hero-copy h1 > .v04-accent {
-  display: block; color: #c79c5b; font-family: "Instrument Serif", Georgia, serif;
+  display: block; color: #c79c5b; font-family: "Instrument Serif", serif;
   font-size: 1em; font-style: italic; font-weight: 400; letter-spacing: -.025em;
 }
 .hero.v04-hero .hero-copy h1 > .v04-accent > span { display: inline; }
@@ -982,4 +982,161 @@ html { scroll-padding-top: 88px; }
   .v04-primary:active,
   .v04-submit:active,
   .wa-float:active { transform: none; }
+}
+
+
+
+/* Hallmark-informed V2 redesign pass. Brand Book V2, DESIGN.md and tokens remain authoritative. */
+:root {
+  --night: #070709; --graphite: #151518; --gold: #C79C5B; --shadow: #947546;
+  --cream: #F3EFE4; --stone: #A6A39E; --amber: #F0B44D;
+  --mops-motion-fast: 160ms; --mops-motion-standard: 220ms;
+  --mops-motion-layout: 300ms; --mops-motion-ease: cubic-bezier(.22,1,.36,1);
+}
+html, body { overflow-x: clip; }
+*, *::before, *::after { box-shadow: none !important; }
+html { scroll-padding-top: 88px; }
+body, button, input, select, textarea { font-family: "Instrument Sans", sans-serif; font-synthesis: none; }
+h1, h2, h3 { text-wrap: balance; } p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; transition: none !important; }
+.sitehead, .sitehead.v04-head {
+  box-sizing: border-box; height: 88px; min-height: 80px; background: var(--night);
+  border-top: 1px solid rgba(199,156,91,.72); border-bottom: 1px solid rgba(199,156,91,.55); box-shadow: none;
+}
+.v04-head .navrow { box-sizing: border-box; height: 88px; min-height: 80px; align-items: center; }
+.v04-head .brand img { width: auto; height: 64px; max-height: 64px; object-fit: contain; }
+.v04-head .v04-region {
+  display: block; white-space: nowrap; color: var(--stone); font-family: "Instrument Sans",sans-serif;
+  font-size: 10px; line-height: 1; letter-spacing: .08em; text-transform: uppercase;
+}
+.v04-head .major a, .v04-head .langs button {
+  font-family: "Instrument Sans",sans-serif; font-size: 11px; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase;
+}
+.v04-head .major a { color: var(--cream); }
+.v04-head .major a.v04-nav-quote { color: var(--gold); }
+.v04-head .major a::after { background: var(--gold); }
+.v04-head .langs button[aria-pressed="true"] { color: var(--gold); }
+.hero.v04-hero .hero-copy { max-width: min(900px, calc(100% - 2 * var(--v04-edge))); }
+.hero.v04-hero .hero-copy h1 {
+  max-width: 22ch; font-family: "Instrument Serif", serif;
+  font-size: clamp(3rem, 4.4vw, 4.75rem); font-weight: 400; line-height: 1.02; letter-spacing: -.025em;
+}
+.hero.v04-hero .hero-copy h1 > span:first-child {
+  display: block; font-family: "Instrument Serif", serif; font-style: normal; font-weight: 400;
+}
+.hero.v04-hero .hero-copy h1 > .v04-accent {
+  display: block; font-family: "Instrument Serif", serif; font-style: italic;
+  font-weight: 400; color: var(--gold);
+}
+.hero.v04-hero .hero-copy > p {
+  max-width: 58ch; font-family: "Instrument Sans",sans-serif;
+  font-size: clamp(16px, 1.25vw, 18px); line-height: 1.55; color: var(--cream);
+}
+.v04-stage:before { background: rgba(7,7,9,.60); pointer-events: none; }
+.light { background: var(--cream); color: var(--night); }
+.dark { background: var(--night); color: var(--cream); }
+.sitehead:not(.v04-head) { background: var(--night); box-shadow: none; }
+.btn {
+  min-height: 48px; border-radius: 4px; box-shadow: none;
+  transition: transform var(--mops-motion-fast) var(--mops-motion-ease),
+    color var(--mops-motion-fast) ease, background-color var(--mops-motion-fast) ease,
+    border-color var(--mops-motion-fast) ease;
+}
+.gold, .btn.gold, .v04-primary {
+  background: var(--gold); color: var(--night); border: 1px solid var(--gold); box-shadow: none;
+}
+.gold:hover, .btn.gold:hover, .v04-primary:hover { background: var(--gold); color: var(--night); box-shadow: none; }
+.green, .btn.green { background: var(--gold); color: var(--night); border: 1px solid var(--gold); box-shadow: none; }
+.ghost { color: var(--cream); border: 1px solid rgba(199,156,91,.55); background: transparent; box-shadow: none; }
+.hero.v04-hero:before { content: none; }
+.wa-float {
+  top: auto; bottom: max(22px, env(safe-area-inset-bottom)); right: max(22px, env(safe-area-inset-right));
+  width: 52px; height: 52px; background: var(--gold); color: var(--night);
+  border: 1px solid var(--night); box-shadow: none; z-index: 30;
+}
+.wa-float:hover { box-shadow: none; }
+.light .kicker, .dark .kicker { color: var(--gold); }
+.grid5, #srail { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 32px; }
+.card, .service, .vehicle, .quote, .faq details, .formbox, .v04-form { box-shadow: none; }
+.card { border-radius: 8px; }
+.service {
+  display: flex; flex-direction: column; min-width: 0; padding: 0 0 22px; margin: 0;
+  border: 0; border-top: 1px solid rgba(199,156,91,.38); border-radius: 0;
+  background: transparent; box-shadow: none;
+}
+.service > img { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; border-radius: 4px; }
+.service .card-body { padding: 16px 0 0; }
+.service .service-symbol { color: var(--gold); }
+.service h3 { color: var(--night); }
+.service p { color: var(--graphite); font-size: 15px; line-height: 1.55; }
+.roundarr {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--cream); color: var(--night);
+  border: 1px solid rgba(199,156,91,.55); box-shadow: none;
+}
+.vehicle { background: var(--graphite); color: var(--cream); border: 1px solid rgba(199,156,91,.34); border-radius: 8px; }
+.vehicle > img { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
+.vehicle .card-body { padding: 18px; }
+.specs .icon { color: var(--gold); } .specs li { color: var(--cream); }
+.reviews:before { background: rgba(7,7,9,.72); }
+.quote {
+  background: var(--graphite); color: var(--cream); border: 1px solid rgba(199,156,91,.35);
+  border-radius: 8px; box-shadow: none;
+}
+.quote blockquote { color: var(--cream); } .quote small { color: var(--stone); }
+.stars, .reviews h2 em { color: var(--gold); }
+.faq details {
+  background: transparent; color: var(--night); border: 0;
+  border-top: 1px solid rgba(21,21,24,.24); border-radius: 0; box-shadow: none;
+}
+.faq summary { min-height: 56px; } .faq details p { color: var(--graphite); }
+.booking { background: var(--cream); color: var(--night); }
+.formbox {
+  background: var(--cream); color: var(--night); border: 1px solid var(--shadow);
+  border-radius: 8px; box-shadow: none;
+}
+.formbox input, .formbox select, .formbox textarea, .v04-field input, .v04-field select {
+  background: var(--cream); color: var(--night); border-color: var(--shadow);
+  border-radius: 4px; min-height: 48px;
+}
+.formbox input:focus-visible, .formbox select:focus-visible, .formbox textarea:focus-visible {
+  border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 2px;
+}
+.v04-form {
+  background: var(--cream); color: var(--graphite); border: 1px solid rgba(148,117,70,.48);
+  border-radius: 8px; box-shadow: none;
+}
+.v04-form h2 { color: var(--night); }
+.v04-field { border-color: rgba(148,117,70,.35); }
+.v04-field:focus-within { background: transparent; border-color: var(--gold); }
+.v04-field:focus-within .v04-fieldicon { color: var(--gold); }
+.v04-submit {
+  min-height: 48px; border-radius: 4px; background: var(--night); color: var(--cream);
+  border: 1px solid var(--night); box-shadow: none;
+}
+.v04-submit:hover { background: var(--night); color: var(--cream); box-shadow: none; }
+.v04-scroll-cue, .v04-mouse { color: var(--cream); }
+.v04-mouse-wheel { background: currentColor; }
+.foot { background: var(--night); color: var(--cream); border-top: 1px solid rgba(199,156,91,.32); box-shadow: none; }
+@media (max-width: 1060px) {
+  :root { --v04-header: 80px; --header: 80px; }
+  .sitehead.v04-head, .v04-head .navrow { height: 80px; min-height: 80px; }
+  .v04-head .brand img { height: 54px; max-height: 54px; }
+  .v04-head .v04-region { display: none; }
+  #vrail { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 650px) {
+  :root { --v04-header: 80px; --header: 80px; }
+  .sitehead.v04-head, .v04-head .navrow { height: 80px; min-height: 80px; }
+  .v04-head .brand img { height: 46px; max-height: 46px; }
+  .hero.v04-hero .hero-copy h1 { font-size: clamp(2.5rem,9vw,3.4rem); max-width: 15ch; }
+  .hero.v04-hero .hero-copy > p { font-size: 15px; }
+  #srail, #vrail { grid-template-columns: minmax(0,1fr); }
+  .v04-form { position: relative; left: auto; right: auto; bottom: auto; margin: 12px var(--v04-edge) 0; }
+  .v04-scroll-cue { display: none; }
+  .wa-float { width: 48px; height: 48px; right: max(16px,env(safe-area-inset-right)); bottom: max(16px,env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .hero.v04-hero .hero-bg, .v06-scene img { transform: none !important; will-change: auto !important; }
 }
