@@ -162,32 +162,32 @@ export function attachPlacesField({input,mount,locale='pt',config,onSelect=()=>{
   async function choose(prediction) {
     if(destroyed)return;
     invalidatePending();
-    const selectionVersion=querySequence;
-    // Discard this field's billing token after selection; a new edit starts a new session.
     token=null;
     const original=plainPredictionText(prediction);
-    let address='';
+    function applySelection(value) {
+      applying=true;
+      input.value=value;
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+      input.dispatchEvent(new Event('change',{bubbles:true}));
+      applying=false;
+      onSelect(input.name,value);
+      live.textContent=t.select;
+    }
+    // Commit the chosen suggestion before the customer moves to the next field.
+    const initial=selectionText(original,'',input.maxLength);
+    if(initial)applySelection(initial);
+    const selectionVersion=querySequence;
     try {
       const place=prediction.toPlace();
-      // formattedAddress is an Essentials field; avoid Pro/Enterprise fields.
       await place.fetchFields({fields:['formattedAddress']});
-      address=place.formattedAddress||'';
+      if(destroyed || querySequence!==selectionVersion)return;
+      const next=selectionText(original,place.formattedAddress,input.maxLength);
+      if(next && next!==initial)applySelection(next);
     } catch {
-      // The user-selected prediction is still usable as manually editable text.
+      // The selected label remains editable if place details are unavailable.
     }
-    if(destroyed || selectionVersion!==querySequence)return;
-    const next=selectionText(original,address,input.maxLength);
-    if(!next)return;
-    applying=true;
-    input.value=next;
-    input.dispatchEvent(new Event('input',{bubbles:true}));
-    input.dispatchEvent(new Event('change',{bubbles:true}));
-    applying=false;
-    onSelect(input.name,next);
-    live.textContent=t.select;
-    close();
-    input.focus({preventScroll:true});
   }
+
   function show(predictions) {
     close();
     const actual=predictions.slice(0,MAX_PREDICTIONS).filter(Boolean);
