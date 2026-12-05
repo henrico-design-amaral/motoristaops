@@ -91,3 +91,34 @@ After a successful V2 deployment, `.github/workflows/seo-browser-qa.yml` runs Pl
 - Root and V2 custom 404 pages.
 
 The browser run checks canonical URLs, release markers, H1, SEO metadata, overflow, console/page errors, local Instrument Serif requests, WhatsApp visibility outside the quote form and automatic hiding while the form is visible. Full-page screenshots and a JSON result are uploaded as the `motoristaops-production-browser-qa` artifact for manual inspection. Automated browser success is not human visual approval.
+
+
+## 2026-12-05 — serviços e contato direto sem formulários
+
+**Status: PENDENTE — PR em rascunho; não publicado. CI e inspeção visual ainda não comprovados.**
+
+Escopo exclusivo da V2 desktop:
+- Seção de serviços organizada em seis categorias, matriz 3 × 2, baseada na prancha de serviços recebida como referência pontual.
+- Remoção dos formulários da Hero e da seção de orçamento.
+- Remoção do carregamento de Google Places na V2.
+- Textos da Hero centralizados e CTA principal direcionando ao WhatsApp.
+- Seção de orçamento convertida em contato direto, sem campos de formulário.
+- Botão flutuante oculto durante a Hero, a seção de contato e o rodapé.
+- Masters oficiais de logo e favicon preservados.
+- Home mobile oficial, roteador mobile, landing principal e dashboard fora do escopo.
+
+Tipografia:
+- Instrument Sans e Instrument Serif permanecem conforme a configuração V2 atualmente aprovada.
+- Discover Sans não foi encontrado no repositório nem no acervo de assets consultado. A incorporação depende do arquivo de fonte licenciado e da confirmação do nome/família. Não há substituição simulada.
+
+Gates pendentes:
+- [ ] node v2/scripts/seo-check.mjs PASS
+- [ ] CI do PR PASS
+- [ ] QA Playwright desktop PASS após preview/deploy controlado
+- [ ] Inspeção visual dos estados Hero, serviços, contato, footer e botão flutuante
+- [ ] Verificação de ausência de formulários e de chamadas Google Places
+- [ ] Confirmação de que a home mobile oficial permanece byte-idêntica
+- [ ] Arquivo/licença de Discover Sans e confirmação da aplicação tipográfica
+- [ ] Aceite humano do resultado antes de qualquer publicação
+
+Não considerar a V2 atualizada em produção nem visualmente aprovada até a evidência dos gates acima.
