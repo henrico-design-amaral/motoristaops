@@ -28,3 +28,17 @@ Critérios de sucesso:
 5. Mobile raiz byte-idêntico antes/depois e ao `/mobile/index.html`.
 6. Dashboard inalterado.
 7. QA visual desktop e aceite humano pendentes até inspeção.
+
+
+## 05/12/2026 — contato direto e simplificação da V2 desktop
+
+Escopo aprovado:
+- Remoção dos formulários da Hero e da seção de orçamento, com exclusão integral da seção.
+- CTA centralizado na Hero e botão Fale conosco no header, ambos direcionados ao WhatsApp.
+- Widget flutuante de atendimento em duas linhas, inspirado no padrão de contato da Primus e adaptado aos tokens MotoristaOPS.
+- Remoção das bordas horizontais do header.
+- Instrument Sans para interface/corpo e Instrument Serif para títulos editoriais.
+- Serviços e frota mantêm a estrutura de oito serviços e cinco categorias do modelo anexado.
+- Alteração restrita à V2 desktop; o roteador e o HTML mobile oficial não entram no escopo.
+
+QA de produção e aceite visual devem ser registrados após execução do deploy.

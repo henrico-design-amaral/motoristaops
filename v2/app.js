@@ -3,16 +3,13 @@
   "use strict";
   const $ = (s) => document.querySelector(s),
     $$ = (s) => [...document.querySelectorAll(s)];
-  const { copy, selectCopy } = window.MOPS_CONTENT;
+  const { copy } = window.MOPS_CONTENT;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const form = $(".formbox"),
-    quick = $("#hero-orcamento"),
-    menu = $(".mobile-menu"),
+  const menu = $(".mobile-menu"),
     burger = $(".burger");
   const langs = ["pt", "en", "es"],
     langCodes = ["pt-BR", "en", "es"];
-  let language = 0,
-    keyboard = false;
+  let keyboard = false;
   const motion = () => !reduced.matches && !keyboard;
   function closeMenu() {
     menu.hidden = true;
@@ -44,32 +41,7 @@
   matchMedia("(min-width:1061px)").addEventListener("change", (e) => {
     if (e.matches) closeMenu();
   });
-  const floatingContact = $(".wa-float");
-  const contactExclusionSections = [
-    $(".v04-form"),
-    $("#orcamento"),
-    $(".v2-footer"),
-  ].filter(Boolean);
-  if (
-    floatingContact &&
-    contactExclusionSections.length &&
-    "IntersectionObserver" in window
-  ) {
-    const activeExclusionSections = new Set();
-    const contactObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) activeExclusionSections.add(entry.target);
-        else activeExclusionSections.delete(entry.target);
-      });
-      const hidden = activeExclusionSections.size > 0;
-      floatingContact.classList.toggle("is-hidden", hidden);
-      floatingContact.setAttribute("aria-hidden", String(hidden));
-      floatingContact.tabIndex = hidden ? -1 : 0;
-    });
-    contactExclusionSections.forEach((section) => contactObserver.observe(section));
-  }
   function translate(n) {
-    language = n;
     document.documentElement.lang = langCodes[n];
     $$("[data-l]").forEach((el) => {
       el.textContent = copy[Number(el.dataset.l)][n];
@@ -80,28 +52,6 @@
         String(langs.indexOf(el.dataset.lang) === n),
       ),
     );
-    for (const [name, values] of Object.entries(selectCopy))
-      [...form.elements[name].options].forEach(
-        (option, i) => (option.textContent = values[i][n]),
-      );
-    [...quick.elements.veiculo.options].forEach(
-      (option, i) =>
-        (option.textContent = i
-          ? selectCopy.veiculo[i][n]
-          : ["Selecionar veículo", "Select vehicle", "Seleccionar vehículo"][
-              n
-            ]),
-    );
-    quick.elements.origem.placeholder = [
-      "Local de partida",
-      "Pickup location",
-      "Lugar de salida",
-    ][n];
-    quick.elements.destino.placeholder = [
-      "Local de chegada",
-      "Destination",
-      "Lugar de llegada",
-    ][n];
     $$("[data-review]").forEach((b) =>
       b.setAttribute(
         "aria-label",
@@ -110,140 +60,10 @@
           : ["Avaliação anterior", "Previous review", "Reseña anterior"][n],
       ),
     );
-    $(".form-status").replaceChildren();
   }
   $$("[data-lang]").forEach((b) =>
     b.addEventListener("click", () => translate(langs.indexOf(b.dataset.lang))),
   );
-  $$("[data-svc],[data-veh]").forEach((a) =>
-    a.addEventListener("click", () => {
-      form.elements[a.dataset.svc ? "servico" : "veiculo"].value =
-        a.dataset.svc || a.dataset.veh;
-      $(".form-status").replaceChildren();
-    }),
-  );
-  const today = new Date(),
-    pad = (n) => String(n).padStart(2, "0"),
-    min = [
-      today.getFullYear(),
-      pad(today.getMonth() + 1),
-      pad(today.getDate()),
-    ].join("-");
-  $$("input[type=date]").forEach((el) => (el.min = min));
-  for (const name of ["data", "hora"]) {
-    const el = quick.elements[name];
-    const refresh = () => el.classList.toggle("v04-empty", !el.value);
-    el.addEventListener("input", refresh);
-    el.addEventListener("change", refresh);
-    refresh();
-  }
-  quick.addEventListener("submit", (e) => {
-    e.preventDefault();
-    for (const name of ["origem", "destino"])
-      quick.elements[name].setCustomValidity(
-        quick.elements[name].value.trim()
-          ? ""
-          : [
-              "Informe o endereço.",
-              "Enter an address.",
-              "Indique la dirección.",
-            ][language],
-      );
-    if (!quick.reportValidity()) return;
-    for (const name of ["origem", "destino", "data", "hora", "veiculo"]) {
-      const value = quick.elements[name].value.trim();
-      if (value || name === "veiculo") form.elements[name].value = value;
-    }
-    $(".form-status").replaceChildren();
-    $("#orcamento").scrollIntoView({
-      behavior: motion() ? "smooth" : "instant",
-    });
-    form.elements.pax.focus({ preventScroll: true });
-  });
-  ["origem", "destino"].forEach((name) =>
-    quick.elements[name].addEventListener("input", () =>
-      quick.elements[name].setCustomValidity(""),
-    ),
-  );
-  $(".v04-primary")?.addEventListener("click", () =>
-    quick.elements.origem.focus({ preventScroll: true }),
-  );
-  form.addEventListener("input", () => {
-    $(".form-status").replaceChildren();
-    for (const name of ["origem", "destino"])
-      form.elements[name].setCustomValidity("");
-  });
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const values = new FormData(form),
-      v = (k) => String(values.get(k) || "").trim(),
-      n = language;
-    for (const name of ["origem", "destino"])
-      form.elements[name].setCustomValidity(
-        v(name)
-          ? ""
-          : [
-              "Informe o endereço.",
-              "Enter an address.",
-              "Indique la dirección.",
-            ][n],
-      );
-    if (!form.reportValidity()) return;
-    const labels = [
-      "Nome|Name|Nombre",
-      "E-mail|Email|Correo",
-      "Data e horário|Date and time|Fecha y hora",
-      "Origem|Pickup|Origen",
-      "Destino|Destination|Destino",
-      "Passageiros|Passengers|Pasajeros",
-      "Malas|Bags|Maletas",
-      "Serviço|Service|Servicio",
-      "Veículo|Vehicle|Vehículo",
-      "Detalhes|Details|Detalles",
-    ].map((x) => x.split("|")[n]);
-    const date = v("data")
-      ? new Intl.DateTimeFormat(langCodes[n]).format(
-          new Date(v("data") + "T12:00:00"),
-        )
-      : "";
-    const entries = [
-      v("nome"),
-      v("email"),
-      [date, v("hora")].filter(Boolean).join(" · "),
-      v("origem"),
-      v("destino"),
-      v("pax"),
-      v("malas"),
-      selectCopy.servico[Number(v("servico"))][n],
-      selectCopy.veiculo[Number(v("veiculo"))][n],
-      v("detalhes"),
-    ];
-    const message = [
-      [
-        "Olá, Henrico! Gostaria de um orçamento.",
-        "Hello, Henrico! I would like a quote.",
-        "¡Hola, Henrico! Quisiera un presupuesto.",
-      ][n],
-      "",
-      ...entries.map((x, i) => (x ? labels[i] + ": " + x : "")).filter(Boolean),
-    ].join("\n");
-    const preview = document.createElement("p");
-    preview.style.whiteSpace = "pre-line";
-    preview.textContent = message;
-    const link = document.createElement("a");
-    const url = new URL("https://wa.me/5511988329725");
-    url.searchParams.set("text", message);
-    link.href = url.href;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = [
-      "Continuar no WhatsApp",
-      "Continue on WhatsApp",
-      "Continuar en WhatsApp",
-    ][n];
-    $(".form-status").replaceChildren(preview, link);
-  });
-
   // Carousel: horizontal native scroll, without hiding reviews or requiring a timer.
   const rail = $(".review-track"),
     quotes = [...rail.querySelectorAll(".quote")],

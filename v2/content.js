@@ -633,6 +633,10 @@ window.MOPS_CONTENT = {
     ["Atendimento com hora marcada", "Scheduled service", "Atención con cita previa"],
     ["por henrico.works", "by henrico.works", "por henrico.works"],
     ["© 2026 MotoristaOPS · Henrico Amaral", "© 2026 MotoristaOPS · Henrico Amaral", "© 2026 MotoristaOPS · Henrico Amaral"],
+    ["Solicitar orçamento", "Request a quote", "Solicitar presupuesto"],
+    ["Fale conosco", "Contact us", "Contáctanos"],
+    ["Atendimento disponível", "Assistance available", "Atención disponible"],
+    ["Atendimento 24 horas", "24-hour contact", "Atención 24 horas"],
   ],
   selectCopy: {
     servico: [

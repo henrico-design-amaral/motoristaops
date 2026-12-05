@@ -56,8 +56,16 @@ assert.ok(!body.includes('id="atendimento"') && !body.includes('href="#atendimen
 assert.ok(body.includes('class="foot v2-footer"'), "The responsive V2 footer is missing");
 assert.ok(body.includes('href="/privacidade/"') && body.includes('href="/termos-de-uso/"') && body.includes('href="/cancelamento/"'), "V2 footer legal links are incomplete");
 assert.ok(body.includes('href="https://wa.me/5511988329725?text='), "WhatsApp contact link is missing");
-assert.ok(motionCss.includes(".wa-float { display: flex"), "Floating WhatsApp must be visible");
-assert.ok(motionCss.includes(".wa-float.is-hidden"), "Floating WhatsApp must hide while the quote section is visible");
+assert.doesNotMatch(body, /<form\b/i, "V2 must not contain any quote form");
+assert.doesNotMatch(body, /id="orcamento"|href="#orcamento"/i, "Removed quote section must not be referenced");
+assert.ok(body.includes('class="v04-hero-cta"') && body.includes('data-l="217"'), "Direct hero quote CTA is missing");
+assert.ok(body.includes('class="v04-nav-contact"') && body.includes('data-l="218"'), "Header contact CTA is missing");
+assert.ok(body.includes('data-l="219"') && body.includes('data-l="220"'), "Floating contact availability copy is missing");
+assert.ok(!body.includes('hero-orcamento') && !body.includes('class="formbox"') && !body.includes('class="v04-form"'), "Legacy quote forms remain in V2");
+assert.ok(!body.includes('places-autocomplete.css') && !body.includes('places-v2.js'), "Unused Google Places form runtime remains in V2");
+assert.ok(motionCss.includes('border-block: 0 !important;'), "Header horizontal borders must be removed");
+assert.match(motionCss, /\.wa-float\s*\{[\s\S]*?display:\s*flex;/, "Floating WhatsApp must be visible");
+
 assert.ok(!/Cormorant Garamond|Garamond|Bebas Neue/i.test(referenceCss + motionCss), "Legacy display fonts must not be active in V2");
 assert.ok((referenceCss + motionCss).includes('font-family: "Instrument Serif", Georgia, serif'), "Instrument Serif must use Georgia as its serif fallback");
 assert.ok(referenceCss.includes('url("assets/InstrumentSerif-Regular.ttf")'), "Regular Instrument Serif must be self-hosted");

@@ -3,15 +3,15 @@
 A V2 é a versão desktop oficial em substituição à experiência desktop V1 na rota pública `https://www.motoristaops.com.br/`. A seleção de dispositivo continua no mesmo URL: o roteador PHP entrega V2 para desktop e o HTML mobile oficial para smartphones. `/v2/` permanece como namespace de assets e endereço técnico de verificação; a página usa canonical da raiz.
 
 ## Estrutura
-- `index.html`: estrutura semântica, navegação, conteúdo, formulário e metadados da versão desktop.
+- `index.html`: estrutura semântica, navegação, conteúdo, contato direto por WhatsApp e metadados da versão desktop.
 - `reference.css` e `motion.css`: identidade visual, layout responsivo, estados e movimento.
 - `content.js`: conteúdo em português, inglês e espanhol.
-- `app.js`: menu, idiomas, formulários, carrosséis, motion e interações.
+- `app.js`: menu, idiomas, carrosséis, motion e interações.
 - `assets/`: fontes locais, fotografias, logos aprovados, favicon exclusiva da V2 e integração Google Places.
 
 ## Identidade e tipografia
 - Usar somente os masters aprovados `logo-main-original-4k.webp`, `logo-main-approved.webp` e `logo-mobile-approved.webp` nos contextos previstos.
-- Instrument Sans permanece na interface, navegação, corpo, formulários e controles.
+- Instrument Sans permanece na interface, navegação e corpo; Instrument Serif é usada nos títulos editoriais e na hero.
 - Instrument Serif Regular e Italic são servidas localmente em `assets/InstrumentSerif-*.ttf`, sob SIL Open Font License 1.1. O fallback editorial é `"Instrument Serif", Georgia, serif`.
 - A favicon exclusiva da V2 usa o brasão do master mobile por viewport SVG não destrutiva. A favicon compartilhada da home mobile permanece inalterada.
 
@@ -20,7 +20,7 @@ A V2 é a versão desktop oficial em substituição à experiência desktop V1 n
 - O rodapé responsivo concentra assinatura aprovada, navegação, contato, redes, links legais e identificação empresarial.
 - O WhatsApp flutuante fica oculto enquanto o formulário de orçamento está visível.
 - O canonical, Open Graph e Schema.org apontam para a URL desktop oficial na raiz.
-- O formulário e Google Places permanecem funcionais; nenhum envio automático ou reserva é criado pelo site.
+- Os formulários foram removidos da V2 desktop. Os CTAs de orçamento e contato abrem diretamente uma conversa no WhatsApp; a versão mobile oficial permanece separada e inalterada.
 
 ## Separação desktop/mobile
 - `source/landing/scripts/mobile-router.php` mantém `/mobile/index.html` para User-Agents de smartphone.
