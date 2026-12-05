@@ -125,4 +125,4 @@ Não considerar a V2 atualizada em produção nem visualmente aprovada até a ev
 
 
 ### Correção da referência visual — 2026-12-05
-A prancha de serviços anexada apresenta uma faixa horizontal com seis itens, e não uma matriz 3 × 2. A composição desta revisão segue a referência: título “Serviços disponíveis”, seis ícones outline Lucide e rótulos, com divisores finos. A matriz anterior foi descartada antes da publicação.
+A prancha de serviços anexada apresenta uma faixa horizontal com seis itens, e não uma faixa horizontal de seis itens. A composição desta revisão segue a referência: título “Serviços disponíveis”, seis ícones outline Lucide e rótulos, com divisores finos. A matriz anterior foi descartada antes da publicação.
