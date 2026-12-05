@@ -90,7 +90,7 @@
             "stroke-linejoin": "round"
           }
         });
-        $(".services-band-grid svg").forEach((svg) => svg.setAttribute("aria-hidden", "true"));
+        $$(".services-band-grid svg").forEach((svg) => svg.setAttribute("aria-hidden", "true"));
       }
     }
   };
