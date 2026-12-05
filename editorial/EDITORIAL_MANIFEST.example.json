@@ -24,9 +24,17 @@
       "#C79C5B"
     ]
   },
+  "inheritance": {
+    "current_canon_loaded": true,
+    "approved_elements_reused_not_recreated": true,
+    "new_format_invented": false,
+    "new_visual_family_invented": false,
+    "missing_asset_improvised": false
+  },
   "vehicle": {
     "current_model": "Omoda 5 Luxury",
     "current_color": "cinza",
+    "other_vehicle_visible": false,
     "shown": false,
     "official_real_asset": false,
     "ai_generated": false,
@@ -51,7 +59,9 @@
     "current_vehicle_verified_when_shown": true,
     "reference_fidelity_verified_when_applicable": true,
     "cta_whatsapp_rule_verified": true,
-    "legacy_format_reference_absent": true
+    "legacy_format_reference_absent": true,
+    "canonical_inheritance_verified": true,
+    "video_qa_verified_when_applicable": true
   },
   "production": {
     "engine": "gpt_images",
