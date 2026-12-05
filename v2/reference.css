@@ -1361,10 +1361,14 @@ h2 {
 }
 
 /* V04 source block 5: retained in cascade order for visual fidelity. */
-h1,
-h2,
-.service h3 {
+h1 {
   font-family: "Instrument Serif", serif;
+  font-weight: 600;
+  letter-spacing: -0.034em;
+  line-height: 1.02;
+}
+h2, .service h3 {
+  font-family: "Instrument Sans", sans-serif;
   font-weight: 600;
   letter-spacing: -0.034em;
   line-height: 1.02;
