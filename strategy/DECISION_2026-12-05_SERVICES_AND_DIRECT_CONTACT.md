@@ -17,7 +17,7 @@ Escopo: somente a superfície desktop V2. A home mobile oficial permanece byte a
 2. Remover o carregamento Google Places associado aos formulários.
 3. Centralizar horizontalmente os textos da Hero e substituir o formulário por CTA direto ao WhatsApp.
 4. Converter a seção de orçamento em bloco de contato direto via WhatsApp e telefone.
-5. Organizar os seis serviços em uma faixa horizontal, com ícones Lucide outline de 32 px, rótulos e divisores finos.
+5. Organizar os seis serviços em uma faixa horizontal, com ícones Lucide outline de 24 px, rótulos e divisores finos.
 6. Preservar a navegação, os links para páginas de serviço existentes, o rodapé e o botão flutuante, ajustando a ocultação do botão para evitar concorrência visual com a Hero, contato e footer.
 7. Preservar os masters oficiais de logomarca e favicon; nenhum logo, brasão, retrato ou veículo será redesenhado ou gerado.
 
@@ -37,7 +37,7 @@ Escopo: somente a superfície desktop V2. A home mobile oficial permanece byte a
 ## Gates
 - SEO gate e CI do PR.
 - QA Playwright em 1440, 1280, 1024 e 768 px.
-- Verificar centralização da Hero, matriz de serviços, CTAs, contato, footer, favicon e botão flutuante.
+- Verificar centralização da Hero, faixa horizontal de serviços, CTAs, contato, footer, favicon e botão flutuante.
 - Confirmar ausência de formulários e Google Places.
 - Comparar home mobile antes/depois byte a byte.
 - Receber e validar arquivo/licença da fonte Discover Sans, se essa for a família pretendida.
