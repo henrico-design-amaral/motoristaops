@@ -42,3 +42,7 @@ Escopo: somente a superfície desktop V2. A home mobile oficial permanece byte a
 - Comparar home mobile antes/depois byte a byte.
 - Receber e validar arquivo/licença da fonte Discover Sans, se essa for a família pretendida.
 - Deploy exclusivo V2 somente após aceite do operador.
+
+## Composição dos serviços — correção da leitura do anexo
+A prancha de serviços anexada apresenta seis itens em uma faixa horizontal, nesta ordem: Aeroportos, Rodoviárias, Litoral, Interior, Eventos e Reuniões. A implementação usa essa estrutura, com seis ícones Lucide outline de 32 px e rótulos, sem descrições adicionais ou matriz 3 × 2.
+
