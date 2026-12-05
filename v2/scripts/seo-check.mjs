@@ -61,6 +61,11 @@ assert.ok(body.includes('class="services-band"') && body.includes('class="servic
 assert.equal(count(/data-mo-icon="/g), 6, "V2 must contain six semantic Lucide icons");
 assert.match(html, /lucide@0\.574\.0\/dist\/umd\/lucide\.min\.js/, "Pinned Lucide runtime is missing");
 assert.ok(motionCss.includes(".services-band") && motionCss.includes(".contact-card"), "New services and contact layouts must be styled");
+const appSource = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
+assert.match(appSource, /MotoristaIconSystem/, "Semantic MotoristaOPS icon system missing");
+assert.match(appSource, /lucide\.createIcons/, "Lucide renderer missing");
+assert.doesNotMatch(body, /services-matrix|service-tile/, "Old service matrix must not return");
+
 
 assert.ok(!body.includes('id="atendimento"') && !body.includes('href="#atendimento"'), "The removed atendimento section and anchor must not return");
 assert.ok(body.includes('class="foot v2-footer"'), "The responsive V2 footer is missing");
