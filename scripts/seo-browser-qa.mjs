@@ -21,8 +21,14 @@ for (const item of pages) {
   const page = await context.newPage();
   const consoleErrors = [];
   const pageErrors = [];
+  const moduleResponses = [];
   page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
   page.on('pageerror', error => pageErrors.push(error.message));
+  page.on('response', response => {
+    if (/\/(places-autocomplete\.js|mobile-analytics\.js|analytics-referrer\.mjs)(\?|$)/.test(response.url())) {
+      moduleResponses.push({ url: response.url(), contentType: response.headers()['content-type'] || '' });
+    }
+  });
   try {
     const response = await page.goto(item.url, { waitUntil: 'domcontentloaded', timeout: 60000 });
     assert.equal(response.status(), 200, item.name+' HTTP status');
@@ -68,8 +74,14 @@ for (const item of pages) {
         assert.ok(await page.locator('a[href="'+path+'"]').count() > 0, 'V2 missing internal link '+path);
       }
     }
+    if (item.mobile) {
+      for (const response of moduleResponses) {
+        const mime = response.contentType.split(';')[0].trim();
+        assert.ok(['text/javascript','application/javascript'].includes(mime), 'Mobile module has invalid MIME type: '+response.url+' ('+response.contentType+')');
+      }
+    }
     if (consoleErrors.length || pageErrors.length) {
-      failures.push({ name: item.name, consoleErrors, pageErrors });
+      failures.push({ name: item.name, consoleErrors, pageErrors, moduleResponses });
     }
     results.push({ name: item.name, status: response.status(), title: data.title, h1Count: data.h1.length, viewport: data.viewport, scrollWidth: data.scrollWidth, consoleErrors: consoleErrors.length, pageErrors: pageErrors.length });
   } catch (error) {
