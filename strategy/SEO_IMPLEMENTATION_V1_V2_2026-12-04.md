@@ -59,7 +59,7 @@
 
 ## Pendências e limitações
 
-1. **Indexação real não comprovada.** Canonical, robots e sitemap tornam as páginas elegíveis, mas não comprovam inclusão no índice do Google. A busca pública `site:motoristaops.com.br` não retornou resultados nesta verificação; isso não substitui o relatório Pages/URL Inspection do Search Console.
+1. **Indexação real não comprovada.** Canonical, robots e sitemap tornam as páginas elegíveis, mas não comprovam inclusão no índice do Google. A busca pública `site:motoristaops.com.br` não retornou resultados nesta verificação; isso não substitui o relatório Pages/URL Inspection do Search Console. O conector Search Console do Windsor.ai não está conectado: o plano Free atingiu o limite de uma conta, atualmente ocupado pelo Instagram. Não removi essa conexão nem alterei o plano.
 2. **Console do navegador e QA visual integral não executados.** A tentativa de QA automatizado em browser não pôde ser executada porque o runtime de interação não disponibilizou Playwright. A validação HTTP/HTML e os gates CI passaram.
 3. **Core Web Vitals/PSI/CrUX não medidos nesta execução.** O tamanho de bundle é baseline de build, não uma métrica de experiência de campo.
 4. **Preview real em WhatsApp/LinkedIn não foi inspecionado após deploy.** O markup e o asset foram confirmados, mas cache e renderização final dos aplicativos precisam de validação externa.
