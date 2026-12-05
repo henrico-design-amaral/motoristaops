@@ -31,7 +31,7 @@ External sources inform implementation technique only; they do not replace Motor
 - **21st.dev:** its component catalog is useful for discovery, but V2 is a static HTML/CSS/JS implementation. Do not introduce React/Tailwind components or new dependencies for small refinements.
 - **MotionSites:** specify motion by purpose, duration, easing, interaction state and responsive behavior. Prefer subtle transitions and clear hover/focus/pressed states over decorative animation.
 
-The 2026-12-04 Hallmark-informed pass applies to both V1 and V2. It may refine hierarchy, composition, spacing, surface treatment, component states and responsive behavior while preserving approved copy, section meaning, identity assets, service data, URLs, form wiring, autocomplete, consent, analytics, SEO and route behavior. Hallmark is an external craft/audit reference only; it does not import another theme, palette, type family, component framework or asset. The latest approved V2 exception remains Instrument Serif Roman/Italic for the two-line hero H1 only; all other production text is Instrument Sans.
+The 2026-12-04 V2 polish is intentionally limited to interaction feedback, form focus, navigation states and reduced-motion handling. Preserve page content, structure, identity assets and section layout.
  
 ## Identity and point of view
 
@@ -264,3 +264,8 @@ O operador aprovou três composições-base da identidade, mantendo escudo, lett
 
 **Escopo da exceção explícita:** esta decisão modifica a seleção/composição das variantes e suprime os elementos citados; **não** altera o design do escudo, letras, fonte embutida, cores nem autoriza geração/reconstrução por IA. Aplicações definitivas exigem master derivado fiel, registrado em pasta oficial, QA visual e aceite antes de publicação. As composições estão aprovadas como sistema; os arquivos visuais existentes ainda requerem verificação de fidelidade técnica. Resolução e rastreabilidade: [strategy/LOGO_APPLICATIONS_2026-11-14.md](strategy/LOGO_APPLICATIONS_2026-11-14.md). Essa decisão de 14/11 supera, neste escopo estrito, a imutabilidade do lockup descrita no reposicionamento de 13/11.
 
+
+
+## Hallmark adoption — 2026-12-04
+
+Hallmark is a design-craft and audit reference only, not a theme or brand source. Its hierarchy, composition, responsive, accessibility and motion techniques may inform V1 and V2 where consistent with the MotoristaOPS Brand Book V2 and this file. Do not import Hallmark palettes, fonts, logos, photography, component frameworks or dependencies. Preserve approved copy, section meaning, assets, routes, forms, Google Places, consent, analytics and SEO. Instrument Sans remains the interface family; Instrument Serif is reserved exclusively for the approved two-line V2 hero H1 (Roman first line, Italic second line). The V2 hero retains the uniform 60% Noite photo veil, original photography, parallax and scroll cue.
