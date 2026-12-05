@@ -28,3 +28,20 @@ Critérios de sucesso:
 5. Mobile raiz byte-idêntico antes/depois e ao `/mobile/index.html`.
 6. Dashboard inalterado.
 7. QA visual desktop e aceite humano pendentes até inspeção.
+
+
+## 05/12/2026 — serviços e contato direto sem formulários
+
+**Status: DRAFT / PENDENTE — sem deploy.**
+
+O candidato altera somente a V2 desktop:
+- Hero com textos centralizados e CTA direto ao WhatsApp.
+- Matriz de serviços 3 × 2 com seis categorias, ícones e descrições curtas.
+- Formulários da Hero e do orçamento removidos.
+- Google Places deixa de ser carregado na V2.
+- Seção de orçamento convertida em contato direto por WhatsApp e telefone.
+- Masters de logo, favicon, paleta e versão mobile oficial preservados.
+
+A tipografia Discover Sans permanece pendente por ausência do arquivo licenciado e confirmação da família. A configuração atual Instrument Sans + Instrument Serif permanece ativa até essa confirmação.
+
+Nenhuma publicação ou cutover está autorizada por este registro. Exigir CI, QA funcional, inspeção visual, comparação da resposta mobile e aceite do operador antes do deploy.
