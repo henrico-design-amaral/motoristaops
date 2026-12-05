@@ -10,14 +10,14 @@ Escopo: somente a superfície desktop V2. A home mobile oficial permanece byte a
 - Mobility Transfer Executivo: seção de serviços com numeração, títulos, descrições curtas e CTAs diretos.
 - RWC Transfer Executive: comunicação objetiva, detalhamento de transfer de aeroporto e contato direto.
 - Referências externas orientam estrutura, não identidade. Não copiar paleta, fontes, logo ou componentes proprietários.
-- A prancha recebida de serviços mostra seis categorias: Aeroportos, Rodoviárias, Litoral, Interior, Eventos e Reuniões. A prancha pertence ao conjunto legado V12; por solicitação explícita do operador, usa-se apenas a taxonomia e a matriz 3 × 2 como referência pontual. A identidade visual continua subordinada ao Brand Book V2.
+- A prancha recebida de serviços mostra seis categorias: Aeroportos, Rodoviárias, Litoral, Interior, Eventos e Reuniões. A prancha anexada é usada como referência visual pontual para a faixa horizontal de seis itens; não substitui a autoridade do Brand Book V2. A identidade visual continua subordinada ao Brand Book V2.
 
 ## Alterações solicitadas
 1. Remover os formulários da Hero e da seção de orçamento da V2.
 2. Remover o carregamento Google Places associado aos formulários.
 3. Centralizar horizontalmente os textos da Hero e substituir o formulário por CTA direto ao WhatsApp.
 4. Converter a seção de orçamento em bloco de contato direto via WhatsApp e telefone.
-5. Organizar os seis serviços em matriz 3 × 2 com ícones funcionais, títulos e descrições curtas.
+5. Organizar os seis serviços em uma faixa horizontal, com ícones Lucide outline de 32 px, rótulos e divisores finos.
 6. Preservar a navegação, os links para páginas de serviço existentes, o rodapé e o botão flutuante, ajustando a ocultação do botão para evitar concorrência visual com a Hero, contato e footer.
 7. Preservar os masters oficiais de logomarca e favicon; nenhum logo, brasão, retrato ou veículo será redesenhado ou gerado.
 
