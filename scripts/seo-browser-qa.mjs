@@ -82,9 +82,9 @@ for (const [index, item] of pages.entries()) {
       const float = page.locator('.wa-float');
       const opacity = () => float.evaluate(element => getComputedStyle(element).opacity);
       assert.equal(await opacity(), '0', item.name+' WhatsApp must not overlap the hero quote form');
-      await page.locator('#servicos').evaluate(element => element.scrollIntoView({ block: 'start' }));
+      await page.locator('#avaliacoes').evaluate(element => element.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(450);
-      assert.ok(Number(await opacity()) > 0.9, item.name+' WhatsApp should be visible between contact sections');
+      assert.ok(Number(await opacity()) > 0.9, item.name+' WhatsApp should be visible in the content sections after the hero');
       await page.locator('#orcamento').evaluate(element => element.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(450);
       assert.equal(await opacity(), '0', item.name+' WhatsApp should hide while the quote form is visible');
