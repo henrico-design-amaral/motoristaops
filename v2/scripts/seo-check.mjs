@@ -52,12 +52,19 @@ assert.match(motionCss, /min-height:\s*80px/, "V2 header must remain at least 80
 assert.ok(html.includes("logo-main-original-4k.webp"), "V2 must retain the exact official logo asset");
 assert.ok(html.includes("logo-main-approved.webp"), "V2 footer must use the approved principal signature");
 assert.ok(head.includes('href="/v2/assets/favicon.svg?v=20261205"'), "V2 must use the current crest favicon");
+assert.doesNotMatch(head + body, /places-v2\.js|places-autocomplete\.css|places-privacy-note|hero-orcamento/i, "V2 must not load Google Places or retain form remnants");
+assert.doesNotMatch(body, /<form\b/i, "V2 must not contain forms");
+assert.equal(count(/class="service-tile"/g), 6, "V2 must contain exactly six service tiles");
+for (const service of ["aeroportos","rodoviarias","litoral","interior","eventos","reunioes"]) assert.ok(body.includes('data-service="'+service+'"'), "Missing service tile "+service);
+assert.ok(body.includes("hero-primary-cta") && body.includes("contact-cta"), "Direct WhatsApp CTAs must replace both forms");
+assert.ok(motionCss.includes(".services-matrix") && motionCss.includes(".contact-card"), "New services and contact layouts must be styled");
+
 assert.ok(!body.includes('id="atendimento"') && !body.includes('href="#atendimento"'), "The removed atendimento section and anchor must not return");
 assert.ok(body.includes('class="foot v2-footer"'), "The responsive V2 footer is missing");
 assert.ok(body.includes('href="/privacidade/"') && body.includes('href="/termos-de-uso/"') && body.includes('href="/cancelamento/"'), "V2 footer legal links are incomplete");
 assert.ok(body.includes('href="https://wa.me/5511988329725?text='), "WhatsApp contact link is missing");
 assert.ok(motionCss.includes(".wa-float { display: flex"), "Floating WhatsApp must be visible");
-assert.ok(motionCss.includes(".wa-float.is-hidden"), "Floating WhatsApp must hide while the quote section is visible");
+assert.ok(motionCss.includes(".wa-float.is-hidden"), "Floating WhatsApp must hide while the hero, contact CTA or footer is visible");
 assert.ok(!/Cormorant Garamond|Garamond|Bebas Neue/i.test(referenceCss + motionCss), "Legacy display fonts must not be active in V2");
 assert.ok((referenceCss + motionCss).includes('font-family: "Instrument Serif", Georgia, serif'), "Instrument Serif must use Georgia as its serif fallback");
 assert.ok(referenceCss.includes('url("assets/InstrumentSerif-Regular.ttf")'), "Regular Instrument Serif must be self-hosted");
