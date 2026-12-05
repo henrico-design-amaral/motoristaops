@@ -11,7 +11,15 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 
 $ua = substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 1024);
 $isPhone = preg_match('~iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|BB10|webOS|Opera Mini|IEMobile|Mobile.*Safari|Googlebot-Smartphone~i', $ua) === 1;
-$document = $isPhone ? __DIR__ . '/index.html' : dirname(__DIR__) . '/index.html';
+$mobileDocument = __DIR__ . '/index.html';
+$desktopV2Document = dirname(__DIR__) . '/v2/index.html';
+$legacyDesktopDocument = dirname(__DIR__) . '/index.html';
+
+// Desktop switches to V2 only after the V2 asset directory is published.
+// If V2 is absent, keep the last known desktop document available.
+$document = $isPhone
+    ? $mobileDocument
+    : (is_file($desktopV2Document) ? $desktopV2Document : $legacyDesktopDocument);
 
 if (!is_file($document) || !is_readable($document)) {
     http_response_code(503);

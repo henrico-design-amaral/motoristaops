@@ -12,7 +12,10 @@ const robots = head.match(/<meta\s+name="robots"\s+content="([^"]+)"/i)?.[1] ?? 
 
 assert.ok(title.length >= 20, "V2 title missing or too short");
 assert.ok(description.length >= 70, "V2 meta description missing or too short");
-assert.equal(canonical, "https://www.motoristaops.com.br/v2/", "V2 canonical mismatch");
+assert.equal(canonical, "https://www.motoristaops.com.br/", "Desktop V2 must canonicalize to the official root URL");
+assert.ok(head.includes('name="motoristaops-desktop-release" content="v2-desktop-2026-12-05"'), "Desktop release marker missing");
+assert.ok(head.includes('property="og:url" content="https://www.motoristaops.com.br/"'), "Desktop Open Graph URL must be the official root URL");
+assert.doesNotMatch(head, /fonts.googleapis.com|fonts.gstatic.com/, "Instrument Serif must be self-hosted");
 assert.match(robots, /index,follow/i, "V2 must remain indexable");
 assert.doesNotMatch(head, /noindex/i, "V2 must not contain noindex");
 assert.equal(count(/<h1(?:\s|>)/gi), 1, "V2 must contain exactly one H1");
@@ -57,6 +60,8 @@ assert.ok(motionCss.includes(".wa-float { display: flex"), "Floating WhatsApp mu
 assert.ok(motionCss.includes(".wa-float.is-hidden"), "Floating WhatsApp must hide while the quote section is visible");
 assert.ok(!/Cormorant Garamond|Garamond|Bebas Neue/i.test(referenceCss + motionCss), "Legacy display fonts must not be active in V2");
 assert.ok((referenceCss + motionCss).includes('font-family: "Instrument Serif", Georgia, serif'), "Instrument Serif must use Georgia as its serif fallback");
+assert.ok(referenceCss.includes('url("assets/InstrumentSerif-Regular.ttf")'), "Regular Instrument Serif must be self-hosted");
+assert.ok(referenceCss.includes('url("assets/InstrumentSerif-Italic.ttf")'), "Italic Instrument Serif must be self-hosted");
 assert.match(motionCss, /prefers-reduced-motion:\s*reduce/, "Reduced motion support missing");
 assert.match(motionCss, /:focus-visible/, "Visible keyboard focus missing");
 assert.doesNotMatch(motionCss, /transition\s*:\s*all\b/i, "Broad transition:all is prohibited");

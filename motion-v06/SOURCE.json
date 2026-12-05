@@ -128,6 +128,21 @@
       "mime": "image/webp",
       "bytes": 142644,
       "sha256": "ab35b1a8460e6d0901356210832cfdd04e5d4492b7f1ec494a7866586c93a154"
+    },
+    {
+      "name": "assets/InstrumentSerif-Regular.ttf",
+      "mime": "font/ttf",
+      "bytes": 70012,
+      "sha256": "498efd461f6ddfcb7a111bf9a565709d2085d48201d501ead960d93e84ffbb88",
+      "source": "Google Fonts / Instrument Serif / SIL Open Font License 1.1"
+    },
+    {
+      "name": "assets/InstrumentSerif-Italic.ttf",
+      "mime": "font/ttf",
+      "bytes": 71592,
+      "sha256": "08939b8bdf534afec24ae0ef5e03f948940cd9a8fe08e7fecbad040e62327385",
+      "source": "Google Fonts / Instrument Serif / SIL Open Font License 1.1"
     }
-  ]
+  ],
+  "fonts_source": "Instrument Serif static Regular and Italic files vendored from google/fonts/ofl/instrumentserif; SIL Open Font License 1.1 in third-party-licenses/InstrumentSerif-OFL.txt."
 }

@@ -12,3 +12,19 @@ Publicação: https://www.motoristaops.com.br/v2/
 Escopo: remoção da seção `#atendimento` somente da V2; novo rodapé responsivo; acesso flutuante ao WhatsApp com ocultação durante o formulário; favicon compartilhada com o brasão do master mobile aprovado; fallback editorial Instrument Serif + Georgia.
 
 A publicação depende dos gates de SEO, build, deploy da V2 e da landing, verificação dos assets e QA visual. A landing principal e o dashboard permanecem fora do escopo de alteração da V2.
+
+
+## 05/12/2026 — V2 assume somente o desktop
+
+**Status: RELEASE CANDIDATE — CI e deploy pendentes.**
+
+O release publica os arquivos da V2 no namespace `/v2/` e, depois de validar que o documento está disponível, atualiza `/mobile/router.php` para entregar V2 aos User-Agents desktop. Smartphones continuam recebendo o arquivo oficial `/mobile/index.html`, sem alteração do HTML ou dos assets mobile. A favicon do brasão é exclusiva da V2; a favicon compartilhada permanece inalterada.
+
+Critérios de sucesso:
+1. Build portátil Motion V06 PASS, com Instrument Serif local.
+2. SEO V2 PASS com canonical/OG/Schema da raiz.
+3. Deploy de `/v2/` concluído antes da troca do roteador.
+4. Desktop raiz idêntico a `/v2/index.html`.
+5. Mobile raiz byte-idêntico antes/depois e ao `/mobile/index.html`.
+6. Dashboard inalterado.
+7. QA visual desktop e aceite humano pendentes até inspeção.

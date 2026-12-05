@@ -37,12 +37,15 @@ def verify():
         assert 'Este caminho não está disponível.' in body,'Custom 404 content missing'
     else:
         raise AssertionError('Expected HTTP 404 for a nonexistent public URL')
-    html,headers,_=get(BASE+'?verify='+str(time.time_ns()));html=html.decode()
+    html_bytes,headers,_=get(BASE+'?verify='+str(time.time_ns()));html=html_bytes.decode()
     assert 'noindex' not in headers.get('X-Robots-Tag','').lower()
-    for text in ['name="motoristaops-release" content="landing-2026-11-21-mobile-oficial"','rel="canonical" href="'+BASE+'"','Sua agenda merece','id="o-carro"','id="quem-dirige"','Perguntas frequentes.','Preparar mensagem','Nada é enviado automaticamente.']:
+    for text in ['name="motoristaops-desktop-release" content="v2-desktop-2026-12-05"','rel="canonical" href="'+BASE+'"','class="v04-stage"','class="v04-form"','id="veiculos"','id="orcamento"','class="foot v2-footer"','class="wa-float"','logo-main-original-4k.webp']:
         assert text in html,text
-    for bad in ['noindex','/temp/','landing-v3','fonts.googleapis.com']:assert bad not in html,bad
-    for path,lang,marker,form in [('','pt-BR','Sua agenda merece','Preparar mensagem'),('en/','en','Your schedule deserves','Prepare message'),('es/','es','Tu agenda merece','Preparar mensaje')]:
+    v2_bytes,_,_=get(BASE+'v2/index.html?verify='+str(time.time_ns()))
+    assert html_bytes==v2_bytes,'Desktop root must serve the exact published V2 document'
+    for bad in ['noindex','/temp/','landing-v3','fonts.googleapis.com','mobile-oficial-2026-11-21','id="atendimento"']:
+        assert bad not in html,bad
+    for path,lang,marker,form in [('en/','en','Your schedule deserves','Prepare message'),('es/','es','Tu agenda merece','Preparar mensaje')]:
         body,locale_headers,_=get(BASE+path+'?verify='+str(time.time_ns()));body=body.decode()
         for text in [f'<html lang="{lang}">',f'rel="canonical" href="{BASE+path}"',marker,form,'class="language-selector"']:
             assert text in body,(path,text)
@@ -55,8 +58,10 @@ def verify():
         assert 'noindex' not in body and 'noindex' not in locale_headers.get('X-Robots-Tag','').lower(),path
     # Mobile and desktop must be returned at the same canonical public URL.
     iphone='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
-    phone,phone_headers,_=get(BASE+'?verify='+str(time.time_ns()),iphone)
-    phone=phone.decode()
+    phone_bytes,phone_headers,_=get(BASE+'?verify='+str(time.time_ns()),iphone)
+    phone=phone_bytes.decode()
+    mobile_manifest=next(file for file in manifest['files'] if file['path']=='mobile/index.html')
+    assert hashlib.sha256(phone_bytes).hexdigest()==mobile_manifest['sha256'],'The official mobile HTML response must remain byte-for-byte identical to mobile/index.html'
     for marker in ['motoristaops-mobile-revision','mobile-oficial-2026-11-21','id="servicos"','id="veiculos"','id="orcamento"','index,follow','rel="canonical" href="'+BASE+'"']:
         assert marker in phone,('mobile',marker)
     for marker in ['cookie-consent.css','site-preferences.js','mobile-analytics.js','data-cookie-settings']:
@@ -70,10 +75,7 @@ def verify():
     desktop_vary=headers.get('Vary','').lower()
     desktop_cache=headers.get('Cache-Control','').lower()
     assert 'user-agent' in desktop_vary or 'no-store' in desktop_cache,('Desktop response must either Vary or be non-cacheable',desktop_vary,desktop_cache)
-    vehicle=re.search(r'<section[^>]*id="veiculos"[\s\S]*?</section>',html).group(0)
-    for marker in ['Omoda 5 Luxury','SUV da operação','Veículos de parceiros','Consultar um veículo','omoda-front.webp']:
-        assert marker in vehicle,marker
-    for marker in ['href="#veiculos"','href="#orcamento"','id="privacidade"']:
+    for marker in ['id="veiculos"','href="#veiculos"','href="#orcamento"','href="/privacidade/"','href="/termos-de-uso/"','href="/cancelamento/"','class="foot v2-footer"']:
         assert marker in html,marker
     for name in ['hero-claude.avif','hero-omoda-56c0068f8b55.avif','logo-claude.avif','service-cards.webp','henrico-profile.webp']:
         try:get(BASE+'assets/'+name+'?verify='+str(time.time_ns()))

@@ -55,3 +55,29 @@ Gates a comprovar:
 - [ ] QA visual desktop e mobile, incluindo rodapé, botão flutuante, favicon e formulário
 
 Não marcar como publicado ou aprovado antes das evidências acima.
+
+
+## 2026-12-05 — cutover desktop V2
+
+**Status: RELEASE CANDIDATE — aguardando CI, deploy e QA visual.**
+
+### Escopo
+- V2 assume a resposta desktop de `https://www.motoristaops.com.br/`.
+- `/v2/` continua sendo o namespace de arquivos e verificação; canonical, OG URL e Schema.org apontam para a raiz.
+- O roteador PHP seleciona V2 para desktop e mantém `/mobile/index.html` para smartphones.
+- A favicon do brasão é exclusiva de V2 em `/v2/assets/favicon.svg`; a favicon compartilhada da home mobile permanece intacta.
+- Instrument Serif Regular/Italic local, com licença OFL 1.1, sem dependência de Google Fonts.
+
+### Gates obrigatórios
+- [ ] Motion V06 `npm run build && npm run check` PASS, sem stylesheet ou script externo no HTML portátil.
+- [ ] V2 SEO gate PASS: canonical raiz, release marker, JSON-LD, links, favicon local, fonts locais, uma H1 e ausência de `#atendimento`.
+- [ ] Router PHP: desktop aponta para `/v2/index.html`; smartphone continua apontando para `/mobile/index.html`.
+- [ ] Deploy V2: assets publicados primeiro, roteador atualizado depois.
+- [ ] Resposta desktop da raiz idêntica a `/v2/index.html`.
+- [ ] Resposta mobile da raiz byte-idêntica antes/depois e ao `mobile/index.html`.
+- [ ] Dashboard byte-idêntico antes/depois.
+- [ ] QA visual desktop em 1440, 1280, 1024 e 768 px; inspecionar hero, header, seções, formulário, rodapé, favicon e botão WhatsApp.
+- [ ] Sem erros de console/rede, overflow horizontal ou links quebrados.
+- [ ] Aceite humano de voz/fotografia não se aplica a esta entrega; não há vídeo ou mídia gerada.
+
+A V2 não deve ser marcada como publicada enquanto o workflow de deploy/cutover não terminar com `success`. Não marcar como visualmente aprovada antes da inspeção de renderização.
