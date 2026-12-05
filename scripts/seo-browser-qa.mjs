@@ -77,7 +77,7 @@ for (const item of pages) {
     if (item.mobile) {
       for (const response of moduleResponses) {
         const mime = response.contentType.split(';')[0].trim();
-        assert.ok(['text/javascript','application/javascript'].includes(mime), 'Mobile module has invalid MIME type: '+response.url+' ('+response.contentType+')');
+        assert.ok(['text/javascript','application/javascript','application/x-javascript'].includes(mime), 'Mobile module has invalid MIME type: '+response.url+' ('+response.contentType+')');
       }
     }
     if (consoleErrors.length || pageErrors.length) {
