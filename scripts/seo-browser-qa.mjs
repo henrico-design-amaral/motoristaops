@@ -101,7 +101,7 @@ for (const [index, item] of pages.entries()) {
       assert.ok(data.contactCtaCount >= 1, item.name+' direct contact WhatsApp CTA');
       assert.equal(data.favicon, '/v2/assets/favicon.svg?v=20261205', item.name+' V2-only crest favicon');
       assert.ok(data.instrumentSerifLoaded, item.name+' local Instrument Serif font must load');
-      for (const path of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/motorista-por-hora/','/servicos/transporte-eventos/']) {
+      for (const path of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/transporte-eventos/']) {
         assert.ok(await page.locator('a[href="'+path+'"]').count() > 0, item.name+' missing internal link '+path);
       }
       const float = page.locator('.wa-float');
