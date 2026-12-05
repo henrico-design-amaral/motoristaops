@@ -4,7 +4,7 @@
 const MIN_CHARACTERS = 3;
 const DEBOUNCE_MS = 350;
 const MAX_PREDICTIONS = 5;
-const SAO_PAULO_BIAS = {center:{lat:-23.5505,lng:-46.6333},radius:60000};
+const SAO_PAULO_BIAS = {center:{lat:-23.5505,lng:-46.6333},radius:50000};
 const CONFIG_URL = '/v2/assets/places-config.json';
 
 const COPY = {
