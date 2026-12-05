@@ -44,5 +44,5 @@ Escopo: somente a superfície desktop V2. A home mobile oficial permanece byte a
 - Deploy exclusivo V2 somente após aceite do operador.
 
 ## Composição dos serviços — correção da leitura do anexo
-A prancha de serviços anexada apresenta seis itens em uma faixa horizontal, nesta ordem: Aeroportos, Rodoviárias, Litoral, Interior, Eventos e Reuniões. A implementação usa essa estrutura, com seis ícones Lucide outline de 32 px e rótulos, sem descrições adicionais ou matriz 3 × 2.
+A prancha de serviços anexada apresenta seis itens em uma faixa horizontal, nesta ordem: Aeroportos, Rodoviárias, Litoral, Interior, Eventos e Reuniões. A implementação usa essa estrutura, com seis ícones Lucide outline de 32 px e rótulos, sem descrições adicionais ou faixa horizontal de seis itens.
 
