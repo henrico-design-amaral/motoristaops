@@ -1151,13 +1151,13 @@ h1, h2, h3 { text-wrap: balance; } p { text-wrap: pretty; }
 .v2-footer .foot-region { margin: 0; color: var(--stone); font: 400 13px/1.5 "Instrument Sans", sans-serif; }
 .v2-footer .foot-title { margin: 0 0 16px; color: var(--gold); font: 600 11px/1.3 "Instrument Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
 .v2-footer .foot-nav { display: grid; align-content: start; gap: 4px; }
-.v2-footer .foot-nav a { display: inline-flex; align-items: center; width: fit-content; min-height: 36px; color: var(--cream); font: 400 14px/1.45 "Instrument Sans", sans-serif; text-decoration: none; }
+.v2-footer .foot-nav a { display: inline-flex; align-items: center; width: fit-content; min-height: 44px; color: var(--cream); font: 400 14px/1.45 "Instrument Sans", sans-serif; text-decoration: none; }
 .v2-footer .foot-nav a:hover, .v2-footer .footcontact a:hover { color: var(--gold); }
 .v2-footer .footcontact { display: grid; align-items: start; gap: 8px; }
-.v2-footer .footcontact a { display: flex; align-items: center; gap: 10px; width: fit-content; min-height: 38px; color: var(--cream); font: 400 13px/1.45 "Instrument Sans", sans-serif; text-decoration: none; }
+.v2-footer .footcontact a { display: flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; color: var(--cream); font: 400 13px/1.45 "Instrument Sans", sans-serif; text-decoration: none; }
 .v2-footer .footcontact svg, .v2-footer .footcontact img { width: 18px; height: 18px; flex: 0 0 18px; color: var(--gold); object-fit: contain; }
 .v2-footer .foot-socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-.v2-footer .foot-socials a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(199, 156, 91, .45); border-radius: 50%; color: var(--cream); }
+.v2-footer .foot-socials a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(199, 156, 91, .45); border-radius: 50%; color: var(--cream); }
 .v2-footer .foot-socials img { width: 18px; height: 18px; object-fit: contain; }
 .v2-footer .foot-privacy { display: block; width: calc(100% - 2 * var(--v04-edge)); max-width: 1120px; margin: 36px auto 0; padding-top: 24px; border-top: 1px solid rgba(148, 117, 70, .45); }
 .v2-footer .foot-privacy h2 { margin: 0 0 12px; color: var(--gold); font: 600 11px/1.3 "Instrument Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
