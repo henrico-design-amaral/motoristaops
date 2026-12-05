@@ -1,10 +1,19 @@
-## Superseding SEO decision — 2026-12-04
+## Current production status — 2026-12-05
 
-The earlier noindex observation below records a historical preview state and is no longer the current directive. By explicit operator decision, V2 is now an indexable transition homepage. Current implementation requires `index,follow`, a self canonical at `/v2/`, Open Graph/Twitter metadata, Schema.org entities, inclusion in the root sitemap, and its own custom 404. This superseding note does not claim Google has indexed the URL; that must be checked in Search Console.
+**V2 is deployed and indexable.** The older noindex observation below is a historical preview snapshot and is superseded.
+
+- Deploy workflow: `47455641160` — success.
+- `https://www.motoristaops.com.br/v2/`: HTTP 200, self canonical `/v2/`, `index,follow`, unique title/H1, Open Graph/Twitter and Schema.org graph including `Organization`, `Person`, `WebSite`, `WebPage`, `Service` and `ImageObject`.
+- OG image: `https://www.motoristaops.com.br/assets/og-motoristaops-2026-12.jpg`, HTTP 200.
+- Sitemap root includes `/v2/`.
+- `https://www.motoristaops.com.br/v2/404-release-check/`: HTTP 404 with custom page and `noindex,follow`.
+- Deployment verification confirmed the homepage and dashboard remained unchanged by the isolated V2 upload.
+- Search Console indexation is not verified. Eligibility via robots/canonical/sitemap is not proof of actual Google indexing.
+- Browser-console and full visual QA were not completed in this execution; the current interaction runtime did not provide Playwright.
 
 # V2 QA
 
-Status: **PASSED**
+Status: **HISTORICAL SNAPSHOT — superseded by Current production status above**
 
 - Visual authority: `assets/motoristaops-v2-reference.png`.
 - Native comparison viewport: 1086 × 1448.
@@ -14,9 +23,9 @@ Status: **PASSED**
 - HTML visible drift: none in the initial state.
 - Navigation anchors: tested.
 - Form fields: tested locally.
-- Console errors: none.
+- Console errors: historical result for the earlier preview snapshot only; not a current production browser-console result.
 - Public validation: PASS in workflow run `43663091601`.
-- `https://www.motoristaops.com.br/v2/`: HTTP 200, literal asset marker present, `noindex,nofollow,noarchive` present.
+- `https://www.motoristaops.com.br/v2/`: historical preview response with `noindex,nofollow,noarchive`; this directive has been removed from the current production V2.
 - `https://www.motoristaops.com.br/`: HTTP 200 and unchanged by the isolated V2 deploy.
 - `https://dashboard.motoristaops.com.br/`: HTTP 200 and isolated from the V2 deploy.
 
