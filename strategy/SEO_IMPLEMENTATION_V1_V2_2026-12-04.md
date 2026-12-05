@@ -2,9 +2,10 @@
 
 **Data:** 2026-12-04  
 **Branch de implementação:** `seo-completeness-v1-v2-2026-12-04`  
-**Deploy V1:** GitHub Actions run `47456551963` — success  
-**Deploy V2:** GitHub Actions run `47455641160` — success  
-**Estado:** `DEPLOYED_V1_V2 / CI_PASS / PRODUCTION_HTTP_VERIFIED`  
+**Deploy V1:** GitHub Actions run `47457540124` — success  
+**Deploy V2:** GitHub Actions run `47457134040` — success  
+**Browser QA:** GitHub Actions run `47458034763` — success  
+**Estado:** `DEPLOYED_V1_V2 / CI_PASS / PRODUCTION_HTTP_AND_BROWSER_VERIFIED`  
 **Escopo:** `https://www.motoristaops.com.br/` e `https://www.motoristaops.com.br/v2/`
 
 ## Decisão de arquitetura
@@ -56,11 +57,14 @@
 - O JPEG OG aprovado (1200×630; 165.515 bytes; SHA-256 `cebd5650b996838486be14e08a6b8904f814d2de02cfbe9f9b8ab7608aefdb43`) é obtido da origem de armazenamento público Floot durante o build, verificado por SHA-256 e publicado sob o domínio MotoristaOPS. Hostinger negocia JPEG ou WebP conforme o cabeçalho Accept; por isso foi removido o `og:image:type` fixo. O URL público de origem é uma dependência de build e deve permanecer disponível.
 - V1: Foundation Gate e 52 testes passaram. A verificação de produção confirmou 58 arquivos publicados byte a byte, SEO/canonical, remoção dos assets antigos e marcadores do dashboard intactos. O bundle JavaScript total medido no build foi 325.522 bytes em cinco arquivos; maior arquivo: 298.960 bytes.
 - V2: workflow de publicação passou com verificação dos metadados, JSON-LD, imagem OG first-party, assets e homepage/dashboard inalterados.
+- Browser QA real com Playwright: V1 desktop, V1 mobile (iPhone UA), V2 desktop, V2 mobile e quatro páginas de serviço passaram. Todos responderam HTTP 200, cada página teve exatamente um H1, sem overflow horizontal (scrollWidth igual à viewport) e com **zero erros de console e zero page errors**.
+- Browser QA confirmou as páginas 404 V1 e V2 com HTTP 404 e `noindex,follow`, e imagem OG com HTTP 200 (`image/webp` negociado pelo servidor).
+- O QA encontrou e levou à correção um MIME inadequado nas ES modules da V1 mobile; o `.htaccess` agora declara `text/javascript` para `.js` e `.mjs`. A reexecução de Playwright passou com zero erros.
 
 ## Pendências e limitações
 
 1. **Indexação real não comprovada.** Canonical, robots e sitemap tornam as páginas elegíveis, mas não comprovam inclusão no índice do Google. A busca pública `site:motoristaops.com.br` não retornou resultados nesta verificação; isso não substitui o relatório Pages/URL Inspection do Search Console. O conector Search Console do Windsor.ai não está conectado: o plano Free atingiu o limite de uma conta, atualmente ocupado pelo Instagram. Não removi essa conexão nem alterei o plano.
-2. **Console do navegador e QA visual integral não executados.** A tentativa de QA automatizado em browser não pôde ser executada porque o runtime de interação não disponibilizou Playwright. A validação HTTP/HTML e os gates CI passaram.
+2. **QA visual integral não executado.** O browser QA funcional e de console passou em 390 px e 1440 px, mas não substitui revisão visual manual de todas as seções, dispositivos e navegadores.
 3. **Core Web Vitals/PSI/CrUX não medidos nesta execução.** O tamanho de bundle é baseline de build, não uma métrica de experiência de campo.
 4. **Preview real em WhatsApp/LinkedIn não foi inspecionado após deploy.** O markup e o asset foram confirmados, mas cache e renderização final dos aplicativos precisam de validação externa.
 
