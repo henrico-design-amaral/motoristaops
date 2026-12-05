@@ -85,7 +85,7 @@ for (const [index, item] of pages.entries()) {
       await page.waitForTimeout(250);
       const hiddenOpacity = await float.evaluate(element => getComputedStyle(element).opacity);
       assert.equal(hiddenOpacity, '0', item.name+' WhatsApp should hide while the quote form is visible');
-      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+      await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(250);
       const visibleOpacity = await float.evaluate(element => getComputedStyle(element).opacity);
       assert.ok(Number(visibleOpacity) > 0.9, item.name+' WhatsApp should return outside the quote form');
