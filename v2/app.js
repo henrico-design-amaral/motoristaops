@@ -141,7 +141,7 @@
       quick.elements[name].setCustomValidity(""),
     ),
   );
-  $(".v04-primary").addEventListener("click", () =>
+  $(".v04-primary")?.addEventListener("click", () =>
     quick.elements.origem.focus({ preventScroll: true }),
   );
   form.addEventListener("input", () => {
