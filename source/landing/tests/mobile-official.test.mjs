@@ -5,6 +5,7 @@ import fs from 'node:fs';
 const html=fs.readFileSync('dist/mobile/index.html','utf8');
 const rule=fs.readFileSync('dist/.htaccess','utf8');
 const deploy=fs.readFileSync('../../scripts/deploy-landing.sh','utf8');
+const htaccess=fs.readFileSync('dist/.htaccess','utf8');
 
 test('official mobile page is indexable and has no redundant site button',()=>{
  for(const text of ['mobile-oficial-2026-11-21','name="robots" content="index,follow','rel="canonical" href="https://www.motoristaops.com.br/"','Falar pelo WhatsApp','Preencher orçamento','id="servicos"','id="veiculos"','id="orcamento"','Privacidade','Termos de Uso'])assert.ok(html.includes(text),text);
