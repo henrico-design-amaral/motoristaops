@@ -76,7 +76,7 @@ Não marcar como publicado ou aprovado antes das evidências acima.
 - [ ] Resposta desktop da raiz idêntica a `/v2/index.html`.
 - [ ] Resposta mobile da raiz byte-idêntica antes/depois e ao `mobile/index.html`.
 - [ ] Dashboard byte-idêntico antes/depois.
-- [ ] QA visual desktop em 1440, 1280, 1024 e 768 px; inspecionar hero, header, seções, formulário, rodapé, favicon e botão WhatsApp.
+- [ ] QA visual desktop em 1440, 1280, 1024 e 768 px; inspecionar hero, header, seções, contato direto, rodapé, favicon e botão WhatsApp.
 - [ ] Sem erros de console/rede, overflow horizontal ou links quebrados.
 - [ ] Aceite humano de voz/fotografia não se aplica a esta entrega; não há vídeo ou mídia gerada.
 
@@ -90,7 +90,7 @@ After a successful V2 deployment, `.github/workflows/seo-browser-qa.yml` runs Pl
 - The `/v2/` namespace alias and all service pages.
 - Root and V2 custom 404 pages.
 
-The browser run checks canonical URLs, release markers, H1, SEO metadata, overflow, console/page errors, local Instrument Serif requests, WhatsApp visibility outside the quote form and automatic hiding while the form is visible. Full-page screenshots and a JSON result are uploaded as the `motoristaops-production-browser-qa` artifact for manual inspection. Automated browser success is not human visual approval.
+The browser run checks canonical URLs, release markers, H1, SEO metadata, overflow, console/page errors, local Instrument Serif requests, WhatsApp visibility outside the Hero, contact CTA and footer, with automatic hiding while those areas are visible. Full-page screenshots and a JSON result are uploaded as the `motoristaops-production-browser-qa` artifact for manual inspection. Automated browser success is not human visual approval.
 
 
 ## 2026-12-05 — serviços e contato direto sem formulários
@@ -125,4 +125,4 @@ Não considerar a V2 atualizada em produção nem visualmente aprovada até a ev
 
 
 ### Correção da referência visual — 2026-12-05
-A prancha de serviços anexada apresenta uma faixa horizontal com seis itens, e não uma faixa horizontal de seis itens. A composição desta revisão segue a referência: título “Serviços disponíveis”, seis ícones outline Lucide e rótulos, com divisores finos. A matriz anterior foi descartada antes da publicação.
+A prancha 11 anexada mostra uma faixa horizontal com seis itens, nesta ordem: Aeroportos, Rodoviárias, Litoral, Interior, Eventos e Reuniões. A composição desta revisão segue a referência: título “Serviços disponíveis”, seis ícones outline Lucide de 24 px e rótulos, com divisores finos. A matriz 3 × 2 anterior foi descartada antes da publicação.
