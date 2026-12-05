@@ -35,3 +35,8 @@ Visual presentation may change; the following must not: section IDs and semantic
 ## QA status
 
 Static design gates are added to the V1 test suite and V2 SEO gate. Build, source-integrity, release and deployment workflows remain the technical gates. Visual acceptance requires rendered desktop/tablet/mobile inspection; a passing static gate is not human visual approval.
+
+
+## Source synchronization
+
+The implementation branch was reconciled against the current `main` tree (`4077aaf256627a2ad6ef58148a372c569a19dac1`) before final validation. Current V1 mobile metadata and current V2 production asset references are retained; only the Hallmark refinement layer is added on top.
