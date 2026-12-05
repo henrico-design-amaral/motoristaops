@@ -76,14 +76,14 @@
       meeting: "briefcase"
     },
     render() {
-      $("[data-mo-icon]").forEach((node) => {
+      $$("[data-mo-icon]").forEach((node) => {
         const name = this.names[node.dataset.moIcon];
         if (name) node.setAttribute("data-lucide", name);
       });
       if (window.lucide && typeof window.lucide.createIcons === "function") {
         window.lucide.createIcons({
           attrs: {
-            class: "mo-icon-svg",
+            class: ["mo-icon", "mo-icon-svg"],
             fill: "none",
             "stroke-width": "1.75",
             "stroke-linecap": "round",
