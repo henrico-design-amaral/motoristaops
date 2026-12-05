@@ -69,11 +69,11 @@
   const MotoristaIconSystem = {
     names: {
       airport: "plane",
-      "bus-terminal": "bus",
+      "bus-terminal": "bus-front",
       coast: "tree-palm",
       inland: "map-pin",
-      event: "calendar-days",
-      meeting: "briefcase"
+      event: "ticket",
+      meeting: "users"
     },
     render() {
       $$("[data-mo-icon]").forEach((node) => {
@@ -90,6 +90,7 @@
             "stroke-linejoin": "round"
           }
         });
+        $(".services-band-grid svg").forEach((svg) => svg.setAttribute("aria-hidden", "true"));
       }
     }
   };
