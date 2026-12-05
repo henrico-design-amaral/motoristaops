@@ -14,7 +14,7 @@ test('V1 desktop and mobile expose complete indexable social metadata', () => {
     assert.match(html, /name="robots" content="index,follow/i);
     assert.match(html, /name="googlebot" content="index,follow/i);
     assert.match(html, /rel="canonical" href="https:\/\/www\.motoristaops\.com\.br\//);
-    assert.equal((html.match(/property="og:image"/g)||[]).length,1,'Exactly one OG image URL must be declared');
+    assert.equal((html.match(/property="og:image"\s/g)||[]).length,1,'Exactly one OG image URL must be declared');
     assert.equal((html.match(/name="twitter:image"/g)||[]).length,1,'Exactly one Twitter image URL must be declared');
     assert.ok(html.includes('https://www.motoristaops.com.br/assets/og-motoristaops-2026-12.jpg'));
     for (const key of ['og:title','og:description','og:url','og:image','og:image:alt','twitter:card','twitter:title','twitter:description','twitter:image']) {
