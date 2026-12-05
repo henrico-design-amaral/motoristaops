@@ -19,7 +19,7 @@ select:focus-visible, summary:focus-visible {
 }
 .header { background: var(--night); border-bottom: 1px solid rgba(199,156,91,.42); box-shadow: none; }
 .header-inner { box-sizing: border-box; height: 88px; min-height: 88px; }
-.header-logo img { display: block; width: auto; height: 64px; max-height: 64px; object-fit: contain; }
+.header-logo { display: block; width: auto; height: 64px; max-height: 64px; object-fit: contain; }
 .header-location { white-space: nowrap; letter-spacing: .08em; }
 .header-cta { min-height: 44px; border-radius: var(--mops-radius-sm); box-shadow: none; }
 .hero { aspect-ratio: auto; min-height: clamp(680px, calc(100svh - 88px), 860px); }
@@ -32,11 +32,11 @@ select:focus-visible, summary:focus-visible {
 .services-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
 .service {
   display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
-  grid-template-rows: auto auto 1fr auto; align-items: start; gap: 8px 20px;
-  min-height: 240px; padding: 28px 0; border-top: 1px solid rgba(199,156,91,.35);
+  grid-template-rows: auto auto 1fr auto auto; align-items: start; gap: 8px 20px;
+  min-height: 260px; padding: 28px 0; border-top: 1px solid rgba(199,156,91,.35);
 }
 .service-image-link {
-  grid-column: 1; grid-row: 1 / span 4; align-self: stretch; min-height: 0;
+  grid-column: 1; grid-row: 1 / span 5; align-self: stretch; min-height: 0;
   aspect-ratio: 4 / 3; height: 100%; margin: 0; border-radius: var(--mops-radius-sm); overflow: hidden;
 }
 .service-image {
@@ -75,7 +75,7 @@ select:focus-visible, summary:focus-visible {
 @media (max-width: 1000px) {
   .services-grid { grid-template-columns: 1fr; gap: 0; }
   .service { min-height: 224px; }
-  .car-layout { grid-template-columns: 1fr; gap: 32px; }
+  .fleet-layout { grid-template-columns: 1fr; gap: 32px; }
   .trust-inner { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .steps { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
@@ -88,11 +88,12 @@ select:focus-visible, summary:focus-visible {
     grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
     grid-template-rows: auto auto 1fr auto; min-height: 196px; gap: 7px 16px; padding: 22px 0;
   }
-  .service-image-link { grid-column: 1; grid-row: 1 / span 4; }
+  .service-image-link { grid-column: 1; grid-row: 1 / span 5; }
   .service-title, .service-tag, .service > p:not(.service-tag), .service > .text-link { grid-column: 2; }
   .service-title { grid-row: 1; } .service-tag { grid-row: 2; }
   .service > p:not(.service-tag) { grid-row: 3; font-size: 14px; }
-  .service > .text-link { grid-row: 4; }
+  .service > .text-link:not(.service-detail-link) { grid-row: 4; }
+  .service > .service-detail-link { grid-column: 2; grid-row: 5; }
   .steps { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
 @media (max-width: 560px) {
@@ -101,11 +102,12 @@ select:focus-visible, summary:focus-visible {
   .hero-content { padding-top: 148px; padding-bottom: 72px; }
   .hero h1 { max-width: 14ch; font-size: clamp(38px, 10vw, 48px); }
   .hero-description { font-size: 16px; }
-  .service { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto auto auto auto; min-height: 0; gap: 10px; padding: 22px 0; }
+  .service { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto auto auto auto auto; min-height: 0; gap: 10px; padding: 22px 0; }
   .service-image-link { grid-column: 1; grid-row: 1; aspect-ratio: 16 / 9; height: auto; margin-bottom: 4px; }
   .service-title, .service-tag, .service > p:not(.service-tag), .service > .text-link { grid-column: 1; }
   .service-title { grid-row: 2; } .service-tag { grid-row: 3; }
-  .service > p:not(.service-tag) { grid-row: 4; } .service > .text-link { grid-row: 5; }
+  .service > p:not(.service-tag) { grid-row: 4; } .service > .text-link:not(.service-detail-link) { grid-row: 5; }
+  .service > .service-detail-link { grid-column: 1; grid-row: 6; }
   .trust-inner { grid-template-columns: 1fr 1fr; padding-block: 20px; }
   .trust-inner > div { padding: 14px 12px; }
   .trust-inner > div:nth-child(odd) { border-left: 0; padding-left: 0; }
