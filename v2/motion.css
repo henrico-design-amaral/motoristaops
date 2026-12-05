@@ -994,6 +994,7 @@ html { scroll-padding-top: 88px; }
   --mops-motion-layout: 300ms; --mops-motion-ease: cubic-bezier(.22,1,.36,1);
 }
 html, body { overflow-x: clip; }
+*, *::before, *::after { box-shadow: none !important; }
 html { scroll-padding-top: 88px; }
 body, button, input, select, textarea { font-family: "Instrument Sans", sans-serif; font-synthesis: none; }
 h1, h2, h3 { text-wrap: balance; } p { text-wrap: pretty; }
