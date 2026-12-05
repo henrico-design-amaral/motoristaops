@@ -180,7 +180,7 @@ def main():
 
     other_engine = copy.deepcopy(BASE)
     other_engine["production"]["engine"] = "other"
-    expect_fail(other_engine, "alternate generator blocked", "production.engine must be gpt_images")
+    expect_fail(other_engine, "alternate generator blocked", "produção estática deve usar gpt_images; Magnific é fallback extraordinário")
 
     magnific = copy.deepcopy(BASE)
     magnific["production"].update({
