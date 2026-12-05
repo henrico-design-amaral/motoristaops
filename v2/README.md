@@ -7,7 +7,7 @@ A V2 é a versão desktop oficial em substituição à experiência desktop V1 n
 - `reference.css` e `motion.css`: identidade visual, layout responsivo, estados e movimento.
 - `content.js`: conteúdo em português, inglês e espanhol.
 - `app.js`: menu, idiomas, carrosséis, motion e interações; não contém lógica de formulário.
-- `assets/`: fontes locais, fotografias, logos aprovados e favicon exclusiva da V2. Google Places não é carregado na V2. Lucide 0.574.0 é carregado em versão fixa para a faixa de serviços.
+- `assets/`: fontes locais, fotografias, logos aprovados e favicon exclusiva da V2. Google Places não é carregado na V2. Lucide 0.574.0 é carregado em versão fixa para a faixa de serviços, com mapeamento semântico mantido em MotoristaIconSystem.
 
 ## Identidade e tipografia
 - Usar somente os masters aprovados `logo-main-original-4k.webp`, `logo-main-approved.webp` e `logo-mobile-approved.webp` nos contextos previstos.
