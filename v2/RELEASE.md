@@ -36,7 +36,7 @@ Critérios de sucesso:
 
 O candidato altera somente a V2 desktop:
 - Hero com textos centralizados e CTA direto ao WhatsApp.
-- Matriz de serviços 3 × 2 com seis categorias, ícones e descrições curtas.
+- Faixa horizontal de serviços com seis itens, ícones Lucide outline e rótulos conforme a prancha anexada.
 - Formulários da Hero e do orçamento removidos.
 - Google Places deixa de ser carregado na V2.
 - Seção de orçamento convertida em contato direto por WhatsApp e telefone.
