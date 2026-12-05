@@ -79,6 +79,8 @@ jobs:
             curl -4 -fsSL --retry 2 --max-time 60 "$url/$file?audit=$GITHUB_SHA" -o /tmp/preview-asset
             test -s /tmp/preview-asset
           done
+          curl -4 -fsSL --retry 2 --max-time 60 "https://www.motoristaops.com.br/assets/og-motoristaops-2026-12.jpg?audit=$GITHUB_SHA" -o /tmp/og-motoristaops-2026-12.jpg
+          printf '%s  %s\\n' "cebd5650b996838486be14e08a6b8904f814d2de02cfbe9f9b8ab7608aefdb43" /tmp/og-motoristaops-2026-12.jpg | sha256sum --check -
           curl -4 -fsSL --retry 2 --max-time 60 "$url/assets/logo-main-original-4k.webp?audit=$GITHUB_SHA" -o /tmp/logo-main-original-4k.webp
           printf '%s  %s\n' "a2a5d52a563137daa12ba0fb44280d3ecb374c841f53d47beed2bece1ce4bfb9" /tmp/logo-main-original-4k.webp | sha256sum --check -
           test "$(wc -c < /tmp/logo-main-original-4k.webp)" -eq 218734
