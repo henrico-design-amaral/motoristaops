@@ -32,7 +32,7 @@ test('service pages render indexable, unique HTML with consistent brand and real
     assert.ok(!html.includes('fonts.googleapis.com'));
     assert.ok(!html.includes('24 horas garantidas'));
     const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-    assert.deepEqual(ld['@graph'].map(node=>node['@type']),['Organization','Person','WebSite','Service','WebPage','BreadcrumbList']);
+    assert.deepEqual(ld['@graph'].map(node=>node['@type']),['Organization','Person','ImageObject','WebSite','Service','WebPage','BreadcrumbList']);
     const service = ld['@graph'].find(node=>node['@type']==='Service');
     assert.equal(service.url,BASE+page.path);
     assert.equal(service.provider['@id'],BASE+'/#organization');
@@ -40,6 +40,10 @@ test('service pages render indexable, unique HTML with consistent brand and real
     assert.equal(organization['@id'],BASE+'/#organization');
     assert.ok(organization.sameAs.includes('https://www.tiktok.com/@motoristaops'));
     assert.ok(!JSON.stringify(organization).includes('Rua Mario Latorre'));
+    const primaryImage=ld['@graph'].find(node=>node['@type']==='ImageObject');
+    assert.equal(primaryImage.width,1200);
+    assert.equal(primaryImage.height,630);
+    assert.ok(primaryImage.url.includes('og-motoristaops-2026-12.jpg'));
     assert.equal(service.areaServed.name,'São Paulo');
     assert.ok(page.path.startsWith('/servicos/') && page.path.endsWith('/'));
     assert.ok((html.match(/data-whatsapp-service=/g)||[]).length===2);
