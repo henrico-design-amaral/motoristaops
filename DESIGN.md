@@ -269,3 +269,16 @@ O operador aprovou três composições-base da identidade, mantendo escudo, lett
 ## Hallmark adoption — 2026-12-04
 
 Hallmark is a design-craft and audit reference only, not a theme or brand source. Its hierarchy, composition, responsive, accessibility and motion techniques may inform V1 and V2 where consistent with the MotoristaOPS Brand Book V2 and this file. Do not import Hallmark palettes, fonts, logos, photography, component frameworks or dependencies. Preserve approved copy, section meaning, assets, routes, forms, Google Places, consent, analytics and SEO. Instrument Sans remains the interface family; Instrument Serif is reserved exclusively for the approved two-line V2 hero H1 (Roman first line, Italic second line). The V2 hero retains the uniform 60% Noite photo veil, original photography, parallax and scroll cue.
+
+
+## Current logo application decision — 2026-12-05
+
+The current operator-approved signature rules are recorded in `strategy/BRANDKIT_DECISION_2026-12-05.md` and supersede earlier operational ambiguity about the principal/mobile lockups:
+
+- Principal signature: exact official crest + MotoristaOPS wordmark + `POR HENRICO AMARAL` below the wordmark.
+- Mobile signature: exact official crest + MotoristaOPS wordmark only; omit the endorser.
+- `CHAUFFEUR & TRANSPORTE EXECUTIVO` is a separate editable commercial title, not part of the logo.
+- Use the verified binary masters `v2/assets/logo-main-approved.webp` and `v2/assets/logo-mobile-approved.webp`; never reconstruct or generate identity artwork.
+- No road/path, `MOTORISTA PARTICULAR`, or additional descriptor is permitted inside either lockup.
+
+This is a bounded application decision. It does not alter the Brand Book V2 crest, wordmark geometry, palette, typography rules, social format lock, or vehicle/photo restrictions.
