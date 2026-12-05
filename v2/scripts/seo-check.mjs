@@ -51,5 +51,6 @@ assert.ok(html.includes("logo-main-original-4k.webp"), "V2 must retain the exact
 assert.match(motionCss, /prefers-reduced-motion:\s*reduce/, "Reduced motion support missing");
 assert.match(motionCss, /:focus-visible/, "Visible keyboard focus missing");
 assert.doesNotMatch(motionCss, /transition\s*:\s*all\b/i, "Broad transition:all is prohibited");
+assert.match(motionCss, /box-shadow:\s*none !important/, "Decorative component shadows are prohibited");
 
 console.log("MotoristaOPS V2 SEO + Hallmark design gate: PASS");
