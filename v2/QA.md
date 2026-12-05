@@ -95,7 +95,7 @@ The browser run checks canonical URLs, release markers, H1, SEO metadata, overfl
 
 ## 2026-12-05 — serviços e contato direto sem formulários
 
-**Status: CI PASS — PR #185 (workflow 47543276259). QA visual e aceite humano PENDENTES; não publicado.**
+**Status: CI PASS — PR #185 (workflow 47543500596). QA visual e aceite humano PENDENTES; não publicado.**
 
 Escopo exclusivo da V2 desktop:
 - Seção de serviços organizada em seis categorias, faixa horizontal de seis itens, baseada na prancha de serviços recebida como referência pontual.
@@ -113,7 +113,7 @@ Tipografia:
 
 Gates pendentes:
 - [ ] node v2/scripts/seo-check.mjs PASS
-- [x] CI do PR #185 PASS — workflow 47543276259
+- [x] CI do PR #185 PASS — workflow 47543500596
 - [ ] QA Playwright desktop PASS após preview/deploy controlado
 - [ ] Inspeção visual dos estados Hero, serviços, contato, footer e botão flutuante
 - [ ] Verificação de ausência de formulários e de chamadas Google Places
