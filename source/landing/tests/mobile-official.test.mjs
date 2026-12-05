@@ -33,5 +33,6 @@ test('the root URL uses the cache-safe PHP router for both device variants',()=>
  const router=fs.readFileSync('scripts/mobile-router.php','utf8');
  for(const requirement of ["header('Vary: User-Agent')",'no-store','HTTP_USER_AGENT','iPhone','Android.*Mobile','Googlebot-Smartphone',"__DIR__ . '/index.html'","dirname(__DIR__) . '/v2/index.html'","is_file($desktopV2Document) ? $desktopV2Document : $legacyDesktopDocument"])assert.ok(router.includes(requirement),requirement);
  assert.ok(router.includes("$document = $isPhone"),'Mobile and desktop must keep separate document selection');
- assert.ok(!router.includes("dirname(__DIR__) . '/index.html';"),'Desktop must no longer select the legacy V1 index directly');
+ assert.ok(router.includes("? $mobileDocument"),'Smartphones must continue receiving the official mobile document');
+ assert.ok(router.includes("is_file($desktopV2Document) ? $desktopV2Document : $legacyDesktopDocument"),'Desktop must prefer V2 and retain V1 only as a safe fallback');
 });
