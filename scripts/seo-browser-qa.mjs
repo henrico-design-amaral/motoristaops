@@ -47,13 +47,11 @@ for (const [index, item] of pages.entries()) {
     const fleetImageCount = await page.locator(fleetImageSelector).count();
     for (let imageIndex = 0; imageIndex < fleetImageCount; imageIndex++) {
       const fleetImage = page.locator(fleetImageSelector).nth(imageIndex);
-      await fleetImage.scrollIntoViewIfNeeded();
-      await fleetImage.evaluate(image => image.decode());
+      await fleetImage.evaluate(async image => {
+        image.loading = 'eager';
+        await image.decode();
+      });
     }
-    await page.evaluate(() => {
-      const rail = document.querySelector('#vrail') || document.querySelector('#mobile-fleet-track');
-      if (rail) rail.scrollLeft = 0;
-    });
     const data = await page.evaluate(() => ({
       title: document.title,
       lang: document.documentElement.lang,
@@ -89,6 +87,8 @@ for (const [index, item] of pages.entries()) {
       mobileFleetPosition: document.querySelector('#mobile-fleet-track') ? document.querySelector('[data-fleet-position]')?.textContent.trim() : '',
       mobileFleetTrackDisplay: document.querySelector('#mobile-fleet-track') ? getComputedStyle(document.querySelector('#mobile-fleet-track')).display : null,
       fleetImages: [...document.querySelectorAll('#vrail .fleet-photo img, #mobile-fleet-track .fleet-mobile-photo img')].map(img => ({ src: img.currentSrc || img.src, alt: img.alt, loaded: img.complete && img.naturalWidth > 0 })),
+      fleetScrollLeft: document.querySelector('#vrail')?.scrollLeft ?? null,
+      mobileFleetScrollLeft: document.querySelector('#mobile-fleet-track')?.scrollLeft ?? null,
       formCount: document.querySelectorAll('form').length,
       bookingSectionCount: document.querySelectorAll('#orcamento').length,
       heroQuoteCtaCount: document.querySelectorAll('.v04-hero-cta').length,
@@ -123,6 +123,7 @@ for (const [index, item] of pages.entries()) {
       assert.ok(data.fleetPhotoPendingCount === 0 || data.fleetPhotoPendingCount === 6, item.name+' must have either all six approved photos or all six preview placeholders');
       if (data.fleetPhotoPendingCount === 6) assert.deepEqual(data.fleetCategories.slice(0,6), ['Sedã executivo','Sedã premium','Sedã blindado','SUV executivo','SUV premium','SUV blindada'], item.name+' only first six categories may have pending photos');
       assert.equal(data.fleetRailDisplay, 'flex', item.name+' fleet must be a horizontal carousel');
+      assert.ok(data.fleetScrollLeft <= 1, item.name+' fleet must start at its first category');
       assert.ok(data.fleetImages.length === 4 || data.fleetImages.length === 10, item.name+' expected four preserved photos or ten completed photos');
       assert.ok(data.fleetImages.every(image => image.loaded && image.alt.length > 0), item.name+' fleet image failed to load or lacks alt text');
       if (data.viewport > 900) {
@@ -179,6 +180,7 @@ for (const [index, item] of pages.entries()) {
       assert.equal(data.mobileFleetControlsCount, 2, item.name+' mobile fleet controls');
       assert.equal(data.mobileFleetPosition, '01 / 10', item.name+' initial fleet position');
       assert.equal(data.mobileFleetTrackDisplay, 'flex', item.name+' mobile fleet track');
+      assert.ok(data.mobileFleetScrollLeft <= 1, item.name+' mobile fleet must start at its first category');
       assert.ok(data.fleetImages.length === 4 || data.fleetImages.length === 10, item.name+' expected four preserved photos or ten completed photos');
       assert.ok(data.fleetImages.every(image => image.loaded && image.alt.length > 0), item.name+' fleet image failed to load or lacks alt text');
       await page.locator('[data-fleet-next]').click();
