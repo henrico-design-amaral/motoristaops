@@ -43,6 +43,17 @@ for (const [index, item] of pages.entries()) {
     await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {});
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(350);
+    const fleetImageSelector = '#vrail .fleet-photo img, #mobile-fleet-track .fleet-mobile-photo img';
+    const fleetImageCount = await page.locator(fleetImageSelector).count();
+    for (let imageIndex = 0; imageIndex < fleetImageCount; imageIndex++) {
+      const fleetImage = page.locator(fleetImageSelector).nth(imageIndex);
+      await fleetImage.scrollIntoViewIfNeeded();
+      await fleetImage.evaluate(image => image.decode());
+    }
+    await page.evaluate(() => {
+      const rail = document.querySelector('#vrail') || document.querySelector('#mobile-fleet-track');
+      if (rail) rail.scrollLeft = 0;
+    });
     const data = await page.evaluate(() => ({
       title: document.title,
       lang: document.documentElement.lang,
