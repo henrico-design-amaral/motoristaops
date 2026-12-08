@@ -1414,10 +1414,10 @@ main section .section-heading h2,
     height: 100%;
   }
   #srail > .card {
-    border: 1px solid #c9b99d77;
+    border: 1px solid var(--shadow);
     border-radius: 16px;
-    background: linear-gradient(152deg, #fffaf4, #f1e4d4);
-    box-shadow: 0 7px 25px #44351f0e;
+    background: var(--ivory);
+    box-shadow: 0 8px 24px rgba(7,7,9,.08);
     color: var(--ink);
     transition: transform 180ms ease, box-shadow 180ms ease;
   }
