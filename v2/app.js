@@ -172,6 +172,7 @@
       goTo(targetIndex + (event.key === "ArrowRight" ? 1 : -1));
     });
     addEventListener("resize", scheduleUpdate, { passive: true });
+    targetIndex = nearestIndex();
     render();
   }
 
