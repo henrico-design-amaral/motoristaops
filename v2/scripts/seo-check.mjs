@@ -80,4 +80,7 @@ assert.equal(count(/data-fleet-card/g), 10, "Premium fleet must have ten categor
 assert.ok(body.includes('id="vrail"') && body.includes('fleet-board'), "Premium fleet controls or amenities missing");
 assert.ok(body.includes('Você escolhe a categoria, não um modelo específico.'), "Category-not-model disclosure missing");
 assert.ok(motionCss.includes('#vrail.fleet-track'), "Fleet carousel stylesheet missing");
+const appSource = fs.readFileSync(new URL("../app.js",import.meta.url),"utf8");
+assert.doesNotMatch(appSource,/\$\$\$\(/,"Invalid carousel helper must not reach production");
+assert.ok(appSource.includes('$("[data-review]").forEach'),"Review navigation iterator missing");
 console.log("MotoristaOPS V2 SEO + Hallmark design gate: PASS");
