@@ -52,6 +52,7 @@
         String(langs.indexOf(el.dataset.lang) === n),
       ),
     );
+    $$("[data-fleet-pt]").forEach((el) => { el.textContent = el.dataset[["fleetPt","fleetEn","fleetEs"][n]]; });
     $$("[data-review]").forEach((b) =>
       b.setAttribute(
         "aria-label",
@@ -80,7 +81,7 @@
     );
     output.textContent = `${index + 1} / ${quotes.length}`;
   }
-  $$("[data-review]").forEach((button) =>
+  $$$("[data-review]").forEach((button) =>
     button.addEventListener("click", () => {
       const step =
         quotes[0].getBoundingClientRect().width +
@@ -93,6 +94,34 @@
     }),
   );
   rail.addEventListener("scroll", syncReview, { passive: true });
+
+
+  // Fleet carousel: one long, keyboard-accessible rail for the ten categories.
+  const fleet = $("#vrail");
+  if (fleet) {
+    const items = [...fleet.querySelectorAll("[data-fleet-card]")];
+    const display = $("[data-fleet-position]");
+    const currentIndex = () => {
+      const left = fleet.getBoundingClientRect().left;
+      return items.reduce((best, item, i) =>
+        Math.abs(item.getBoundingClientRect().left - left) <
+        Math.abs(items[best].getBoundingClientRect().left - left) ? i : best, 0);
+    };
+    const update = () => { display.textContent = String(currentIndex()+1).padStart(2,"0")+" / "+items.length; };
+    $("[data-fleet-prev]").addEventListener("click", () => {
+      items[Math.max(0,currentIndex()-1)].scrollIntoView({ behavior: reduced.matches?"instant":"smooth", inline:"start", block:"nearest" });
+    });
+    $("[data-fleet-next]").addEventListener("click", () => {
+      items[Math.min(items.length-1,currentIndex()+1)].scrollIntoView({ behavior: reduced.matches?"instant":"smooth", inline:"start", block:"nearest" });
+    });
+    fleet.addEventListener("scroll", update, {passive:true});
+    fleet.addEventListener("keydown", event => {
+      if(event.key!=="ArrowLeft" && event.key!=="ArrowRight")return;
+      event.preventDefault();
+      items[Math.max(0,Math.min(items.length-1,currentIndex()+(event.key==="ArrowRight"?1:-1)))].scrollIntoView({behavior:reduced.matches?"instant":"smooth",inline:"start",block:"nearest"});
+    });
+    update();
+  }
 
   // Smooth transitions belong to section entry; the reader never loses content on exit.
   const animated = new Set();

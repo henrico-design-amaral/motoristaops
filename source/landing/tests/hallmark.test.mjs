@@ -9,7 +9,7 @@ const app=fs.readFileSync('src/App.jsx','utf8');
 test('Hallmark craft layer loads without replacing the canonical stack',()=>{
  assert.ok(main.includes("import './hallmark.css'"));
  assert.ok(main.indexOf("import './hallmark.css'")>main.indexOf("import './locale.css'"));
- assert.ok(mobileHtml.includes('/assets/hallmark-mobile.css?v=20261204'));
+ assert.ok(mobileHtml.includes('/assets/hallmark-mobile.css?v=20261208-fleet'));
  assert.match(desktop,/Instrument Sans/); assert.doesNotMatch(desktop,/Cormorant|Bebas Neue|Inter/);
  assert.match(mobile,/--champagne/); assert.doesNotMatch(mobile,/Cormorant|Bebas Neue|Inter/);
 });
@@ -24,6 +24,6 @@ test('V1 surfaces keep keyboard, reduced-motion and responsive safeguards',()=>{
 });
 test('V1 content and form hooks remain intact',()=>{
  for(const marker of ['id="hero-title"','id="services-title"','id="vehicle-title"','id="process-title"','id="about-title"','id="proof-title"','id="faq-title"','id="final-title"','className="service"','className="car-main"','className="faq-grid"','TripForm']) assert.ok(app.includes(marker),marker);
- for(const marker of ['Falar pelo WhatsApp','Preencher orçamento','id="servicos"','id="veiculos"','id="orcamento"','/assets/hallmark-mobile.css?v=20261204']) assert.ok(mobileHtml.includes(marker),marker);
+ for(const marker of ['Falar pelo WhatsApp','Preencher orçamento','id="servicos"','id="veiculos"','id="orcamento"','/assets/hallmark-mobile.css?v=20261208-fleet']) assert.ok(mobileHtml.includes(marker),marker);
  assert.equal((mobileHtml.match(/<h1[ >]/g)||[]).length,1);
 });

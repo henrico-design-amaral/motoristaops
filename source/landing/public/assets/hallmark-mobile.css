@@ -31,3 +31,34 @@ textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--champag
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .action:active, .social:active, .mini-card:active { transform: none !important; }
 }
+
+/* 2026-12-08 — premium fleet on the official mobile surface. */
+.compact-fleet{padding:40px 0 32px;background:#070709;color:#F3EFE4;}
+.compact-fleet .compact-header h2{font-family:"Instrument Sans",sans-serif;font-weight:600;font-size:clamp(27px,7.5vw,36px);line-height:1.13;}
+.compact-fleet .compact-intro{font-size:14px;line-height:1.6;color:#A6A39E;max-width:55ch;}
+.compact-fleet .fleet-mobile-controls{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin:20px 0 14px;}
+.compact-fleet .fleet-mobile-controls button{display:grid;place-items:center;width:43px;height:43px;border:1px solid #C79C5B;border-radius:50%;background:#151518;color:#F3EFE4;font-size:20px;}
+.compact-fleet .fleet-mobile-controls output{font-weight:600;font-size:13px;color:#C79C5B;font-variant-numeric:tabular-nums;}
+.compact-fleet .fleet-mobile-track{display:flex;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#C79C5B #151518;gap:16px;padding:4px 2px 18px;}
+.compact-fleet .fleet-mobile-card{flex:0 0 min(84vw,350px);scroll-snap-align:start;display:flex;flex-direction:column;min-width:0;border:1px solid #C79C5B;border-radius:16px;overflow:hidden;background:#151518;color:#F3EFE4;}
+.compact-fleet .fleet-mobile-photo{position:relative;background:#070709;}
+.compact-fleet .fleet-mobile-photo img{width:100%;height:205px;object-fit:cover;display:block;}
+.compact-fleet .fleet-mobile-armor{position:absolute;top:12px;right:12px;padding:7px 10px;border:1px solid #C79C5B;border-radius:8px;color:#C79C5B;background:#151518;font-size:12px;letter-spacing:.05em;}
+.compact-fleet .fleet-mobile-body{display:flex;flex:1;flex-direction:column;gap:10px;padding:20px;}
+.compact-fleet .fleet-count{font:500 12px/1 "Instrument Sans",sans-serif;letter-spacing:.12em;color:#A6A39E;}
+.compact-fleet .fleet-mobile-body h3{font-family:"Instrument Sans",sans-serif;font-size:24px;line-height:1.15;color:#F3EFE4;}
+.compact-fleet .fleet-mobile-sub{font-size:14px;line-height:1.45;color:#C79C5B;font-weight:600;}
+.compact-fleet .fleet-mobile-examples{font-size:13px;line-height:1.55;color:#F3EFE4;}
+.compact-fleet .fleet-mobile-body ul{margin:0 0 12px;padding:0 0 0 18px;display:grid;gap:8px;}
+.compact-fleet .fleet-mobile-body li{font-size:13px;line-height:1.4;}
+.compact-fleet .fleet-mobile-action{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding:14px 16px;min-height:48px;background:#C79C5B;color:#070709;border-radius:8px;font-size:14px;font-weight:650;text-decoration:none;}
+.compact-fleet .fleet-mobile-amenities{margin-top:22px;border:1px solid #C79C5B;border-radius:12px;background:#151518;padding:20px;}
+.compact-fleet .fleet-mobile-amenities h3{color:#C79C5B;font-size:19px;margin-bottom:10px;}
+.compact-fleet .fleet-mobile-amenities p{font-size:14px;line-height:1.7;margin-bottom:9px;}
+.compact-fleet .fleet-mobile-amenities small{display:block;color:#A6A39E;font-size:12px;line-height:1.5;}
+.compact-fleet .fleet-disclaimer{padding:16px 18px;background:#151518;border:1px solid #947546;border-radius:10px;color:#F3EFE4;font-size:13px;line-height:1.6;margin-top:14px;}
+.compact-fleet .fleet-disclaimer strong{color:#C79C5B;}
+.compact-fleet .fleet-mobile-credit{font-size:12px;line-height:1.6;color:#A6A39E;margin-top:14px;}
+.compact-fleet .fleet-mobile-credit a{color:#C79C5B;text-decoration:underline;}
+@media(max-width:390px){.compact-fleet .fleet-mobile-card{flex-basis:88vw;}.compact-fleet .fleet-mobile-photo img{height:185px;}}
+@media(prefers-reduced-motion:reduce){.compact-fleet .fleet-mobile-track{scroll-behavior:auto;}}

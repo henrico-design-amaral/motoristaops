@@ -13,9 +13,12 @@ test('official mobile page is indexable and has no redundant site button',()=>{
  for(const bad of ['noindex','Visitar o site oficial','fonts.googleapis.com','Bio Executiva','__MOPS_FONT_','class="action site-action"','data:image/'])assert.ok(!html.includes(bad),bad);
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
  assert.equal((html.match(/class="mini-card service-card"/g)||[]).length,5);
- assert.equal((html.match(/class="mini-card fleet-card"/g)||[]).length,5);
+ assert.equal((html.match(/class="fleet-mobile-card"/g)||[]).length,10);
  for(const url of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/motorista-por-hora/','/servicos/transporte-eventos/'])assert.ok(html.includes('href="'+url+'"'),url);
  assert.ok(html.includes('.compact-section{padding:30px 0 16px;background:var(--noite);border-top:0;}'));
+ assert.ok(html.includes('Você escolhe a categoria, não um carro específico.'));
+ assert.ok(html.includes('data-fleet-next')&&html.includes('fleet-mobile-amenities'));
+ assert.ok(html.includes('<option>Helicóptero</option>'));
  assert.ok(html.includes('/assets/app/instrument-sans-normal-')&&html.includes('/assets/app/instrument-sans-italic-'));
  for(const asset of ['mops-mobile-hero.webp','mops-mobile-frota-sedan.webp','mops-mobile-frota-van.webp'])assert.ok(fs.existsSync('dist/assets/'+asset),asset);
  for(const marker of ['site-preferences.js','cookie-consent.css','mobile-analytics.js','data-cookie-settings','motoristaops:consent-changed'])assert.ok(html.includes(marker),marker);

@@ -76,4 +76,8 @@ assert.doesNotMatch(motionCss, /transition\s*:\s*all\b/i, "Broad transition:all 
 assert.match(motionCss, /box-shadow:\s*none !important/, "Decorative component shadows are prohibited");
 
 
+assert.equal(count(/data-fleet-card/g), 10, "Premium fleet must have ten categories");
+assert.ok(body.includes('id="vrail"') && body.includes('fleet-board'), "Premium fleet controls or amenities missing");
+assert.ok(body.includes('Você escolhe a categoria, não um modelo específico.'), "Category-not-model disclosure missing");
+assert.ok(motionCss.includes('#vrail.fleet-track'), "Fleet carousel stylesheet missing");
 console.log("MotoristaOPS V2 SEO + Hallmark design gate: PASS");
