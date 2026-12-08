@@ -43,9 +43,9 @@ textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--champag
 .compact-fleet .fleet-mobile-card{flex:0 0 min(84vw,350px);scroll-snap-align:start;display:flex;flex-direction:column;min-width:0;border:1px solid #C79C5B;border-radius:16px;overflow:hidden;background:#151518;color:#F3EFE4;}
 .compact-fleet .fleet-mobile-photo{position:relative;background:#070709;}
 .compact-fleet .fleet-mobile-photo img{width:100%;height:205px;object-fit:cover;display:block;}
-.compact-fleet .fleet-mobile-armor{position:absolute;top:12px;right:12px;padding:7px 10px;border:1px solid #C79C5B;border-radius:8px;color:#C79C5B;background:#151518;font-size:11px;letter-spacing:.05em;}
+.compact-fleet .fleet-mobile-armor{position:absolute;top:12px;right:12px;padding:7px 10px;border:1px solid #C79C5B;border-radius:8px;color:#C79C5B;background:#151518;font-size:12px;letter-spacing:.05em;}
 .compact-fleet .fleet-mobile-body{display:flex;flex:1;flex-direction:column;gap:10px;padding:20px;}
-.compact-fleet .fleet-count{font:500 11px/1 "Instrument Sans",sans-serif;letter-spacing:.12em;color:#A6A39E;}
+.compact-fleet .fleet-count{font:500 12px/1 "Instrument Sans",sans-serif;letter-spacing:.12em;color:#A6A39E;}
 .compact-fleet .fleet-mobile-body h3{font-family:"Instrument Sans",sans-serif;font-size:24px;line-height:1.15;color:#F3EFE4;}
 .compact-fleet .fleet-mobile-sub{font-size:14px;line-height:1.45;color:#C79C5B;font-weight:600;}
 .compact-fleet .fleet-mobile-examples{font-size:13px;line-height:1.55;color:#F3EFE4;}
@@ -58,7 +58,7 @@ textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--champag
 .compact-fleet .fleet-mobile-amenities small{display:block;color:#A6A39E;font-size:12px;line-height:1.5;}
 .compact-fleet .fleet-disclaimer{padding:16px 18px;background:#151518;border:1px solid #947546;border-radius:10px;color:#F3EFE4;font-size:13px;line-height:1.6;margin-top:14px;}
 .compact-fleet .fleet-disclaimer strong{color:#C79C5B;}
-.compact-fleet .fleet-mobile-credit{font-size:11px;line-height:1.6;color:#A6A39E;margin-top:14px;}
+.compact-fleet .fleet-mobile-credit{font-size:12px;line-height:1.6;color:#A6A39E;margin-top:14px;}
 .compact-fleet .fleet-mobile-credit a{color:#C79C5B;text-decoration:underline;}
 @media(max-width:390px){.compact-fleet .fleet-mobile-card{flex-basis:88vw;}.compact-fleet .fleet-mobile-photo img{height:185px;}}
 @media(prefers-reduced-motion:reduce){.compact-fleet .fleet-mobile-track{scroll-behavior:auto;}}
