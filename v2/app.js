@@ -81,7 +81,7 @@
     );
     output.textContent = `${index + 1} / ${quotes.length}`;
   }
-  $$$("[data-review]").forEach((button) =>
+  $$("[data-review]").forEach((button) =>
     button.addEventListener("click", () => {
       const step =
         quotes[0].getBoundingClientRect().width +
