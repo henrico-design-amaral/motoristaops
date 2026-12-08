@@ -181,3 +181,43 @@ Propagação: PROJECT + SURFACE, ecosystem-visible por autoridade versionada. N�
 **CANONICAL · PROJECT / MotoristaOPS · 2026-11-14**
 
 Novos orçamentos comerciais passam a usar como referência principal a planilha de projeto `Preço - KM2.xlsx`, conforme regras registradas em `foundation/COMMERCIAL_PRICING_PAYMENT_2026-11-14.md`. Para contratação direta, o canal padrão de pagamento passa a ser Mercado Pago / ecossistema Mercado Livre Empresas, principalmente por Link de Pagamento. Plataformas terceiras continuam sujeitas às próprias regras de comissão e pagamento; não contornar o canal. Taxas de processamento são variáveis e devem ser verificadas na fonte oficial no momento do orçamento.
+
+
+## Apple Design / Emil Kowalski — adoção técnica na MotoristaOPS
+
+**APPROVED · PROJECT / web UI + landing · 2026-12-08**
+
+O operador determinou incorporar a metodologia Apple Design e skills correlatas do repositório oficial `emilkowalski/skills` ao trabalho de interface da MotoristaOPS. Aplicar seletivamente `apple-design`, `emil-design-eng`, `gestures`, `animation-performance`, `choreograph`, `review-animations`, `break-ui` e `learn-taste`, conforme o problema.
+
+Escopo: qualidade de interação, movimento, acessibilidade, tipografia, desempenho, responsividade, teste de pior caso e registro de correções aprovadas. Não substitui Brand Book V2, DESIGN.md, VISUAL_LOCK, tokens, fontes, iconografia ou assets oficiais. Não autoriza copiar a estética Apple, trocar fontes/cores, adicionar frameworks ou dependências por conveniência.
+
+A instalação upstream descrita pelo fornecedor é destinada a Claude Code/CLI. Neste ambiente a fonte oficial foi lida e será usada como referência metodológica; não foi instalado um plugin Claude no ChatGPT.
+
+## Fotografia da seção Frota — fidelidade de modelo e ano
+
+**APPROVED · SURFACE / landing V2 desktop · 2026-12-08**
+
+O operador determinou que as imagens dos veículos representem com extrema fidelidade os respectivos modelos, usando anos/modelo entre 2023 e 2026. As imagens devem formar um conjunto coerente, em ambiente neutro e aberto, com padrão de ensaio fotográfico, alta qualidade e enquadramento/iluminação consistentes.
+
+A oferta continua organizada por categoria, não como garantia de fornecimento de um modelo específico. Nomes de modelos são referências ilustrativas; modelo exato, configuração, capacidade, bagagem, blindagem, parceiro e disponibilidade são confirmados antes da reserva.
+
+Categorias, ordem e referências solicitadas:
+1. Sedã executivo — Toyota Corolla Hybrid, preto.
+2. Sedã premium — Mercedes-Benz C180, preto.
+3. Sedã blindado — Chery Arrizo 6 GSX, preto.
+4. SUV executivo — Chery Tiggo 8 (a cor não foi especificada no pedido).
+5. SUV premium — Jeep Commander, preto.
+6. SUV blindada — Volvo XC90, preto.
+7. Minivan executiva — preservar a foto atual.
+8. Van executiva — preservar a foto atual.
+9. Ônibus executivo — preservar a foto atual.
+10. Helicóptero — preservar a foto atual.
+
+Pendências de identificação:
+- A referência Chery Arrizo 6 GSX não coincide com a versão Arrizo 6 vendida no Brasil em 2025, identificada como Pro Max Drive. A GSX aparece em linha anterior. Não substituir silenciosamente: obter decisão do operador.
+- A referência Mercedes-Benz C180 W206 existe globalmente para anos de fabricação 2021–2026, mas não aparece na tabela brasileira oficial consultada para 2024/2025. Tratar como referência de parceiro, sujeita à confirmação da unidade real.
+- A atualização brasileira de 2025 do Tiggo 8 é identificada pela CAOA Chery como Tiggo 8 Pro. Confirmar se o nome de referência da card será mantido como “Tiggo 8” ou exibido como “Tiggo 8 Pro”.
+- Toyota Corolla Hybrid 2025/2026 possui versões Altis Hybrid Premium e GLi Hybrid; a versão visual de referência precisa ser identificada antes de selecionar a foto.
+- Jeep Commander MY2025 e Volvo XC90 atualizado MY2025 possuem fontes oficiais de referência. A versão/acabamento exatos ainda dependem da unidade ou do parceiro.
+
+Fontes de pesquisa e rastreabilidade estão em `source/landing/FLEET_PHOTOGRAPHY_STANDARD.md`. A pesquisa de modelo/ano não equivale a disponibilidade comercial nem a licença de publicação das fotografias.
