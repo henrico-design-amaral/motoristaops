@@ -39,6 +39,7 @@ textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--champag
 .compact-fleet .fleet-mobile-controls{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin:20px 0 14px;}
 .compact-fleet .fleet-mobile-controls button{display:grid;place-items:center;width:43px;height:43px;border:1px solid #C79C5B;border-radius:50%;background:#151518;color:#F3EFE4;font-size:20px;}
 .compact-fleet .fleet-mobile-controls output{font-weight:600;font-size:13px;color:#C79C5B;font-variant-numeric:tabular-nums;}
+ .compact-fleet .fleet-mobile-track:focus-visible{outline:2px solid #C79C5B;outline-offset:4px;}
 .compact-fleet .fleet-mobile-track{display:flex;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#C79C5B #151518;gap:16px;padding:4px 2px 18px;}
 .compact-fleet .fleet-mobile-card{flex:0 0 min(84vw,350px);scroll-snap-align:start;display:flex;flex-direction:column;min-width:0;border:1px solid #C79C5B;border-radius:16px;overflow:hidden;background:#151518;color:#F3EFE4;}
 .compact-fleet .fleet-mobile-photo{position:relative;background:#070709;}
