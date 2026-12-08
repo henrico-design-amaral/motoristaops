@@ -242,7 +242,7 @@ Referências aprovadas:
 
 A seção está implementada no branch `feat/fleet-section-desktop-mobile-2026-12-08`, com revisão `fleet-2026-12-08`. A home mobile mantém o marcador de arquitetura `mobile-oficial-2026-11-21`; somente a Frota recebeu esta revisão.
 
-**Status de publicação: PENDENTE.** As seis novas fotografias reais ainda precisam de origem e autorização comercial documentadas. Os placeholders do preview bloqueiam o deploy desktop e mobile por `scripts/fleet-release-gate.mjs`. As fotografias atuais das quatro últimas categorias permanecem preservadas. O QA visual/browser será registrado após execução do workflow de preview.
+**Status de publicação: PENDENTE.** As seis novas fotografias reais ainda precisam de origem e autorização comercial documentadas. Os placeholders do preview bloqueiam o deploy desktop e mobile por `scripts/fleet-release-gate.mjs`. As fotografias atuais das quatro últimas categorias permanecem preservadas. O QA browser do preview foi executado com PASS em desktop e mobile; a inspeção visual estrutural também foi realizada. O aceite visual final dos cards permanece pendente das seis fotografias autorizadas.
 
 
 ## QA da revisão Frota — 2026-12-08
