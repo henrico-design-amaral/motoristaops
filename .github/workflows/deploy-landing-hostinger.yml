@@ -7,6 +7,7 @@ on:
       - 'source/landing/**'
       - 'scripts/deploy-landing.sh'
       - 'scripts/verify-public-landing*'
+      - 'scripts/fleet-release-gate.mjs'
       - '.github/workflows/deploy-landing-hostinger.yml'
 concurrency:
   group: motoristaops-public-landing
@@ -40,6 +41,8 @@ jobs:
       - name: Verify source, assets and WhatsApp rules
         working-directory: source/landing
         run: npm test
+      - name: Block fleet release until all model photos are authorized and verified
+        run: node scripts/fleet-release-gate.mjs
       - name: Install deploy client
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
       - name: Replace public landing and remove obsolete landing assets
