@@ -98,6 +98,7 @@ for (const asset of ["/v2/assets/source-15.webp","/v2/assets/source-16.webp","ht
   assert.ok(fleetSectionHtml.includes(asset), "Preserved fleet image missing: "+asset);
 }
 assert.ok(fleetSectionHtml.includes('data-fleet-prev') && fleetSectionHtml.includes('data-fleet-next'), "Fleet navigation controls missing");
+assert.ok(fleetSectionHtml.includes('data-fleet-revision="fleet-2026-12-08"'), "Fleet revision marker missing");
 assert.ok(fleetSectionHtml.includes('Você escolhe a categoria, não um modelo específico.'), "Category-not-model disclosure missing");
 assert.doesNotMatch(fleetSectionHtml, /♙|▣|◇|⬡/, "Fleet facts must not use pictographic glyphs");
 const fleetCss = motionCss.slice(motionCss.indexOf("/* Fleet V2 desktop"));
