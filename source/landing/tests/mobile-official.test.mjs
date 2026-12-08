@@ -33,6 +33,7 @@ test('official mobile page is indexable and the fleet remains within the approve
  assert.ok(html.includes('mobile-fleet.js?v=20261208-fleet'));
  assert.ok(fs.existsSync('dist/assets/mobile-fleet.js'),'Mobile fleet interaction script must be built');
  assert.ok(html.includes('Você escolhe a categoria, não um modelo específico.'));
+ assert.ok(html.includes('data-fleet-revision="fleet-2026-12-08"'));
  assert.ok(html.includes('data-fleet-next')&&html.includes('fleet-mobile-amenities'));
 
  const mobileFleet=html.slice(html.indexOf('id="veiculos"'),html.indexOf('</section>',html.indexOf('id="veiculos"')));
