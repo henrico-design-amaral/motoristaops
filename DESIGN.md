@@ -310,3 +310,7 @@ Contrato de uso:
 9. Validar interação, responsividade, acessibilidade e desempenho nos viewports e dispositivos aplicáveis; não declarar teste em aparelho real sem tê-lo executado.
 
 A instalação documentada pelo fornecedor é voltada a Claude Code/CLI. Neste ambiente, a skill foi consultada em sua fonte oficial e sua metodologia será aplicada; não declarar que o plugin Claude foi instalado no ChatGPT.
+
+
+### Fleet photography preflight
+Before selecting, generating, editing or publishing fleet-category imagery, read `source/landing/FLEET_PHOTOGRAPHY_STANDARD.md`. Verify model, generation, year/model, trim, color, image provenance and commercial usage rights. Do not use approximate or generated vehicle imagery as proof of a named model.
