@@ -86,3 +86,19 @@ QA de produção e aceite visual devem ser registrados após execução do deplo
 - O marcador global mobile permanece `mobile-oficial-2026-11-21`; a revisão da seção é `fleet-2026-12-08`.
 - Os workflows desktop e mobile executam `scripts/fleet-release-gate.mjs`; a publicação falha enquanto as seis imagens não tiverem origem, autorização, dimensão e SHA-256 verificados.
 - QA de Chromium em desktop/mobile e inspeção visual das capturas ainda dependem da execução do workflow de preview.
+
+
+## QA de preview — 08/12/2026
+
+**Resultado: PASS técnico e inspeção visual da estrutura; PENDENTE aceite final de fotografia e publicação.**
+
+- Commit validado: `60224150939ed8b34dddbc36927e92a9e813e5fe`.
+- GitHub Actions: Foundation Gate, Validate MotoristaOPS landing, SEO service pages, Editorial Format Lock e V2 desktop/mobile fleet preview — todos PASS.
+- Browser QA Chromium: 1440, 1280, 1024 e 768 px no desktop; 320, 390 e 430 px no mobile oficial; aliases V2 e quatro rotas de serviço também conferidos.
+- Rotas testadas: HTTP 200; um H1; sem overflow horizontal; Instrument Serif local carregada; zero erros de console e de página; custom 404 com noindex; OG image HTTP 200.
+- Frota: dez categorias na ordem aprovada; controles avançaram de 01 para 03 e retornaram a 01; carrossel nativo e contador funcionais; quatro imagens preservadas carregaram com texto alternativo; seis placeholders somente nos cards específicos pendentes.
+- A QA rejeita cookies opcionais apenas no contexto isolado de captura, para que o painel fixo de privacidade não cubra os controles nos screenshots. Nenhuma autorização de Analytics é concedida.
+- Capturas e `browser-qa.json` arquivados no artifact `motoristaops-fleet-preview-qa`, workflow run `48178472859`.
+- Inspeção visual manual das capturas desktop/mobile confirmou o reflow e a legibilidade estrutural. As seis fotografias ausentes impedem aceite visual final dos cards e release.
+
+**Limite:** este resultado valida o branch/preview local do CI. Não comprova deploy em produção nem substitui o aceite humano das seis fotografias finais.
