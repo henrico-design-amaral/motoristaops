@@ -53,7 +53,7 @@
       ),
     );
     $$("[data-fleet-pt]").forEach((el) => { el.textContent = el.dataset[["fleetPt","fleetEn","fleetEs"][n]]; });
-    $("[data-review]").forEach((b) =>
+    $$("[data-review]").forEach((b) =>
       b.setAttribute(
         "aria-label",
         Number(b.dataset.review) > 0
@@ -81,7 +81,7 @@
     );
     output.textContent = `${index + 1} / ${quotes.length}`;
   }
-  $$("[data-review]").forEach((button) =>
+  $$$("[data-review]").forEach((button) =>
     button.addEventListener("click", () => {
       const step =
         quotes[0].getBoundingClientRect().width +
