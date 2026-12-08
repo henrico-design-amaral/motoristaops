@@ -49,11 +49,13 @@
     target = Math.max(0, Math.min(cards.length - 1, index));
     programmaticScroll = true;
     render();
-    cards[target].scrollIntoView({
-      behavior: reduced.matches ? "auto" : "smooth",
-      inline: "start",
-      block: "nearest",
-    });
+    const trackRect = track.getBoundingClientRect();
+    const cardRect = cards[target].getBoundingClientRect();
+    const inset = parseFloat(getComputedStyle(track).scrollPaddingInlineStart) || 0;
+    const delta = cardRect.left - (trackRect.left + inset);
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const left = Math.max(0, Math.min(maxScroll, track.scrollLeft + delta));
+    track.scrollTo({ left, behavior: reduced.matches ? "auto" : "smooth" });
     scheduleSettleFallback();
   }
 
