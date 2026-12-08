@@ -142,11 +142,13 @@
       targetIndex = Math.max(0, Math.min(items.length - 1, index));
       programmaticScroll = true;
       render();
-      items[targetIndex].scrollIntoView({
-        behavior: motion() ? "smooth" : "auto",
-        inline: "start",
-        block: "nearest"
-      });
+      const trackRect = fleet.getBoundingClientRect();
+      const itemRect = items[targetIndex].getBoundingClientRect();
+      const inset = parseFloat(getComputedStyle(fleet).scrollPaddingInlineStart) || 0;
+      const delta = itemRect.left - (trackRect.left + inset);
+      const maxScroll = fleet.scrollWidth - fleet.clientWidth;
+      const left = Math.max(0, Math.min(maxScroll, fleet.scrollLeft + delta));
+      fleet.scrollTo({ left, behavior: motion() ? "smooth" : "auto" });
       scheduleSettleFallback();
     };
     const scheduleUpdate = () => {
