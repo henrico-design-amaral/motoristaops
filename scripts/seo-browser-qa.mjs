@@ -133,10 +133,14 @@ for (const [index, item] of pages.entries()) {
       }
       assert.equal(data.mobileFleetCardCount, 0, item.name+' desktop V2 must not include the mobile-only fleet DOM');
       await page.locator('[data-fleet-next]').click();
-      await page.waitForFunction(() => document.querySelector('[data-fleet-position]')?.textContent.trim() === '02 / 10', null, { timeout: 5000 });
+      await page.locator('[data-fleet-next]').click();
+      await page.waitForFunction(() => document.querySelector('[data-fleet-position]')?.textContent.trim() === '03 / 10', null, { timeout: 5000 });
       await page.waitForFunction(() => document.querySelector('#vrail')?.scrollLeft > 0, null, { timeout: 5000 });
       await page.locator('[data-fleet-prev]').click();
+      await page.waitForFunction(() => document.querySelector('[data-fleet-position]')?.textContent.trim() === '02 / 10', null, { timeout: 5000 });
+      await page.locator('[data-fleet-prev]').click();
       await page.waitForFunction(() => document.querySelector('[data-fleet-position]')?.textContent.trim() === '01 / 10', null, { timeout: 5000 });
+      await page.waitForFunction(() => document.querySelector('#vrail')?.scrollLeft <= 1, null, { timeout: 5000 });
       const float = page.locator('.wa-float');
       assert.ok(await float.isVisible(), item.name+' floating WhatsApp must be visible');
       const boxes = await page.evaluate(() => {
@@ -184,10 +188,14 @@ for (const [index, item] of pages.entries()) {
       assert.ok(data.fleetImages.length === 4 || data.fleetImages.length === 10, item.name+' expected four preserved photos or ten completed photos');
       assert.ok(data.fleetImages.every(image => image.loaded && image.alt.length > 0), item.name+' fleet image failed to load or lacks alt text');
       await page.locator('[data-fleet-next]').click();
-      await page.waitForFunction(() => document.querySelector('[data-fleet-position]')?.textContent.trim() === '02 / 10', null, { timeout: 5000 });
+      await page.locator('[data-fleet-next]').click();
+      await page.waitForFunction(() => document.querySelector('[data-fleet-position]')?.textContent.trim() === '03 / 10', null, { timeout: 5000 });
       await page.waitForFunction(() => document.querySelector('#mobile-fleet-track')?.scrollLeft > 0, null, { timeout: 5000 });
       await page.locator('[data-fleet-prev]').click();
+      await page.waitForFunction(() => document.querySelector('[data-fleet-position]')?.textContent.trim() === '02 / 10', null, { timeout: 5000 });
+      await page.locator('[data-fleet-prev]').click();
       await page.waitForFunction(() => document.querySelector('[data-fleet-position]')?.textContent.trim() === '01 / 10', null, { timeout: 5000 });
+      await page.waitForFunction(() => document.querySelector('#mobile-fleet-track')?.scrollLeft <= 1, null, { timeout: 5000 });
       for (const path of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/motorista-por-hora/','/servicos/transporte-eventos/']) {
         assert.ok(await page.locator('a[href="'+path+'"]').count() > 0, 'Official mobile missing internal link '+path);
       }
