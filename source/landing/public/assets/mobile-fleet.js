@@ -11,14 +11,15 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (!cards.length || !previous || !next || !output) return;
 
-  let current = 0;
   let target = 0;
   let programmaticScroll = false;
   let scheduled = false;
   let settleTimer = 0;
 
   function nearestIndex() {
-    const left = track.getBoundingClientRect().left + 23;
+    const style = getComputedStyle(track);
+    const inset = parseFloat(style.scrollPaddingInlineStart) || 0;
+    const left = track.getBoundingClientRect().left + inset;
     return cards.reduce((best, card, index) =>
       Math.abs(card.getBoundingClientRect().left - left) <
       Math.abs(cards[best].getBoundingClientRect().left - left) ? index : best, 0);
@@ -33,8 +34,7 @@
   function finishScroll() {
     if (settleTimer) clearTimeout(settleTimer);
     settleTimer = 0;
-    current = nearestIndex();
-    target = current;
+    target = nearestIndex();
     programmaticScroll = false;
     render();
   }
@@ -47,7 +47,6 @@
 
   function goTo(index) {
     target = Math.max(0, Math.min(cards.length - 1, index));
-    current = target;
     programmaticScroll = true;
     render();
     cards[target].scrollIntoView({
@@ -63,8 +62,7 @@
     scheduled = true;
     requestAnimationFrame(() => {
       scheduled = false;
-      current = nearestIndex();
-      target = current;
+      target = nearestIndex();
       render();
     });
   }
