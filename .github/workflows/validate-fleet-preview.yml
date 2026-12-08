@@ -10,6 +10,7 @@ on:
       - 'source/landing/FLEET_PHOTO_MANIFEST.json'
       - 'source/landing/FLEET_PHOTOGRAPHY_STANDARD.md'
       - 'scripts/seo-browser-qa.mjs'
+      - 'scripts/fleet-release-gate.mjs'
       - 'scripts/fleet-preview-server.mjs'
       - '.github/workflows/validate-fleet-preview.yml'
   workflow_dispatch:
@@ -40,6 +41,7 @@ jobs:
           node --check v2/content.js
           node --check source/landing/public/assets/mobile-fleet.js
           node --check scripts/fleet-preview-server.mjs
+          node --check scripts/fleet-release-gate.mjs
           node --check scripts/seo-browser-qa.mjs
           node v2/scripts/seo-check.mjs
       - name: Install isolated Playwright browser runner
