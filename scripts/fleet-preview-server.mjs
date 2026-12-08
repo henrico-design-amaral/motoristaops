@@ -53,7 +53,7 @@ const server = http.createServer((request, response) => {
     response.setHeader("Vary", "User-Agent");
     const ua = String(request.headers["user-agent"] || "");
     const phone = /iPhone|iPod|Android.*Mobile|Windows Phone|BlackBerry|BB10|webOS|Opera Mini|IEMobile|Mobile.*Safari|Googlebot-Smartphone/i.test(ua);
-    sendFile(response, path.join(dist, phone ? "mobile/index.html" : "../..", phone ? "" : "v2/index.html"));
+    sendFile(response, phone ? path.join(dist, "mobile/index.html") : path.join(v2, "index.html"));
     return;
   }
   if (pathname === "/seo-browser-404-root/") {
