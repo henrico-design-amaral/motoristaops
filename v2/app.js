@@ -52,7 +52,7 @@
         String(langs.indexOf(el.dataset.lang) === n),
       ),
     );
-    $("[data-fleet-pt]").forEach((el) => { el.textContent = el.dataset[["fleetPt","fleetEn","fleetEs"][n]]; });
+    $$("[data-fleet-pt]").forEach((el) => { el.textContent = el.dataset[["fleetPt","fleetEn","fleetEs"][n]]; });
     $("[data-review]").forEach((b) =>
       b.setAttribute(
         "aria-label",
