@@ -24,7 +24,7 @@ A MotoristaOPS oferta **categorias de transporte**, não promete um modelo espec
 
 | # | Categoria | Referência solicitada | Ano/modelo de pesquisa | Cor | Estado |
 |---:|---|---|---|---|---|
-| 01 | Sedã executivo | Toyota Corolla Hybrid | MY 2026/2026; versão Altis Hybrid Premium | Preto | Candidato consistente com o intervalo |
+| 01 | Sedã executivo | Toyota Corolla Hybrid | MY 2025/2025; versão Altis Hybrid Premium | Preto | Candidato consistente com o intervalo |
 | 02 | Sedã premium | Mercedes-Benz C180 W206 | MY 2025 (candidato); geração W206 | Preto | Referência global W206 (2021–2026); unidade/parceiro no Brasil precisa ser confirmada |
 | 03 | Sedã blindado | Chery Arrizo 6 GSX | GSX aparece em linha anterior; Arrizo 6 2025 é Pro Max Drive | Preto | **PENDENTE — conflito de versão/ano** |
 | 04 | SUV executivo | Chery Tiggo 8 | MY 2025; atualização brasileira identificada como Tiggo 8 Pro (grade Big Diamond, conjunto óptico novo, rodas 19 polegadas) | Cor não especificada | Confirmar nomenclatura da referência; preto é apenas hipótese visual |
@@ -35,7 +35,7 @@ A MotoristaOPS oferta **categorias de transporte**, não promete um modelo espec
 | 09 | Ônibus executivo | Manter a imagem atual | — | — | Preservar sem alteração |
 | 10 | Helicóptero | Manter a imagem atual | — | — | Preservar sem alteração |
 
-A faixa pedida pelo operador é 2023–2026. Quando houver opção compatível, priorizar MY2025 (ano anterior ao pedido) ou MY2025/2026. Não confundir ano de fabricação com ano/modelo brasileiro.
+A faixa pedida pelo operador é 2023–2026. Priorizar MY2025 (ano anterior ao pedido) quando a versão estiver disponível nessa faixa. Não confundir ano de fabricação com ano/modelo brasileiro.
 
 ## Regras de fotografia
 
@@ -77,10 +77,10 @@ O título da categoria não prova que a unidade fotografada é blindada. Exibir 
 
 - Apple Design, skill oficial: https://github.com/emilkowalski/skills/blob/main/skills/apple-design/SKILL.md
 - Coleção de skills Emil Kowalski: https://github.com/emilkowalski/skills
-- Toyota Brasil, preços públicos abril/2026 (Corolla Hybrid Altis Hybrid Premium, ano/modelo 2026/2026): https://media.toyota.com.br/fd8d6759-392c-4bcb-a5bd-a21968b85262.pdf
+- Toyota Brasil, preços públicos maio/2025 (Corolla Hybrid Altis Hybrid Premium, ano/modelo 2025/2025): https://media.toyota.com.br/89de6530-6ece-41eb-a653-956e8da28c36.pdf
 - Toyota Brasil, catálogo técnico Corolla Altis Hybrid Premium: https://media.toyota.com.br/18601352-66bd-4d30-865c-c0b0344be76f.pdf
 - Mercedes-Benz, Rescue Card C180 W206 (2021–2026): https://rk.mb-qr.com/pt-br/card/206.041/
-- - CAOA Chery Arrizo 6 2025 Pro Max Drive: https://www.autoo.com.br/caoa-chery-arrizo-6-2025-esta-de-volta-ao-brasil-e-mais-equipado/
+- CAOA Chery Arrizo 6 2025 Pro Max Drive: https://www.autoo.com.br/caoa-chery-arrizo-6-2025-esta-de-volta-ao-brasil-e-mais-equipado/
 - CAOA, atualização Tiggo 8 Pro em 2024 para MY2025: https://www.caoa.com.br/noticia/novo-tiggo-8-pro-evolucao-em-todos-os-aspectos
 - Jeep Commander MY2025, Stellantis Media: https://www.media.stellantis.com/br-pt/jeep/jeep-commander-my-2025
 - Volvo XC90 atualizado, comunicado de 28/11/2024: https://www.volvocars.com/br/media/press-releases/05C825131D7FC6E3/
