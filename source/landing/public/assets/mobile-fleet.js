@@ -83,5 +83,6 @@
   track.addEventListener("scrollend", finishScroll);
   window.addEventListener("resize", scheduleUpdate, { passive: true });
 
+  target = nearestIndex();
   render();
 })();
