@@ -80,3 +80,10 @@ Adicionar um item quando uma correção explícita revelar risco reutilizável. 
 ## FM-018 — motor de imagem fora do canon
 **Falha:** criar imagem MotoristaOPS em Canva, vetor, outro gerador ou usar Magnific como padrão.
 **Gate:** GPT Images no ChatGPT é obrigatório; Magnific apenas fallback extraordinário documentado.
+
+
+## FM-019 — imagem de frota não corresponde ao modelo/ano indicado
+
+**Falha:** foto gerada, genérica, de geração diferente, acabamento incompatível ou baixa resolução apresentada como um modelo específico da seção Frota. Também falha quando os dez cards misturam cenários, perspectivas e padrões fotográficos sem intenção.
+
+**Gate:** cada imagem precisa ser conferida contra modelo, geração, ano/modelo (2023–2026), acabamento/versão quando identificável, carroceria, cor, grade, faróis, lanternas, rodas e proporções. Registrar origem e autorização de uso comercial. Não publicar imagem aproximada como se fosse o veículo nomeado; sem imagem fiel e autorizada, marcar PENDENTE. Preservar o padrão de ensaio neutro e aberto aprovado. Categorias blindadas exigem confirmação da configuração blindada e documentação do parceiro; a imagem do modelo-base não comprova blindagem.
