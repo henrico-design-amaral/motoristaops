@@ -143,7 +143,7 @@ h2{font-size:29px;line-height:1.14;font-weight:600;letter-spacing:-.05em;margin:
 .mini-arrow{flex:none;font-size:15px;line-height:1;color:var(--champagne);margin-bottom:1px}
 .rail-hint{margin:10px 23px 0;text-align:right;font-size:12px;letter-spacing:.01em;color:var(--pedra)}
 .rail-hint span{color:var(--champagne);padding-left:3px}
-.compact-fleet{padding-top:24px;padding-bottom:25px;border-top:0;background:linear-gradient(180deg,var(--noite),var(--grafite))}
+.compact-fleet{padding-top:24px;padding-bottom:25px;border-top:0;background:var(--noite)}
 .compact-fleet .mini-card{flex-basis:183px}
 .compact-fleet .mini-card>img{height:112px}
 .compact-fleet .mini-body{min-height:84px;justify-content:flex-start}
@@ -224,64 +224,135 @@ h2{font-size:29px;line-height:1.14;font-weight:600;letter-spacing:-.05em;margin:
 <p class="rail-hint" aria-hidden="true">Deslize para conhecer os serviços <span>→</span></p>
 </section>
 <section class="compact-section compact-fleet" id="veiculos" aria-labelledby="fleet-title">
- <div class="compact-header"><div><p class="kicker">Nossa frota</p><h2 id="fleet-title">Uma categoria para cada necessidade.</h2></div></div>
- <p class="compact-intro">Escolha o padrão de conforto e espaço. A categoria orienta a solicitação; o veículo exato é confirmado antes da reserva.</p>
- <div class="fleet-mobile-controls"><button type="button" data-fleet-prev aria-label="Categoria anterior">←</button><output data-fleet-position aria-live="polite">01 / 10</output><button type="button" data-fleet-next aria-label="Próxima categoria">→</button></div>
- <div class="fleet-mobile-track" id="mobile-fleet-track" role="region" tabindex="0" aria-label="Dez categorias de veículos; deslize para conhecer">
- <article class="fleet-mobile-card" data-fleet-card>
- <div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-sedan.webp" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria Sedã executivo" onerror="this.onerror=null;this.style.visibility='hidden'"></div>
- <div class="fleet-mobile-body"><span class="fleet-count">01 / 10</span><h3>Sedã executivo</h3><p class="fleet-mobile-sub">Conforto, discrição e eficiência</p><p class="fleet-mobile-examples">Exemplos: Onix Plus, Virtus, Corolla ou equivalentes</p>
- <ul><li>Até 3 passageiros</li><li>Referência: até 2 malas</li><li>Deslocamentos urbanos, aeroportos e reuniões</li></ul>
- <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20Sed%C3%A3%20executivo.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
-<article class="fleet-mobile-card" data-fleet-card>
- <div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-sedan-premium.webp" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria Sedã premium" onerror="this.onerror=null;this.style.visibility='hidden'"></div>
- <div class="fleet-mobile-body"><span class="fleet-count">02 / 10</span><h3>Sedã premium</h3><p class="fleet-mobile-sub">Luxo e sofisticação acima do padrão</p><p class="fleet-mobile-examples">Exemplos: Mercedes-Benz Classe S, BMW Série 7, Lexus LS ou equivalentes</p>
- <ul><li>Até 3 passageiros</li><li>Bagagem conforme modelo</li><li>Acabamento superior e experiência mais exclusiva</li></ul>
- <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20Sed%C3%A3%20premium.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
-<article class="fleet-mobile-card" data-fleet-card>
- <div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-sedan-premium.webp" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria Sedã blindado" onerror="this.onerror=null;this.style.visibility='hidden'"><strong class="fleet-mobile-armor">BLINDADO</strong></div>
- <div class="fleet-mobile-body"><span class="fleet-count">03 / 10</span><h3>Sedã blindado</h3><p class="fleet-mobile-sub">Proteção com discrição</p><p class="fleet-mobile-examples">Exemplos: Sedãs de diferentes marcas, conforme proteção e configuração</p>
- <ul><li>Até 3 passageiros</li><li>Bagagem conforme configuração</li><li>Blindado · documentação e proteção verificadas antes da reserva</li></ul>
- <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20Sed%C3%A3%20blindado.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
-<article class="fleet-mobile-card" data-fleet-card>
- <div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-suv.webp" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria SUV executivo" onerror="this.onerror=null;this.style.visibility='hidden'"></div>
- <div class="fleet-mobile-body"><span class="fleet-count">04 / 10</span><h3>SUV executivo</h3><p class="fleet-mobile-sub">Versatilidade, altura e conforto</p><p class="fleet-mobile-examples">Exemplos: Kicks, Taos, Corolla Cross ou equivalentes</p>
- <ul><li>Até 4 passageiros</li><li>Referência: até 4 malas</li><li>Mais altura e espaço interno</li></ul>
- <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20SUV%20executivo.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
-<article class="fleet-mobile-card" data-fleet-card>
- <div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-suv.webp" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria SUV premium" onerror="this.onerror=null;this.style.visibility='hidden'"></div>
- <div class="fleet-mobile-body"><span class="fleet-count">05 / 10</span><h3>SUV premium</h3><p class="fleet-mobile-sub">Amplitude, presença e sofisticação</p><p class="fleet-mobile-examples">Exemplos: Tiguan, Commander, Mazda CX-90, Cadillac Escalade ou equivalentes</p>
- <ul><li>Até 5 passageiros</li><li>Bagagem conforme configuração</li><li>Acabamento superior e espaços amplos</li></ul>
- <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20SUV%20premium.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
-<article class="fleet-mobile-card" data-fleet-card>
- <div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-suv.webp" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria SUV blindada" onerror="this.onerror=null;this.style.visibility='hidden'"><strong class="fleet-mobile-armor">BLINDADO</strong></div>
- <div class="fleet-mobile-body"><span class="fleet-count">06 / 10</span><h3>SUV blindada</h3><p class="fleet-mobile-sub">Proteção com porte elevado</p><p class="fleet-mobile-examples">Exemplos: SUVs de diferentes categorias, conforme nível de proteção e configuração</p>
- <ul><li>Até 4 passageiros</li><li>Bagagem conforme configuração</li><li>Blindado · proteção e documentação verificadas antes da reserva</li></ul>
- <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20SUV%20blindada.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
-<article class="fleet-mobile-card" data-fleet-card>
- <div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-minivan.webp" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria Minivan executiva" onerror="this.onerror=null;this.style.visibility='hidden'"></div>
- <div class="fleet-mobile-body"><span class="fleet-count">07 / 10</span><h3>Minivan executiva</h3><p class="fleet-mobile-sub">Conforto para pequenos grupos</p><p class="fleet-mobile-examples">Exemplos: Minivans de passageiros e equivalentes</p>
- <ul><li>Até 6 passageiros</li><li>Bagagem conforme assentos ocupados</li><li>Embarque prático e cabine versátil</li></ul>
- <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20Minivan%20executiva.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
-<article class="fleet-mobile-card" data-fleet-card>
- <div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-van.webp" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria Van executiva" onerror="this.onerror=null;this.style.visibility='hidden'"></div>
- <div class="fleet-mobile-body"><span class="fleet-count">08 / 10</span><h3>Van executiva</h3><p class="fleet-mobile-sub">Espaço para equipes e famílias</p><p class="fleet-mobile-examples">Exemplos: Sprinter, Master e vans equivalentes</p>
- <ul><li>Configuração de 10 a 18 passageiros</li><li>Bagagem conforme lotação</li><li>Transfer coletivo e logística de eventos</li></ul>
- <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20Van%20executiva.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
-<article class="fleet-mobile-card" data-fleet-card>
- <div class="fleet-mobile-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Bus_40.jpg/960px-Bus_40.jpg" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria Ônibus executivo" onerror="this.onerror=null;this.style.visibility='hidden'"></div>
- <div class="fleet-mobile-body"><span class="fleet-count">09 / 10</span><h3>Ônibus executivo</h3><p class="fleet-mobile-sub">Viagens e eventos em grupo</p><p class="fleet-mobile-examples">Exemplos: Ônibus rodoviários executivos e equivalentes</p>
- <ul><li>Capacidade conforme ônibus</li><li>Compartimento de bagagem conforme veículo</li><li>Operação terrestre de maior capacidade</li></ul>
- <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20%C3%94nibus%20executivo.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
-<article class="fleet-mobile-card" data-fleet-card>
- <div class="fleet-mobile-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Helicopter-parked-at-airport.jpg?width=960" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria Helicóptero" onerror="this.onerror=null;this.style.visibility='hidden'"></div>
- <div class="fleet-mobile-body"><span class="fleet-count">10 / 10</span><h3>Helicóptero</h3><p class="fleet-mobile-sub">Mobilidade aérea personalizada</p><p class="fleet-mobile-examples">Exemplos: Aeronave definida conforme rota, peso e operação</p>
- <ul><li>Capacidade conforme aeronave</li><li>Limites de peso e volume conforme aeronave</li><li>Operação aérea condicionada a operador habilitado, clima e autorizações</li></ul>
- <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20Helic%C3%B3ptero.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article></div>
- <div class="fleet-mobile-amenities"><h3>Serviço de bordo</h3><p>Água · Carregadores · Power bank · Wi-Fi ou conexão compartilhada · Climatização</p><small>Itens previstos nas categorias terrestres, com disponibilidade confirmada na contratação.</small></div>
- <p class="fleet-disclaimer"><strong>Você escolhe a categoria, não um carro específico.</strong> Fotografias e modelos são ilustrativos. Lotação, malas, blindagem e disponibilidade serão confirmadas antes da reserva.</p>
- <p class="fleet-mobile-credit">Imagens ilustrativas adicionais: <a href="https://commons.wikimedia.org/wiki/File:Bus_40.jpg" target="_blank" rel="noopener noreferrer">ônibus</a> e <a href="https://commons.wikimedia.org/wiki/File:Helicopter-parked-at-airport.jpg" target="_blank" rel="noopener noreferrer">helicóptero</a> (CC BY-SA 4.0).</p>
- </section>
+ <div class="compact-header">
+  <div><p class="kicker">Nossa frota</p><h2 id="fleet-title">Uma categoria para cada necessidade.</h2></div>
+ </div>
+ <p class="compact-intro">Do deslocamento individual à operação em grupo, a escolha começa pela categoria. Modelo, lotação, bagagem e disponibilidade são confirmados conforme o trajeto.</p>
+ <div class="fleet-mobile-controls">
+  <button type="button" data-fleet-prev aria-controls="mobile-fleet-track" aria-label="Categoria anterior" disabled>Anterior</button>
+  <output data-fleet-position aria-live="polite">01 / 10</output>
+  <button type="button" data-fleet-next aria-controls="mobile-fleet-track" aria-label="Próxima categoria">Próxima</button>
+ </div>
+ <div class="fleet-mobile-track" id="mobile-fleet-track" role="region" tabindex="0" aria-label="Dez categorias de frota; deslize para conhecer">
+  <article class="fleet-mobile-card" data-fleet-card data-category="Sedã executivo" data-model-reference="Toyota Corolla Hybrid Altis Hybrid Premium 2025/2025 — Preto.">
+  <div class="fleet-mobile-photo-wrap"><div class="fleet-mobile-photo fleet-mobile-photo--pending" data-image-status="pending" role="img" aria-label="Fotografia do Toyota Corolla Hybrid Altis Hybrid Premium 2025/2025 — preto — pendente de mídia autorizada."><span class="fleet-mobile-photo-placeholder">Fotografia em validação</span></div></div>
+  <div class="fleet-mobile-body">
+   <span class="fleet-count">01 / 10</span>
+   <h3>Sedã executivo</h3>
+   <p class="fleet-mobile-sub">Conforto, discrição e eficiência</p>
+   <p class="fleet-mobile-examples"><strong>Referência visual:</strong> Toyota Corolla Hybrid Altis Hybrid Premium 2025/2025 — Preto.</p>
+   <ul class="fleet-mobile-facts"><li><strong>Lotação</strong><span>Até 3 passageiros, conforme veículo</span></li><li><strong>Bagagem</strong><span>Volume e quantidade confirmados na reserva</span></li><li><strong>Indicação</strong><span>Aeroportos, reuniões e deslocamentos urbanos</span></li></ul>
+   <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Quero%20consultar%20a%20categoria%20Sed%C3%A3%20executivo.%20Data%3A%20%5Binformar%5D.%20Origem%20e%20destino%3A%20%5Binformar%5D.%20Passageiros%3A%20%5Binformar%5D.%20Bagagens%3A%20%5Binformar%5D.%20Podem%20confirmar%20as%20op%C3%A7%C3%B5es%20e%20a%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action" aria-label="Consultar categoria Sedã executivo no WhatsApp">Consultar categoria</a>
+  </div>
+ </article>
+<article class="fleet-mobile-card" data-fleet-card data-category="Sedã premium" data-model-reference="Mercedes-Benz C180 W206 2025 — Preto.">
+  <div class="fleet-mobile-photo-wrap"><div class="fleet-mobile-photo fleet-mobile-photo--pending" data-image-status="pending" role="img" aria-label="Fotografia do Mercedes-Benz C180 W206 2025 — preto — pendente de mídia autorizada."><span class="fleet-mobile-photo-placeholder">Fotografia em validação</span></div></div>
+  <div class="fleet-mobile-body">
+   <span class="fleet-count">02 / 10</span>
+   <h3>Sedã premium</h3>
+   <p class="fleet-mobile-sub">Acabamento superior e experiência exclusiva</p>
+   <p class="fleet-mobile-examples"><strong>Referência visual:</strong> Mercedes-Benz C180 W206 2025 — Preto.</p>
+   <ul class="fleet-mobile-facts"><li><strong>Lotação</strong><span>Até 3 passageiros, conforme veículo</span></li><li><strong>Bagagem</strong><span>Bagagem confirmada por volume e configuração</span></li><li><strong>Indicação</strong><span>Recepção executiva, reuniões e viagens especiais</span></li></ul>
+   <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Quero%20consultar%20a%20categoria%20Sed%C3%A3%20premium.%20Data%3A%20%5Binformar%5D.%20Origem%20e%20destino%3A%20%5Binformar%5D.%20Passageiros%3A%20%5Binformar%5D.%20Bagagens%3A%20%5Binformar%5D.%20Podem%20confirmar%20as%20op%C3%A7%C3%B5es%20e%20a%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action" aria-label="Consultar categoria Sedã premium no WhatsApp">Consultar categoria</a>
+  </div>
+ </article>
+<article class="fleet-mobile-card" data-fleet-card data-category="Sedã blindado" data-model-reference="Chery Arrizo 6 Pro Max Drive 2025 — Preto. Blindagem depende da unidade alocada.">
+  <div class="fleet-mobile-photo-wrap"><div class="fleet-mobile-photo fleet-mobile-photo--pending" data-image-status="pending" role="img" aria-label="Fotografia do Chery Arrizo 6 Pro Max Drive 2025 — preto — pendente de mídia autorizada."><span class="fleet-mobile-photo-placeholder">Fotografia em validação</span></div><span class="fleet-mobile-armor">BLINDADO</span></div>
+  <div class="fleet-mobile-body">
+   <span class="fleet-count">03 / 10</span>
+   <h3>Sedã blindado</h3>
+   <p class="fleet-mobile-sub">Proteção com discrição</p>
+   <p class="fleet-mobile-examples"><strong>Referência visual:</strong> Chery Arrizo 6 Pro Max Drive 2025 — Preto. Blindagem depende da unidade alocada.</p>
+   <ul class="fleet-mobile-facts"><li><strong>Lotação</strong><span>Até 3 passageiros, conforme unidade</span></li><li><strong>Bagagem</strong><span>Conforme blindagem e configuração</span></li><li><strong>Proteção</strong><span>Blindagem e documentação verificadas antes da reserva</span></li></ul>
+   <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Quero%20consultar%20a%20categoria%20Sed%C3%A3%20blindado.%20Data%3A%20%5Binformar%5D.%20Origem%20e%20destino%3A%20%5Binformar%5D.%20Passageiros%3A%20%5Binformar%5D.%20Bagagens%3A%20%5Binformar%5D.%20Podem%20confirmar%20as%20op%C3%A7%C3%B5es%20e%20a%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action" aria-label="Consultar categoria Sedã blindado no WhatsApp">Consultar categoria</a>
+  </div>
+ </article>
+<article class="fleet-mobile-card" data-fleet-card data-category="SUV executivo" data-model-reference="Chery Tiggo 8 Pro 2025. Cor e configuração confirmadas conforme unidade.">
+  <div class="fleet-mobile-photo-wrap"><div class="fleet-mobile-photo fleet-mobile-photo--pending" data-image-status="pending" role="img" aria-label="Fotografia do Chery Tiggo 8 Pro 2025 — pendente de mídia autorizada."><span class="fleet-mobile-photo-placeholder">Fotografia em validação</span></div></div>
+  <div class="fleet-mobile-body">
+   <span class="fleet-count">04 / 10</span>
+   <h3>SUV executivo</h3>
+   <p class="fleet-mobile-sub">Versatilidade, altura e conforto</p>
+   <p class="fleet-mobile-examples"><strong>Referência visual:</strong> Chery Tiggo 8 Pro 2025. Cor e configuração confirmadas conforme unidade.</p>
+   <ul class="fleet-mobile-facts"><li><strong>Lotação</strong><span>Até 6 passageiros, conforme configuração</span></li><li><strong>Bagagem</strong><span>Volume varia com a ocupação dos assentos</span></li><li><strong>Indicação</strong><span>Aeroportos, famílias e viagens</span></li></ul>
+   <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Quero%20consultar%20a%20categoria%20SUV%20executivo.%20Data%3A%20%5Binformar%5D.%20Origem%20e%20destino%3A%20%5Binformar%5D.%20Passageiros%3A%20%5Binformar%5D.%20Bagagens%3A%20%5Binformar%5D.%20Podem%20confirmar%20as%20op%C3%A7%C3%B5es%20e%20a%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action" aria-label="Consultar categoria SUV executivo no WhatsApp">Consultar categoria</a>
+  </div>
+ </article>
+<article class="fleet-mobile-card" data-fleet-card data-category="SUV premium" data-model-reference="Jeep Commander 2025 — Preto.">
+  <div class="fleet-mobile-photo-wrap"><div class="fleet-mobile-photo fleet-mobile-photo--pending" data-image-status="pending" role="img" aria-label="Fotografia do Jeep Commander 2025 — preto — pendente de mídia autorizada."><span class="fleet-mobile-photo-placeholder">Fotografia em validação</span></div></div>
+  <div class="fleet-mobile-body">
+   <span class="fleet-count">05 / 10</span>
+   <h3>SUV premium</h3>
+   <p class="fleet-mobile-sub">Amplitude, presença e sofisticação</p>
+   <p class="fleet-mobile-examples"><strong>Referência visual:</strong> Jeep Commander 2025 — Preto.</p>
+   <ul class="fleet-mobile-facts"><li><strong>Lotação</strong><span>Até 6 passageiros, conforme configuração</span></li><li><strong>Bagagem</strong><span>Conforme ocupação da terceira fileira</span></li><li><strong>Indicação</strong><span>Viagens, reuniões e trajetos de maior conforto</span></li></ul>
+   <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Quero%20consultar%20a%20categoria%20SUV%20premium.%20Data%3A%20%5Binformar%5D.%20Origem%20e%20destino%3A%20%5Binformar%5D.%20Passageiros%3A%20%5Binformar%5D.%20Bagagens%3A%20%5Binformar%5D.%20Podem%20confirmar%20as%20op%C3%A7%C3%B5es%20e%20a%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action" aria-label="Consultar categoria SUV premium no WhatsApp">Consultar categoria</a>
+  </div>
+ </article>
+<article class="fleet-mobile-card" data-fleet-card data-category="SUV blindada" data-model-reference="Volvo XC90 2025 — Preto. Blindagem depende da unidade alocada.">
+  <div class="fleet-mobile-photo-wrap"><div class="fleet-mobile-photo fleet-mobile-photo--pending" data-image-status="pending" role="img" aria-label="Fotografia do Volvo XC90 2025 — preto — pendente de mídia autorizada."><span class="fleet-mobile-photo-placeholder">Fotografia em validação</span></div><span class="fleet-mobile-armor">BLINDADO</span></div>
+  <div class="fleet-mobile-body">
+   <span class="fleet-count">06 / 10</span>
+   <h3>SUV blindada</h3>
+   <p class="fleet-mobile-sub">Proteção com porte elevado</p>
+   <p class="fleet-mobile-examples"><strong>Referência visual:</strong> Volvo XC90 2025 — Preto. Blindagem depende da unidade alocada.</p>
+   <ul class="fleet-mobile-facts"><li><strong>Lotação</strong><span>Conforme blindagem e configuração</span></li><li><strong>Bagagem</strong><span>Volume confirmado por veículo</span></li><li><strong>Proteção</strong><span>Blindagem e documentação verificadas antes da reserva</span></li></ul>
+   <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Quero%20consultar%20a%20categoria%20SUV%20blindada.%20Data%3A%20%5Binformar%5D.%20Origem%20e%20destino%3A%20%5Binformar%5D.%20Passageiros%3A%20%5Binformar%5D.%20Bagagens%3A%20%5Binformar%5D.%20Podem%20confirmar%20as%20op%C3%A7%C3%B5es%20e%20a%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action" aria-label="Consultar categoria SUV blindada no WhatsApp">Consultar categoria</a>
+  </div>
+ </article>
+<article class="fleet-mobile-card" data-fleet-card data-category="Minivan executiva" data-model-reference="Minivans de passageiros e equivalentes.">
+  <div class="fleet-mobile-photo-wrap"><div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-minivan.webp" loading="lazy" decoding="async" width="720" height="440" alt="Minivan executiva ilustrativa, fotografia preservada."></div></div>
+  <div class="fleet-mobile-body">
+   <span class="fleet-count">07 / 10</span>
+   <h3>Minivan executiva</h3>
+   <p class="fleet-mobile-sub">Conforto para pequenos grupos</p>
+   <p class="fleet-mobile-examples"><strong>Exemplos de categoria:</strong> Minivans de passageiros e equivalentes.</p>
+   <ul class="fleet-mobile-facts"><li><strong>Lotação</strong><span>Até 6 passageiros, conforme veículo</span></li><li><strong>Bagagem</strong><span>Conforme assentos ocupados</span></li><li><strong>Indicação</strong><span>Aeroportos e pequenos grupos</span></li></ul>
+   <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Quero%20consultar%20a%20categoria%20Minivan%20executiva.%20Data%3A%20%5Binformar%5D.%20Origem%20e%20destino%3A%20%5Binformar%5D.%20Passageiros%3A%20%5Binformar%5D.%20Bagagens%3A%20%5Binformar%5D.%20Podem%20confirmar%20as%20op%C3%A7%C3%B5es%20e%20a%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action" aria-label="Consultar categoria Minivan executiva no WhatsApp">Consultar categoria</a>
+  </div>
+ </article>
+<article class="fleet-mobile-card" data-fleet-card data-category="Van executiva" data-model-reference="Vans executivas, como Sprinter e Master, e equivalentes.">
+  <div class="fleet-mobile-photo-wrap"><div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-van.webp" loading="lazy" decoding="async" width="720" height="440" alt="Van executiva ilustrativa, fotografia preservada."></div></div>
+  <div class="fleet-mobile-body">
+   <span class="fleet-count">08 / 10</span>
+   <h3>Van executiva</h3>
+   <p class="fleet-mobile-sub">Espaço para equipes e famílias</p>
+   <p class="fleet-mobile-examples"><strong>Exemplos de categoria:</strong> Vans executivas, como Sprinter e Master, e equivalentes.</p>
+   <ul class="fleet-mobile-facts"><li><strong>Lotação</strong><span>10 a 18 passageiros, conforme configuração</span></li><li><strong>Bagagem</strong><span>Conforme lotação e compartimento</span></li><li><strong>Indicação</strong><span>Equipes, eventos e grupos</span></li></ul>
+   <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Quero%20consultar%20a%20categoria%20Van%20executiva.%20Data%3A%20%5Binformar%5D.%20Origem%20e%20destino%3A%20%5Binformar%5D.%20Passageiros%3A%20%5Binformar%5D.%20Bagagens%3A%20%5Binformar%5D.%20Podem%20confirmar%20as%20op%C3%A7%C3%B5es%20e%20a%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action" aria-label="Consultar categoria Van executiva no WhatsApp">Consultar categoria</a>
+  </div>
+ </article>
+<article class="fleet-mobile-card" data-fleet-card data-category="Ônibus executivo" data-model-reference="Ônibus rodoviários executivos e equivalentes.">
+  <div class="fleet-mobile-photo-wrap"><div class="fleet-mobile-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Bus_40.jpg/960px-Bus_40.jpg" loading="lazy" decoding="async" width="720" height="440" alt="Ônibus executivo ilustrativo, fotografia preservada."></div></div>
+  <div class="fleet-mobile-body">
+   <span class="fleet-count">09 / 10</span>
+   <h3>Ônibus executivo</h3>
+   <p class="fleet-mobile-sub">Viagens e eventos em grupo</p>
+   <p class="fleet-mobile-examples"><strong>Exemplos de categoria:</strong> Ônibus rodoviários executivos e equivalentes.</p>
+   <ul class="fleet-mobile-facts"><li><strong>Lotação</strong><span>Capacidade conforme ônibus contratado</span></li><li><strong>Bagagem</strong><span>Compartimento conforme veículo</span></li><li><strong>Indicação</strong><span>Viagens e eventos de grupo</span></li></ul>
+   <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Quero%20consultar%20a%20categoria%20%C3%94nibus%20executivo.%20Data%3A%20%5Binformar%5D.%20Origem%20e%20destino%3A%20%5Binformar%5D.%20Passageiros%3A%20%5Binformar%5D.%20Bagagens%3A%20%5Binformar%5D.%20Podem%20confirmar%20as%20op%C3%A7%C3%B5es%20e%20a%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action" aria-label="Consultar categoria Ônibus executivo no WhatsApp">Consultar categoria</a>
+  </div>
+ </article>
+<article class="fleet-mobile-card" data-fleet-card data-category="Helicóptero" data-model-reference="Aeronave definida conforme rota, peso, volume e operação.">
+  <div class="fleet-mobile-photo-wrap"><div class="fleet-mobile-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Helicopter-parked-at-airport.jpg?width=960" loading="lazy" decoding="async" width="720" height="440" alt="Helicóptero ilustrativo, fotografia preservada."></div></div>
+  <div class="fleet-mobile-body">
+   <span class="fleet-count">10 / 10</span>
+   <h3>Helicóptero</h3>
+   <p class="fleet-mobile-sub">Mobilidade aérea personalizada</p>
+   <p class="fleet-mobile-examples"><strong>Exemplos de categoria:</strong> Aeronave definida conforme rota, peso, volume e operação.</p>
+   <ul class="fleet-mobile-facts"><li><strong>Capacidade</strong><span>Conforme aeronave</span></li><li><strong>Bagagem</strong><span>Limites de peso e volume da aeronave</span></li><li><strong>Operação</strong><span>Rota, clima, operador e autorizações</span></li></ul>
+   <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Quero%20consultar%20a%20categoria%20Helic%C3%B3ptero.%20Data%3A%20%5Binformar%5D.%20Origem%20e%20destino%3A%20%5Binformar%5D.%20Passageiros%3A%20%5Binformar%5D.%20Bagagens%3A%20%5Binformar%5D.%20Podem%20confirmar%20as%20op%C3%A7%C3%B5es%20e%20a%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action" aria-label="Consultar categoria Helicóptero no WhatsApp">Consultar categoria</a>
+  </div>
+ </article>
+ </div>
+ <div class="fleet-mobile-amenities">
+  <h3>Comodidades a bordo</h3>
+  <p>Água · Carregadores · Power bank · Wi-Fi ou conexão compartilhada · Climatização</p>
+  <small>Comodidades consultadas e confirmadas conforme veículo e operação antes da reserva.</small>
+ </div>
+ <p class="fleet-disclaimer"><strong>Você escolhe a categoria, não um modelo específico.</strong> Os modelos citados e as imagens são referências ilustrativas. O veículo, a versão, a lotação, a bagagem, a blindagem, o operador e a disponibilidade são confirmados antes da reserva. Nas categorias blindadas, a imagem representa o modelo-base; a proteção da unidade alocada é verificada documentalmente. Transporte aéreo possui condições próprias de aeronave, rota, peso, clima e autorizações.</p>
+ <p class="fleet-mobile-credit">Fotografias ilustrativas adicionais: <a href="https://commons.wikimedia.org/wiki/File:Bus_40.jpg" target="_blank" rel="noopener noreferrer">ônibus, Michellecharterup</a>; <a href="https://commons.wikimedia.org/wiki/File:Helicopter-parked-at-airport.jpg" target="_blank" rel="noopener noreferrer">helicóptero, Rashid Jorvee</a> (CC BY-SA 4.0).</p>
+</section>
 <script>
 (function(){
 const track=document.getElementById('mobile-fleet-track'), section=document.querySelector('.compact-fleet');
@@ -416,5 +487,6 @@ window.addEventListener('motoristaops:consent-changed',event=>{
   setPermission(Boolean(event.detail?.analytics),false);
 });
 </script>
+<script src="/assets/mobile-fleet.js?v=20261208-fleet" defer></script>
 </body>
 </html>
