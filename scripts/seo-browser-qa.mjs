@@ -1,4 +1,4 @@
-import { chromium } from 'playwright';
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
@@ -7,13 +7,13 @@ const CANONICAL_ROOT = process.env.CANONICAL_ROOT || 'https://www.motoristaops.c
 const IPHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const pages = [
   { name: 'Desktop V2 root 1440', url: BASE+'/', canonical: CANONICAL_ROOT+'/', viewport: { width: 1440, height: 900 }, v2: true },
-  { name: 'Desktop V2 root 1280', url: BASE+'/', canonical: BASE+'/', viewport: { width: 1280, height: 900 }, v2: true },
-  { name: 'Desktop V2 root 1024', url: BASE+'/', canonical: BASE+'/', viewport: { width: 1024, height: 900 }, v2: true },
-  { name: 'Desktop V2 root 768', url: BASE+'/', canonical: BASE+'/', viewport: { width: 768, height: 900 }, v2: true },
-  { name: 'V2 namespace alias', url: BASE+'/v2/', canonical: BASE+'/', viewport: { width: 1440, height: 900 }, v2: true },
-  { name: 'Official mobile 320', url: BASE+'/', canonical: BASE+'/', viewport: { width: 320, height: 720 }, userAgent: IPHONE_UA, mobile: true },
-  { name: 'Official mobile 390', url: BASE+'/', canonical: BASE+'/', viewport: { width: 390, height: 844 }, userAgent: IPHONE_UA, mobile: true },
-  { name: 'Official mobile 430', url: BASE+'/', canonical: BASE+'/', viewport: { width: 430, height: 932 }, userAgent: IPHONE_UA, mobile: true },
+  { name: 'Desktop V2 root 1280', url: BASE+'/', canonical: CANONICAL_ROOT+'/', viewport: { width: 1280, height: 900 }, v2: true },
+  { name: 'Desktop V2 root 1024', url: BASE+'/', canonical: CANONICAL_ROOT+'/', viewport: { width: 1024, height: 900 }, v2: true },
+  { name: 'Desktop V2 root 768', url: BASE+'/', canonical: CANONICAL_ROOT+'/', viewport: { width: 768, height: 900 }, v2: true },
+  { name: 'V2 namespace alias', url: BASE+'/v2/', canonical: CANONICAL_ROOT+'/', viewport: { width: 1440, height: 900 }, v2: true },
+  { name: 'Official mobile 320', url: BASE+'/', canonical: CANONICAL_ROOT+'/', viewport: { width: 320, height: 720 }, userAgent: IPHONE_UA, mobile: true },
+  { name: 'Official mobile 390', url: BASE+'/', canonical: CANONICAL_ROOT+'/', viewport: { width: 390, height: 844 }, userAgent: IPHONE_UA, mobile: true },
+  { name: 'Official mobile 430', url: BASE+'/', canonical: CANONICAL_ROOT+'/', viewport: { width: 430, height: 932 }, userAgent: IPHONE_UA, mobile: true },
   { name: 'Transfer page', url: BASE+'/servicos/transfer-aeroportos/', canonical: CANONICAL_ROOT+'/servicos/transfer-aeroportos/', viewport: { width: 390, height: 844 } },
   { name: 'Corporate page', url: BASE+'/servicos/transporte-corporativo/', canonical: CANONICAL_ROOT+'/servicos/transporte-corporativo/', viewport: { width: 390, height: 844 } },
   { name: 'Hourly chauffeur page', url: BASE+'/servicos/motorista-por-hora/', canonical: CANONICAL_ROOT+'/servicos/motorista-por-hora/', viewport: { width: 390, height: 844 } },
