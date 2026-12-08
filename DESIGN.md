@@ -33,6 +33,24 @@ External sources inform implementation technique only; they do not replace Motor
 
 The 2026-12-04 V2 polish is intentionally limited to interaction feedback, form focus, navigation states and reduced-motion handling. Preserve page content, structure, identity assets and section layout.
  
+## Design engineering and visual QA — 2026-12-08
+
+These references are implementation methods, never competing brand authorities.
+
+- **Apple Design / Emil Kowalski — Apple Design:** prioritize immediate feedback, direct manipulation, native momentum, interruptible motion and predictable boundaries. Keep the fleet rail native-scroll; do not add a spring or gesture dependency when the browser already provides the required behavior.
+- **Emil Design Engineering:** make each animation earn its place; use explicit properties and restrained easing; avoid animating frequent actions or delaying keyboard interactions. Review component changes with a Before / After / Why comparison.
+- **Critique and Polish (Impeccable):** critique first, identify evidence-backed issues and rank by user impact; implement only the fixes that preserve the approved visual direction; run a separate polish pass after implementation. Do not use generic redesigns.
+- **MotionSites:** use examples to study timing, scroll behavior, parallax and interaction choreography. Do not copy the source site's visual identity or introduce effects that compete with the service.
+- **21st.dev:** use as a component research catalogue only. V2 remains static HTML/CSS/JS; do not add React, Tailwind, component packages or new runtime dependencies for isolated refinements.
+
+Execution and QA:
+1. Resolve the approved Brand Book V2, VISUAL_LOCK.json, design/tokens.json, content and exact assets before changing the interface.
+2. Record each proposed change as a specific issue, its evidence, impact and bounded fix.
+3. Preserve copy, section order, official logo, photography and the approved desktop/mobile split unless the current request explicitly changes them.
+4. Prefer native browser behavior and CSS; add JavaScript only for a measurable interaction need.
+5. Verify desktop at 1440, 1280, 1024 and 768 CSS px; verify the official mobile surface at 430, 390 and 320 CSS px when its approved section is in scope.
+6. Test keyboard/focus, touch/trackpad, interrupted scrolling, disabled boundary controls, prefers-reduced-motion, console/page errors and horizontal overflow.
+7. Inspect rendered screenshots after automated checks. A passing CI run is not human visual acceptance, and a preview is not a production deployment.
 ## Identity and point of view
 
 - Canonical public name: **MotoristaOPS**.
