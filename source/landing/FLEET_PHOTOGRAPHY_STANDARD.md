@@ -26,8 +26,8 @@ A MotoristaOPS oferta **categorias de transporte**, não promete um modelo espec
 |---:|---|---|---|---|---|
 | 01 | Sedã executivo | Toyota Corolla Hybrid | MY 2025/2025; versão Altis Hybrid Premium | Preto | Candidato consistente com o intervalo |
 | 02 | Sedã premium | Mercedes-Benz C180 W206 | MY 2025 (candidato); geração W206 | Preto | Referência global W206 (2021–2026); unidade/parceiro no Brasil precisa ser confirmada |
-| 03 | Sedã blindado | Chery Arrizo 6 GSX | GSX aparece em linha anterior; Arrizo 6 2025 é Pro Max Drive | Preto | **PENDENTE — conflito de versão/ano** |
-| 04 | SUV executivo | Chery Tiggo 8 | MY 2025; atualização brasileira identificada como Tiggo 8 Pro (grade Big Diamond, conjunto óptico novo, rodas 19 polegadas) | Cor não especificada | Confirmar nomenclatura da referência; preto é apenas hipótese visual |
+| 03 | Sedã blindado | Chery Arrizo 6 GSX | GSX corresponde a ano/modelo 2021/2022; Arrizo 6 2025 é Pro Max Drive | Preto | **PENDENTE — conflito de versão/ano** |
+| 04 | SUV executivo | Chery Tiggo 8 | MY 2025; atualização brasileira identificada como Tiggo 8 Pro (grade Big Diamond, conjunto óptico novo, rodas 19 polegadas) | Preto metálico disponível; cor não especificada pelo operador | Confirmar nomenclatura da referência e cor |
 | 05 | SUV premium | Jeep Commander | MY 2025 | Preto | Referência MY2025 disponível; acabamento da unidade ainda não especificado |
 | 06 | SUV blindada | Volvo XC90 | MY 2025 atualizado | Preto | Referência MY2025/Black Edition disponível; blindagem depende de unidade parceira comprovada |
 | 07 | Minivan executiva | Manter a imagem atual | — | — | Preservar sem alteração |
