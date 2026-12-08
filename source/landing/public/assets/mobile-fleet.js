@@ -12,60 +12,78 @@
   if (!cards.length || !previous || !next || !output) return;
 
   let current = 0;
+  let target = 0;
+  let programmaticScroll = false;
+  let scheduled = false;
+  let settleTimer = 0;
+
+  function nearestIndex() {
+    const left = track.getBoundingClientRect().left + 23;
+    return cards.reduce((best, card, index) =>
+      Math.abs(card.getBoundingClientRect().left - left) <
+      Math.abs(cards[best].getBoundingClientRect().left - left) ? index : best, 0);
+  }
 
   function render() {
-    output.textContent = String(current + 1).padStart(2, "0") + " / " + cards.length;
-    previous.disabled = current === 0;
-    next.disabled = current === cards.length - 1;
+    output.textContent = String(target + 1).padStart(2, "0") + " / " + cards.length;
+    previous.disabled = target === 0;
+    next.disabled = target === cards.length - 1;
+  }
+
+  function finishScroll() {
+    if (settleTimer) clearTimeout(settleTimer);
+    settleTimer = 0;
+    current = nearestIndex();
+    target = current;
+    programmaticScroll = false;
+    render();
+  }
+
+  function scheduleSettleFallback() {
+    if ("onscrollend" in track) return;
+    if (settleTimer) clearTimeout(settleTimer);
+    settleTimer = setTimeout(finishScroll, 180);
   }
 
   function goTo(index) {
-    current = Math.max(0, Math.min(cards.length - 1, index));
-    cards[current].scrollIntoView({
+    target = Math.max(0, Math.min(cards.length - 1, index));
+    current = target;
+    programmaticScroll = true;
+    render();
+    cards[target].scrollIntoView({
       behavior: reduced.matches ? "auto" : "smooth",
       inline: "start",
       block: "nearest",
     });
-    render();
+    scheduleSettleFallback();
   }
 
-  previous.addEventListener("click", () => goTo(current - 1));
-  next.addEventListener("click", () => goTo(current + 1));
+  function scheduleUpdate() {
+    if (programmaticScroll || scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      current = nearestIndex();
+      target = current;
+      render();
+    });
+  }
+
+  previous.addEventListener("click", () => goTo(target - 1));
+  next.addEventListener("click", () => goTo(target + 1));
 
   track.addEventListener("keydown", (event) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
-    goTo(current + (event.key === "ArrowRight" ? 1 : -1));
+    goTo(target + (event.key === "ArrowRight" ? 1 : -1));
   });
 
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-      if (!visible.length) return;
-      const index = cards.indexOf(visible[0].target);
-      if (index >= 0 && index !== current) {
-        current = index;
-        render();
-      }
-    }, { root: track, threshold: [0.45, 0.65, 0.85] });
-    cards.forEach((card) => observer.observe(card));
-  } else {
-    let pending = false;
-    track.addEventListener("scroll", () => {
-      if (pending) return;
-      pending = true;
-      requestAnimationFrame(() => {
-        pending = false;
-        const start = track.getBoundingClientRect().left;
-        current = cards.reduce((best, card, index) =>
-          Math.abs(card.getBoundingClientRect().left - start) <
-          Math.abs(cards[best].getBoundingClientRect().left - start) ? index : best, 0);
-        render();
-      });
-    }, { passive: true });
-  }
+  track.addEventListener("scroll", () => {
+    scheduleUpdate();
+    scheduleSettleFallback();
+  }, { passive: true });
+  track.addEventListener("scrollend", finishScroll);
+  window.addEventListener("resize", scheduleUpdate, { passive: true });
 
   render();
 })();
