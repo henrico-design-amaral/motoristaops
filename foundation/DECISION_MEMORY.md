@@ -214,7 +214,7 @@ Categorias, ordem e referências solicitadas:
 10. Helicóptero — preservar a foto atual.
 
 Pendências de identificação:
-- A referência Chery Arrizo 6 GSX não coincide com a versão Arrizo 6 vendida no Brasil em 2025, identificada como Pro Max Drive. A GSX aparece em linha anterior. Não substituir silenciosamente: obter decisão do operador.
+- A referência Chery Arrizo 6 GSX não atende ao intervalo solicitado: a versão GSX identificada no Brasil é ano/modelo 2021/2022. O Arrizo 6 vendido em 2025 é a versão Pro Max Drive. Não substituir silenciosamente: obter decisão do operador.
 - A referência Mercedes-Benz C180 W206 é documentado pela própria Mercedes para a geração 2021–2026. O ano 2025 é candidato; unidade/parceiro no Brasil precisa ser confirmada.
 - A atualização brasileira do Tiggo 8 anunciada pela CAOA em 23/08/2024 é identificada como Tiggo 8 Pro. Confirmar se o nome do card será “Tiggo 8” ou “Tiggo 8 Pro”.
 - Toyota Corolla Hybrid MY2025/2025 possui versões Altis Hybrid Premium e GLi Hybrid; a versão visual de referência precisa ser identificada antes de selecionar a foto.
