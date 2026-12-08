@@ -411,7 +411,7 @@ h2 {
 }
 .service {
   background: var(--ivory);
-  border: 1px solid #94754677;
+  border: 1px solid var(--shadow);
   box-shadow: 0 7px 25px #44351f0e;
 }
 .card img {
