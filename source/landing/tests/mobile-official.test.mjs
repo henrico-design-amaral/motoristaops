@@ -13,7 +13,7 @@ test('official mobile page is indexable and has no redundant site button',()=>{
  for(const bad of ['noindex','Visitar o site oficial','fonts.googleapis.com','Bio Executiva','__MOPS_FONT_','class="action site-action"','data:image/'])assert.ok(!html.includes(bad),bad);
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
  assert.equal((html.match(/class="mini-card service-card"/g)||[]).length,5);
- assert.equal((html.match(/class="mini-card fleet-card"/g)||[]).length,10);
+ assert.equal((html.match(/class="fleet-mobile-card"/g)||[]).length,10);
  for(const url of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/motorista-por-hora/','/servicos/transporte-eventos/'])assert.ok(html.includes('href="'+url+'"'),url);
  assert.ok(html.includes('.compact-section{padding:30px 0 16px;background:var(--noite);border-top:0;}'));
  assert.ok(html.includes('Você escolhe a categoria, não um carro específico.'));
