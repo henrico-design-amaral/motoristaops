@@ -1,37 +1,63 @@
-name: Verify MotoristaOPS V2 desktop release
+name: Verify MotoristaOPS V2 desktop and mobile fleet preview
 on:
   pull_request:
     paths:
       - 'v2/**'
       - 'motion-v06/**'
       - 'source/landing/scripts/mobile-router.php'
+      - 'source/landing/public/mobile/**'
+      - 'source/landing/public/assets/hallmark-mobile.css'
+      - 'source/landing/public/assets/mobile-fleet.js'
       - 'source/landing/tests/mobile-official.test.mjs'
+      - 'source/landing/FLEET_PHOTO_MANIFEST.json'
+      - 'source/landing/FLEET_PHOTOGRAPHY_STANDARD.md'
+      - 'source/landing/package.json'
+      - 'source/landing/package-lock.json'
       - 'scripts/verify-public-landing.py'
       - 'scripts/seo-browser-qa.mjs'
+      - 'scripts/fleet-preview-server.mjs'
+      - 'scripts/fleet-release-gate.mjs'
+      - 'scripts/validate-foundation.sh'
       - '.github/workflows/seo-browser-qa.yml'
       - '.github/workflows/seo-v2-ci.yml'
+      - '.github/workflows/deploy-v2-hostinger.yml'
+      - '.github/workflows/deploy-landing-hostinger.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   verify-v2:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: source/landing/package-lock.json
+      - name: Validate foundation
+        run: bash scripts/validate-foundation.sh
       - name: Build and validate portable Motion V06 source assets
         working-directory: motion-v06
         run: npm run build && npm run check
-      - name: Validate V2 JavaScript, metadata, schema, assets and mobile isolation
+      - name: Build official mobile source and run its tests
+        working-directory: source/landing
+        run: |
+          npm ci
+          npm run build
+          npm test
+      - name: Validate V2, mobile behavior, metadata and release markers
         run: |
           node --check scripts/seo-browser-qa.mjs
+          node --check scripts/fleet-preview-server.mjs
+          node --check scripts/fleet-release-gate.mjs
           node --check v2/app.js
           node --check v2/content.js
+          node --check source/landing/public/assets/mobile-fleet.js
           node v2/scripts/seo-check.mjs
           grep -qF 'name="motoristaops-desktop-release" content="v2-desktop-2026-12-05"' v2/index.html
+          grep -qF 'data-fleet-revision="fleet-2026-12-08"' v2/index.html
           grep -qF "dirname(__DIR__) . '/v2/index.html'" source/landing/scripts/mobile-router.php
           grep -qF "\$mobileDocument = __DIR__ . '/index.html';" source/landing/scripts/mobile-router.php
           ! grep -qi 'fonts.googleapis.com' v2/index.html
@@ -42,6 +68,40 @@ jobs:
           test -s motion-v06/assets/InstrumentSerif-Italic.ttf
           grep -qF 'Instrument Serif' third-party-licenses/InstrumentSerif-OFL.txt
           grep -qF 'mobile-oficial-2026-11-21' source/landing/public/mobile/index.html
+          grep -qF 'data-fleet-revision="fleet-2026-12-08"' source/landing/public/mobile/index.html
           ! grep -qi 'v2-desktop-2026-12-05' source/landing/public/mobile/index.html
           grep -qF 'ErrorDocument 404 /v2/404.html' v2/.htaccess
           ! grep -qi 'noindex' v2/index.html
+      - name: Install isolated Playwright browser runner
+        run: |
+          mkdir -p /tmp/fleet-qa
+          printf '{"private":true,"type":"module"}\n' > /tmp/fleet-qa/package.json
+          npm install --prefix /tmp/fleet-qa playwright
+          /tmp/fleet-qa/node_modules/.bin/playwright install --with-deps chromium
+      - name: Start local desktop and mobile preview
+        run: |
+          set -euo pipefail
+          node scripts/fleet-preview-server.mjs > /tmp/fleet-preview.log 2>&1 &
+          echo $! > /tmp/fleet-preview.pid
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then
+              echo "Preview server ready."
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/fleet-preview.log
+          exit 1
+      - name: Inspect desktop, mobile and service routes in Chromium
+        env:
+          BASE_URL: http://127.0.0.1:4173
+          CANONICAL_ROOT: https://www.motoristaops.com.br
+          PLAYWRIGHT_MODULE: /tmp/fleet-qa/node_modules/playwright/index.mjs
+        run: node scripts/seo-browser-qa.mjs
+      - name: Upload browser screenshots and QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: motoristaops-fleet-preview-qa
+          path: artifacts/
+          if-no-files-found: warn
