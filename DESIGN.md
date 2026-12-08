@@ -282,3 +282,31 @@ The current operator-approved signature rules are recorded in `strategy/BRANDKIT
 - No road/path, `MOTORISTA PARTICULAR`, or additional descriptor is permitted inside either lockup.
 
 This is a bounded application decision. It does not alter the Brand Book V2 crest, wordmark geometry, palette, typography rules, social format lock, or vehicle/photo restrictions.
+
+
+## Emil Kowalski skills — aplicação técnica subordinada à marca · 2026-12-08
+
+Fonte original: [emilkowalski/skills](https://github.com/emilkowalski/skills), especialmente [apple-design/SKILL.md](https://github.com/emilkowalski/skills/blob/main/skills/apple-design/SKILL.md). O PDF de apoio fornecido pelo operador é uma síntese; o arquivo oficial da skill é a referência técnica atual.
+
+Aplicar somente as skills relevantes ao trabalho solicitado:
+- `apple-design`: resposta imediata, manipulação direta, interrupção, física de movimento, consistência espacial, acessibilidade, tipografia e processo.
+- `emil-design-eng`: acabamento e qualidade de implementação de interface.
+- `gestures`: drag/swipe com rastreamento 1:1, velocidade e interrupção.
+- `animation-performance`: orçamento de frames, propriedades compostas e diagnóstico de jank.
+- `choreograph`: relação entre elementos que se movem em conjunto.
+- `review-animations`: auditoria específica de motion.
+- `break-ui`: teste com conteúdo e dimensões plausíveis de pior caso.
+- `learn-taste`: transformar correções explicitamente aprovadas pelo operador em regras duráveis; não inferir gosto ou justificativas.
+
+Contrato de uso:
+1. Essas skills orientam técnica e processo; não são autoridade de identidade nem um tema visual.
+2. Brand Book V2, este DESIGN.md, VISUAL_LOCK.json, design/tokens.json e fontes canônicas continuam prevalecendo.
+3. Preservar Instrument Sans em toda a interface; Instrument Serif permanece restrita ao H1 da Hero V2, conforme o contrato vigente.
+4. Não importar paletas, tipografia, logos, fotografias, componentes ou dependências de outros produtos.
+5. A V2 continua em HTML/CSS/JS estático. Não introduzir React, Tailwind, bibliotecas de animação ou novas dependências sem necessidade demonstrada e autorização.
+6. Preferir comportamento nativo do navegador quando ele já oferece manipulação direta adequada. Só criar lógica customizada de gesto quando houver benefício verificável.
+7. Motion deve servir à compreensão e ao feedback, ser interrompível quando controlado por gesto, respeitar `prefers-reduced-motion` e evitar `transition: all`.
+8. Em pedidos de revisão, primeiro listar achados por página/elemento, regra violada, impacto e correção proposta. Não alterar código antes do aceite, exceto quando o operador autorizar explicitamente a implementação no mesmo pedido.
+9. Validar interação, responsividade, acessibilidade e desempenho nos viewports e dispositivos aplicáveis; não declarar teste em aparelho real sem tê-lo executado.
+
+A instalação documentada pelo fornecedor é voltada a Claude Code/CLI. Neste ambiente, a skill foi consultada em sua fonte oficial e sua metodologia será aplicada; não declarar que o plugin Claude foi instalado no ChatGPT.
