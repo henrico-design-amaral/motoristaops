@@ -31,6 +31,9 @@ Status: refinamento de tokens aplicado no branch; publicação PENDENTE
 - Cabeçalho simplificado para Noite, sem gradiente de tons não canônicos.
 - Nenhuma alteração de copy, logo, foto, estrutura de seções ou mobile fora da Frota.
 
+
+- Refinamento de QA visual: após comparar a primeira captura, a borda dos cards de serviço foi elevada de Champagne Sombra translúcida para o token sólido, com sombra neutra discreta, para preservar separação entre card e superfície Marfim sem criar uma nova cor de marca.
+
 ## Pendências para release
 
 1. Obter e validar as seis fotografias reais e autorizadas no manifesto source/landing/FLEET_PHOTO_MANIFEST.json.
