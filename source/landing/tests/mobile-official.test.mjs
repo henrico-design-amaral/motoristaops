@@ -2,6 +2,10 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
+const manifest=JSON.parse(fs.readFileSync('FLEET_PHOTO_MANIFEST.json','utf8'));
+assert.equal(manifest.entries.length,6,'Exactly six model-specific photo records');
+assert.deepEqual(manifest.entries.map(entry=>entry.category),['Sedã executivo','Sedã premium','Sedã blindado','SUV executivo','SUV premium','SUV blindada'],'Photo manifest category order');
+assert.ok(manifest.entries.every(entry=>entry.status==='PENDING'||entry.status==='APPROVED'),'Photo manifest statuses');
 const html=fs.readFileSync('dist/mobile/index.html','utf8');
 const rule=fs.readFileSync('dist/.htaccess','utf8');
 const deploy=fs.readFileSync('../../scripts/deploy-landing.sh','utf8');
