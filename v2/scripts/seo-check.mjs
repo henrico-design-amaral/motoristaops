@@ -103,7 +103,7 @@ assert.doesNotMatch(fleetSectionHtml, /♙|▣|◇|⬡/, "Fleet facts must not u
 const fleetCss = motionCss.slice(motionCss.indexOf("/* Fleet V2 desktop"));
 assert.ok(fleetCss.length > 0, "Dedicated fleet CSS block missing");
 assert.doesNotMatch(fleetCss, /Instrument Serif/, "Instrument Serif is restricted to the approved V2 hero H1");
-assert.match(fleetCss, /prefers-reduced-motion:\\s*reduce/, "Fleet reduced-motion support missing");
+assert.ok(fleetCss.includes('prefers-reduced-motion:reduce'), "Fleet reduced-motion support missing");
 const appSource = fs.readFileSync(new URL("../app.js",import.meta.url),"utf8");
 assert.doesNotMatch(appSource,/\$\$\$\(/,"Invalid carousel helper must not reach production");
 assert.ok(appSource.includes('$$("[data-review]").forEach'),"Review navigation iterator missing");
