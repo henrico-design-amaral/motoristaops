@@ -243,3 +243,10 @@ Referências aprovadas:
 A seção está implementada no branch `feat/fleet-section-desktop-mobile-2026-12-08`, com revisão `fleet-2026-12-08`. A home mobile mantém o marcador de arquitetura `mobile-oficial-2026-11-21`; somente a Frota recebeu esta revisão.
 
 **Status de publicação: PENDENTE.** As seis novas fotografias reais ainda precisam de origem e autorização comercial documentadas. Os placeholders do preview bloqueiam o deploy desktop e mobile por `scripts/fleet-release-gate.mjs`. As fotografias atuais das quatro últimas categorias permanecem preservadas. O QA visual/browser será registrado após execução do workflow de preview.
+
+
+## QA da revisão Frota — 2026-12-08
+
+**PASS · PREVIEW BRANCH ONLY.** Commit `60224150939ed8b34dddbc36927e92a9e813e5fe`; GitHub Actions e Chromium PASS em desktop 1440/1280/1024/768 e mobile 320/390/430, sem overflow, sem erros de console/página e com navegação 01→03→01 funcional. Quatro fotografias preservadas carregaram; seis placeholders de modelos continuam pendentes. Capturas arquivadas no artifact `motoristaops-fleet-preview-qa`, workflow run `48178472859`.
+
+A autorização do operador cobre implementação e revisão no Git/preview. Não cobre substituir fotografias sem origem/licença, nem remove o gate de release. Produção permanece inalterada até as seis imagens específicas serem aprovadas e o manifesto passar.
