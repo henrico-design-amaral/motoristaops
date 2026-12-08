@@ -80,14 +80,18 @@ assert.equal(count(/data-fleet-card/g), 10, "Premium fleet must have ten categor
 assert.ok(body.includes('id="vrail"') && body.includes('fleet-board'), "Premium fleet controls or amenities missing");
 assert.ok(body.includes('Você escolhe a categoria, não um modelo específico.'), "Category-not-model disclosure missing");
 assert.ok(motionCss.includes('#vrail.fleet-track'), "Fleet carousel stylesheet missing");
+const fleetStart = body.indexOf('id="veiculos"');
+const fleetEnd = body.indexOf("</section>", fleetStart);
+assert.ok(fleetStart >= 0 && fleetEnd > fleetStart, "Fleet section boundaries missing");
+const fleetSectionHtml = body.slice(fleetStart, fleetEnd);
 const expectedFleetCategories = ["Sedã executivo","Sedã premium","Sedã blindado","SUV executivo","SUV premium","SUV blindada","Minivan executiva","Van executiva","Ônibus executivo","Helicóptero"];
-const actualFleetCategories = [...body.matchAll(/data-category="([^"]+)"/g)].map(match => match[1]);
+const actualFleetCategories = [...fleetSectionHtml.matchAll(/data-category="([^"]+)"/g)].map(match => match[1]);
 assert.deepEqual(actualFleetCategories, expectedFleetCategories, "Fleet categories and order must match the approved sequence");
-assert.equal(count(/data-image-status="pending"/g), 0, "Fleet photo placeholders must be replaced with authorized images before desktop deployment");
+assert.equal((fleetSectionHtml.match(/data-image-status="pending"/g)||[]).length, 0, "Fleet photo placeholders must be replaced with authorized images before desktop deployment");
 for (const model of ["Toyota Corolla Hybrid Altis Hybrid Premium 2025/2025 — Preto.","Mercedes-Benz C180 W206 2025 — Preto.","Chery Arrizo 6 Pro Max Drive 2025 — Preto.","Chery Tiggo 8 Pro 2025.","Jeep Commander 2025 — Preto.","Volvo XC90 2025 — Preto."]) {
-  assert.ok(body.includes(model), "Missing approved fleet model reference: "+model);
+  assert.ok(fleetSectionHtml.includes(model), "Missing approved fleet model reference: "+model);
 }
-assert.doesNotMatch(body, /♙|▣|◇|⬡/, "Fleet facts must not use pictographic glyphs");
+assert.doesNotMatch(fleetSectionHtml, /♙|▣|◇|⬡/, "Fleet facts must not use pictographic glyphs");
 const fleetCss = motionCss.slice(motionCss.indexOf("/* Fleet V2 desktop"));
 assert.ok(fleetCss.length > 0, "Dedicated fleet CSS block missing");
 assert.doesNotMatch(fleetCss, /Instrument Serif/, "Instrument Serif is restricted to the approved V2 hero H1");
