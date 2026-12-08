@@ -57,6 +57,7 @@ for (const [index, item] of pages.entries()) {
       bodyText: document.body.innerText,
       desktopRelease: document.querySelector('meta[name="motoristaops-desktop-release"]')?.content || '',
       mobileRelease: document.querySelector('meta[name="motoristaops-mobile-revision"]')?.content || '',
+      fleetRevision: document.querySelector('#veiculos')?.dataset.fleetRevision || '',
       favicon: document.querySelector('link[rel="icon"]')?.getAttribute('href') || '',
       instrumentSerifLoaded: document.fonts.check('16px "Instrument Serif"'),
       atendimentoCount: document.querySelectorAll('#atendimento').length,
@@ -92,6 +93,7 @@ for (const [index, item] of pages.entries()) {
     assert.doesNotMatch(data.bodyText, /lorem ipsum|your title here|replace this text/i, item.name+' placeholder text');
     if (item.v2) {
       assert.equal(data.desktopRelease, 'v2-desktop-2026-12-05', item.name+' desktop release marker');
+      assert.equal(data.fleetRevision, 'fleet-2026-12-08', item.name+' fleet revision marker');
       assert.equal(data.atendimentoCount, 0, item.name+' removed atendimento section');
       assert.equal(data.footerCount, 1, item.name+' V2 footer');
       assert.equal(data.floatingWhatsAppCount, 1, item.name+' floating WhatsApp');
@@ -155,6 +157,7 @@ for (const [index, item] of pages.entries()) {
       assert.equal(data.desktopRelease, '', 'Official mobile must not receive the desktop V2 document');
       assert.equal(data.favicon, '/assets/favicon.svg', 'Official mobile must keep its original shared favicon');
       assert.equal(data.footerCount, 0, 'Official mobile must remain the compact approved version');
+      assert.equal(data.fleetRevision, 'fleet-2026-12-08', item.name+' mobile fleet revision marker');
       assert.equal(data.mobileFleetCardCount, 10, item.name+' must contain ten fleet categories');
       assert.deepEqual(data.mobileFleetCategories, ['Sedã executivo','Sedã premium','Sedã blindado','SUV executivo','SUV premium','SUV blindada','Minivan executiva','Van executiva','Ônibus executivo','Helicóptero'], item.name+' fleet category order');
       assert.ok(data.mobileFleetPhotoPendingCount === 0 || data.mobileFleetPhotoPendingCount === 6, item.name+' must have either all six approved photos or all six preview placeholders');
