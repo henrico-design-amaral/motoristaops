@@ -1,0 +1,77 @@
+name: Validate MotoristaOPS fleet preview
+on:
+  pull_request:
+    paths:
+      - 'v2/**'
+      - 'source/landing/public/mobile/**'
+      - 'source/landing/public/assets/hallmark-mobile.css'
+      - 'source/landing/public/assets/mobile-fleet.js'
+      - 'source/landing/tests/mobile-official.test.mjs'
+      - 'source/landing/FLEET_PHOTO_MANIFEST.json'
+      - 'source/landing/FLEET_PHOTOGRAPHY_STANDARD.md'
+      - 'scripts/seo-browser-qa.mjs'
+      - 'scripts/fleet-preview-server.mjs'
+      - '.github/workflows/validate-fleet-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: source/landing/package-lock.json
+      - name: Validate foundation
+        run: bash scripts/validate-foundation.sh
+      - name: Build mobile source and run source tests
+        working-directory: source/landing
+        run: |
+          npm ci
+          npm run build
+          npm test
+      - name: Validate desktop and mobile JavaScript
+        run: |
+          node --check v2/app.js
+          node --check v2/content.js
+          node --check source/landing/public/assets/mobile-fleet.js
+          node --check scripts/fleet-preview-server.mjs
+          node --check scripts/seo-browser-qa.mjs
+          node v2/scripts/seo-check.mjs
+      - name: Install isolated Playwright browser runner
+        run: |
+          mkdir -p /tmp/fleet-qa
+          printf '{"private":true,"type":"module"}\n' > /tmp/fleet-qa/package.json
+          npm install --prefix /tmp/fleet-qa playwright
+          /tmp/fleet-qa/node_modules/.bin/playwright install --with-deps chromium
+      - name: Start local desktop/mobile preview
+        run: |
+          set -euo pipefail
+          node scripts/fleet-preview-server.mjs > /tmp/fleet-preview.log 2>&1 &
+          echo $! > /tmp/fleet-preview.pid
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then
+              echo "Preview server ready."
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/fleet-preview.log
+          exit 1
+      - name: Inspect desktop, mobile and service routes in Chromium
+        env:
+          BASE_URL: http://127.0.0.1:4173
+          CANONICAL_ROOT: https://www.motoristaops.com.br
+          PLAYWRIGHT_MODULE: /tmp/fleet-qa/node_modules/playwright/index.mjs
+        run: node scripts/seo-browser-qa.mjs
+      - name: Upload browser screenshots and QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: motoristaops-fleet-preview-qa
+          path: artifacts/
+          if-no-files-found: warn
