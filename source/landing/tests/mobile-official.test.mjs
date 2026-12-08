@@ -14,9 +14,16 @@ test('official mobile page is indexable and has no redundant site button',()=>{
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
  assert.equal((html.match(/class="mini-card service-card"/g)||[]).length,5);
  assert.equal((html.match(/class="fleet-mobile-card"/g)||[]).length,10);
+ const expectedFleetCategories = ['Sedã executivo','Sedã premium','Sedã blindado','SUV executivo','SUV premium','SUV blindada','Minivan executiva','Van executiva','Ônibus executivo','Helicóptero'];
+ const actualFleetCategories = [...html.matchAll(/data-category="([^"]+)"/g)].map(match => match[1]);
+ assert.deepEqual(actualFleetCategories,expectedFleetCategories,'Mobile fleet category order');
+ assert.equal((html.match(/data-image-status="pending"/g)||[]).length,0,'Mobile fleet photo placeholders must be replaced with authorized images before deployment');
+ for(const model of ['Toyota Corolla Hybrid Altis Hybrid Premium 2025/2025 — Preto.','Mercedes-Benz C180 W206 2025 — Preto.','Chery Arrizo 6 Pro Max Drive 2025 — Preto.','Chery Tiggo 8 Pro 2025.','Jeep Commander 2025 — Preto.','Volvo XC90 2025 — Preto.']) assert.ok(html.includes(model),'Missing mobile fleet reference '+model);
+ assert.ok(html.includes('mobile-fleet.js?v=20261208-fleet'));
+ assert.ok(fs.existsSync('dist/assets/mobile-fleet.js'),'Mobile fleet interaction script must be built');
  for(const url of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/motorista-por-hora/','/servicos/transporte-eventos/'])assert.ok(html.includes('href="'+url+'"'),url);
  assert.ok(html.includes('.compact-section{padding:30px 0 16px;background:var(--noite);border-top:0;}'));
- assert.ok(html.includes('Você escolhe a categoria, não um carro específico.'));
+ assert.ok(html.includes('Você escolhe a categoria, não um modelo específico.'));
  assert.ok(html.includes('data-fleet-next')&&html.includes('fleet-mobile-amenities'));
  assert.ok(html.includes('<option>Helicóptero</option>'));
  assert.ok(html.includes('/assets/app/instrument-sans-normal-')&&html.includes('/assets/app/instrument-sans-italic-'));
