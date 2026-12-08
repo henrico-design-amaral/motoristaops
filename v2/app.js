@@ -52,9 +52,9 @@
         String(langs.indexOf(el.dataset.lang) === n),
       ),
     );
-    $("[data-fleet-pt]").forEach((el) => { el.textContent = el.dataset[["fleetPt","fleetEn","fleetEs"][n]]; });
+    $$("[data-fleet-pt]").forEach((el) => { el.textContent = el.dataset[["fleetPt","fleetEn","fleetEs"][n]]; });
     const fleetAriaKey = ["fleetAriaPt","fleetAriaEn","fleetAriaEs"][n];
-    $("[data-fleet-aria-pt]").forEach((el) => {
+    $$("[data-fleet-aria-pt]").forEach((el) => {
       const label = el.dataset[fleetAriaKey];
       if (label) el.setAttribute("aria-label", label);
     });
