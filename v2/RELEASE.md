@@ -70,3 +70,19 @@ QA de produção e aceite visual devem ser registrados após execução do deplo
 **Limite de validação:** o texto “Atendimento 24 horas” foi publicado conforme solicitação. A QA técnica verifica presença e funcionamento do link, não a capacidade operacional de responder ou prestar serviço durante todas as 24 horas. Essa disponibilidade deve corresponder à operação real.
 
 **Aceite humano final:** conteúdo e promessa de atendimento 24 horas permanecem sujeitos à confirmação operacional do responsável pela marca.
+
+
+## 08/12/2026 — revisão da seção Frota desktop + mobile
+
+**Status: PREVIEW IMPLEMENTADO — PENDENTE DE FOTOGRAFIAS AUTORIZADAS E QA FINAL.**
+
+- Dez categorias na ordem aprovada, com referências de modelo e textos revisados.
+- Desktop V2: carrossel horizontal nativo, quatro posições visíveis conforme viewport, botões acessíveis, contador, teclado e navegação interrompível.
+- Mobile oficial: trilho próprio com um card principal por avanço, controles, contador, rolagem nativa e adaptação ao viewport.
+- Instrument Sans, tokens exatos, hierarquia e espaçamento alinhados ao `DESIGN.md`.
+- Movimento curto, nativo, com inércia, snap em proximidade, resposta imediata dos controles e suporte a movimento reduzido.
+- Minivan, van, ônibus e helicóptero preservados.
+- As seis fotografias específicas permanecem placeholders no branch de revisão. Nenhuma imagem genérica ou gerada por IA foi usada para representar os modelos.
+- O marcador global mobile permanece `mobile-oficial-2026-11-21`; a revisão da seção é `fleet-2026-12-08`.
+- Os workflows desktop e mobile executam `scripts/fleet-release-gate.mjs`; a publicação falha enquanto as seis imagens não tiverem origem, autorização, dimensão e SHA-256 verificados.
+- QA de Chromium em desktop/mobile e inspeção visual das capturas ainda dependem da execução do workflow de preview.
