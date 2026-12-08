@@ -52,7 +52,12 @@
         String(langs.indexOf(el.dataset.lang) === n),
       ),
     );
-    $$("[data-fleet-pt]").forEach((el) => { el.textContent = el.dataset[["fleetPt","fleetEn","fleetEs"][n]]; });
+    $("[data-fleet-pt]").forEach((el) => { el.textContent = el.dataset[["fleetPt","fleetEn","fleetEs"][n]]; });
+    const fleetAriaKey = ["fleetAriaPt","fleetAriaEn","fleetAriaEs"][n];
+    $("[data-fleet-aria-pt]").forEach((el) => {
+      const label = el.dataset[fleetAriaKey];
+      if (label) el.setAttribute("aria-label", label);
+    });
     $$("[data-review]").forEach((b) =>
       b.setAttribute(
         "aria-label",
@@ -96,30 +101,50 @@
   rail.addEventListener("scroll", syncReview, { passive: true });
 
 
-  // Fleet carousel: one long, keyboard-accessible rail for the ten categories.
+  // Fleet rail: native scrolling, requestAnimationFrame-throttled position feedback.
   const fleet = $("#vrail");
   if (fleet) {
     const items = [...fleet.querySelectorAll("[data-fleet-card]")];
     const display = $("[data-fleet-position]");
+    const previous = $("[data-fleet-prev]");
+    const next = $("[data-fleet-next]");
+    let scheduled = false;
     const currentIndex = () => {
-      const left = fleet.getBoundingClientRect().left;
-      return items.reduce((best, item, i) =>
-        Math.abs(item.getBoundingClientRect().left - left) <
-        Math.abs(items[best].getBoundingClientRect().left - left) ? i : best, 0);
+      const style = getComputedStyle(fleet);
+      const start = fleet.getBoundingClientRect().left + (parseFloat(style.scrollPaddingInlineStart) || 0);
+      let best = 0;
+      let distance = Infinity;
+      items.forEach((item, index) => {
+        const candidate = Math.abs(item.getBoundingClientRect().left - start);
+        if (candidate < distance) { distance = candidate; best = index; }
+      });
+      return best;
     };
-    const update = () => { display.textContent = String(currentIndex()+1).padStart(2,"0")+" / "+items.length; };
-    $("[data-fleet-prev]").addEventListener("click", () => {
-      items[Math.max(0,currentIndex()-1)].scrollIntoView({ behavior: reduced.matches?"instant":"smooth", inline:"start", block:"nearest" });
-    });
-    $("[data-fleet-next]").addEventListener("click", () => {
-      items[Math.min(items.length-1,currentIndex()+1)].scrollIntoView({ behavior: reduced.matches?"instant":"smooth", inline:"start", block:"nearest" });
-    });
-    fleet.addEventListener("scroll", update, {passive:true});
-    fleet.addEventListener("keydown", event => {
-      if(event.key!=="ArrowLeft" && event.key!=="ArrowRight")return;
+    const update = () => {
+      scheduled = false;
+      const index = currentIndex();
+      display.textContent = String(index + 1).padStart(2, "0") + " / " + items.length;
+      previous.disabled = index === 0;
+      next.disabled = index === items.length - 1;
+    };
+    const scheduleUpdate = () => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(update);
+    };
+    const goTo = (index) => {
+      const target = Math.max(0, Math.min(items.length - 1, index));
+      items[target].scrollIntoView({ behavior: motion() ? "smooth" : "auto", inline: "start", block: "nearest" });
+    };
+    previous.addEventListener("click", () => goTo(currentIndex() - 1));
+    next.addEventListener("click", () => goTo(currentIndex() + 1));
+    fleet.addEventListener("scroll", scheduleUpdate, { passive: true });
+    fleet.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
-      items[Math.max(0,Math.min(items.length-1,currentIndex()+(event.key==="ArrowRight"?1:-1)))].scrollIntoView({behavior:reduced.matches?"instant":"smooth",inline:"start",block:"nearest"});
+      goTo(currentIndex() + (event.key === "ArrowRight" ? 1 : -1));
     });
+    addEventListener("resize", scheduleUpdate, { passive: true });
     update();
   }
 
