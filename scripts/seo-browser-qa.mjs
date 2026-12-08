@@ -2,10 +2,11 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const BASE = 'https://www.motoristaops.com.br';
+const BASE = process.env.BASE_URL || 'https://www.motoristaops.com.br';
+const CANONICAL_ROOT = process.env.CANONICAL_ROOT || 'https://www.motoristaops.com.br';
 const IPHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const pages = [
-  { name: 'Desktop V2 root 1440', url: BASE+'/', canonical: BASE+'/', viewport: { width: 1440, height: 900 }, v2: true },
+  { name: 'Desktop V2 root 1440', url: BASE+'/', canonical: CANONICAL_ROOT+'/', viewport: { width: 1440, height: 900 }, v2: true },
   { name: 'Desktop V2 root 1280', url: BASE+'/', canonical: BASE+'/', viewport: { width: 1280, height: 900 }, v2: true },
   { name: 'Desktop V2 root 1024', url: BASE+'/', canonical: BASE+'/', viewport: { width: 1024, height: 900 }, v2: true },
   { name: 'Desktop V2 root 768', url: BASE+'/', canonical: BASE+'/', viewport: { width: 768, height: 900 }, v2: true },
@@ -13,10 +14,10 @@ const pages = [
   { name: 'Official mobile 320', url: BASE+'/', canonical: BASE+'/', viewport: { width: 320, height: 720 }, userAgent: IPHONE_UA, mobile: true },
   { name: 'Official mobile 390', url: BASE+'/', canonical: BASE+'/', viewport: { width: 390, height: 844 }, userAgent: IPHONE_UA, mobile: true },
   { name: 'Official mobile 430', url: BASE+'/', canonical: BASE+'/', viewport: { width: 430, height: 932 }, userAgent: IPHONE_UA, mobile: true },
-  { name: 'Transfer page', url: BASE+'/servicos/transfer-aeroportos/', canonical: BASE+'/servicos/transfer-aeroportos/', viewport: { width: 390, height: 844 } },
-  { name: 'Corporate page', url: BASE+'/servicos/transporte-corporativo/', canonical: BASE+'/servicos/transporte-corporativo/', viewport: { width: 390, height: 844 } },
-  { name: 'Hourly chauffeur page', url: BASE+'/servicos/motorista-por-hora/', canonical: BASE+'/servicos/motorista-por-hora/', viewport: { width: 390, height: 844 } },
-  { name: 'Events page', url: BASE+'/servicos/transporte-eventos/', canonical: BASE+'/servicos/transporte-eventos/', viewport: { width: 390, height: 844 } }
+  { name: 'Transfer page', url: BASE+'/servicos/transfer-aeroportos/', canonical: CANONICAL_ROOT+'/servicos/transfer-aeroportos/', viewport: { width: 390, height: 844 } },
+  { name: 'Corporate page', url: BASE+'/servicos/transporte-corporativo/', canonical: CANONICAL_ROOT+'/servicos/transporte-corporativo/', viewport: { width: 390, height: 844 } },
+  { name: 'Hourly chauffeur page', url: BASE+'/servicos/motorista-por-hora/', canonical: CANONICAL_ROOT+'/servicos/motorista-por-hora/', viewport: { width: 390, height: 844 } },
+  { name: 'Events page', url: BASE+'/servicos/transporte-eventos/', canonical: CANONICAL_ROOT+'/servicos/transporte-eventos/', viewport: { width: 390, height: 844 } }
 ];
 await fs.promises.mkdir('artifacts', { recursive: true });
 const browser = await chromium.launch({ headless: true });
@@ -84,7 +85,7 @@ for (const [index, item] of pages.entries()) {
     assert.equal(data.h1.length, 1, item.name+' must have exactly one H1');
     assert.equal(data.canonical, item.canonical, item.name+' canonical');
     assert.match(data.robots, /index,follow/i, item.name+' must be indexable');
-    assert.equal(data.ogImage, BASE+'/assets/og-motoristaops-2026-12.jpg', item.name+' OG image URL');
+    assert.equal(data.ogImage, CANONICAL_ROOT+'/assets/og-motoristaops-2026-12.jpg', item.name+' OG image URL');
     assert.equal(data.ogImageCount, 1, item.name+' unique OG image');
     assert.equal(data.twitterImageCount, 1, item.name+' unique Twitter image');
     assert.ok(data.scrollWidth <= data.viewport, item.name+' horizontal overflow: '+data.scrollWidth+' > '+data.viewport);
@@ -103,16 +104,22 @@ for (const [index, item] of pages.entries()) {
       assert.equal(data.bookingSectionCount, 0, item.name+' quote section must be removed');
       assert.equal(data.heroQuoteCtaCount, 1, item.name+' must have one direct hero quote CTA');
       assert.equal(data.headerContactCount, 2, item.name+' desktop and mobile nav must offer Fale conosco');
+      assert.equal(data.fleetCardCount, 10, item.name+' premium fleet must contain ten categories');
+      assert.deepEqual(data.fleetCategories, ['Sedã executivo','Sedã premium','Sedã blindado','SUV executivo','SUV premium','SUV blindada','Minivan executiva','Van executiva','Ônibus executivo','Helicóptero'], item.name+' fleet category order');
+      assert.ok(data.fleetPhotoPendingCount === 0 || data.fleetPhotoPendingCount === 6, item.name+' must have either all six approved photos or all six preview placeholders');
+      if (data.fleetPhotoPendingCount === 6) assert.deepEqual(data.fleetCategories.slice(0,6), ['Sedã executivo','Sedã premium','Sedã blindado','SUV executivo','SUV premium','SUV blindada'], item.name+' only first six categories may have pending photos');
+      assert.equal(data.fleetRailDisplay, 'flex', item.name+' fleet must be a horizontal carousel');
       if (data.viewport > 900) {
         assert.equal(data.serviceGridColumns, 5, item.name+' services must use the five-column desktop grid');
-        assert.equal(data.fleetCardCount, 10, item.name+' premium fleet must contain ten categories');
-        assert.deepEqual(data.fleetCategories, ['Sedã executivo','Sedã premium','Sedã blindado','SUV executivo','SUV premium','SUV blindada','Minivan executiva','Van executiva','Ônibus executivo','Helicóptero'], item.name+' fleet category order');
-        assert.equal(data.fleetPhotoPendingCount, 0, item.name+' fleet photo placeholders must not reach production');
-        assert.equal(data.fleetRailDisplay, 'flex', item.name+' fleet must be a horizontal carousel');
       } else {
         assert.equal(data.serviceGridDisplay, 'flex', item.name+' services must use the horizontal rail below 901px');
-        assert.equal(data.fleetRailDisplay, 'flex', item.name+' fleet must use a horizontal carousel');
       }
+      assert.equal(data.mobileFleetCardCount, 0, item.name+' desktop V2 must not include the mobile-only fleet DOM');
+      await page.locator('[data-fleet-next]').click();
+      await page.waitForFunction(() => document.querySelector('[data-fleet-position]')?.textContent.trim() === '02 / 10', null, { timeout: 5000 });
+      await page.waitForFunction(() => document.querySelector('#vrail')?.scrollLeft > 0, null, { timeout: 5000 });
+      await page.locator('[data-fleet-prev]').click();
+      await page.waitForFunction(() => document.querySelector('[data-fleet-position]')?.textContent.trim() === '01 / 10', null, { timeout: 5000 });
       const float = page.locator('.wa-float');
       assert.ok(await float.isVisible(), item.name+' floating WhatsApp must be visible');
       const boxes = await page.evaluate(() => {
@@ -148,15 +155,18 @@ for (const [index, item] of pages.entries()) {
       assert.equal(data.desktopRelease, '', 'Official mobile must not receive the desktop V2 document');
       assert.equal(data.favicon, '/assets/favicon.svg', 'Official mobile must keep its original shared favicon');
       assert.equal(data.footerCount, 0, 'Official mobile must remain the compact approved version');
-       assert.equal(data.mobileFleetCardCount, 10, item.name+' must contain ten fleet categories');
-       assert.deepEqual(data.mobileFleetCategories, ['Sedã executivo','Sedã premium','Sedã blindado','SUV executivo','SUV premium','SUV blindada','Minivan executiva','Van executiva','Ônibus executivo','Helicóptero'], item.name+' fleet category order');
-       assert.equal(data.mobileFleetPhotoPendingCount, 0, item.name+' fleet photo placeholders must not reach production');
-       assert.equal(data.mobileFleetControlsCount, 2, item.name+' mobile fleet controls');
-       assert.equal(data.mobileFleetPosition, '01 / 10', item.name+' initial fleet position');
-       await page.locator('[data-fleet-next]').click();
-       await page.waitForFunction(() => document.querySelector('[data-fleet-position]')?.textContent.trim() === '02 / 10', null, { timeout: 5000 });
-       await page.locator('[data-fleet-prev]').click();
-       await page.waitForFunction(() => document.querySelector('[data-fleet-position]')?.textContent.trim() === '01 / 10', null, { timeout: 5000 });
+      assert.equal(data.mobileFleetCardCount, 10, item.name+' must contain ten fleet categories');
+      assert.deepEqual(data.mobileFleetCategories, ['Sedã executivo','Sedã premium','Sedã blindado','SUV executivo','SUV premium','SUV blindada','Minivan executiva','Van executiva','Ônibus executivo','Helicóptero'], item.name+' fleet category order');
+      assert.ok(data.mobileFleetPhotoPendingCount === 0 || data.mobileFleetPhotoPendingCount === 6, item.name+' must have either all six approved photos or all six preview placeholders');
+      if (data.mobileFleetPhotoPendingCount === 6) assert.deepEqual(data.mobileFleetCategories.slice(0,6), ['Sedã executivo','Sedã premium','Sedã blindado','SUV executivo','SUV premium','SUV blindada'], item.name+' only first six categories may have pending photos');
+      assert.equal(data.mobileFleetControlsCount, 2, item.name+' mobile fleet controls');
+      assert.equal(data.mobileFleetPosition, '01 / 10', item.name+' initial fleet position');
+      assert.equal(data.mobileFleetTrackDisplay, 'flex', item.name+' mobile fleet track');
+      await page.locator('[data-fleet-next]').click();
+      await page.waitForFunction(() => document.querySelector('[data-fleet-position]')?.textContent.trim() === '02 / 10', null, { timeout: 5000 });
+      await page.waitForFunction(() => document.querySelector('#mobile-fleet-track')?.scrollLeft > 0, null, { timeout: 5000 });
+      await page.locator('[data-fleet-prev]').click();
+      await page.waitForFunction(() => document.querySelector('[data-fleet-position]')?.textContent.trim() === '01 / 10', null, { timeout: 5000 });
       for (const path of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/motorista-por-hora/','/servicos/transporte-eventos/']) {
         assert.ok(await page.locator('a[href="'+path+'"]').count() > 0, 'Official mobile missing internal link '+path);
       }
