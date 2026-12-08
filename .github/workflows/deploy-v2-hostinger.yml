@@ -8,6 +8,12 @@ on:
       - 'source/landing/scripts/mobile-router.php'
       - 'source/landing/tests/mobile-official.test.mjs'
       - 'scripts/verify-public-landing.py'
+      - 'scripts/fleet-release-gate.mjs'
+      - 'source/landing/FLEET_PHOTO_MANIFEST.json'
+      - 'source/landing/FLEET_PHOTOGRAPHY_STANDARD.md'
+      - 'source/landing/public/mobile/**'
+      - 'source/landing/public/assets/hallmark-mobile.css'
+      - 'source/landing/public/assets/mobile-fleet.js'
       - '.github/workflows/deploy-v2-hostinger.yml'
   workflow_dispatch:
 permissions:
@@ -37,6 +43,7 @@ jobs:
           node --check v2/app.js
           node --check v2/content.js
           node v2/scripts/seo-check.mjs
+          node scripts/fleet-release-gate.mjs
           grep -qF 'name="motoristaops-desktop-release" content="v2-desktop-2026-12-05"' v2/index.html
           grep -qF "dirname(__DIR__) . '/v2/index.html'" source/landing/scripts/mobile-router.php
           ! grep -qi 'fonts.googleapis.com' v2/index.html
