@@ -43,3 +43,8 @@ Estrutura mobile: WhatsApp, formulário, Instagram/TikTok, cinco serviços, cinc
 Imagens são WebP separados e verificáveis no release-manifest.json; o build reutiliza os WOFF2 Instrument Sans do Vite. O deploy publica `dist/mobile` e o roteador PHP antes do rewrite. Verificação pública compara User-Agent normal/iPhone, cache `Vary`, metadados, canonical, indexação, links e integridade do bundle.
 
 **Observação SEO:** o Google usa a versão mobile para indexação e recomenda equivalência de conteúdo principal entre mobile/desktop. As ofertas prioritárias e páginas de serviços continuam acessíveis pelo sitemap; a versão compacta deve ser acompanhada no Search Console.
+
+
+## Frota — fotografia e referência de modelo
+
+O contrato de categoria, ano/modelo, fidelidade fotográfica, origem, licença e QA das imagens está em `FLEET_PHOTOGRAPHY_STANDARD.md`. Não publicar imagens aproximadas de modelos específicos nem assumir que uma imagem pública de fabricante tem licença comercial.

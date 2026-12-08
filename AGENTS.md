@@ -58,8 +58,9 @@ For every MotoristaOPS visual request, the executor must resolve these sources b
 3. `DESIGN.md`;
 4. `design/tokens.json`;
 5. `source/ICONOGRAPHY.md` when iconography is in scope;
-6. exact official assets and applicable approved baseline/Pattern Master.
-7. `SOCIAL_EDITORIAL.md` when the request is a social post, carousel, seasonal/comemorative publication, campaign or other editorial content.
+6. exact official assets and applicable approved baseline/Pattern Master;
+7. `source/landing/FLEET_PHOTOGRAPHY_STANDARD.md` whenever fleet/vehicle imagery is in scope;
+8. `SOCIAL_EDITORIAL.md` when the request is a social post, carousel, seasonal/comemorative publication, campaign or other editorial content.
 
 Brand Book V2 decisions effective 2026-09-18 are the current brand authority. Não existe Brand Book V12. Qualquer menção antiga a V12 é erro legado sem autoridade; a fonte correta é Brand Book V2.
 
