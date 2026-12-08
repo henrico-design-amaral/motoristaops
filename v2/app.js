@@ -108,14 +108,15 @@
     const display = $("[data-fleet-position]");
     const previous = $("[data-fleet-prev]");
     const next = $("[data-fleet-next]");
-    let currentIndex = 0;
     let targetIndex = 0;
     let programmaticScroll = false;
     let scheduled = false;
     let settleTimer = 0;
 
     const nearestIndex = () => {
-      const left = fleet.getBoundingClientRect().left + 4;
+      const style = getComputedStyle(fleet);
+      const inset = parseFloat(style.scrollPaddingInlineStart) || 0;
+      const left = fleet.getBoundingClientRect().left + inset;
       return items.reduce((best, item, index) =>
         Math.abs(item.getBoundingClientRect().left - left) <
         Math.abs(items[best].getBoundingClientRect().left - left) ? index : best, 0);
@@ -128,8 +129,7 @@
     const finishScroll = () => {
       if (settleTimer) clearTimeout(settleTimer);
       settleTimer = 0;
-      currentIndex = nearestIndex();
-      targetIndex = currentIndex;
+      targetIndex = nearestIndex();
       programmaticScroll = false;
       render();
     };
@@ -140,7 +140,6 @@
     };
     const goTo = (index) => {
       targetIndex = Math.max(0, Math.min(items.length - 1, index));
-      currentIndex = targetIndex;
       programmaticScroll = true;
       render();
       items[targetIndex].scrollIntoView({
@@ -155,8 +154,7 @@
       scheduled = true;
       requestAnimationFrame(() => {
         scheduled = false;
-        currentIndex = nearestIndex();
-        targetIndex = currentIndex;
+        targetIndex = nearestIndex();
         render();
       });
     };
