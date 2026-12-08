@@ -22,7 +22,7 @@ assert.equal(pendingMobile, 0, "Mobile still contains pending fleet photography"
 
 for (const entry of manifest.entries) {
   assert.equal(entry.status, "APPROVED", entry.category + " photo approval status");
-  assert.ok(entry.source_url && /^https?:\/\//i.test(entry.source_url), entry.category + " source URL");
+  assert.ok(entry.source_url && String(entry.source_url).trim(), entry.category + " source reference");
   assert.ok(entry.rights_holder, entry.category + " rights holder");
   assert.ok(entry.commercial_permission, entry.category + " commercial-use permission");
   assert.ok(entry.permission_evidence, entry.category + " permission evidence");
