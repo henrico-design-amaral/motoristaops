@@ -43,6 +43,13 @@ for (const [index, item] of pages.entries()) {
     await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {});
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(350);
+    // The privacy panel is fixed to the viewport and can cover fleet controls in full-page captures.
+    // Reject optional analytics for this isolated QA context; no analytics consent is granted.
+    const rejectOptionalCookies = page.locator('.mops-cookie-panel [data-cookie-action="reject"]');
+    if (await rejectOptionalCookies.isVisible().catch(() => false)) {
+      await rejectOptionalCookies.click();
+      await page.waitForFunction(() => document.querySelector('.mops-cookie-panel')?.hidden === true, null, { timeout: 3000 });
+    }
     const fleetImageSelector = '#vrail .fleet-photo img, #mobile-fleet-track .fleet-mobile-photo img';
     const fleetImageCount = await page.locator(fleetImageSelector).count();
     for (let imageIndex = 0; imageIndex < fleetImageCount; imageIndex++) {
@@ -87,6 +94,7 @@ for (const [index, item] of pages.entries()) {
       mobileFleetPosition: document.querySelector('#mobile-fleet-track') ? document.querySelector('[data-fleet-position]')?.textContent.trim() : '',
       mobileFleetTrackDisplay: document.querySelector('#mobile-fleet-track') ? getComputedStyle(document.querySelector('#mobile-fleet-track')).display : null,
       fleetImages: [...document.querySelectorAll('#vrail .fleet-photo img, #mobile-fleet-track .fleet-mobile-photo img')].map(img => ({ src: img.currentSrc || img.src, alt: img.alt, loaded: img.complete && img.naturalWidth > 0 })),
+      cookiePanelHidden: document.querySelector('.mops-cookie-panel')?.hidden ?? true,
       fleetScrollLeft: document.querySelector('#vrail')?.scrollLeft ?? null,
       mobileFleetScrollLeft: document.querySelector('#mobile-fleet-track')?.scrollLeft ?? null,
       formCount: document.querySelectorAll('form').length,
@@ -96,6 +104,7 @@ for (const [index, item] of pages.entries()) {
     }));
     assert.ok(data.title.length >= 20, item.name+' title');
     assert.equal(data.h1.length, 1, item.name+' must have exactly one H1');
+    assert.equal(data.cookiePanelHidden, true, item.name+' privacy panel must not obscure the captured interface');
     assert.equal(data.canonical, item.canonical, item.name+' canonical');
     assert.match(data.robots, /index,follow/i, item.name+' must be indexable');
     assert.equal(data.ogImage, CANONICAL_ROOT+'/assets/og-motoristaops-2026-12.jpg', item.name+' OG image URL');
