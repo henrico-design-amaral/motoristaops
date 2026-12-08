@@ -204,7 +204,7 @@ A oferta continua organizada por categoria, não como garantia de fornecimento d
 Categorias, ordem e referências solicitadas:
 1. Sedã executivo — Toyota Corolla Hybrid, preto (candidato: Altis Hybrid Premium MY2025/2025).
 2. Sedã premium — Mercedes-Benz C180 W206, preto (candidato MY2025).
-3. Sedã blindado — Chery Arrizo 6 GSX, preto.
+3. Sedã blindado — Chery Arrizo 6 Pro Max Drive 2025, preto (confirmado pelo operador em 2026-12-08; GSX superado).
 4. SUV executivo — Chery Tiggo 8 (a cor não foi especificada no pedido).
 5. SUV premium — Jeep Commander, preto.
 6. SUV blindada — Volvo XC90, preto.
@@ -214,10 +214,32 @@ Categorias, ordem e referências solicitadas:
 10. Helicóptero — preservar a foto atual.
 
 Pendências de identificação:
-- A referência Chery Arrizo 6 GSX não atende ao intervalo solicitado: a versão GSX identificada no Brasil é ano/modelo 2021/2022. O Arrizo 6 vendido em 2025 é a versão Pro Max Drive. Não substituir silenciosamente: obter decisão do operador.
+- O operador confirmou em 2026-12-08 o Chery Arrizo 6 Pro Max Drive 2025 — Preto para a categoria Sedã blindado. A referência GSX está superada e não deve ser usada.
 - A referência Mercedes-Benz C180 W206 é documentado pela própria Mercedes para a geração 2021–2026. O ano 2025 é candidato; unidade/parceiro no Brasil precisa ser confirmada.
 - A atualização brasileira do Tiggo 8 anunciada pela CAOA em 23/08/2024 é identificada como Tiggo 8 Pro. Confirmar se o nome do card será “Tiggo 8” ou “Tiggo 8 Pro”.
 - Toyota Corolla Hybrid MY2025/2025 possui versões Altis Hybrid Premium e GLi Hybrid; a versão visual de referência precisa ser identificada antes de selecionar a foto.
 - Jeep Commander MY2025 e Volvo XC90 atualizado MY2025 possuem fontes oficiais de referência. A versão/acabamento exatos ainda dependem da unidade ou do parceiro.
 
 Fontes de pesquisa e rastreabilidade estão em `source/landing/FLEET_PHOTOGRAPHY_STANDARD.md`. A pesquisa de modelo/ano não equivale a disponibilidade comercial nem a licença de publicação das fotografias.
+
+
+## Frota V2 desktop + home mobile — implementação 2026-12-08
+
+**APPROVED · SURFACE / desktop V2 + mobile oficial · 2026-12-08**
+
+O operador autorizou aplicar a nova estrutura de Frota na V2 desktop e replicá-la de forma nativa na home mobile. O escopo mobile limita-se à seção Frota, controles e script de interação; as demais seções mobile permanecem invariantes.
+
+Ordem fixa: Sedã executivo; Sedã premium; Sedã blindado; SUV executivo; SUV premium; SUV blindada; Minivan executiva; Van executiva; Ônibus executivo; Helicóptero.
+
+Referências aprovadas:
+1. Toyota Corolla Hybrid Altis Hybrid Premium 2025/2025 — Preto.
+2. Mercedes-Benz C180 W206 2025 — Preto.
+3. Chery Arrizo 6 Pro Max Drive 2025 — Preto (confirmação explícita do operador em 08/12/2026; não usar GSX).
+4. Chery Tiggo 8 2025 (cor não especificada; não acrescentar sufixo “Pro” sem aprovação).
+5. Jeep Commander 2025 — Preto.
+6. Volvo XC90 2025 — Preto.
+7–10. Preservar minivan, van, ônibus e helicóptero.
+
+A seção está implementada no branch `feat/fleet-section-desktop-mobile-2026-12-08`, com revisão `fleet-2026-12-08`. A home mobile mantém o marcador de arquitetura `mobile-oficial-2026-11-21`; somente a Frota recebeu esta revisão.
+
+**Status de publicação: PENDENTE.** As seis novas fotografias reais ainda precisam de origem e autorização comercial documentadas. Os placeholders do preview bloqueiam o deploy desktop e mobile por `scripts/fleet-release-gate.mjs`. As fotografias atuais das quatro últimas categorias permanecem preservadas. O QA visual/browser será registrado após execução do workflow de preview.
