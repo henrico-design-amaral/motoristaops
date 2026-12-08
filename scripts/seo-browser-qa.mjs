@@ -77,6 +77,7 @@ for (const [index, item] of pages.entries()) {
       mobileFleetControlsCount: document.querySelectorAll('.fleet-mobile-controls button').length,
       mobileFleetPosition: document.querySelector('#mobile-fleet-track') ? document.querySelector('[data-fleet-position]')?.textContent.trim() : '',
       mobileFleetTrackDisplay: document.querySelector('#mobile-fleet-track') ? getComputedStyle(document.querySelector('#mobile-fleet-track')).display : null,
+      fleetImages: [...document.querySelectorAll('#vrail .fleet-photo img, #mobile-fleet-track .fleet-mobile-photo img')].map(img => ({ src: img.currentSrc || img.src, alt: img.alt, loaded: img.complete && img.naturalWidth > 0 })),
       formCount: document.querySelectorAll('form').length,
       bookingSectionCount: document.querySelectorAll('#orcamento').length,
       heroQuoteCtaCount: document.querySelectorAll('.v04-hero-cta').length,
@@ -111,6 +112,8 @@ for (const [index, item] of pages.entries()) {
       assert.ok(data.fleetPhotoPendingCount === 0 || data.fleetPhotoPendingCount === 6, item.name+' must have either all six approved photos or all six preview placeholders');
       if (data.fleetPhotoPendingCount === 6) assert.deepEqual(data.fleetCategories.slice(0,6), ['Sedã executivo','Sedã premium','Sedã blindado','SUV executivo','SUV premium','SUV blindada'], item.name+' only first six categories may have pending photos');
       assert.equal(data.fleetRailDisplay, 'flex', item.name+' fleet must be a horizontal carousel');
+      assert.ok(data.fleetImages.length === 4 || data.fleetImages.length === 10, item.name+' expected four preserved photos or ten completed photos');
+      assert.ok(data.fleetImages.every(image => image.loaded && image.alt.length > 0), item.name+' fleet image failed to load or lacks alt text');
       if (data.viewport > 900) {
         assert.equal(data.serviceGridColumns, 5, item.name+' services must use the five-column desktop grid');
       } else {
@@ -165,6 +168,8 @@ for (const [index, item] of pages.entries()) {
       assert.equal(data.mobileFleetControlsCount, 2, item.name+' mobile fleet controls');
       assert.equal(data.mobileFleetPosition, '01 / 10', item.name+' initial fleet position');
       assert.equal(data.mobileFleetTrackDisplay, 'flex', item.name+' mobile fleet track');
+      assert.ok(data.fleetImages.length === 4 || data.fleetImages.length === 10, item.name+' expected four preserved photos or ten completed photos');
+      assert.ok(data.fleetImages.every(image => image.loaded && image.alt.length > 0), item.name+' fleet image failed to load or lacks alt text');
       await page.locator('[data-fleet-next]').click();
       await page.waitForFunction(() => document.querySelector('[data-fleet-position]')?.textContent.trim() === '02 / 10', null, { timeout: 5000 });
       await page.waitForFunction(() => document.querySelector('#mobile-fleet-track')?.scrollLeft > 0, null, { timeout: 5000 });
