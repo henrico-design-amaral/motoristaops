@@ -1518,6 +1518,7 @@ main section .section-heading h2,
 .fleet-premium .fleet-arrow:disabled{opacity:.42;cursor:not-allowed;}
 .fleet-premium .fleet-arrow:focus-visible,.fleet-premium .fleet-quote:focus-visible{outline:2px solid #C79C5B;outline-offset:4px;}
 .fleet-premium .fleet-position{min-width:56px;text-align:center;color:#C79C5B;font:600 13px/1 "Instrument Sans",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.08em;}
+#vrail.fleet-track:focus-visible{outline:2px solid #C79C5B;outline-offset:4px;}
 #vrail.fleet-track{display:flex !important;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-inline:4px;scrollbar-width:thin;scrollbar-color:#C79C5B #151518;padding:4px 4px 16px;grid-template-columns:none !important;-webkit-overflow-scrolling:touch;}
 #vrail.fleet-track>.fleet-card{flex:0 0 clamp(280px,23vw,336px);min-width:0;max-width:calc(100vw - 48px);scroll-snap-align:start;background:#151518;border:1px solid #947546;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;height:auto;box-shadow:none;}
 .fleet-premium .fleet-photo-wrap{position:relative;overflow:hidden;background:#070709;}
