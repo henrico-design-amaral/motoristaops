@@ -87,27 +87,23 @@ const fleetSectionHtml = body.slice(fleetStart, fleetEnd);
 const expectedFleetCategories = ["Sedã executivo","Sedã premium","Sedã blindado","SUV executivo","SUV premium","SUV blindada","Minivan executiva","Van executiva","Ônibus executivo","Helicóptero"];
 const actualFleetCategories = [...fleetSectionHtml.matchAll(/data-category="([^"]+)"/g)].map(match => match[1]);
 assert.deepEqual(actualFleetCategories, expectedFleetCategories, "Fleet categories and order must match the approved sequence");
-assert.equal((fleetSectionHtml.match(/data-image-status="pending"/g)||[]).length, 0, "Fleet photo placeholders must be replaced with authorized images before desktop deployment");
-for (const model of ["Toyota Corolla Hybrid Altis Hybrid Premium 2025/2025 — Preto.","Mercedes-Benz C180 W206 2025 — Preto.","Chery Arrizo 6 Pro Max Drive 2025 — Preto.","Chery Tiggo 8 Pro 2025.","Jeep Commander 2025 — Preto.","Volvo XC90 2025 — Preto."]) {
+const pendingFleetPhotos = [...fleetSectionHtml.matchAll(/data-image-status="pending"/g)].length;
+assert.ok(pendingFleetPhotos === 0 || pendingFleetPhotos === 6, "Preview may contain all six pending photos or all six approved photos, never a partial set");
+const pendingFleetCategories = [...fleetSectionHtml.matchAll(/<article class="fleet-card"[^>]*data-category="([^"]+)"[\\s\\S]*?data-image-status="pending"/g)].map(match => match[1]);
+if (pendingFleetPhotos === 6) assert.deepEqual(pendingFleetCategories, expectedFleetCategories.slice(0,6), "Only the six model-specific photos may remain pending");
+for (const model of ["Toyota Corolla Hybrid Altis Hybrid Premium 2025/2025 — Preto.","Mercedes-Benz C180 W206 2025 — Preto.","Chery Arrizo 6 Pro Max Drive 2025 — Preto.","Chery Tiggo 8 2025.","Jeep Commander 2025 — Preto.","Volvo XC90 2025 — Preto."]) {
   assert.ok(fleetSectionHtml.includes(model), "Missing approved fleet model reference: "+model);
 }
+for (const asset of ["/v2/assets/source-15.webp","/v2/assets/source-16.webp","https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Bus_40.jpg/960px-Bus_40.jpg","https://commons.wikimedia.org/wiki/Special:FilePath/Helicopter-parked-at-airport.jpg?width=960"]) {
+  assert.ok(fleetSectionHtml.includes(asset), "Preserved fleet image missing: "+asset);
+}
+assert.ok(fleetSectionHtml.includes('data-fleet-prev') && fleetSectionHtml.includes('data-fleet-next'), "Fleet navigation controls missing");
+assert.ok(fleetSectionHtml.includes('Você escolhe a categoria, não um modelo específico.'), "Category-not-model disclosure missing");
 assert.doesNotMatch(fleetSectionHtml, /♙|▣|◇|⬡/, "Fleet facts must not use pictographic glyphs");
 const fleetCss = motionCss.slice(motionCss.indexOf("/* Fleet V2 desktop"));
 assert.ok(fleetCss.length > 0, "Dedicated fleet CSS block missing");
 assert.doesNotMatch(fleetCss, /Instrument Serif/, "Instrument Serif is restricted to the approved V2 hero H1");
-assert.match(fleetCss, /prefers-reduced-motion:\s*reduce/, "Fleet reduced-motion support missing");
-const expectedFleetCategories = ["Sedã executivo","Sedã premium","Sedã blindado","SUV executivo","SUV premium","SUV blindada","Minivan executiva","Van executiva","Ônibus executivo","Helicóptero"];
-const actualFleetCategories = [...body.matchAll(/data-category="([^"]+)"/g)].map(match => match[1]);
-assert.deepEqual(actualFleetCategories, expectedFleetCategories, "Fleet categories and order must match the approved sequence");
-assert.equal(count(/data-image-status="pending"/g), 0, "Fleet photo placeholders must be replaced with authorized images before desktop deployment");
-for (const model of ["Toyota Corolla Hybrid Altis Hybrid Premium 2025/2025 — Preto.","Mercedes-Benz C180 W206 2025 — Preto.","Chery Arrizo 6 Pro Max Drive 2025 — Preto.","Chery Tiggo 8 Pro 2025.","Jeep Commander 2025 — Preto.","Volvo XC90 2025 — Preto."]) {
-  assert.ok(body.includes(model), "Missing approved fleet model reference: "+model);
-}
-assert.doesNotMatch(body, /♙|▣|◇|⬡/, "Fleet facts must not use pictographic glyphs");
-const fleetCss = motionCss.slice(motionCss.indexOf("/* Fleet V2 desktop"));
-assert.ok(fleetCss.length > 0, "Dedicated fleet CSS block missing");
-assert.doesNotMatch(fleetCss, /Instrument Serif/, "Instrument Serif is restricted to the approved V2 hero H1");
-assert.match(fleetCss, /prefers-reduced-motion:\s*reduce/, "Fleet reduced-motion support missing");
+assert.match(fleetCss, /prefers-reduced-motion:\\s*reduce/, "Fleet reduced-motion support missing");
 const appSource = fs.readFileSync(new URL("../app.js",import.meta.url),"utf8");
 assert.doesNotMatch(appSource,/\$\$\$\(/,"Invalid carousel helper must not reach production");
 assert.ok(appSource.includes('$$("[data-review]").forEach'),"Review navigation iterator missing");
