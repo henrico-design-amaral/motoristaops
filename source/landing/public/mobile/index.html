@@ -154,7 +154,7 @@ h2{font-size:29px;line-height:1.14;font-weight:600;letter-spacing:-.05em;margin:
 @media(prefers-reduced-motion:reduce){.mini-card{transition:none}}
 
 </style>
-<link rel="stylesheet" href="/assets/hallmark-mobile.css?v=20261204">
+<link rel="stylesheet" href="/assets/hallmark-mobile.css?v=20261208-fleet">
 <meta name="author" content="Henrico Amaral">
 <meta name="publisher" content="MotoristaOPS">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -224,32 +224,76 @@ h2{font-size:29px;line-height:1.14;font-weight:600;letter-spacing:-.05em;margin:
 <p class="rail-hint" aria-hidden="true">Deslize para conhecer os serviços <span>→</span></p>
 </section>
 <section class="compact-section compact-fleet" id="veiculos" aria-labelledby="fleet-title">
-<div class="compact-header"><div><p class="kicker">Nossa frota</p><h2 id="fleet-title">O veículo certo para sua agenda.</h2></div></div>
-<p class="compact-intro">Categorias executivas para diferentes necessidades, sempre sob consulta.</p>
-<div class="compact-rail" aria-label="Categorias de veículos; deslize para explorar">
-<a class="mini-card fleet-card" href="#orcamento" data-fill-vehicle="Sedan executivo" aria-label="Consultar disponibilidade de Sedan executivo">
-<img src="/assets/mops-mobile-frota-sedan.webp" alt="Imagem de referência da categoria Sedan executivo" loading="lazy" decoding="async" width="380" height="270">
-<div class="mini-body"><div class="mini-heading"><h3>Sedan executivo</h3><span class="mini-arrow" aria-hidden="true">↗</span></div><div class="fleet-spec">Até 3 passageiros<span aria-hidden="true">·</span>Até 2 malas</div></div>
-</a>
-<a class="mini-card fleet-card" href="#orcamento" data-fill-vehicle="Sedan premium" aria-label="Consultar disponibilidade de Sedan premium">
-<img src="/assets/mops-mobile-frota-sedan-premium.webp" alt="Imagem de referência da categoria Sedan premium" loading="lazy" decoding="async" width="380" height="270">
-<div class="mini-body"><div class="mini-heading"><h3>Sedan premium</h3><span class="mini-arrow" aria-hidden="true">↗</span></div><div class="fleet-spec">Até 3 passageiros<span aria-hidden="true">·</span>Até 2–3 malas</div></div>
-</a>
-<a class="mini-card fleet-card" href="#orcamento" data-fill-vehicle="SUV executivo" aria-label="Consultar disponibilidade de SUV executivo">
-<img src="/assets/mops-mobile-frota-suv.webp" alt="Imagem de referência da categoria SUV executivo" loading="lazy" decoding="async" width="380" height="270">
-<div class="mini-body"><div class="mini-heading"><h3>SUV executivo</h3><span class="mini-arrow" aria-hidden="true">↗</span></div><div class="fleet-spec">Até 5 passageiros<span aria-hidden="true">·</span>Até 4 malas</div></div>
-</a>
-<a class="mini-card fleet-card" href="#orcamento" data-fill-vehicle="Minivan executiva" aria-label="Consultar disponibilidade de Minivan executiva">
-<img src="/assets/mops-mobile-frota-minivan.webp" alt="Imagem de referência da categoria Minivan executiva" loading="lazy" decoding="async" width="380" height="270">
-<div class="mini-body"><div class="mini-heading"><h3>Minivan executiva</h3><span class="mini-arrow" aria-hidden="true">↗</span></div><div class="fleet-spec">Até 6 passageiros<span aria-hidden="true">·</span>Até 6 malas</div></div>
-</a>
-<a class="mini-card fleet-card" href="#orcamento" data-fill-vehicle="Van executiva" aria-label="Consultar disponibilidade de Van executiva">
-<img src="/assets/mops-mobile-frota-van.webp" alt="Imagem de referência da categoria Van executiva" loading="lazy" decoding="async" width="380" height="270">
-<div class="mini-body"><div class="mini-heading"><h3>Van executiva</h3><span class="mini-arrow" aria-hidden="true">↗</span></div><div class="fleet-spec">Até 15 passageiros<span aria-hidden="true">·</span>Até 10 malas</div></div>
-</a>
-</div><p class="rail-hint" aria-hidden="true">Deslize para explorar os veículos <span>→</span></p>
-<p class="fleet-disclaimer">Imagens e capacidades de referência. Modelo, lugares, bagagem e disponibilidade são confirmados na cotação. Atendimento com veículo da operação ou de parceiros.</p>
-</section>
+ <div class="compact-header"><div><p class="kicker">Nossa frota</p><h2 id="fleet-title">Uma categoria para cada necessidade.</h2></div></div>
+ <p class="compact-intro">Escolha o padrão de conforto e espaço. A categoria orienta a solicitação; o veículo exato é confirmado antes da reserva.</p>
+ <div class="fleet-mobile-controls"><button type="button" data-fleet-prev aria-label="Categoria anterior">←</button><output data-fleet-position aria-live="polite">01 / 10</output><button type="button" data-fleet-next aria-label="Próxima categoria">→</button></div>
+ <div class="fleet-mobile-track" id="mobile-fleet-track" role="region" tabindex="0" aria-label="Dez categorias de veículos; deslize para conhecer">
+ <article class="fleet-mobile-card" data-fleet-card>
+ <div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-sedan.webp" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria Sedã executivo" onerror="this.onerror=null;this.src='/assets/mops-mobile-frota-van.webp'"></div>
+ <div class="fleet-mobile-body"><span class="fleet-count">01 / 10</span><h3>Sedã executivo</h3><p class="fleet-mobile-sub">Conforto, discrição e eficiência</p><p class="fleet-mobile-examples">Exemplos: Onix Plus, Virtus, Corolla ou equivalentes</p>
+ <ul><li>Até 3 passageiros</li><li>Referência: até 2 malas</li><li>Deslocamentos urbanos, aeroportos e reuniões</li></ul>
+ <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20Sed%C3%A3%20executivo.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
+<article class="fleet-mobile-card" data-fleet-card>
+ <div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-sedan-premium.webp" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria Sedã premium" onerror="this.onerror=null;this.src='/assets/mops-mobile-frota-van.webp'"></div>
+ <div class="fleet-mobile-body"><span class="fleet-count">02 / 10</span><h3>Sedã premium</h3><p class="fleet-mobile-sub">Luxo e sofisticação acima do padrão</p><p class="fleet-mobile-examples">Exemplos: Mercedes-Benz Classe S, BMW Série 7, Lexus LS ou equivalentes</p>
+ <ul><li>Até 3 passageiros</li><li>Bagagem conforme modelo</li><li>Acabamento superior e experiência mais exclusiva</li></ul>
+ <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20Sed%C3%A3%20premium.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
+<article class="fleet-mobile-card" data-fleet-card>
+ <div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-sedan-premium.webp" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria Sedã blindado" onerror="this.onerror=null;this.src='/assets/mops-mobile-frota-van.webp'"><strong class="fleet-mobile-armor">BLINDADO</strong></div>
+ <div class="fleet-mobile-body"><span class="fleet-count">03 / 10</span><h3>Sedã blindado</h3><p class="fleet-mobile-sub">Proteção com discrição</p><p class="fleet-mobile-examples">Exemplos: Sedãs de diferentes marcas, conforme proteção e configuração</p>
+ <ul><li>Até 3 passageiros</li><li>Bagagem conforme configuração</li><li>Blindado · documentação e proteção verificadas antes da reserva</li></ul>
+ <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20Sed%C3%A3%20blindado.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
+<article class="fleet-mobile-card" data-fleet-card>
+ <div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-suv.webp" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria SUV executivo" onerror="this.onerror=null;this.src='/assets/mops-mobile-frota-van.webp'"></div>
+ <div class="fleet-mobile-body"><span class="fleet-count">04 / 10</span><h3>SUV executivo</h3><p class="fleet-mobile-sub">Versatilidade, altura e conforto</p><p class="fleet-mobile-examples">Exemplos: Kicks, Taos, Corolla Cross ou equivalentes</p>
+ <ul><li>Até 4 passageiros</li><li>Referência: até 4 malas</li><li>Mais altura e espaço interno</li></ul>
+ <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20SUV%20executivo.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
+<article class="fleet-mobile-card" data-fleet-card>
+ <div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-suv.webp" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria SUV premium" onerror="this.onerror=null;this.src='/assets/mops-mobile-frota-van.webp'"></div>
+ <div class="fleet-mobile-body"><span class="fleet-count">05 / 10</span><h3>SUV premium</h3><p class="fleet-mobile-sub">Amplitude, presença e sofisticação</p><p class="fleet-mobile-examples">Exemplos: Tiguan, Commander, Mazda CX-90, Cadillac Escalade ou equivalentes</p>
+ <ul><li>Até 5 passageiros</li><li>Bagagem conforme configuração</li><li>Acabamento superior e espaços amplos</li></ul>
+ <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20SUV%20premium.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
+<article class="fleet-mobile-card" data-fleet-card>
+ <div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-suv.webp" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria SUV blindada" onerror="this.onerror=null;this.src='/assets/mops-mobile-frota-van.webp'"><strong class="fleet-mobile-armor">BLINDADO</strong></div>
+ <div class="fleet-mobile-body"><span class="fleet-count">06 / 10</span><h3>SUV blindada</h3><p class="fleet-mobile-sub">Proteção com porte elevado</p><p class="fleet-mobile-examples">Exemplos: SUVs de diferentes categorias, conforme nível de proteção e configuração</p>
+ <ul><li>Até 4 passageiros</li><li>Bagagem conforme configuração</li><li>Blindado · proteção e documentação verificadas antes da reserva</li></ul>
+ <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20SUV%20blindada.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
+<article class="fleet-mobile-card" data-fleet-card>
+ <div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-minivan.webp" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria Minivan executiva" onerror="this.onerror=null;this.src='/assets/mops-mobile-frota-van.webp'"></div>
+ <div class="fleet-mobile-body"><span class="fleet-count">07 / 10</span><h3>Minivan executiva</h3><p class="fleet-mobile-sub">Conforto para pequenos grupos</p><p class="fleet-mobile-examples">Exemplos: Minivans de passageiros e equivalentes</p>
+ <ul><li>Até 6 passageiros</li><li>Bagagem conforme assentos ocupados</li><li>Embarque prático e cabine versátil</li></ul>
+ <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20Minivan%20executiva.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
+<article class="fleet-mobile-card" data-fleet-card>
+ <div class="fleet-mobile-photo"><img src="/assets/mops-mobile-frota-van.webp" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria Van executiva" onerror="this.onerror=null;this.src='/assets/mops-mobile-frota-van.webp'"></div>
+ <div class="fleet-mobile-body"><span class="fleet-count">08 / 10</span><h3>Van executiva</h3><p class="fleet-mobile-sub">Espaço para equipes e famílias</p><p class="fleet-mobile-examples">Exemplos: Sprinter, Master e vans equivalentes</p>
+ <ul><li>Configuração de 10 a 18 passageiros</li><li>Bagagem conforme lotação</li><li>Transfer coletivo e logística de eventos</li></ul>
+ <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20Van%20executiva.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
+<article class="fleet-mobile-card" data-fleet-card>
+ <div class="fleet-mobile-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Bus_40.jpg/960px-Bus_40.jpg" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria Ônibus executivo" onerror="this.onerror=null;this.src='/assets/mops-mobile-frota-van.webp'"></div>
+ <div class="fleet-mobile-body"><span class="fleet-count">09 / 10</span><h3>Ônibus executivo</h3><p class="fleet-mobile-sub">Viagens e eventos em grupo</p><p class="fleet-mobile-examples">Exemplos: Ônibus rodoviários executivos e equivalentes</p>
+ <ul><li>Capacidade conforme ônibus</li><li>Compartimento de bagagem conforme veículo</li><li>Operação terrestre de maior capacidade</li></ul>
+ <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20%C3%94nibus%20executivo.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article>
+<article class="fleet-mobile-card" data-fleet-card>
+ <div class="fleet-mobile-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Helicopter-parked-at-airport.jpg?width=960" loading="lazy" decoding="async" width="480" height="300" alt="Imagem ilustrativa da categoria Helicóptero" onerror="this.onerror=null;this.src='/assets/mops-mobile-frota-van.webp'"></div>
+ <div class="fleet-mobile-body"><span class="fleet-count">10 / 10</span><h3>Helicóptero</h3><p class="fleet-mobile-sub">Mobilidade aérea personalizada</p><p class="fleet-mobile-examples">Exemplos: Aeronave definida conforme rota, peso e operação</p>
+ <ul><li>Capacidade conforme aeronave</li><li>Limites de peso e volume conforme aeronave</li><li>Operação aérea condicionada a operador habilitado, clima e autorizações</li></ul>
+ <a href="https://wa.me/5511988329725?text=Ol%C3%A1%2C%20MotoristaOPS!%20Gostaria%20de%20consultar%20a%20categoria%20Helic%C3%B3ptero.%20Data%20e%20trajeto%3A%20%5Binformar%5D.%20Passageiros%20e%20bagagens%3A%20%5Binformar%5D.%20Poderiam%20confirmar%20op%C3%A7%C3%B5es%20e%20disponibilidade%3F" target="_blank" rel="noopener noreferrer" class="fleet-mobile-action">Consultar categoria <span aria-hidden="true">→</span></a></div></article></div>
+ <div class="fleet-mobile-amenities"><h3>Serviço de bordo</h3><p>Água · Carregadores · Power bank · Wi-Fi ou conexão compartilhada · Climatização</p><small>Itens previstos nas categorias terrestres, com disponibilidade confirmada na contratação.</small></div>
+ <p class="fleet-disclaimer"><strong>Você escolhe a categoria, não um carro específico.</strong> Fotografias e modelos são ilustrativos. Lotação, malas, blindagem e disponibilidade serão confirmadas antes da reserva.</p>
+ <p class="fleet-mobile-credit">Imagens ilustrativas adicionais: <a href="https://commons.wikimedia.org/wiki/File:Bus_40.jpg" target="_blank" rel="noopener noreferrer">ônibus</a> e <a href="https://commons.wikimedia.org/wiki/File:Helicopter-parked-at-airport.jpg" target="_blank" rel="noopener noreferrer">helicóptero</a> (CC BY-SA 4.0).</p>
+ </section>
+<script>
+(function(){
+const track=document.getElementById('mobile-fleet-track'), section=document.querySelector('.compact-fleet');
+if(!track||!section)return;
+const cards=[...track.querySelectorAll('[data-fleet-card]')];
+const counter=section.querySelector('[data-fleet-position]');
+const sync=()=>{const left=track.getBoundingClientRect().left;const index=cards.reduce((best,item,i)=>Math.abs(item.getBoundingClientRect().left-left)<Math.abs(cards[best].getBoundingClientRect().left-left)?i:best,0);counter.textContent=String(index+1).padStart(2,'0')+' / '+cards.length;};
+section.querySelector('[data-fleet-prev]').addEventListener('click',()=>{const current=Number(counter.textContent.slice(0,2))-1;cards[Math.max(0,current-1)].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',inline:'start',block:'nearest'});});
+section.querySelector('[data-fleet-next]').addEventListener('click',()=>{const current=Number(counter.textContent.slice(0,2))-1;cards[Math.min(cards.length-1,current+1)].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',inline:'start',block:'nearest'});});
+track.addEventListener('scroll',sync,{passive:true});sync();
+})();
+</script>
 <section class="quote" id="orcamento" aria-labelledby="quote-title">
 <p class="kicker">Solicitar orçamento</p>
 <h2 id="quote-title">Conte sobre o seu próximo trajeto.</h2>
@@ -264,7 +308,7 @@ h2{font-size:29px;line-height:1.14;font-weight:600;letter-spacing:-.05em;margin:
 <div class="field full"><label for="destino">Destino</label><div class="mops-address-anchor"><input type="text" name="destino" id="destino" maxlength="200" placeholder="Para onde vamos?" required><div class="mops-places-mount" id="places-destino-mount"></div></div></div>
 <div class="field"><label for="pax">Passageiros</label><input type="number" name="pax" id="pax" min="1" max="99" step="1" inputmode="numeric" placeholder="Ex.: 2" required></div>
 <div class="field"><label for="malas">Malas <span class="optional">(opcional)</span></label><input type="number" name="malas" id="malas" min="0" max="99" step="1" inputmode="numeric" placeholder="Ex.: 2"></div>
-<div class="field full"><label for="veiculo">Preferência de veículo <span class="optional">(opcional)</span></label><select name="veiculo" id="veiculo"><option value="">Preciso de orientação</option><option>Sedan executivo</option><option>Sedan premium</option><option>SUV executivo</option><option>Minivan executiva</option><option>Van executiva</option></select></div>
+<div class="field full"><label for="veiculo">Preferência de veículo <span class="optional">(opcional)</span></label><select name="veiculo" id="veiculo"><option value="">Preciso de orientação</option><option>Sedan executivo</option><option>Sedan premium</option><option>SUV executivo</option><option>Minivan executiva</option><option>Van executiva</option><option>Sedã blindado</option><option>SUV premium</option><option>SUV blindada</option><option>Ônibus executivo</option><option>Helicóptero</option></select></div>
 <div class="field full"><label for="detalhes">Informações adicionais <span class="optional">(opcional)</span></label><textarea name="detalhes" id="detalhes" maxlength="800" rows="3" placeholder="Bagagem especial, paradas, retorno, referência do local..."></textarea></div>
 </div>
 <button class="form-submit" type="submit"><span>Revisar minha solicitação</span><span aria-hidden="true">→</span></button>
