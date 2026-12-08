@@ -101,51 +101,80 @@
   rail.addEventListener("scroll", syncReview, { passive: true });
 
 
-  // Fleet rail: native scrolling, requestAnimationFrame-throttled position feedback.
+  // Fleet rail: native momentum scrolling, interruptible navigation and rAF feedback.
   const fleet = $("#vrail");
   if (fleet) {
     const items = [...fleet.querySelectorAll("[data-fleet-card]")];
     const display = $("[data-fleet-position]");
     const previous = $("[data-fleet-prev]");
     const next = $("[data-fleet-next]");
+    let currentIndex = 0;
+    let targetIndex = 0;
+    let programmaticScroll = false;
     let scheduled = false;
-    const currentIndex = () => {
-      const style = getComputedStyle(fleet);
-      const start = fleet.getBoundingClientRect().left + (parseFloat(style.scrollPaddingInlineStart) || 0);
-      let best = 0;
-      let distance = Infinity;
-      items.forEach((item, index) => {
-        const candidate = Math.abs(item.getBoundingClientRect().left - start);
-        if (candidate < distance) { distance = candidate; best = index; }
-      });
-      return best;
+    let settleTimer = 0;
+
+    const nearestIndex = () => {
+      const left = fleet.getBoundingClientRect().left + 4;
+      return items.reduce((best, item, index) =>
+        Math.abs(item.getBoundingClientRect().left - left) <
+        Math.abs(items[best].getBoundingClientRect().left - left) ? index : best, 0);
     };
-    const update = () => {
-      scheduled = false;
-      const index = currentIndex();
-      display.textContent = String(index + 1).padStart(2, "0") + " / " + items.length;
-      previous.disabled = index === 0;
-      next.disabled = index === items.length - 1;
+    const render = () => {
+      display.textContent = String(targetIndex + 1).padStart(2, "0") + " / " + items.length;
+      previous.disabled = targetIndex === 0;
+      next.disabled = targetIndex === items.length - 1;
     };
-    const scheduleUpdate = () => {
-      if (scheduled) return;
-      scheduled = true;
-      requestAnimationFrame(update);
+    const finishScroll = () => {
+      if (settleTimer) clearTimeout(settleTimer);
+      settleTimer = 0;
+      currentIndex = nearestIndex();
+      targetIndex = currentIndex;
+      programmaticScroll = false;
+      render();
+    };
+    const scheduleSettleFallback = () => {
+      if ("onscrollend" in fleet) return;
+      if (settleTimer) clearTimeout(settleTimer);
+      settleTimer = setTimeout(finishScroll, 180);
     };
     const goTo = (index) => {
-      const target = Math.max(0, Math.min(items.length - 1, index));
-      items[target].scrollIntoView({ behavior: motion() ? "smooth" : "auto", inline: "start", block: "nearest" });
+      targetIndex = Math.max(0, Math.min(items.length - 1, index));
+      currentIndex = targetIndex;
+      programmaticScroll = true;
+      render();
+      items[targetIndex].scrollIntoView({
+        behavior: motion() ? "smooth" : "auto",
+        inline: "start",
+        block: "nearest"
+      });
+      scheduleSettleFallback();
     };
-    previous.addEventListener("click", () => goTo(currentIndex() - 1));
-    next.addEventListener("click", () => goTo(currentIndex() + 1));
-    fleet.addEventListener("scroll", scheduleUpdate, { passive: true });
+    const scheduleUpdate = () => {
+      if (programmaticScroll || scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        currentIndex = nearestIndex();
+        targetIndex = currentIndex;
+        render();
+      });
+    };
+
+    previous.addEventListener("click", () => goTo(targetIndex - 1));
+    next.addEventListener("click", () => goTo(targetIndex + 1));
+    fleet.addEventListener("scroll", () => {
+      scheduleUpdate();
+      scheduleSettleFallback();
+    }, { passive: true });
+    fleet.addEventListener("scrollend", finishScroll);
     fleet.addEventListener("keydown", (event) => {
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
-      goTo(currentIndex() + (event.key === "ArrowRight" ? 1 : -1));
+      goTo(targetIndex + (event.key === "ArrowRight" ? 1 : -1));
     });
     addEventListener("resize", scheduleUpdate, { passive: true });
-    update();
+    render();
   }
 
   // Smooth transitions belong to section entry; the reader never loses content on exit.
