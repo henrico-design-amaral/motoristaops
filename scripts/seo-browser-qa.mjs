@@ -10,7 +10,9 @@ const pages = [
   { name: 'Desktop V2 root 1024', url: BASE+'/', canonical: BASE+'/', viewport: { width: 1024, height: 900 }, v2: true },
   { name: 'Desktop V2 root 768', url: BASE+'/', canonical: BASE+'/', viewport: { width: 768, height: 900 }, v2: true },
   { name: 'V2 namespace alias', url: BASE+'/v2/', canonical: BASE+'/', viewport: { width: 1440, height: 900 }, v2: true },
+  { name: 'Official mobile 320', url: BASE+'/', canonical: BASE+'/', viewport: { width: 320, height: 720 }, userAgent: IPHONE_UA, mobile: true },
   { name: 'Official mobile 390', url: BASE+'/', canonical: BASE+'/', viewport: { width: 390, height: 844 }, userAgent: IPHONE_UA, mobile: true },
+  { name: 'Official mobile 430', url: BASE+'/', canonical: BASE+'/', viewport: { width: 430, height: 932 }, userAgent: IPHONE_UA, mobile: true },
   { name: 'Transfer page', url: BASE+'/servicos/transfer-aeroportos/', canonical: BASE+'/servicos/transfer-aeroportos/', viewport: { width: 390, height: 844 } },
   { name: 'Corporate page', url: BASE+'/servicos/transporte-corporativo/', canonical: BASE+'/servicos/transporte-corporativo/', viewport: { width: 390, height: 844 } },
   { name: 'Hourly chauffeur page', url: BASE+'/servicos/motorista-por-hora/', canonical: BASE+'/servicos/motorista-por-hora/', viewport: { width: 390, height: 844 } },
@@ -63,8 +65,16 @@ for (const [index, item] of pages.entries()) {
       serviceGridColumns: (() => { const el = document.querySelector('#srail'); return el ? getComputedStyle(el).gridTemplateColumns.split(' ').length : null; })(),
       fleetGridDisplay: (() => { const el = document.querySelector('#vrail'); return el ? getComputedStyle(el).display : null; })(),
       fleetGridColumns: (() => { const el = document.querySelector('#vrail'); return el ? getComputedStyle(el).gridTemplateColumns.split(' ').length : null; })(),
-      fleetCardCount: document.querySelectorAll('.fleet-card').length,
+      fleetCardCount: document.querySelectorAll('#vrail .fleet-card').length,
+      fleetCategories: [...document.querySelectorAll('#vrail [data-category]')].map(element => element.dataset.category),
+      fleetPhotoPendingCount: document.querySelectorAll('#vrail [data-image-status="pending"]').length,
       fleetRailDisplay: document.querySelector('#vrail') ? getComputedStyle(document.querySelector('#vrail')).display : null,
+      mobileFleetCardCount: document.querySelectorAll('#mobile-fleet-track [data-fleet-card]').length,
+      mobileFleetCategories: [...document.querySelectorAll('#mobile-fleet-track [data-category]')].map(element => element.dataset.category),
+      mobileFleetPhotoPendingCount: document.querySelectorAll('#mobile-fleet-track [data-image-status="pending"]').length,
+      mobileFleetControlsCount: document.querySelectorAll('.fleet-mobile-controls button').length,
+      mobileFleetPosition: document.querySelector('#mobile-fleet-track') ? document.querySelector('[data-fleet-position]')?.textContent.trim() : '',
+      mobileFleetTrackDisplay: document.querySelector('#mobile-fleet-track') ? getComputedStyle(document.querySelector('#mobile-fleet-track')).display : null,
       formCount: document.querySelectorAll('form').length,
       bookingSectionCount: document.querySelectorAll('#orcamento').length,
       heroQuoteCtaCount: document.querySelectorAll('.v04-hero-cta').length,
@@ -96,6 +106,8 @@ for (const [index, item] of pages.entries()) {
       if (data.viewport > 900) {
         assert.equal(data.serviceGridColumns, 5, item.name+' services must use the five-column desktop grid');
         assert.equal(data.fleetCardCount, 10, item.name+' premium fleet must contain ten categories');
+        assert.deepEqual(data.fleetCategories, ['Sedã executivo','Sedã premium','Sedã blindado','SUV executivo','SUV premium','SUV blindada','Minivan executiva','Van executiva','Ônibus executivo','Helicóptero'], item.name+' fleet category order');
+        assert.equal(data.fleetPhotoPendingCount, 0, item.name+' fleet photo placeholders must not reach production');
         assert.equal(data.fleetRailDisplay, 'flex', item.name+' fleet must be a horizontal carousel');
       } else {
         assert.equal(data.serviceGridDisplay, 'flex', item.name+' services must use the horizontal rail below 901px');
@@ -136,6 +148,15 @@ for (const [index, item] of pages.entries()) {
       assert.equal(data.desktopRelease, '', 'Official mobile must not receive the desktop V2 document');
       assert.equal(data.favicon, '/assets/favicon.svg', 'Official mobile must keep its original shared favicon');
       assert.equal(data.footerCount, 0, 'Official mobile must remain the compact approved version');
+       assert.equal(data.mobileFleetCardCount, 10, item.name+' must contain ten fleet categories');
+       assert.deepEqual(data.mobileFleetCategories, ['Sedã executivo','Sedã premium','Sedã blindado','SUV executivo','SUV premium','SUV blindada','Minivan executiva','Van executiva','Ônibus executivo','Helicóptero'], item.name+' fleet category order');
+       assert.equal(data.mobileFleetPhotoPendingCount, 0, item.name+' fleet photo placeholders must not reach production');
+       assert.equal(data.mobileFleetControlsCount, 2, item.name+' mobile fleet controls');
+       assert.equal(data.mobileFleetPosition, '01 / 10', item.name+' initial fleet position');
+       await page.locator('[data-fleet-next]').click();
+       await page.waitForFunction(() => document.querySelector('[data-fleet-position]')?.textContent.trim() === '02 / 10', null, { timeout: 5000 });
+       await page.locator('[data-fleet-prev]').click();
+       await page.waitForFunction(() => document.querySelector('[data-fleet-position]')?.textContent.trim() === '01 / 10', null, { timeout: 5000 });
       for (const path of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/motorista-por-hora/','/servicos/transporte-eventos/']) {
         assert.ok(await page.locator('a[href="'+path+'"]').count() > 0, 'Official mobile missing internal link '+path);
       }
