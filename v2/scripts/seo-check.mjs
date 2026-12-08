@@ -89,7 +89,7 @@ const actualFleetCategories = [...fleetSectionHtml.matchAll(/data-category="([^"
 assert.deepEqual(actualFleetCategories, expectedFleetCategories, "Fleet categories and order must match the approved sequence");
 const pendingFleetPhotos = [...fleetSectionHtml.matchAll(/data-image-status="pending"/g)].length;
 assert.ok(pendingFleetPhotos === 0 || pendingFleetPhotos === 6, "Preview may contain all six pending photos or all six approved photos, never a partial set");
-const pendingFleetCategories = [...fleetSectionHtml.matchAll(/<article class="fleet-card"[^>]*data-category="([^"]+)"[\\s\\S]*?data-image-status="pending"/g)].map(match => match[1]);
+const pendingFleetCategories = [...fleetSectionHtml.matchAll(/<article class="fleet-card"[^>]*data-category="([^"]+)"[^]*?data-image-status="pending"/g)].map(match => match[1]);
 if (pendingFleetPhotos === 6) assert.deepEqual(pendingFleetCategories, expectedFleetCategories.slice(0,6), "Only the six model-specific photos may remain pending");
 for (const model of ["Toyota Corolla Hybrid Altis Hybrid Premium 2025/2025 — Preto.","Mercedes-Benz C180 W206 2025 — Preto.","Chery Arrizo 6 Pro Max Drive 2025 — Preto.","Chery Tiggo 8 2025.","Jeep Commander 2025 — Preto.","Volvo XC90 2025 — Preto."]) {
   assert.ok(fleetSectionHtml.includes(model), "Missing approved fleet model reference: "+model);
