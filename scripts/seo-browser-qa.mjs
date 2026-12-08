@@ -63,6 +63,8 @@ for (const [index, item] of pages.entries()) {
       serviceGridColumns: (() => { const el = document.querySelector('#srail'); return el ? getComputedStyle(el).gridTemplateColumns.split(' ').length : null; })(),
       fleetGridDisplay: (() => { const el = document.querySelector('#vrail'); return el ? getComputedStyle(el).display : null; })(),
       fleetGridColumns: (() => { const el = document.querySelector('#vrail'); return el ? getComputedStyle(el).gridTemplateColumns.split(' ').length : null; })(),
+      fleetCardCount: document.querySelectorAll('.fleet-card').length,
+      fleetRailDisplay: document.querySelector('#vrail') ? getComputedStyle(document.querySelector('#vrail')).display : null,
       formCount: document.querySelectorAll('form').length,
       bookingSectionCount: document.querySelectorAll('#orcamento').length,
       heroQuoteCtaCount: document.querySelectorAll('.v04-hero-cta').length,
@@ -93,10 +95,11 @@ for (const [index, item] of pages.entries()) {
       assert.equal(data.headerContactCount, 2, item.name+' desktop and mobile nav must offer Fale conosco');
       if (data.viewport > 900) {
         assert.equal(data.serviceGridColumns, 5, item.name+' services must use the five-column desktop grid');
-        assert.equal(data.fleetGridColumns, 5, item.name+' fleet must use the five-column desktop grid');
+        assert.equal(data.fleetCardCount, 10, item.name+' premium fleet must contain ten categories');
+        assert.equal(data.fleetRailDisplay, 'flex', item.name+' fleet must be a horizontal carousel');
       } else {
         assert.equal(data.serviceGridDisplay, 'flex', item.name+' services must use the horizontal rail below 901px');
-        assert.equal(data.fleetGridDisplay, 'flex', item.name+' fleet must use the horizontal rail below 901px');
+        assert.equal(data.fleetRailDisplay, 'flex', item.name+' fleet must use a horizontal carousel');
       }
       const float = page.locator('.wa-float');
       assert.ok(await float.isVisible(), item.name+' floating WhatsApp must be visible');
