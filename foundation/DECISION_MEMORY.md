@@ -202,7 +202,7 @@ O operador determinou que as imagens dos veículos representem com extrema fidel
 A oferta continua organizada por categoria, não como garantia de fornecimento de um modelo específico. Nomes de modelos são referências ilustrativas; modelo exato, configuração, capacidade, bagagem, blindagem, parceiro e disponibilidade são confirmados antes da reserva.
 
 Categorias, ordem e referências solicitadas:
-1. Sedã executivo — Toyota Corolla Hybrid, preto (candidato: Altis Hybrid Premium MY2026/2026).
+1. Sedã executivo — Toyota Corolla Hybrid, preto (candidato: Altis Hybrid Premium MY2025/2025).
 2. Sedã premium — Mercedes-Benz C180 W206, preto (candidato MY2025).
 3. Sedã blindado — Chery Arrizo 6 GSX, preto.
 4. SUV executivo — Chery Tiggo 8 (a cor não foi especificada no pedido).
@@ -217,7 +217,7 @@ Pendências de identificação:
 - A referência Chery Arrizo 6 GSX não coincide com a versão Arrizo 6 vendida no Brasil em 2025, identificada como Pro Max Drive. A GSX aparece em linha anterior. Não substituir silenciosamente: obter decisão do operador.
 - A referência Mercedes-Benz C180 W206 é documentado pela própria Mercedes para a geração 2021–2026. O ano 2025 é candidato; unidade/parceiro no Brasil precisa ser confirmada.
 - A atualização brasileira do Tiggo 8 anunciada pela CAOA em 23/08/2024 é identificada como Tiggo 8 Pro. Confirmar se o nome do card será “Tiggo 8” ou “Tiggo 8 Pro”.
-- Toyota Corolla Hybrid 2025/2026 possui versões Altis Hybrid Premium e GLi Hybrid; a versão visual de referência precisa ser identificada antes de selecionar a foto.
+- Toyota Corolla Hybrid MY2025/2025 possui versões Altis Hybrid Premium e GLi Hybrid; a versão visual de referência precisa ser identificada antes de selecionar a foto.
 - Jeep Commander MY2025 e Volvo XC90 atualizado MY2025 possuem fontes oficiais de referência. A versão/acabamento exatos ainda dependem da unidade ou do parceiro.
 
 Fontes de pesquisa e rastreabilidade estão em `source/landing/FLEET_PHOTOGRAPHY_STANDARD.md`. A pesquisa de modelo/ano não equivale a disponibilidade comercial nem a licença de publicação das fotografias.
