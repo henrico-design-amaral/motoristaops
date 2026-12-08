@@ -53,6 +53,11 @@
       ),
     );
     $$("[data-fleet-pt]").forEach((el) => { el.textContent = el.dataset[["fleetPt","fleetEn","fleetEs"][n]]; });
+    const fleetAriaKey = ["fleetAriaPt","fleetAriaEn","fleetAriaEs"][n];
+    $$("[data-fleet-aria-pt]").forEach((el) => {
+      const label = el.dataset[fleetAriaKey];
+      if (label) el.setAttribute("aria-label", label);
+    });
     $$("[data-review]").forEach((b) =>
       b.setAttribute(
         "aria-label",
@@ -96,31 +101,81 @@
   rail.addEventListener("scroll", syncReview, { passive: true });
 
 
-  // Fleet carousel: one long, keyboard-accessible rail for the ten categories.
+  // Fleet rail: native momentum scrolling, interruptible navigation and rAF feedback.
   const fleet = $("#vrail");
   if (fleet) {
     const items = [...fleet.querySelectorAll("[data-fleet-card]")];
     const display = $("[data-fleet-position]");
-    const currentIndex = () => {
-      const left = fleet.getBoundingClientRect().left;
-      return items.reduce((best, item, i) =>
+    const previous = $("[data-fleet-prev]");
+    const next = $("[data-fleet-next]");
+    let targetIndex = 0;
+    let programmaticScroll = false;
+    let scheduled = false;
+    let settleTimer = 0;
+
+    const nearestIndex = () => {
+      const style = getComputedStyle(fleet);
+      const inset = parseFloat(style.scrollPaddingInlineStart) || 0;
+      const left = fleet.getBoundingClientRect().left + inset;
+      return items.reduce((best, item, index) =>
         Math.abs(item.getBoundingClientRect().left - left) <
-        Math.abs(items[best].getBoundingClientRect().left - left) ? i : best, 0);
+        Math.abs(items[best].getBoundingClientRect().left - left) ? index : best, 0);
     };
-    const update = () => { display.textContent = String(currentIndex()+1).padStart(2,"0")+" / "+items.length; };
-    $("[data-fleet-prev]").addEventListener("click", () => {
-      items[Math.max(0,currentIndex()-1)].scrollIntoView({ behavior: reduced.matches?"instant":"smooth", inline:"start", block:"nearest" });
-    });
-    $("[data-fleet-next]").addEventListener("click", () => {
-      items[Math.min(items.length-1,currentIndex()+1)].scrollIntoView({ behavior: reduced.matches?"instant":"smooth", inline:"start", block:"nearest" });
-    });
-    fleet.addEventListener("scroll", update, {passive:true});
-    fleet.addEventListener("keydown", event => {
-      if(event.key!=="ArrowLeft" && event.key!=="ArrowRight")return;
+    const render = () => {
+      display.textContent = String(targetIndex + 1).padStart(2, "0") + " / " + items.length;
+      previous.disabled = targetIndex === 0;
+      next.disabled = targetIndex === items.length - 1;
+    };
+    const finishScroll = () => {
+      if (settleTimer) clearTimeout(settleTimer);
+      settleTimer = 0;
+      targetIndex = nearestIndex();
+      programmaticScroll = false;
+      render();
+    };
+    const scheduleSettleFallback = () => {
+      if ("onscrollend" in fleet) return;
+      if (settleTimer) clearTimeout(settleTimer);
+      settleTimer = setTimeout(finishScroll, 180);
+    };
+    const goTo = (index) => {
+      targetIndex = Math.max(0, Math.min(items.length - 1, index));
+      programmaticScroll = true;
+      render();
+      const trackRect = fleet.getBoundingClientRect();
+      const itemRect = items[targetIndex].getBoundingClientRect();
+      const inset = parseFloat(getComputedStyle(fleet).scrollPaddingInlineStart) || 0;
+      const delta = itemRect.left - (trackRect.left + inset);
+      const maxScroll = fleet.scrollWidth - fleet.clientWidth;
+      const left = Math.max(0, Math.min(maxScroll, fleet.scrollLeft + delta));
+      fleet.scrollTo({ left, behavior: motion() ? "smooth" : "auto" });
+      scheduleSettleFallback();
+    };
+    const scheduleUpdate = () => {
+      if (programmaticScroll || scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        scheduled = false;
+        targetIndex = nearestIndex();
+        render();
+      });
+    };
+
+    previous.addEventListener("click", () => goTo(targetIndex - 1));
+    next.addEventListener("click", () => goTo(targetIndex + 1));
+    fleet.addEventListener("scroll", () => {
+      scheduleUpdate();
+      scheduleSettleFallback();
+    }, { passive: true });
+    fleet.addEventListener("scrollend", finishScroll);
+    fleet.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       event.preventDefault();
-      items[Math.max(0,Math.min(items.length-1,currentIndex()+(event.key==="ArrowRight"?1:-1)))].scrollIntoView({behavior:reduced.matches?"instant":"smooth",inline:"start",block:"nearest"});
+      goTo(targetIndex + (event.key === "ArrowRight" ? 1 : -1));
     });
-    update();
+    addEventListener("resize", scheduleUpdate, { passive: true });
+    targetIndex = nearestIndex();
+    render();
   }
 
   // Smooth transitions belong to section entry; the reader never loses content on exit.

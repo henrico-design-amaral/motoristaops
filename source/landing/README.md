@@ -38,7 +38,7 @@ A publicação só está concluída após `scripts/verify-public-landing.sh` con
 
 A home em português mantém a URL `https://www.motoristaops.com.br/`. O Apache reescreve internamente `/` para `/mobile/router.php`. O pequeno responder PHP retorna o HTML mobile para User-Agent de smartphone e o HTML desktop caso contrário. Ele envia `Vary: User-Agent` e `Cache-Control: no-store` para evitar misturar versões em caches. Desktop preserva a landing React existente. As rotas `/en/` e `/es/` preservam a experiência responsiva traduzida enquanto não houver versão compacta localizada aprovada.
 
-Estrutura mobile: WhatsApp, formulário, Instagram/TikTok, cinco serviços, cinco categorias e orçamento no fim. Sem CTA redundante de site, separador abaixo dos canais ou botões fixos. Os cartões de categorias e capacidades são ilustrativos e sujeitos a confirmação por Henrico. Formulário prepara a mensagem; não armazena, reserva nem envia sem ação do visitante. O mobile reutiliza o painel aprovado de privacidade e a mesma chave de consentimento `motoristaops.analytics` do desktop. Somente após consentimento carrega GA4 e emite `whatsapp_click`, sem dados pessoais; revogar cancela o carregamento. A URL e o conteúdo visual permanecem os mesmos.
+Estrutura mobile: WhatsApp, formulário, Instagram/TikTok, cinco serviços, dez categorias e orçamento no fim. Sem CTA redundante de site, separador abaixo dos canais ou botões fixos. Os cartões de categorias e capacidades são ilustrativos e sujeitos a confirmação por Henrico. Formulário prepara a mensagem; não armazena, reserva nem envia sem ação do visitante. O mobile reutiliza o painel aprovado de privacidade e a mesma chave de consentimento `motoristaops.analytics` do desktop. Somente após consentimento carrega GA4 e emite `whatsapp_click`, sem dados pessoais; revogar cancela o carregamento. A URL e o conteúdo visual permanecem os mesmos.
 
 Imagens são WebP separados e verificáveis no release-manifest.json; o build reutiliza os WOFF2 Instrument Sans do Vite. O deploy publica `dist/mobile` e o roteador PHP antes do rewrite. Verificação pública compara User-Agent normal/iPhone, cache `Vary`, metadados, canonical, indexação, links e integridade do bundle.
 
@@ -48,3 +48,12 @@ Imagens são WebP separados e verificáveis no release-manifest.json; o build re
 ## Frota — fotografia e referência de modelo
 
 O contrato de categoria, ano/modelo, fidelidade fotográfica, origem, licença e QA das imagens está em `FLEET_PHOTOGRAPHY_STANDARD.md`. Não publicar imagens aproximadas de modelos específicos nem assumir que uma imagem pública de fabricante tem licença comercial.
+
+
+## Frota desktop + mobile — revisão 2026-12-08
+
+A ordem de dez categorias e as referências de modelo são compartilhadas entre a V2 desktop e a home mobile oficial. A adaptação mobile altera apenas a apresentação da seção Frota, com trilho horizontal nativo, botões, contador, suporte a teclado e movimento reduzido. O restante da home mobile permanece fora do escopo.
+
+A revisão da seção é identificada por `data-fleet-revision="fleet-2026-12-08"`. O marcador global `mobile-oficial-2026-11-21` continua identificando a arquitetura mobile aprovada; a alteração é localizada à Frota.
+
+Os seis primeiros cards estão pendentes de fotografias reais e autorização comercial. As imagens atuais de minivan, van, ônibus e helicóptero são preservadas. O manifesto `FLEET_PHOTO_MANIFEST.json` registra origem, titular, permissão, dimensão e SHA-256. O gate `scripts/fleet-release-gate.mjs` bloqueia a publicação até que os seis arquivos estejam aprovados e idênticos nas duas superfícies.

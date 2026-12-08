@@ -1,0 +1,106 @@
+{
+  "schema": "motoristaops.fleet-photo-manifest.v1",
+  "project": "MotoristaOPS",
+  "surface": [
+    "desktop-v2",
+    "official-mobile"
+  ],
+  "status": "PENDING",
+  "minimum_dimensions_px": {
+    "width": 1600,
+    "height": 900
+  },
+  "required_rights": "Commercial use authorization for the MotoristaOPS website must be documented; manufacturer press material alone is not presumed licensed.",
+  "entries": [
+    {
+      "category": "Sedã executivo",
+      "model": "Toyota Corolla Hybrid Altis Hybrid Premium",
+      "model_year": "2025/2025",
+      "color": "Preto",
+      "file": "fleet-corolla-hybrid-2025-black.webp",
+      "status": "PENDING",
+      "source_url": null,
+      "rights_holder": null,
+      "commercial_permission": null,
+      "permission_evidence": null,
+      "width_px": null,
+      "height_px": null,
+      "sha256": null
+    },
+    {
+      "category": "Sedã premium",
+      "model": "Mercedes-Benz C180 W206",
+      "model_year": "2025",
+      "color": "Preto",
+      "file": "fleet-mercedes-c180-w206-2025-black.webp",
+      "status": "PENDING",
+      "source_url": null,
+      "rights_holder": null,
+      "commercial_permission": null,
+      "permission_evidence": null,
+      "width_px": null,
+      "height_px": null,
+      "sha256": null
+    },
+    {
+      "category": "Sedã blindado",
+      "model": "Chery Arrizo 6 Pro Max Drive",
+      "model_year": "2025",
+      "color": "Preto",
+      "file": "fleet-chery-arrizo-6-pro-max-drive-2025-black.webp",
+      "status": "PENDING",
+      "source_url": null,
+      "rights_holder": null,
+      "commercial_permission": null,
+      "permission_evidence": null,
+      "width_px": null,
+      "height_px": null,
+      "sha256": null
+    },
+    {
+      "category": "SUV executivo",
+      "model": "Chery Tiggo 8",
+      "model_year": "2025",
+      "color": null,
+      "file": "fleet-chery-tiggo-8-2025.webp",
+      "status": "PENDING",
+      "source_url": null,
+      "rights_holder": null,
+      "commercial_permission": null,
+      "permission_evidence": null,
+      "width_px": null,
+      "height_px": null,
+      "sha256": null
+    },
+    {
+      "category": "SUV premium",
+      "model": "Jeep Commander",
+      "model_year": "2025",
+      "color": "Preto",
+      "file": "fleet-jeep-commander-2025-black.webp",
+      "status": "PENDING",
+      "source_url": null,
+      "rights_holder": null,
+      "commercial_permission": null,
+      "permission_evidence": null,
+      "width_px": null,
+      "height_px": null,
+      "sha256": null
+    },
+    {
+      "category": "SUV blindada",
+      "model": "Volvo XC90",
+      "model_year": "2025",
+      "color": "Preto",
+      "file": "fleet-volvo-xc90-2025-black.webp",
+      "status": "PENDING",
+      "source_url": null,
+      "rights_holder": null,
+      "commercial_permission": null,
+      "permission_evidence": null,
+      "width_px": null,
+      "height_px": null,
+      "sha256": null
+    }
+  ]
+}
