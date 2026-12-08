@@ -1414,9 +1414,9 @@ main section .section-heading h2,
     height: 100%;
   }
   #srail > .card {
-    border: 1px solid #c9b99d77;
+    border: 1px solid #94754677;
     border-radius: 16px;
-    background: linear-gradient(152deg, #fffaf4, #f1e4d4);
+    background: var(--ivory);
     box-shadow: 0 7px 25px #44351f0e;
     color: var(--ink);
     transition: transform 180ms ease, box-shadow 180ms ease;
