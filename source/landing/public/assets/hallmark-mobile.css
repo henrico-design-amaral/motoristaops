@@ -71,7 +71,7 @@ textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--champag
 .compact-fleet .fleet-mobile-controls button:disabled{opacity:.42;cursor:not-allowed;}
 .compact-fleet .fleet-mobile-controls button:focus-visible,.compact-fleet .fleet-mobile-action:focus-visible{outline:2px solid #C79C5B;outline-offset:4px;}
 .compact-fleet .fleet-mobile-controls output{min-width:56px;text-align:center;color:#C79C5B;font:600 13px/1 "Instrument Sans",sans-serif;font-variant-numeric:tabular-nums;}
-.compact-fleet .fleet-mobile-track{display:flex;gap:16px;padding:4px 24px 16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-inline:24px;scrollbar-width:thin;scrollbar-color:#C79C5B #151518;-webkit-overflow-scrolling:touch;}
+.compact-fleet .fleet-mobile-track{display:flex;gap:16px;padding:4px 24px 16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-snap-stop:normal;overscroll-behavior-inline:auto;scroll-padding-inline:24px;scrollbar-width:thin;scrollbar-color:#C79C5B #151518;-webkit-overflow-scrolling:touch;}
 .compact-fleet .fleet-mobile-card{flex:0 0 min(86vw,380px);scroll-snap-align:start;display:flex;flex-direction:column;min-width:0;border:1px solid #947546;border-radius:12px;overflow:hidden;background:#151518;color:#F3EFE4;}
 .compact-fleet .fleet-mobile-photo-wrap{position:relative;overflow:hidden;background:#070709;}
 .compact-fleet .fleet-mobile-photo{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#070709;}
