@@ -11,6 +11,7 @@ const mobileHtml = fs.readFileSync(path.join(root, "source/landing/public/mobile
 const expectedCategories = ["Sedã executivo","Sedã premium","Sedã blindado","SUV executivo","SUV premium","SUV blindada"];
 
 assert.equal(manifest.schema, "motoristaops.fleet-photo-manifest.v1");
+assert.equal(manifest.status, "APPROVED", "Fleet photo manifest must be approved before deployment");
 assert.equal(manifest.entries.length, 6, "Exactly six model-specific photo records are required");
 assert.deepEqual(manifest.entries.map(entry => entry.category), expectedCategories, "Photo manifest category order");
 
