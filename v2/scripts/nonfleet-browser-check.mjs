@@ -94,6 +94,26 @@ try {
   assert.equal(runtime.footerCount, 1);
 
   await page.locator(".v04-head").screenshot({ path: `${artifactDir}/nonfleet-header-1440.png` });
+  await page.locator("#rodape").scrollIntoViewIfNeeded();
+  await page.locator("#rodape img").evaluateAll((images) => {
+    images.forEach((image) => { image.loading = "eager"; });
+  });
+  await page.waitForFunction(
+    () => [...document.querySelectorAll("#rodape img")].every((image) => image.complete && image.naturalWidth > 0),
+    null,
+    { timeout: 15000 },
+  );
+  const identityAssets = await page.evaluate(() => ({
+    headerLogo: document.querySelector(".v04-head .brand img")?.getAttribute("src"),
+    footerLogo: document.querySelector("#rodape .foot-brand .brand img")?.getAttribute("src"),
+    headerLogoLoaded: (document.querySelector(".v04-head .brand img")?.naturalWidth || 0) > 0,
+    footerLogoLoaded: (document.querySelector("#rodape .foot-brand .brand img")?.naturalWidth || 0) > 0,
+  }));
+  assert.equal(identityAssets.headerLogo, "/v2/assets/logo-main-original-4k.webp");
+  assert.equal(identityAssets.footerLogo, "/v2/assets/logo-main-approved.webp");
+  assert.equal(identityAssets.headerLogoLoaded, true, "Official header logo must load");
+  assert.equal(identityAssets.footerLogoLoaded, true, "Official footer logo must load");
+
   await page.locator("#inicio").screenshot({ path: `${artifactDir}/nonfleet-hero-1440.png` });
   await page.locator("#servicos").screenshot({ path: `${artifactDir}/nonfleet-services-1440.png` });
   await page.locator("#avaliacoes").screenshot({ path: `${artifactDir}/nonfleet-reviews-1440.png` });
