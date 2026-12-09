@@ -68,7 +68,13 @@ for (const [index, item] of pages.entries()) {
       formCount: document.querySelectorAll('form').length,
       bookingSectionCount: document.querySelectorAll('#orcamento').length,
       heroQuoteCtaCount: document.querySelectorAll('.v04-hero-cta').length,
-      headerContactCount: document.querySelectorAll('.v04-nav-contact').length
+      headerContactCount: document.querySelectorAll('.v04-nav-contact').length,
+      reviewPinned: document.querySelector('#avaliacoes')?.classList.contains('is-pinned') || false,
+      reviewStagePosition: document.querySelector('#avaliacoes .reviews-pin-stage') ? getComputedStyle(document.querySelector('#avaliacoes .reviews-pin-stage')).position : '',
+      heroMask: document.querySelector('.hero-copy h1')?.hasAttribute('data-motion-mask') || false,
+      heroMaskRevealed: document.querySelector('.hero-copy h1')?.classList.contains('is-revealed') || false,
+      heroViewTransitionName: document.querySelector('.hero-copy h1') ? getComputedStyle(document.querySelector('.hero-copy h1')).viewTransitionName : '',
+      viewTransitionApi: typeof document.startViewTransition === 'function'
     }));
     assert.ok(data.title.length >= 20, item.name+' title');
     assert.equal(data.h1.length, 1, item.name+' must have exactly one H1');
@@ -79,7 +85,7 @@ for (const [index, item] of pages.entries()) {
     assert.equal(data.twitterImageCount, 1, item.name+' unique Twitter image');
     assert.ok(data.scrollWidth <= data.viewport, item.name+' horizontal overflow: '+data.scrollWidth+' > '+data.viewport);
     assert.doesNotMatch(data.bodyText, /lorem ipsum|your title here|replace this text/i, item.name+' placeholder text');
-    if (item.v2) {
+    if (item.v2 && !item.mobile) {
       assert.equal(data.desktopRelease, 'v2-desktop-2026-12-09', item.name+' desktop release marker');
       assert.equal(data.atendimentoCount, 0, item.name+' removed atendimento section');
       assert.equal(data.footerCount, 1, item.name+' V2 footer');
@@ -93,6 +99,14 @@ for (const [index, item] of pages.entries()) {
       assert.equal(data.bookingSectionCount, 0, item.name+' quote section must be removed');
       assert.equal(data.heroQuoteCtaCount, 1, item.name+' must have one direct hero quote CTA');
       assert.equal(data.headerContactCount, 2, item.name+' desktop and mobile nav must offer Fale conosco');
+      assert.equal(data.reviewPinned, data.viewport >= 1200, item.name+' pinned review story breakpoint');
+      if (data.viewport >= 1200) {
+        assert.equal(data.reviewStagePosition, 'sticky', item.name+' review stage sticky position');
+      }
+      assert.equal(data.heroMask, true, item.name+' Hero title mask');
+      assert.equal(data.heroMaskRevealed, true, item.name+' Hero title revealed');
+      assert.equal(data.heroViewTransitionName, 'mops-hero-title', item.name+' Hero view-transition identity');
+      assert.equal(data.viewTransitionApi, true, item.name+' native View Transition API');
       if (data.viewport > 900) {
         assert.equal(data.serviceGridColumns, 5, item.name+' services must use the five-column desktop grid');
         assert.equal(data.fleetCardCount, 10, item.name+' premium fleet must contain ten categories');
@@ -100,6 +114,64 @@ for (const [index, item] of pages.entries()) {
       } else {
         assert.equal(data.serviceGridDisplay, 'flex', item.name+' services must use the horizontal rail below 901px');
         assert.equal(data.fleetRailDisplay, 'flex', item.name+' fleet must use a horizontal carousel');
+      }
+      if (item.name === 'Desktop V2 root 1440') {
+        await page.mouse.move(140, 420);
+        await page.waitForTimeout(100);
+        const heroTransformBefore = await page.locator('.hero-bg').evaluate(element => getComputedStyle(element).transform);
+        await page.mouse.move(1280, 520);
+        await page.waitForTimeout(140);
+        const heroTransformAfter = await page.locator('.hero-bg').evaluate(element => getComputedStyle(element).transform);
+        assert.notEqual(heroTransformAfter, heroTransformBefore, item.name+' Hero photo pointer parallax');
+
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+        await page.waitForTimeout(80);
+        await page.mouse.move(700, 500);
+        await page.mouse.wheel(0, 420);
+        await page.waitForTimeout(40);
+        const inertiaIntermediate = await page.evaluate(() => window.scrollY);
+        assert.ok(inertiaIntermediate > 0 && inertiaIntermediate < 380, item.name+' desktop inertial scroll interpolation');
+        await page.waitForFunction(() => window.scrollY > 300, null, { timeout: 4000 });
+
+        const story = await page.evaluate(() => {
+          const section = document.querySelector('#avaliacoes');
+          const stage = section.querySelector('.reviews-pin-stage');
+          const rail = section.querySelector('.review-track');
+          return {
+            top: window.scrollY + section.getBoundingClientRect().top,
+            distance: section.offsetHeight - stage.offsetHeight,
+            max: rail.scrollWidth - rail.clientWidth
+          };
+        });
+        await page.evaluate(({ top, distance }) => window.scrollTo({ top: top + distance * 0.5, behavior: 'instant' }), story);
+        await page.waitForTimeout(100);
+        const storyProgress = await page.evaluate(() => {
+          const section = document.querySelector('#avaliacoes');
+          const stage = section.querySelector('.reviews-pin-stage');
+          const rail = section.querySelector('.review-track');
+          const distance = section.offsetHeight - stage.offsetHeight;
+          return {
+            progress: -section.getBoundingClientRect().top / distance,
+            scrollLeft: rail.scrollLeft,
+            max: rail.scrollWidth - rail.clientWidth
+          };
+        });
+        assert.ok(storyProgress.progress > 0.4 && storyProgress.progress < 0.6, item.name+' pinned review progress');
+        assert.ok(storyProgress.scrollLeft > storyProgress.max * 0.35 && storyProgress.scrollLeft < storyProgress.max * 0.65, item.name+' horizontal review progress');
+
+        await page.evaluate(() => {
+          const native = document.startViewTransition.bind(document);
+          window.__mopsViewTransitionCount = 0;
+          document.startViewTransition = (update, options) => {
+            window.__mopsViewTransitionCount += 1;
+            return native(update, options);
+          };
+        });
+        await page.locator('[data-lang="en"]').first().click();
+        await page.waitForFunction(() => document.documentElement.lang === 'en');
+        assert.equal(await page.evaluate(() => window.__mopsViewTransitionCount), 1, item.name+' language View Transition');
+        await page.locator('[data-lang="pt"]').first().click();
+        await page.waitForFunction(() => document.documentElement.lang === 'pt-BR');
       }
       const float = page.locator('.wa-float');
       const heroFloatState = await float.evaluate(element => {
@@ -136,12 +208,27 @@ for (const [index, item] of pages.entries()) {
       assert.equal(overlaps, false, item.name+' floating WhatsApp must not overlap the hero quote CTA');
       await page.locator('#servicos').evaluate(element => element.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(450);
-      const servicesFloatState = await float.evaluate(element => ({
-        hidden: element.classList.contains('is-hidden'),
-        opacity: getComputedStyle(element).opacity
-      }));
-      assert.equal(servicesFloatState.hidden, false, item.name+' WhatsApp must be available between contact areas');
-      assert.ok(Number(servicesFloatState.opacity) > 0.9, item.name+' WhatsApp must remain visually present at services');
+      const servicesFloatState = await float.evaluate(element => {
+        const floatRect = element.getBoundingClientRect();
+        const targets = [...document.querySelectorAll('.v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary')];
+        const overlaps = targets.some(target => {
+          const rect = target.getBoundingClientRect();
+          return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
+        });
+        return {
+          overlaps,
+          hidden: element.classList.contains('is-hidden'),
+          opacity: getComputedStyle(element).opacity,
+          pointerEvents: getComputedStyle(element).pointerEvents,
+          ariaHidden: element.getAttribute('aria-hidden'),
+          tabIndex: element.tabIndex
+        };
+      });
+      assert.equal(servicesFloatState.hidden, servicesFloatState.overlaps, item.name+' WhatsApp must hide only when it covers a service action');
+      assert.equal(servicesFloatState.opacity, servicesFloatState.overlaps ? '0' : '1');
+      assert.equal(servicesFloatState.pointerEvents, servicesFloatState.overlaps ? 'none' : 'auto');
+      assert.equal(servicesFloatState.ariaHidden, String(servicesFloatState.overlaps));
+      assert.equal(servicesFloatState.tabIndex, servicesFloatState.overlaps ? -1 : 0);
       await page.locator('.v2-footer').evaluate(element => element.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(450);
       const footerFloatState = await float.evaluate(element => ({
