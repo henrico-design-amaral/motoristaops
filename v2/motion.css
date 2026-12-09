@@ -1632,3 +1632,112 @@ main section .section-heading h2,
     box-shadow: 0 8px 24px rgba(7,7,9,.08);
   }
 }
+
+
+/* 2026-12-09 — MotoristaOPS motion direction: native inertia, masked type, pinned Hero and view transitions. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  #inicio.hero.v04-hero {
+    display: block;
+    height: 138svh;
+    min-height: 138svh;
+    padding: 0;
+    overflow: clip;
+  }
+  #inicio.hero.v04-hero .v04-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 100svh;
+    overflow: hidden;
+  }
+  #inicio.hero.v04-hero .hero-bg {
+    top: -7%;
+    height: 114%;
+    transform: translate3d(
+      var(--mops-hero-pointer-x, 0px),
+      calc(var(--mops-hero-y, 0px) + var(--mops-hero-pointer-y, 0px)),
+      0
+    ) scale(var(--mops-hero-scale, 1.075));
+    transform-origin: 50% 52%;
+    will-change: transform;
+  }
+  #inicio.hero.v04-hero .v04-scroll-cue {
+    position: fixed;
+    right: 0;
+    bottom: 22px;
+    left: 0;
+    z-index: 8;
+    width: max-content;
+    margin-inline: auto;
+    transition: opacity 260ms ease, transform 260ms ease;
+  }
+  #inicio.hero.v04-hero.mops-pin-passed .v04-scroll-cue {
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+  }
+}
+
+.mops-mask-reveal {
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, .12em, 0);
+  transition:
+    clip-path 900ms cubic-bezier(.22, 1, .36, 1),
+    transform 900ms cubic-bezier(.22, 1, .36, 1);
+  will-change: clip-path, transform;
+}
+.mops-mask-reveal.is-visible {
+  clip-path: inset(0 0 0 0);
+  transform: translate3d(0, 0, 0);
+}
+.hero .hero-copy h1 > .mops-hero-line {
+  display: block;
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, .1em, 0);
+  transition:
+    clip-path 1050ms cubic-bezier(.22, 1, .36, 1),
+    transform 1050ms cubic-bezier(.22, 1, .36, 1);
+}
+.hero .hero-copy h1 > .mops-hero-line.is-visible {
+  clip-path: inset(0 0 0 0);
+  transform: translate3d(0, 0, 0);
+}
+html.mops-motion-ready main section:not(#veiculos) .section-heading h2 {
+  overflow: visible;
+}
+::view-transition-old(mops-section) {
+  animation: mops-view-out 420ms cubic-bezier(.22, 1, .36, 1) both;
+}
+::view-transition-new(mops-section) {
+  animation: mops-view-in 560ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes mops-view-out {
+  to { opacity: 0; transform: translateY(-12px) scale(.992); }
+}
+@keyframes mops-view-in {
+  from { opacity: 0; transform: translateY(18px) scale(.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 900px) {
+  .mops-mask-reveal,
+  .hero .hero-copy h1 > .mops-hero-line {
+    clip-path: none;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #inicio.hero.v04-hero { height: auto; min-height: 100svh; }
+  #inicio.hero.v04-hero .v04-stage { position: relative; top: auto; height: auto; min-height: 100svh; }
+  #inicio.hero.v04-hero .v04-scroll-cue { position: absolute; opacity: 1; transform: none; }
+  #inicio.hero.v04-hero .hero-bg { transform: none !important; will-change: auto; }
+  .mops-mask-reveal,
+  .hero .hero-copy h1 > .mops-hero-line {
+    clip-path: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  ::view-transition-old(mops-section),
+  ::view-transition-new(mops-section) { animation: none !important; }
+}
