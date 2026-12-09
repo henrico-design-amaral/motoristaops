@@ -1632,3 +1632,174 @@ main section .section-heading h2,
     box-shadow: 0 8px 24px rgba(7,7,9,.08);
   }
 }
+
+
+/* MotoristaOPS V2 — motion system 2026-12-09.
+   Native-first, desktop-only inertia, masked text, restrained photo depth and pinned reviews. */
+
+/* Progressive text masks: hidden only after the motion controller has initialized. */
+html.mops-motion-ready [data-motion-mask] {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    clip-path 860ms cubic-bezier(.23, 1, .32, 1),
+    opacity 620ms ease,
+    transform 860ms cubic-bezier(.23, 1, .32, 1);
+  will-change: clip-path, transform, opacity;
+}
+html.mops-motion-ready [data-motion-mask].is-revealed {
+  clip-path: inset(0);
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+#srail > .card:nth-child(2) [data-motion-mask] { transition-delay: 55ms; }
+#srail > .card:nth-child(3) [data-motion-mask] { transition-delay: 110ms; }
+#srail > .card:nth-child(4) [data-motion-mask] { transition-delay: 165ms; }
+#srail > .card:nth-child(5) [data-motion-mask] { transition-delay: 220ms; }
+#srail > .card:nth-child(6) [data-motion-mask] { transition-delay: 275ms; }
+#srail > .card:nth-child(7) [data-motion-mask] { transition-delay: 330ms; }
+#srail > .card:nth-child(8) [data-motion-mask] { transition-delay: 385ms; }
+
+/* The Hero photograph moves independently from the copy and controls. */
+.hero.v04-hero .hero-bg {
+  transform:
+    translate3d(var(--mops-hero-x, 0px), var(--mops-hero-y, 0px), 0)
+    scale(var(--mops-hero-scale, 1.08));
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.v06-scene img {
+  transform: translate3d(0, var(--mops-review-y, 0px), 0) scale(1.04);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* Native View Transitions: cross-document navigation plus same-document language changes. */
+@view-transition {
+  navigation: auto;
+}
+.hero.v04-hero .hero-copy h1 { view-transition-name: mops-hero-title; }
+#servicos .section-heading h2 { view-transition-name: mops-services-title; }
+#avaliacoes .section-heading h2 { view-transition-name: mops-reviews-title; }
+#duvidas .section-heading h2 { view-transition-name: mops-faq-title; }
+::view-transition-old(root) {
+  animation: mops-page-out 150ms ease both;
+}
+::view-transition-new(root) {
+  animation: mops-page-in 300ms cubic-bezier(.23, 1, .32, 1) both;
+}
+::view-transition-old(mops-hero-title),
+::view-transition-old(mops-services-title),
+::view-transition-old(mops-reviews-title),
+::view-transition-old(mops-faq-title) {
+  animation: mops-text-out 130ms ease both;
+}
+::view-transition-new(mops-hero-title),
+::view-transition-new(mops-services-title),
+::view-transition-new(mops-reviews-title),
+::view-transition-new(mops-faq-title) {
+  animation: mops-text-in 300ms cubic-bezier(.23, 1, .32, 1) both;
+}
+html.mops-vt-content::view-transition-old(root),
+html.mops-vt-content::view-transition-new(root) {
+  animation: none;
+}
+@keyframes mops-page-out {
+  to { opacity: 0; filter: blur(2px); }
+}
+@keyframes mops-page-in {
+  from { opacity: 0; filter: blur(2px); }
+  to { opacity: 1; filter: blur(0); }
+}
+@keyframes mops-text-out {
+  to { opacity: 0; transform: translate3d(0, -5px, 0); filter: blur(1px); }
+}
+@keyframes mops-text-in {
+  from { opacity: 0; transform: translate3d(0, 7px, 0); filter: blur(1px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+
+/* Pinned horizontal review story: vertical progress controls the existing native rail. */
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  #avaliacoes.is-pinned {
+    display: block;
+    height: var(--mops-review-story-height, 240svh);
+    min-height: 0;
+    padding-block: 0;
+    overflow: clip;
+  }
+  #avaliacoes .reviews-pin-stage {
+    position: sticky;
+    top: var(--v04-header, 88px);
+    height: calc(100svh - var(--v04-header, 88px));
+    min-height: min(560px, calc(100svh - var(--v04-header, 88px)));
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  #avaliacoes .v06-scene {
+    position: absolute;
+    inset: -48px 0;
+    z-index: -2;
+    margin: 0;
+  }
+  #avaliacoes .review-grid {
+    position: relative;
+    z-index: 1;
+    width: min(1250px, calc(100% - 2 * var(--v04-edge, 24px)));
+    max-width: 1250px;
+    margin-inline: auto;
+  }
+  #avaliacoes .review-window {
+    overflow: hidden;
+  }
+  #avaliacoes .review-track {
+    scroll-behavior: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  #avaliacoes .review-track::-webkit-scrollbar {
+    display: none;
+  }
+}
+@media (max-width: 1199px), (prefers-reduced-motion: reduce) {
+  #avaliacoes .reviews-pin-stage {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 0;
+    display: block;
+    overflow: visible;
+  }
+}
+
+/* Accessibility is authoritative: reduced motion removes every added movement. */
+@media (prefers-reduced-motion: reduce) {
+  html.mops-motion-ready [data-motion-mask],
+  html.mops-motion-ready [data-motion-mask].is-revealed {
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+  .hero.v04-hero .hero-bg,
+  .v06-scene img {
+    transform: none !important;
+    will-change: auto !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(mops-hero-title),
+  ::view-transition-new(mops-hero-title),
+  ::view-transition-old(mops-services-title),
+  ::view-transition-new(mops-services-title),
+  ::view-transition-old(mops-reviews-title),
+  ::view-transition-new(mops-reviews-title),
+  ::view-transition-old(mops-faq-title),
+  ::view-transition-new(mops-faq-title) {
+    animation: none !important;
+  }
+}
