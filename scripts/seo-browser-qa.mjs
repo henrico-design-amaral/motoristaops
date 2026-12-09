@@ -121,7 +121,13 @@ for (const [index, item] of pages.entries()) {
       assert.ok(await float.isVisible(), item.name+' WhatsApp should remain visible at services');
       await page.locator('.v2-footer').evaluate(element => element.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(450);
-      assert.ok(await float.isVisible(), item.name+' WhatsApp should remain visible at the footer');
+      assert.equal(await float.isVisible(), false, item.name+' WhatsApp must hide while it overlaps the footer');
+      const footerFloatState = await float.evaluate(element => ({
+        ariaHidden: element.getAttribute('aria-hidden'),
+        tabIndex: element.tabIndex
+      }));
+      assert.equal(footerFloatState.ariaHidden, 'true', item.name+' hidden WhatsApp must be removed from the accessibility tree');
+      assert.equal(footerFloatState.tabIndex, -1, item.name+' hidden WhatsApp must leave keyboard navigation');
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(450);
       assert.ok(await float.isVisible(), item.name+' WhatsApp should remain visible at the hero');
