@@ -94,6 +94,19 @@ try {
   assert.equal(runtime.footerCount, 1);
 
   await page.locator(".v04-head").screenshot({ path: `${artifactDir}/nonfleet-header-1440.png` });
+  await page.locator("#servicos").scrollIntoViewIfNeeded();
+  await page.waitForFunction(
+    () => !document.querySelector(".wa-float")?.classList.contains("is-hidden"),
+    null,
+    { timeout: 5000 },
+  );
+  const floatBetweenSections = await page.locator(".wa-float").evaluate((element) => ({
+    ariaHidden: element.getAttribute("aria-hidden"),
+    tabIndex: element.tabIndex,
+  }));
+  assert.equal(floatBetweenSections.ariaHidden, "false");
+  assert.equal(floatBetweenSections.tabIndex, 0);
+
   await page.locator("#rodape").scrollIntoViewIfNeeded();
   await page.locator("#rodape img").evaluateAll((images) => {
     images.forEach((image) => { image.loading = "eager"; });
@@ -103,6 +116,15 @@ try {
     null,
     { timeout: 15000 },
   );
+  const floatAtFooter = await page.locator(".wa-float").evaluate((element) => ({
+    hidden: element.classList.contains("is-hidden"),
+    ariaHidden: element.getAttribute("aria-hidden"),
+    tabIndex: element.tabIndex,
+  }));
+  assert.equal(floatAtFooter.hidden, true, "Floating WhatsApp must hide when it overlaps the footer");
+  assert.equal(floatAtFooter.ariaHidden, "true");
+  assert.equal(floatAtFooter.tabIndex, -1);
+
   const identityAssets = await page.evaluate(() => ({
     headerLogo: document.querySelector(".v04-head .brand img")?.getAttribute("src"),
     footerLogo: document.querySelector("#rodape .foot-brand .brand img")?.getAttribute("src"),
