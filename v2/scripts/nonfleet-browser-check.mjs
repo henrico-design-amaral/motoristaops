@@ -40,19 +40,26 @@ page.on("requestfailed", (request) => {
 });
 
 try {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   const response = await page.goto(`${baseUrl}/v2/`, { waitUntil: "domcontentloaded" });
   assert.equal(response?.status(), 200, "V2 desktop preview must return HTTP 200");
 
   await page.waitForFunction(
-    () => Boolean(window.MotoristaIconSystem) &&
+    () => Boolean(window.MotoristaMotion) && Boolean(window.MotoristaIconSystem) &&
       document.querySelectorAll("svg[data-mo-icon] > path, svg[data-mo-icon] > rect, svg[data-mo-icon] > circle").length > 0,
     null,
     { timeout: 10000 },
   );
   await page.evaluate(() => document.fonts.ready.then(() => true));
 
-  await page.locator("#servicos").scrollIntoViewIfNeeded();
+  await page.locator("#servicos .section-heading h2").scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollBy(0, 180));
+  await page.waitForFunction(
+    () => document.querySelector("#servicos .section-heading h2")?.classList.contains("is-visible"),
+    null,
+    { timeout: 5000 },
+  );
+
   await page.locator("#servicos img").evaluateAll((images) => {
     images.forEach((image) => { image.loading = "eager"; });
   });
@@ -71,6 +78,15 @@ try {
     const serviceLinks = [...document.querySelectorAll("#srail > .card")];
     return {
       iconSystemVersion: window.MotoristaIconSystem?.version,
+      motionVersion: window.MotoristaMotion?.version,
+      motionScrollMode: window.MotoristaMotion?.smoothScroll,
+      supportsViewTransitions: window.MotoristaMotion?.supportsViewTransitions,
+      rootScrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+      heroPinHeight: document.querySelector("#inicio")?.getBoundingClientRect().height,
+      heroStagePosition: document.querySelector("#inicio .v04-stage") ? getComputedStyle(document.querySelector("#inicio .v04-stage")).position : "",
+      heroImageTransform: document.querySelector("#inicio .hero-bg") ? getComputedStyle(document.querySelector("#inicio .hero-bg")).transform : "",
+      heroMaskCount: document.querySelectorAll(".hero .hero-copy h1 > .mops-hero-line").length,
+
       iconCount: icons.length,
       allIconsRendered: icons.every((icon) => icon.children.length > 0 && icon.getAttribute("stroke-width") === "1.75"),
       serviceCards: serviceCards.length,
@@ -95,6 +111,14 @@ try {
   });
 
   assert.equal(runtime.iconSystemVersion, "0.574.0");
+  assert.equal(runtime.motionVersion, "2026.12.09");
+  assert.equal(runtime.motionScrollMode, "native");
+  assert.equal(runtime.rootScrollBehavior, "smooth");
+  assert.ok(runtime.heroPinHeight >= 1370, "Desktop Hero must provide a short pinned scrollytelling track at 1440px");
+  assert.equal(runtime.heroStagePosition, "sticky");
+  assert.notEqual(runtime.heroImageTransform, "none", "Hero image must use a live scroll/pointer transform");
+  assert.equal(runtime.heroMaskCount, 2, "Both approved Hero H1 lines must reveal by mask");
+
   assert.equal(runtime.iconCount, 31);
   assert.equal(runtime.allIconsRendered, true, "Every non-fleet icon must render through MotoristaIconSystem");
   assert.equal(runtime.serviceCards, 8);
@@ -182,8 +206,36 @@ try {
   assert.equal(identityAssets.headerLogoLoaded, true, "Official header logo must load");
   assert.equal(identityAssets.footerLogoLoaded, true, "Official footer logo must load");
 
-  await page.locator("#inicio").screenshot({ path: `${artifactDir}/nonfleet-hero-1440.png` });
+  await page.evaluate(() => {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
+  await page.waitForTimeout(80);
+  await page.screenshot({ path: `${artifactDir}/nonfleet-hero-1440.png` });
+  await page.evaluate(() => window.scrollTo({ top: Math.round(innerHeight * 0.22), behavior: "instant" }));
+  await page.waitForTimeout(80);
+  await page.screenshot({ path: `${artifactDir}/nonfleet-hero-pin-1440.png` });
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.locator("#servicos").screenshot({ path: `${artifactDir}/nonfleet-services-1440.png` });
+  const viewTransitionReady = await page.evaluate(() =>
+    typeof document.startViewTransition === "function" &&
+    window.MotoristaMotion?.supportsViewTransitions === true
+  );
+  assert.equal(viewTransitionReady, true, "Chromium must support the native section View Transition");
+  await page.locator('.v04-head a[href="#avaliacoes"]').first().click();
+  await page.waitForFunction(() => location.hash === "#avaliacoes", null, { timeout: 5000 });
+  await page.waitForFunction(
+    () => document.querySelector("#avaliacoes")?.getBoundingClientRect().top >= 70 &&
+      document.querySelector("#avaliacoes")?.getBoundingClientRect().top <= 110,
+    null,
+    { timeout: 5000 },
+  );
+  await page.waitForFunction(
+    () => !document.querySelector(".mops-view-active"),
+    null,
+    { timeout: 5000 },
+  );
+
   await page.locator("#avaliacoes").screenshot({ path: `${artifactDir}/nonfleet-reviews-1440.png` });
   await page.locator("#duvidas").screenshot({ path: `${artifactDir}/nonfleet-faq-1440.png` });
   await page.locator("#rodape").screenshot({ path: `${artifactDir}/nonfleet-footer-1440.png` });
@@ -267,6 +319,16 @@ try {
   assert.equal(faqFocus.outlineColor, "rgb(21, 21, 24)");
   assert.equal(faqFocus.outlineWidth, "3px");
 
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const reducedHero = await page.locator("#inicio").evaluate((element) => ({
+    height: element.getBoundingClientRect().height,
+    stagePosition: getComputedStyle(element.querySelector(".v04-stage")).position,
+    imageTransform: getComputedStyle(element.querySelector(".hero-bg")).transform,
+  }));
+  const viewportHeight = await page.evaluate(() => window.innerHeight);
+  assert.ok(reducedHero.height < viewportHeight * 1.2, "Reduced motion must remove the pinned Hero scroll track");
+  assert.notEqual(reducedHero.stagePosition, "sticky");
+  assert.equal(reducedHero.imageTransform, "none");
   const reducedMotion = await page.locator("#srail > .card").first().evaluate((element) => getComputedStyle(element).transitionDuration);
   assert.equal(reducedMotion, "0s", "Service cards must respect prefers-reduced-motion");
 

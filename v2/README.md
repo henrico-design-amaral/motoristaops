@@ -4,8 +4,9 @@ A V2 é a versão desktop oficial em substituição à experiência desktop V1 n
 
 ## Estrutura
 - `index.html`: estrutura semântica, navegação, conteúdo, contato direto por WhatsApp e metadados da versão desktop.
-- `reference.css` e `motion.css`: identidade visual, layout responsivo, estados e movimento.
+- `reference.css` e `motion.css`: identidade visual, layout responsivo, estados e movimento. `motion.css` mantém o pin da Hero apenas em desktop e respeita `prefers-reduced-motion`.
 - `assets/nonfleet-polish.css`: refinamentos isolados de serviços, foco e contato flutuante; não contém seletores da Frota.
+- `assets/motorista-motion.js`: controlador local e progressivo de scroll nativo, máscaras tipográficas, movimento de profundidade da Hero, pin editorial e View Transitions.
 - `assets/motorista-icons.js`: MotoristaIconSystem, com Lucide Icons 0.574.0, renderização estática por DOM e sem CDN.
 - `content.js`: conteúdo em português, inglês e espanhol.
 - `app.js`: menu, idiomas, carrosséis, movimento e controle contextual do WhatsApp flutuante.
