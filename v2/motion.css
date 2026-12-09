@@ -1705,6 +1705,9 @@ main section .section-heading h2,
 html.mops-motion-ready main section:not(#veiculos) .section-heading h2 {
   overflow: visible;
 }
+.mops-view-active {
+  view-transition-name: mops-section;
+}
 ::view-transition-old(mops-section) {
   animation: mops-view-out 420ms cubic-bezier(.22, 1, .36, 1) both;
 }
