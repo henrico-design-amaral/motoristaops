@@ -1,0 +1,62 @@
+/* MotoristaOPS V2 desktop — non-fleet quality corrections only.
+ * The fleet section is deliberately excluded from this stylesheet.
+ */
+#srail > .card {
+  border-radius: 12px;
+  box-shadow: none;
+  transition: border-color 160ms ease;
+}
+
+#srail > .card:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--ink);
+}
+
+#srail .service-symbol {
+  display: block;
+  width: 32px;
+  height: 32px;
+  color: var(--ink);
+  stroke-width: 1.75;
+}
+
+#srail .roundarr .mo-icon,
+#duvidas summary .mo-icon,
+#avaliacoes .ctrls .mo-icon,
+.v04-head .burger .mo-icon,
+.v04-hero-cta .mo-icon,
+.footcontact .mo-icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.75;
+}
+
+#srail > .card:focus-visible,
+#duvidas summary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+  box-shadow: none;
+}
+
+.wa-float:focus-visible {
+  border: 3px solid var(--ink);
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+@media (min-width: 901px) {
+  #srail > .card:nth-child(6) { grid-column: 2; }
+  #srail > .card:nth-child(7) { grid-column: 3; }
+  #srail > .card:nth-child(8) { grid-column: 4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #srail > .card,
+  #srail > .card:hover {
+    transition: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
