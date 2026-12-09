@@ -115,3 +115,17 @@ O Brand Book V2 aprovado (decisões efetivas em 18/09/2026) contém referência 
 - Deploy de produção e QA pós-deploy: PENDENTES.
 - Não declarar release aprovado ou publicado antes dos gates e da verificação de produção.
 
+
+
+## 2026-12-09 — V2 editorial typography & motion / PR pending
+
+**Status: PENDENTE — implementação no branch; CI, inspeção final de capturas, merge e deploy ainda não concluídos.**
+
+Fonte de referência: `MotoristaOPS-Hero-Scroll(20261209-134041).html`, fornecido pelo operador. O anexo foi usado como referência de hierarquia e estrutura, não como substituto de conteúdo, marca ou assets aprovados.
+
+- Visual Lock atualizado para a exceção tipográfica da V2 desktop: Instrument Serif em H1 Hero, H2 editoriais, H3 de Serviços e títulos editoriais da Frota; Instrument Sans em navegação, textos de apoio, labels, controles, CTAs e dados.
+- Não houve alteração nos masters de logo, fotos aprovadas, conteúdo comercial, rotas ou HTML mobile oficial.
+- Implementados em HTML/CSS/JS nativos: smooth wheel scroll com inércia (desktop fine-pointer), texto por máscara, parallax sutil da fotografia original da Hero, scrollytelling com pin horizontal nas avaliações e View Transitions para navegação interna.
+- Fallback: tablet usa trilho horizontal nativo nas avaliações; mobile oficial permanece fora do escopo; `prefers-reduced-motion` desativa inércia, parallax, pin e transições.
+- Frota: HTML, imagens e conteúdo preservados; o novo pin está limitado a Avaliações e o reveal de texto não seleciona elementos da Frota.
+- QA planejado: 1440/1280 px com pin/inércia; 1024/768 px com fallback; teclado, touch, reduced motion, console, erros de rede, overflow e screenshots por seção.
