@@ -127,6 +127,8 @@ try {
   assert.equal(initialMotion.pinnedScrollytellingEnabled, true, "Desktop review scrollytelling must be pinned");
   assert.equal(initialMotion.viewTransitionsEnabled, true, "Chromium must expose View Transitions");
 
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(120);
   await page.mouse.move(1180, 480);
   await page.waitForTimeout(100);
   const heroTransform = await page.locator(".hero-bg").evaluate((element) => getComputedStyle(element).transform);
@@ -173,9 +175,10 @@ try {
   const pinMiddle = await page.evaluate(() => ({
     transform: getComputedStyle(document.querySelector("#avaliacoes .review-track")).transform,
     frameTop: document.querySelector("#avaliacoes .review-grid").getBoundingClientRect().top,
+    headerHeight: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header")) || 0,
   }));
   assert.notEqual(pinMiddle.transform, "none", "Review cards must move horizontally during pinned vertical scroll");
-  assert.ok(Math.abs(pinMiddle.frameTop - 64) < 3, "Review narrative frame must remain pinned beneath the header");
+  assert.ok(Math.abs(pinMiddle.frameTop - pinMiddle.headerHeight) < 3, "Review narrative frame must remain pinned beneath the header");
   await page.locator("#duvidas").scrollIntoViewIfNeeded();
   await page.waitForTimeout(100);
 
