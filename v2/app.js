@@ -68,10 +68,26 @@
   let wheelTarget = window.scrollY;
   let wheelFrame = 0;
   let wheelTime = 0;
+  let previousScrollBehavior = null;
+  function beginWheelInertia() {
+    if (previousScrollBehavior !== null) return;
+    previousScrollBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = "auto";
+  }
+  function endWheelInertia() {
+    if (previousScrollBehavior === null) return;
+    if (previousScrollBehavior) {
+      document.documentElement.style.scrollBehavior = previousScrollBehavior;
+    } else {
+      document.documentElement.style.removeProperty("scroll-behavior");
+    }
+    previousScrollBehavior = null;
+  }
   function cancelWheelInertia() {
     if (wheelFrame) cancelAnimationFrame(wheelFrame);
     wheelFrame = 0;
     wheelTarget = window.scrollY;
+    endWheelInertia();
   }
   function wheelInertiaFrame(now) {
     const elapsed = Math.min(32, now - wheelTime || 16.667);
@@ -83,6 +99,7 @@
     if (Math.abs(wheelTarget - next) < 0.65) {
       window.scrollTo(0, wheelTarget);
       wheelFrame = 0;
+      endWheelInertia();
       return;
     }
     wheelFrame = requestAnimationFrame(wheelInertiaFrame);
@@ -111,6 +128,7 @@
     event.preventDefault();
     wheelTarget = Math.max(0, Math.min(max, desired));
     if (!wheelFrame) {
+      beginWheelInertia();
       wheelTime = performance.now();
       wheelFrame = requestAnimationFrame(wheelInertiaFrame);
     }
@@ -211,13 +229,15 @@
       updateReviewStory();
     });
   }
-  function goToReview(index) {
-    const targetIndex = (index + quotes.length) % quotes.length;
+  function goToReview(direction) {
     const step = quotes[0].getBoundingClientRect().width +
       (parseFloat(getComputedStyle(rail).gap) || 0);
     const max = Math.max(0, rail.scrollWidth - rail.clientWidth);
+    let targetLeft = rail.scrollLeft + direction * step;
+    if (targetLeft > max + 4) targetLeft = 0;
+    if (targetLeft < -4) targetLeft = max;
+    targetLeft = clamp(targetLeft, 0, max);
     if (reviewSection.classList.contains("is-pinned") && max > 1 && reviewStage) {
-      const targetLeft = Math.min(max, targetIndex * step);
       const distance = Math.max(1, reviewSection.offsetHeight - reviewStage.offsetHeight);
       const progress = targetLeft / max;
       const sectionTop = window.scrollY + reviewSection.getBoundingClientRect().top;
@@ -228,13 +248,13 @@
       return;
     }
     rail.scrollTo({
-      left: Math.min(max, targetIndex * step),
+      left: targetLeft,
       behavior: motion() ? "smooth" : "instant",
     });
   }
-  $$("[data-review]").forEach((button) =>
+  $("[data-review]").forEach((button) =>
     button.addEventListener("click", () => {
-      goToReview(currentReviewIndex() + Number(button.dataset.review));
+      goToReview(Number(button.dataset.review));
     }),
   );
   rail.addEventListener("scroll", syncReview, { passive: true });
