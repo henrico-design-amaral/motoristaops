@@ -63,11 +63,13 @@ Execution and QA:
 ## Typography
 
 - **Instrument Sans is the default type family across MotoristaOPS production surfaces.**
-- **Approved V2 hero exception:** Instrument Serif is permitted only for the V2 hero's two-line editorial H1. Use Roman for the first line and Italic for the second line.
-- Navigation, interface, body copy, forms, labels, controls and all other production text remain Instrument Sans.
+- **V2 desktop editorial exception approved 2026-12-09:** Instrument Serif is used for the Hero H1, editorial section H2 headings, service-card H3 headings and fleet editorial headings, matching the serif roles in the supplied Hero & Scroll reference.
+- Instrument Sans remains in navigation, interface, body copy, descriptions, captions, forms, labels, counters, controls, CTAs and all supporting text.
+- The exception is restricted to the V2 desktop landing. The official mobile surface and other brand deliverables retain their existing typography contract.
 - Use Regular, Medium/Semibold, Bold, ExtraBold and legitimate variants of Instrument Sans according to function and legibility.
+- Use the approved Instrument Serif Roman and Italic files only; do not substitute Cormorant Garamond or another serif.
 - Avoid Light/Thin for reading text.
-- Do not introduce Bebas Neue, substitute display families, provider-default fonts or any other typeface. Instrument Serif must not be used outside the approved V2 hero H1 without a separate approval.
+- Do not introduce Bebas Neue, provider-default fonts or any other typeface.
 - Lettering embedded inside an exact official logo/signature asset is protected artwork and must never be retyped or treated as an alternate font family.
 
 ## Color
@@ -332,3 +334,15 @@ A instalação documentada pelo fornecedor é voltada a Claude Code/CLI. Neste a
 
 ### Fleet photography preflight
 Before selecting, generating, editing or publishing fleet-category imagery, read `source/landing/FLEET_PHOTOGRAPHY_STANDARD.md`. Verify model, generation, year/model, trim, color, image provenance and commercial usage rights. Do not use approximate or generated vehicle imagery as proof of a named model.
+
+## V2 desktop motion system — 2026-12-09
+
+The supplied `MotoristaOPS-Hero-Scroll` HTML is a structure and motion reference, not a replacement site or source of brand assets. Keep the approved V2 content and composition; adapt its editorial hierarchy and implement five specific motion behaviors:
+
+1. **Inertial smooth scroll:** desktop fine-pointer wheel input only; touch, keyboard, nested horizontal rails, form controls and reduced-motion preferences retain native behavior.
+2. **Mask text reveal:** editorial headings reveal through a vertical clip mask once as they enter view. Content remains readable if JavaScript or motion is unavailable.
+3. **Living Hero photography:** original approved Hero photo receives restrained scroll and pointer parallax; copy and controls remain stationary.
+4. **Pinned scrollytelling:** the reviews section pins its editorial frame while the existing review cards move horizontally in response to vertical scroll. At tablet/mobile widths, fall back to the existing native horizontal review rail.
+5. **View Transitions:** supported browsers use the View Transition API for in-page section navigation; unsupported browsers retain native anchor navigation.
+
+Implementation contract: HTML/CSS/vanilla JavaScript, requestAnimationFrame, IntersectionObserver, ResizeObserver and View Transition API only; no new animation dependency. Motion is progressive enhancement, uses transform/opacity/clip-path rather than layout animation where possible, respects `prefers-reduced-motion`, and must not alter the official mobile HTML or fleet assets/content.
