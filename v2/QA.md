@@ -91,3 +91,20 @@ After a successful V2 deployment, `.github/workflows/seo-browser-qa.yml` runs Pl
 - Root and V2 custom 404 pages.
 
 The browser run checks canonical URLs, release markers, H1, SEO metadata, overflow, console/page errors, local Instrument Serif requests, WhatsApp visibility outside the quote form and automatic hiding while the form is visible. Full-page screenshots and a JSON result are uploaded as the `motoristaops-production-browser-qa` artifact for manual inspection. Automated browser success is not human visual approval.
+
+
+## 2026-12-08 — V2 desktop fora da Frota / PR #200
+
+**Status: PENDENTE — implementação versionada; CI e browser QA não observados; não publicado.**
+
+- Branch: `fix/v2-nonfleet-quality-20261208`.
+- PR: https://github.com/henrico-design-amaral/motoristaops/pull/200
+- Escopo alterado: `.github/workflows/seo-v2-ci.yml`, `source/ICONOGRAPHY.md`, `v2/assets/motorista-icons.js`, `v2/assets/nonfleet-polish.css`, `v2/index.html`, `v2/app.js`, `v2/scripts/nonfleet-quality-check.mjs` e `v2/scripts/nonfleet-browser-check.mjs`.
+- Frota: o bloco `#veiculos` foi comparado entre branch e `main`; conteúdo idêntico (16.721 caracteres).
+- Mobile: nenhum arquivo da home mobile oficial, assets mobile ou roteador foi alterado.
+- Auditoria estrutural do snapshot: PASS — oito cards de serviço; oito imagens com lazy loading; 31 ícones funcionais semânticos; uma marca WhatsApp preservada; 81 IDs de tradução com conteúdo PT/EN/ES; textos, links e fontes das imagens de serviços preservados; zero atributos `target`/`rel` duplicados.
+- Contraste calculado: Grafite/Marfim 15,86:1; Champagne Sombra/Marfim 3,74:1. O primeiro excede WCAG AA para texto normal; o segundo excede 3:1 para elementos não textuais.
+- GitHub Actions: nenhuma execução associada ao HEAD foi retornada pelo conector nesta sessão. O workflow foi incluído no PR, mas não se considera executado.
+- Playwright, screenshots, inspeção visual e deploy: PENDENTES.
+- Não declarar release aprovado ou publicado antes dos gates e da verificação de produção.
+
