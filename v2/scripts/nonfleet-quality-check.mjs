@@ -86,9 +86,9 @@ assert.match(cssRules, /#srail\s*\.service-symbol\s*\{[^}]*width:\s*32px/i, "Ser
 assert.match(cssRules, /#srail\s*\.service-symbol\s*\{[^}]*color:\s*var\(--ink\)/i, "Service icons on Marfim must use Graphite");
 assert.match(cssRules, /#srail\s*>\s*\.card:focus-visible\s*,\s*#duvidas\s+summary:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--ink\)/i, "Focus indicators on light surfaces must use a high-contrast outline");
 assert.match(cssRules, /\.wa-float:focus-visible/i, "Floating WhatsApp focus state must remain explicit");
-assert.match(appSource, /const floatingContact = \\$\\("\\.wa-float"\\)/, "Floating WhatsApp must have a runtime visibility controller");
-assert.match(appSource, /contactExclusions = \\[[\\s\\S]*?\\$\\("\\.v04-hero-cta"\\)[\\s\\S]*?\\$\\("\\.v2-footer"\\)/, "Floating WhatsApp exclusions must use the current hero CTA and footer, not the removed form");
-assert.match(appSource, /getBoundingClientRect\\(\\)[\\s\\S]*?is-hidden[\\s\\S]*?aria-hidden[\\s\\S]*?tabIndex/, "Floating WhatsApp overlap must be measured and removed from keyboard navigation");
+assert.ok(appSource.includes('const floatingContact = $(".wa-float");'), "Floating WhatsApp must have a runtime visibility controller");
+assert.ok(appSource.includes('$(".v04-hero-cta")') && appSource.includes('$(".v2-footer")') && !appSource.includes('$("#orcamento")'), "Floating WhatsApp exclusions must use current contact areas, not the removed form");
+assert.ok(appSource.includes("getBoundingClientRect") && appSource.includes("is-hidden") && appSource.includes("aria-hidden") && appSource.includes("tabIndex"), "Floating WhatsApp overlap must be measured and removed from keyboard navigation");
 
 assert.match(cssRules, /@media\s*\(min-width:\s*901px\)[\s\S]*nth-child\(6\)[\s\S]*grid-column:\s*2[\s\S]*nth-child\(7\)[\s\S]*grid-column:\s*3[\s\S]*nth-child\(8\)[\s\S]*grid-column:\s*4/i, "The final three service cards must be centered in the five-column desktop grid");
 assert.doesNotMatch(cssRules, /linear-gradient|transition\s*:\s*all/i, "Non-fleet refinements must not add gradients or transition-all");
