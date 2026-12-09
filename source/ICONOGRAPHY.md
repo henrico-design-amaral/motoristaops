@@ -66,3 +66,30 @@ Não usar PNG funcional, SVG copiado manualmente, emoji, caracteres pictográfic
 | Ação seguinte | `arrow-right` | 24 | Champagne/currentColor |
 | Link externo | `arrow-up-right` | 24 | Champagne |
 | Localização | `map-pin` | 32 | Âmbar |
+
+## V2 desktop — implementação e controles adicionais · 2026-12-08
+
+A implementação estática da V2 usa `v2/assets/motorista-icons.js` como **MotoristaIconSystem**. O HTML declara somente a chave semântica em `data-mo-icon`; o sistema resolve o pictograma Lucide, cria os elementos SVG por DOM API e aplica `viewBox 0 0 24 24`, `fill="none"`, `stroke="currentColor"`, `stroke-width="1.75"`, `stroke-linecap="round"` e `stroke-linejoin="round"`.
+
+- Fonte fixada: **Lucide Icons 0.574.0**, arquivos oficiais em `lucide-icons/lucide/icons`.
+- Sem CDN, pacote em runtime ou dependência externa.
+- A família e o contrato visual acima permanecem obrigatórios.
+- Os glifos de marcas externas continuam no `MotoristaBrandSystem`; não devem ser substituídos por Lucide.
+- A alteração desta implementação cobre somente ícones funcionais fora da seção Frota. A seção Frota mantém seu próprio trabalho em andamento.
+
+### Mapa semântico complementar
+
+| Semântica MotoristaOPS | Lucide | Tamanho | Cor |
+| --- | --- | ---: | --- |
+| Menu principal | `menu` | 24 | currentColor |
+| Avançar / ação seguinte | `arrow-right` | 24 | currentColor |
+| Navegação anterior | `chevron-left` | 24 | currentColor |
+| Navegação seguinte | `chevron-right` | 24 | currentColor |
+| Expandir pergunta frequente | `plus` | 24 | currentColor |
+| Contato telefônico | `phone` | 24 | currentColor |
+
+### Chaves semânticas V2
+
+`menu`, `next`, `airport`, `corporate`, `hourly`, `events`, `planned-trip`, `multi-stop`, `medical`, `senior-care`, `review-previous`, `review-next`, `faq-expand` e `contact-phone`.
+
+Não inserir path SVG artesanal no HTML. Para uma nova necessidade, adicionar a semântica e o pictograma oficial ao MotoristaIconSystem, atualizar este contrato e validar tamanho, stroke, cor e estado acessível.
