@@ -1544,3 +1544,92 @@ main section .section-heading h2,
 @media(max-width:900px){#veiculos.fleet-premium{padding:64px 0;}#vrail.fleet-track>.fleet-card{flex-basis:min(76vw,380px);} .fleet-premium .fleet-board{grid-template-columns:1fr;}.fleet-premium .fleet-board p{grid-column:1;}}
 @media(max-width:650px){#vrail.fleet-track>.fleet-card{flex-basis:min(87vw,350px);} .fleet-premium .fleet-intro h2{font-size:36px;}.fleet-premium .fleet-carousel-controls{justify-content:center;}.fleet-premium .fleet-board{padding:20px;}}
 @media(prefers-reduced-motion:reduce){#vrail.fleet-track{scroll-behavior:auto;}.fleet-premium *{transition:none !important;}}
+
+
+/* 2026-12-08 — production visual finish: service rhythm, legibility and restrained interaction.
+   Desktop only. Mobile official surface and its independent service layout are unchanged. */
+@media (min-width: 1200px) {
+  #srail {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+  }
+  #srail > .card:nth-child(6) { grid-column: 2; }
+  #srail > .card:nth-child(7) { grid-column: 3; }
+  #srail > .card:nth-child(8) { grid-column: 4; }
+}
+@media (min-width: 901px) and (max-width: 1199px) {
+  #srail {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 18px;
+  }
+  #srail > .card { grid-column: span 2; }
+  #srail > .card:nth-child(7) { grid-column: 2 / span 2; }
+  #srail > .card:nth-child(8) { grid-column: 4 / span 2; }
+}
+@media (min-width: 901px) {
+  #srail > .card {
+    min-height: 100%;
+    border-color: var(--shadow);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(7,7,9,.08);
+    transition: transform 180ms cubic-bezier(.23,1,.32,1), box-shadow 180ms ease;
+  }
+  #srail > .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(7,7,9,.12);
+  }
+  #srail img {
+    aspect-ratio: 1.8;
+    object-fit: cover;
+  }
+  #srail .card-body {
+    padding: 20px 18px 48px;
+    gap: 0;
+  }
+  #srail .service-symbol {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 12px;
+    color: var(--shadow);
+  }
+  #srail h3 {
+    font-family: "Instrument Sans", sans-serif;
+    font-size: clamp(1.05rem, 1.12vw, 1.2rem);
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -.02em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  #srail p {
+    margin-top: 10px;
+    font-size: clamp(.9rem, .94vw, 1rem);
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  #srail .roundarr {
+    right: 16px;
+    bottom: 14px;
+    width: 32px;
+    height: 32px;
+    background: var(--gold);
+    color: var(--night);
+  }
+  .fleet-premium .fleet-intro h2 {
+    font-family: "Instrument Sans", sans-serif;
+    font-weight: 600;
+    letter-spacing: -.035em;
+    line-height: 1.08;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #srail > .card,
+  #srail > .card:hover {
+    transition: none !important;
+    transform: none !important;
+    box-shadow: 0 8px 24px rgba(7,7,9,.08);
+  }
+}
