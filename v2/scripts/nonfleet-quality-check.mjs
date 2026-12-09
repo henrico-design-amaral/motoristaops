@@ -21,7 +21,7 @@ assert.notEqual(fleetEnd, -1, "Fleet section closing tag must exist");
 const nonFleetHtml = html.slice(0, fleetStart) + html.slice(fleetEnd + fleetEndMarker.length);
 
 const servicesStart = nonFleetHtml.indexOf('<section class="light" id="servicos">');
-const servicesEnd = nonFleetHtml.indexOf(fleetStartMarker, servicesStart);
+const servicesEnd = nonFleetHtml.indexOf('<section class="reviews', servicesStart);
 assert.ok(servicesStart >= 0 && servicesEnd > servicesStart, "Services section must be present");
 const services = nonFleetHtml.slice(servicesStart, servicesEnd);
 
