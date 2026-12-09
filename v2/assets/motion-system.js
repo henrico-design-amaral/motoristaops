@@ -177,7 +177,6 @@
       reviewTrack.style.width = "max-content";
       reviewTrack.style.overflow = "visible";
       reviewWindow.style.overflow = "hidden";
-      reviewTrack.style.transform = "none";
 
       const distance = Math.max(0, reviewTrack.scrollWidth - reviewWindow.clientWidth);
       pinDistance = distance;
@@ -270,12 +269,15 @@
     reviewSection.style.removeProperty("min-height");
     reviewSection.style.removeProperty("padding-block");
     reviewSection.style.removeProperty("--review-pin-distance");
+    reviewSection.style.removeProperty("--review-progress");
     reviewTrack?.style.removeProperty("--review-pin-x");
+    reviewTrack?.style.removeProperty("transform");
+    reviewTrack?.style.removeProperty("width");
+    reviewTrack?.style.removeProperty("overflow");
     reviewFrame?.style.removeProperty("position");
     reviewFrame?.style.removeProperty("top");
     reviewFrame?.style.removeProperty("height");
     reviewWindow?.style.removeProperty("overflow");
-    reviewTrack?.style.removeProperty("overflow");
     state.pinnedScrollytellingEnabled = false;
   }
 })();
