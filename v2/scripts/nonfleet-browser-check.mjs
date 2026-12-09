@@ -51,6 +51,20 @@ try {
   );
   await page.evaluate(() => document.fonts.ready.then(() => true));
 
+  const maskDiagnostics = await page.evaluate(() => {
+    const heading = document.querySelector(".hero-copy h1");
+    return {
+      headingExists: Boolean(heading),
+      hasMask: heading?.hasAttribute("data-motion-mask") || false,
+      revealed: heading?.classList.contains("is-revealed") || false,
+      rootClasses: document.documentElement.className,
+      motionReady: document.documentElement.classList.contains("mops-motion-ready"),
+      reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+      intersectionObserver: typeof IntersectionObserver,
+      scripts: [...document.scripts].map((script) => script.getAttribute("src")),
+    };
+  });
+  console.log("MOTION_DIAGNOSTICS", JSON.stringify(maskDiagnostics), "PAGE_ERRORS", JSON.stringify(pageErrors));
   await page.waitForFunction(
     () => document.querySelector(".hero-copy h1")?.hasAttribute("data-motion-mask"),
     null,
