@@ -80,7 +80,7 @@ for (const [index, item] of pages.entries()) {
     assert.ok(data.scrollWidth <= data.viewport, item.name+' horizontal overflow: '+data.scrollWidth+' > '+data.viewport);
     assert.doesNotMatch(data.bodyText, /lorem ipsum|your title here|replace this text/i, item.name+' placeholder text');
     if (item.v2) {
-      assert.equal(data.desktopRelease, 'v2-desktop-2026-12-05', item.name+' desktop release marker');
+      assert.equal(data.desktopRelease, 'v2-desktop-2026-12-09', item.name+' desktop release marker');
       assert.equal(data.atendimentoCount, 0, item.name+' removed atendimento section');
       assert.equal(data.footerCount, 1, item.name+' V2 footer');
       assert.equal(data.floatingWhatsAppCount, 1, item.name+' floating WhatsApp');
