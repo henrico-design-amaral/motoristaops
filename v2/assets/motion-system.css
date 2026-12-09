@@ -1,0 +1,149 @@
+/* MotoristaOPS V2 desktop — editorial motion system, 2026-12-09.
+   Native browser primitives only. Fleet content/assets and official mobile remain outside scope. */
+
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .hero.v04-hero .hero-bg {
+    transform: translate3d(var(--hero-pointer-x, 0px), var(--hero-parallax-y, 0px), 0)
+      scale(var(--hero-photo-scale, 1.08));
+    transform-origin: 50% 52%;
+    will-change: transform;
+  }
+
+  .section-heading h2,
+  .fleet-intro h2,
+  #srail .card-body h3,
+  .fleet-card h3 {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.v2-inertial-scroll {
+    scroll-behavior: auto;
+  }
+
+  /* Reviews become a vertically pinned horizontal narrative. */
+  #avaliacoes.reviews {
+    display: block;
+    height: calc(100svh + var(--review-pin-distance, 0px));
+    min-height: 0;
+    padding-block: 0;
+    overflow: clip;
+  }
+
+  #avaliacoes .review-grid {
+    position: sticky;
+    top: var(--header);
+    height: calc(100svh - var(--header));
+    min-height: 0;
+    align-content: center;
+    overflow: hidden;
+  }
+
+  #avaliacoes .review-window {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  #avaliacoes .review-track {
+    display: flex;
+    width: max-content;
+    max-width: none;
+    overflow: visible;
+    scroll-snap-type: none;
+    overscroll-behavior: auto;
+    padding: 8px 0 22px;
+    transform: translate3d(var(--review-pin-x, 0px), 0, 0);
+    will-change: transform;
+  }
+
+  #avaliacoes .quote {
+    flex: 0 0 clamp(290px, 25vw, 360px);
+    min-height: 300px;
+    scroll-snap-align: none;
+  }
+
+  #avaliacoes .ctrls {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero.v04-hero .hero-bg {
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  #avaliacoes.reviews {
+    height: auto !important;
+    min-height: calc(100svh - var(--header));
+    padding-block: clamp(56px, 6.5vw, 100px);
+  }
+
+  #avaliacoes .review-grid {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  #avaliacoes .review-window {
+    overflow: visible;
+  }
+
+  #avaliacoes .review-track {
+    width: 100%;
+    max-width: none;
+    overflow-x: auto;
+    transform: none !important;
+    will-change: auto !important;
+    scroll-snap-type: x mandatory;
+  }
+
+  #avaliacoes .quote {
+    scroll-snap-align: start;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(v2-editorial-heading),
+  ::view-transition-new(v2-editorial-heading) {
+    animation: none !important;
+  }
+}
+
+/* View Transitions are used only for deliberate in-page section navigation. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: v2-view-old 180ms ease-out both;
+  }
+
+  ::view-transition-new(root) {
+    animation: v2-view-new 360ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  ::view-transition-old(v2-editorial-heading) {
+    animation: v2-heading-out 180ms ease-in both;
+  }
+
+  ::view-transition-new(v2-editorial-heading) {
+    animation: v2-heading-in 420ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  @keyframes v2-view-old {
+    to { opacity: .82; }
+  }
+
+  @keyframes v2-view-new {
+    from { opacity: .72; }
+    to { opacity: 1; }
+  }
+
+  @keyframes v2-heading-out {
+    to { opacity: .25; transform: translateY(-8px); }
+  }
+
+  @keyframes v2-heading-in {
+    from { opacity: .2; transform: translateY(14px); filter: blur(2px); }
+    to { opacity: 1; transform: none; filter: blur(0); }
+  }
+}
