@@ -43,7 +43,7 @@ Evidence:
 Escopo:
 - Remoção de `#atendimento` somente da V2 e remoção da âncora correspondente no rodapé.
 - Rodapé responsivo inspirado na landing principal, com assinatura aprovada, navegação válida, telefone, WhatsApp, Google, Instagram, TikTok, links legais e identificação empresarial.
-- WhatsApp flutuante visível fora do formulário e oculto enquanto `#orcamento` estiver no viewport.
+- WhatsApp flutuante visível quando não há sobreposição e oculto quando sua caixa cruza a CTA da Hero, a CTA do header ou o rodapé; o estado oculto também remove o link da ordem de foco.
 - Favicon compartilhada com brasão derivado por viewport SVG não destrutiva do master mobile aprovado.
 - Fallbacks editoriais V2 padronizados em `"Instrument Serif", Georgia, serif`; Instrument Sans preservada na interface.
 
@@ -52,7 +52,7 @@ Gates a comprovar:
 - [ ] Workflow V2 PASS e deploy exclusivo em `/v2/`
 - [ ] Workflow da landing PASS e favicon pública HTTP 200
 - [ ] Landing principal e dashboard preservados
-- [ ] QA visual desktop e mobile, incluindo rodapé, botão flutuante, favicon e formulário
+- [ ] QA visual desktop e mobile, incluindo header, Hero, serviços, avaliações, FAQ, rodapé, favicon e botão flutuante
 
 Não marcar como publicado ou aprovado antes das evidências acima.
 
@@ -76,7 +76,7 @@ Não marcar como publicado ou aprovado antes das evidências acima.
 - [ ] Resposta desktop da raiz idêntica a `/v2/index.html`.
 - [ ] Resposta mobile da raiz byte-idêntica antes/depois e ao `mobile/index.html`.
 - [ ] Dashboard byte-idêntico antes/depois.
-- [ ] QA visual desktop em 1440, 1280, 1024 e 768 px; inspecionar hero, header, seções, formulário, rodapé, favicon e botão WhatsApp.
+- [ ] QA visual desktop em 1440, 1280, 1024 e 768 px; inspecionar hero, header, serviços, avaliações, FAQ, rodapé, favicon e botão WhatsApp.
 - [ ] Sem erros de console/rede, overflow horizontal ou links quebrados.
 - [ ] Aceite humano de voz/fotografia não se aplica a esta entrega; não há vídeo ou mídia gerada.
 
@@ -90,7 +90,7 @@ After a successful V2 deployment, `.github/workflows/seo-browser-qa.yml` runs Pl
 - The `/v2/` namespace alias and all service pages.
 - Root and V2 custom 404 pages.
 
-The browser run checks canonical URLs, release markers, H1, SEO metadata, overflow, console/page errors, local Instrument Serif requests, WhatsApp visibility outside the quote form and automatic hiding while the form is visible. Full-page screenshots and a JSON result are uploaded as the `motoristaops-production-browser-qa` artifact for manual inspection. Automated browser success is not human visual approval.
+The browser run checks canonical URLs, release markers, H1, SEO metadata, overflow, console/page errors, local Instrument Serif requests, WhatsApp visibility between contact areas and automatic hiding on actual overlap with the Hero CTA, header contact CTA or footer; hidden state must set `aria-hidden=true` and `tabIndex=-1`. Full-page screenshots and a JSON result are uploaded as the `motoristaops-production-browser-qa` artifact for manual inspection. Automated browser success is not human visual approval.
 
 
 ## 2026-12-08 — V2 desktop fora da Frota / PR #200
