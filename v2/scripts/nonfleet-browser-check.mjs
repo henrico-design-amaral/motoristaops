@@ -31,7 +31,7 @@ try {
     null,
     { timeout: 10000 },
   );
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => document.fonts.ready.then(() => true));
 
   await page.locator("#servicos").scrollIntoViewIfNeeded();
   await page.locator("#servicos img").evaluateAll((images) => {
