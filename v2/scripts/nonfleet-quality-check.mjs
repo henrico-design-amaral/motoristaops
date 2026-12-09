@@ -11,6 +11,7 @@ const html = read("v2/index.html");
 const css = read("v2/assets/nonfleet-polish.css");
 const iconSource = read("v2/assets/motorista-icons.js");
 const contentSource = read("v2/content.js");
+const appSource = read("v2/app.js");
 
 const fleetStartMarker = '<section class="dark fleet-premium" id="veiculos"';
 const fleetStart = html.indexOf(fleetStartMarker);
@@ -85,6 +86,10 @@ assert.match(cssRules, /#srail\s*\.service-symbol\s*\{[^}]*width:\s*32px/i, "Ser
 assert.match(cssRules, /#srail\s*\.service-symbol\s*\{[^}]*color:\s*var\(--ink\)/i, "Service icons on Marfim must use Graphite");
 assert.match(cssRules, /#srail\s*>\s*\.card:focus-visible\s*,\s*#duvidas\s+summary:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--ink\)/i, "Focus indicators on light surfaces must use a high-contrast outline");
 assert.match(cssRules, /\.wa-float:focus-visible/i, "Floating WhatsApp focus state must remain explicit");
+assert.match(appSource, /const floatingContact = \\$\\("\\.wa-float"\\)/, "Floating WhatsApp must have a runtime visibility controller");
+assert.match(appSource, /contactExclusions = \\[[\\s\\S]*?\\$\\("\\.v04-hero-cta"\\)[\\s\\S]*?\\$\\("\\.v2-footer"\\)/, "Floating WhatsApp exclusions must use the current hero CTA and footer, not the removed form");
+assert.match(appSource, /getBoundingClientRect\\(\\)[\\s\\S]*?is-hidden[\\s\\S]*?aria-hidden[\\s\\S]*?tabIndex/, "Floating WhatsApp overlap must be measured and removed from keyboard navigation");
+
 assert.match(cssRules, /@media\s*\(min-width:\s*901px\)[\s\S]*nth-child\(6\)[\s\S]*grid-column:\s*2[\s\S]*nth-child\(7\)[\s\S]*grid-column:\s*3[\s\S]*nth-child\(8\)[\s\S]*grid-column:\s*4/i, "The final three service cards must be centered in the five-column desktop grid");
 assert.doesNotMatch(cssRules, /linear-gradient|transition\s*:\s*all/i, "Non-fleet refinements must not add gradients or transition-all");
 assert.doesNotMatch(cssRules, /#vrail|fleet-premium|fleet-card|data-fleet/i, "This stylesheet must not touch the separately managed fleet section");
