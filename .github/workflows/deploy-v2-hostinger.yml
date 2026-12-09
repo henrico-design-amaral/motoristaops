@@ -39,6 +39,7 @@ jobs:
           node --check v2/assets/motorista-icons.js
           node v2/scripts/seo-check.mjs
           node v2/scripts/nonfleet-quality-check.mjs
+          node v2/scripts/fleet-assets-check.mjs
           test -s v2/assets/nonfleet-polish.css
           grep -qF 'name="motoristaops-desktop-release" content="v2-desktop-2026-12-05"' v2/index.html
           grep -qF "dirname(__DIR__) . '/v2/index.html'" source/landing/scripts/mobile-router.php
