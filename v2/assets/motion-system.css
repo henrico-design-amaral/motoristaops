@@ -30,12 +30,20 @@
   }
 
   #avaliacoes .review-grid {
+    display: grid;
+    grid-template-columns: minmax(260px, .82fr) minmax(0, 1.78fr);
+    gap: clamp(28px, 4vw, 68px);
+    align-items: center;
     position: sticky;
     top: var(--header);
     height: calc(100svh - var(--header));
     min-height: 0;
     align-content: center;
     overflow: hidden;
+  }
+
+  #avaliacoes .review-window {
+    margin-top: 0;
   }
 
   #avaliacoes .review-window {
