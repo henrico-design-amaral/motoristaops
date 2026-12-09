@@ -53,6 +53,7 @@ try {
   await page.evaluate(() => document.fonts.ready.then(() => true));
 
   await page.locator("#servicos .section-heading h2").scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollBy(0, 180));
   await page.waitForFunction(
     () => document.querySelector("#servicos .section-heading h2")?.classList.contains("is-visible"),
     null,
