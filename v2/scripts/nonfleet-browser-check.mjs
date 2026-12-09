@@ -206,7 +206,16 @@ try {
   assert.equal(identityAssets.headerLogoLoaded, true, "Official header logo must load");
   assert.equal(identityAssets.footerLogoLoaded, true, "Official footer logo must load");
 
-  await page.locator("#inicio").screenshot({ path: `${artifactDir}/nonfleet-hero-1440.png` });
+  await page.evaluate(() => {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
+  await page.waitForTimeout(80);
+  await page.screenshot({ path: `${artifactDir}/nonfleet-hero-1440.png` });
+  await page.evaluate(() => window.scrollTo({ top: Math.round(innerHeight * 0.22), behavior: "instant" }));
+  await page.waitForTimeout(80);
+  await page.screenshot({ path: `${artifactDir}/nonfleet-hero-pin-1440.png` });
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.locator("#servicos").screenshot({ path: `${artifactDir}/nonfleet-services-1440.png` });
   const viewTransitionReady = await page.evaluate(() =>
     typeof document.startViewTransition === "function" &&
@@ -316,7 +325,8 @@ try {
     stagePosition: getComputedStyle(element.querySelector(".v04-stage")).position,
     imageTransform: getComputedStyle(element.querySelector(".hero-bg")).transform,
   }));
-  assert.ok(reducedHero.height < innerHeight * 1.2, "Reduced motion must remove the pinned Hero scroll track");
+  const viewportHeight = await page.evaluate(() => window.innerHeight);
+  assert.ok(reducedHero.height < viewportHeight * 1.2, "Reduced motion must remove the pinned Hero scroll track");
   assert.notEqual(reducedHero.stagePosition, "sticky");
   assert.equal(reducedHero.imageTransform, "none");
   const reducedMotion = await page.locator("#srail > .card").first().evaluate((element) => getComputedStyle(element).transitionDuration);
