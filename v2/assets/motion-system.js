@@ -69,6 +69,7 @@
     };
 
     addEventListener("wheel", onWheel, { passive: false });
+    addEventListener("scroll", () => { if (!frame) targetY = window.scrollY; }, { passive: true });
     addEventListener("pointerdown", stopInertia, { passive: true });
     addEventListener("keydown", stopInertia);
     reduced.addEventListener("change", (event) => {
