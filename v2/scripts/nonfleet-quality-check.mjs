@@ -84,7 +84,7 @@ assert.match(cssRules, /#srail\s*>\s*\.card\s*\{[^}]*border-radius:\s*12px/i, "S
 assert.match(cssRules, /#srail\s*>\s*\.card\s*\{[^}]*box-shadow:\s*none/i, "Service cards must not introduce shadows");
 assert.match(cssRules, /#srail\s*\.service-symbol\s*\{[^}]*width:\s*32px/i, "Service icons must use the canonical 32px size");
 assert.match(cssRules, /#srail\s*\.service-symbol\s*\{[^}]*color:\s*var\(--ink\)/i, "Service icons on Marfim must use Graphite");
-assert.match(cssRules, /main section \\.section-heading h2[\\s\\S]*?#srail \\.card-body h3[\\s\\S]*?font-family:\\s*"Instrument Sans"/i, "All non-fleet section and service-card headings must use Instrument Sans");
+assert.ok(cssRules.includes('main section:not(#veiculos) .section-heading h2,\n#srail .card-body h3 {\n  font-family: "Instrument Sans", sans-serif;'), "All non-fleet section and service-card headings must use Instrument Sans");
 
 assert.match(cssRules, /#srail\s*>\s*\.card:focus-visible\s*,\s*#duvidas\s+summary:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--ink\)/i, "Focus indicators on light surfaces must use a high-contrast outline");
 assert.match(cssRules, /\.wa-float:focus-visible/i, "Floating WhatsApp focus state must remain explicit");
