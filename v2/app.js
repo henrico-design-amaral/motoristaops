@@ -357,9 +357,16 @@
         entry.target.classList.add("is-revealed");
         maskObserver.unobserve(entry.target);
       }),
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.01, rootMargin: "0px" },
     );
-    revealTargets.forEach((element) => maskObserver.observe(element));
+    revealTargets.forEach((element) => {
+      const rect = element.getBoundingClientRect();
+      if (rect.top < innerHeight && rect.bottom > 0) {
+        element.classList.add("is-revealed");
+      } else {
+        maskObserver.observe(element);
+      }
+    });
   }
   let maskObserver = null;
 
