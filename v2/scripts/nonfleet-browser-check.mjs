@@ -61,6 +61,8 @@ try {
       serviceIconColor: serviceIcon ? getComputedStyle(serviceIcon).color : null,
       heroFont: heroHeading ? getComputedStyle(heroHeading).fontFamily : "",
       serviceFont: serviceHeading ? getComputedStyle(serviceHeading).fontFamily : "",
+      sectionHeadingFont: document.querySelector("#servicos .section-heading h2") ? getComputedStyle(document.querySelector("#servicos .section-heading h2")).fontFamily : "",
+
       instrumentSansLoaded: document.fonts.check('16px "Instrument Sans"'),
       instrumentSerifLoaded: document.fonts.check('16px "Instrument Serif"'),
       formCount: document.querySelectorAll("form").length,
@@ -83,6 +85,8 @@ try {
   assert.equal(runtime.serviceIconColor, "rgb(21, 21, 24)");
   assert.ok(runtime.heroFont.includes("Instrument Serif"), "The approved hero H1 must use Instrument Serif");
   assert.ok(runtime.serviceFont.includes("Instrument Sans"), "Service headings must use Instrument Sans");
+  assert.ok(runtime.sectionHeadingFont.includes("Instrument Sans"), "Non-fleet section headings must use Instrument Sans");
+
   assert.equal(runtime.instrumentSansLoaded, true, "Instrument Sans must load locally");
   assert.equal(runtime.instrumentSerifLoaded, true, "Instrument Serif must load locally");
   assert.equal(runtime.formCount, 0, "V2 desktop must not restore quote forms");
