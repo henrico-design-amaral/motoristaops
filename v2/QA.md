@@ -45,7 +45,7 @@ Escopo:
 - Rodapé responsivo inspirado na landing principal, com assinatura aprovada, navegação válida, telefone, WhatsApp, Google, Instagram, TikTok, links legais e identificação empresarial.
 - WhatsApp flutuante visível quando não há sobreposição e oculto quando sua caixa cruza a CTA da Hero, a CTA do header ou o rodapé; o estado oculto também remove o link da ordem de foco.
 - Favicon compartilhada com brasão derivado por viewport SVG não destrutiva do master mobile aprovado.
-- Fallbacks editoriais V2 padronizados em `"Instrument Serif", Georgia, serif`; Instrument Sans preservada na interface.
+- Instrument Serif restrita ao H1 da Hero V2; Instrument Sans preservada em títulos de seção, cards, navegação, corpo e controles.
 
 Gates a comprovar:
 - [ ] `v2/scripts/seo-check.mjs` PASS
