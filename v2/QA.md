@@ -43,16 +43,16 @@ Evidence:
 Escopo:
 - Remoção de `#atendimento` somente da V2 e remoção da âncora correspondente no rodapé.
 - Rodapé responsivo inspirado na landing principal, com assinatura aprovada, navegação válida, telefone, WhatsApp, Google, Instagram, TikTok, links legais e identificação empresarial.
-- WhatsApp flutuante visível fora do formulário e oculto enquanto `#orcamento` estiver no viewport.
+- WhatsApp flutuante visível quando não há sobreposição e oculto quando cruza CTAs do header/Hero, cards de serviço, controles de avaliações/FAQ ou rodapé; o estado oculto também remove o link da ordem de foco. Frota permanece excluída.
 - Favicon compartilhada com brasão derivado por viewport SVG não destrutiva do master mobile aprovado.
-- Fallbacks editoriais V2 padronizados em `"Instrument Serif", Georgia, serif`; Instrument Sans preservada na interface.
+- Instrument Serif restrita ao H1 da Hero V2; Instrument Sans preservada em títulos de seção, cards, navegação, corpo e controles.
 
 Gates a comprovar:
 - [ ] `v2/scripts/seo-check.mjs` PASS
 - [ ] Workflow V2 PASS e deploy exclusivo em `/v2/`
 - [ ] Workflow da landing PASS e favicon pública HTTP 200
 - [ ] Landing principal e dashboard preservados
-- [ ] QA visual desktop e mobile, incluindo rodapé, botão flutuante, favicon e formulário
+- [ ] QA visual desktop e mobile, incluindo header, Hero, serviços, avaliações, FAQ, rodapé, favicon e botão flutuante
 
 Não marcar como publicado ou aprovado antes das evidências acima.
 
@@ -76,7 +76,7 @@ Não marcar como publicado ou aprovado antes das evidências acima.
 - [ ] Resposta desktop da raiz idêntica a `/v2/index.html`.
 - [ ] Resposta mobile da raiz byte-idêntica antes/depois e ao `mobile/index.html`.
 - [ ] Dashboard byte-idêntico antes/depois.
-- [ ] QA visual desktop em 1440, 1280, 1024 e 768 px; inspecionar hero, header, seções, formulário, rodapé, favicon e botão WhatsApp.
+- [ ] QA visual desktop em 1440, 1280, 1024 e 768 px; inspecionar hero, header, serviços, avaliações, FAQ, rodapé, favicon e botão WhatsApp.
 - [ ] Sem erros de console/rede, overflow horizontal ou links quebrados.
 - [ ] Aceite humano de voz/fotografia não se aplica a esta entrega; não há vídeo ou mídia gerada.
 
@@ -90,4 +90,28 @@ After a successful V2 deployment, `.github/workflows/seo-browser-qa.yml` runs Pl
 - The `/v2/` namespace alias and all service pages.
 - Root and V2 custom 404 pages.
 
-The browser run checks canonical URLs, release markers, H1, SEO metadata, overflow, console/page errors, local Instrument Serif requests, WhatsApp visibility outside the quote form and automatic hiding while the form is visible. Full-page screenshots and a JSON result are uploaded as the `motoristaops-production-browser-qa` artifact for manual inspection. Automated browser success is not human visual approval.
+The browser run checks canonical URLs, release markers, H1, SEO metadata, overflow, console/page errors, local Instrument Serif requests, WhatsApp visibility between contact areas and automatic hiding on actual overlap with the Hero CTA, header contact CTA or footer; hidden state must set `aria-hidden=true` and `tabIndex=-1`. Full-page screenshots and a JSON result are uploaded as the `motoristaops-production-browser-qa` artifact for manual inspection. Automated browser success is not human visual approval.
+
+
+## Reconciliação de autoridade tipográfica
+
+O Brand Book V2 aprovado (decisões efetivas em 18/09/2026) contém referência histórica a Bebas Neue para chamadas editoriais. O Visual Lock operacional 2.5.1 (revisado em 06/11/2026) e o `DESIGN.md` atualizado em 08/12/2026 proíbem Bebas Neue e restringem Instrument Serif ao H1 de duas linhas da Hero V2. A implementação deste PR segue o lock operacional vigente: Instrument Sans em todos os demais títulos, cards, navegação, corpo e controles. O arquivo-fonte do Brand Book não foi alterado; a divergência permanece registrada para futura consolidação documental.
+
+## 2026-12-08 — V2 desktop fora da Frota / PR #200
+
+**Status: READY FOR MERGE — CI e browser QA aprovados; deploy de produção pendente.**
+
+- Branch: `fix/v2-nonfleet-quality-20261208`.
+- PR: https://github.com/henrico-design-amaral/motoristaops/pull/200
+- Escopo alterado: `.github/workflows/seo-v2-ci.yml`, `source/ICONOGRAPHY.md`, `v2/assets/motorista-icons.js`, `v2/assets/nonfleet-polish.css`, `v2/index.html`, `v2/app.js`, `v2/scripts/nonfleet-quality-check.mjs` e `v2/scripts/nonfleet-browser-check.mjs`.
+- Frota: o bloco `#veiculos` foi comparado entre branch e `main`; conteúdo idêntico (16.721 caracteres).
+- Mobile: nenhum arquivo da home mobile oficial, assets mobile ou roteador foi alterado.
+- Auditoria estrutural do snapshot: PASS — oito cards de serviço; oito imagens com lazy loading; 31 ícones funcionais semânticos; uma marca WhatsApp preservada; 81 IDs de tradução com conteúdo PT/EN/ES; textos, links e fontes das imagens de serviços preservados; zero atributos `target`/`rel` duplicados.
+- Contraste calculado: Grafite/Marfim 15,86:1; Champagne Sombra/Marfim 3,74:1. O primeiro excede WCAG AA para texto normal; o segundo excede 3:1 para elementos não textuais.
+- GitHub Actions: **PASS** — run [48210389340](https://github.com/henrico-design-amaral/motoristaops/actions/runs/48210389340). Gate estático e Playwright/Chromium concluídos com sucesso.
+- Viewports verificados: 1440, 1280, 1024 e 768 CSS px. Sem overflow horizontal; Instrument Sans nas seções/cards; Instrument Serif apenas na Hero; 31 ícones funcionais renderizados; oito imagens de serviço carregadas; foco de teclado e reduced motion aprovados.
+- Capturas do run: artifact **16240158729** (`motoristaops-v2-nonfleet-visual-qa`). Inspeção visual realizada em header, Hero, Serviços, Avaliações, FAQ, rodapé e grades de serviços em 1024/768 px.
+- Achado visual corrigido: a primeira captura de 1024 px mostrou o WhatsApp flutuante sobre o CTA do último card de serviço. O controlador passou a medir sobreposição real com links/controles não-Frota e o teste agora exige ocultação nesse caso. A captura final confirma o CTA do card desobstruído.
+- Deploy de produção e QA pós-deploy: PENDENTES.
+- Não declarar release aprovado ou publicado antes dos gates e da verificação de produção.
+

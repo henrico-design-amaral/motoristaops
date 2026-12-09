@@ -1,0 +1,281 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+
+const playwrightModule = process.env.PLAYWRIGHT_MODULE || "playwright";
+const { chromium } = await import(playwrightModule);
+const baseUrl = process.env.V2_BASE_URL || "http://127.0.0.1:4173";
+const artifactDir = "artifacts";
+fs.mkdirSync(artifactDir, { recursive: true });
+
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+const pageErrors = [];
+const consoleErrors = [];
+const failedRequests = [];
+
+function expectedFloatOverlap() {
+  const float = document.querySelector(".wa-float");
+  const floatRect = float.getBoundingClientRect();
+  const targets = [
+    ...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary"),
+  ];
+  return targets.some((element) => {
+    const rect = element.getBoundingClientRect();
+    return floatRect.left < rect.right && floatRect.right > rect.left &&
+      floatRect.top < rect.bottom && floatRect.bottom > rect.top;
+  });
+}
+page.on("pageerror", (error) => pageErrors.push(error.message));
+const isFleetResource = (value) =>
+  /wikimedia\.org|\/v2\/assets\/source-(1[2-9]|2\d)\./i.test(value);
+page.on("console", (message) => {
+  if (message.type() === "error" && !isFleetResource(message.text())) {
+    consoleErrors.push(message.text());
+  }
+});
+page.on("requestfailed", (request) => {
+  if (!isFleetResource(request.url())) {
+    failedRequests.push(`${request.url()} :: ${request.failure()?.errorText || "failed"}`);
+  }
+});
+
+try {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const response = await page.goto(`${baseUrl}/v2/`, { waitUntil: "domcontentloaded" });
+  assert.equal(response?.status(), 200, "V2 desktop preview must return HTTP 200");
+
+  await page.waitForFunction(
+    () => Boolean(window.MotoristaIconSystem) &&
+      document.querySelectorAll("svg[data-mo-icon] > path, svg[data-mo-icon] > rect, svg[data-mo-icon] > circle").length > 0,
+    null,
+    { timeout: 10000 },
+  );
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+
+  await page.locator("#servicos").scrollIntoViewIfNeeded();
+  await page.locator("#servicos img").evaluateAll((images) => {
+    images.forEach((image) => { image.loading = "eager"; });
+  });
+  await page.waitForFunction(
+    () => [...document.querySelectorAll("#servicos img")].every((image) => image.complete && image.naturalWidth > 0),
+    null,
+    { timeout: 15000 },
+  );
+
+  const runtime = await page.evaluate(() => {
+    const icons = [...document.querySelectorAll("svg[data-mo-icon]")];
+    const serviceCards = [...document.querySelectorAll("#srail > .card")];
+    const serviceIcon = document.querySelector("#srail .service-symbol");
+    const heroHeading = document.querySelector(".hero .hero-copy h1");
+    const serviceHeading = document.querySelector("#srail h3");
+    const serviceLinks = [...document.querySelectorAll("#srail > .card")];
+    return {
+      iconSystemVersion: window.MotoristaIconSystem?.version,
+      iconCount: icons.length,
+      allIconsRendered: icons.every((icon) => icon.children.length > 0 && icon.getAttribute("stroke-width") === "1.75"),
+      serviceCards: serviceCards.length,
+      serviceImageCount: document.querySelectorAll("#servicos img").length,
+      serviceImagesLoaded: [...document.querySelectorAll("#servicos img")].every((image) => image.complete && image.naturalWidth > 0),
+      serviceIconWidth: serviceIcon ? getComputedStyle(serviceIcon).width : null,
+      serviceIconColor: serviceIcon ? getComputedStyle(serviceIcon).color : null,
+      heroFont: heroHeading ? getComputedStyle(heroHeading).fontFamily : "",
+      serviceFont: serviceHeading ? getComputedStyle(serviceHeading).fontFamily : "",
+      sectionHeadingFonts: [...document.querySelectorAll("main section:not(#veiculos) .section-heading h2, #srail .card-body h3")].map((heading) => getComputedStyle(heading).fontFamily),
+
+      instrumentSansLoaded: document.fonts.check('16px "Instrument Sans"'),
+      instrumentSerifLoaded: document.fonts.check('16px "Instrument Serif"'),
+      formCount: document.querySelectorAll("form").length,
+      removedAtendimentoCount: document.querySelectorAll("#atendimento").length,
+      removedQuoteSectionCount: document.querySelectorAll("#orcamento").length,
+      serviceLinkCount: serviceLinks.length,
+      whatsappServiceLinkCount: serviceLinks.filter((link) => link.href.startsWith("https://wa.me/")).length,
+      floatingWhatsAppCount: document.querySelectorAll(".wa-float[href^='https://wa.me/']").length,
+      footerCount: document.querySelectorAll(".v2-footer").length,
+    };
+  });
+
+  assert.equal(runtime.iconSystemVersion, "0.574.0");
+  assert.equal(runtime.iconCount, 31);
+  assert.equal(runtime.allIconsRendered, true, "Every non-fleet icon must render through MotoristaIconSystem");
+  assert.equal(runtime.serviceCards, 8);
+  assert.equal(runtime.serviceImageCount, 8);
+  assert.equal(runtime.serviceImagesLoaded, true, "All eight service images must load");
+  assert.equal(runtime.serviceIconWidth, "32px");
+  assert.equal(runtime.serviceIconColor, "rgb(21, 21, 24)");
+  assert.ok(runtime.heroFont.includes("Instrument Serif"), "The approved hero H1 must use Instrument Serif");
+  assert.ok(runtime.serviceFont.includes("Instrument Sans"), "Service headings must use Instrument Sans");
+  assert.ok(runtime.sectionHeadingFonts.length > 0 && runtime.sectionHeadingFonts.every((family) => family.includes("Instrument Sans")), "All non-fleet section and service-card headings must use Instrument Sans");
+
+  assert.equal(runtime.instrumentSansLoaded, true, "Instrument Sans must load locally");
+  assert.equal(runtime.instrumentSerifLoaded, true, "Instrument Serif must load locally");
+  assert.equal(runtime.formCount, 0, "V2 desktop must not restore quote forms");
+  assert.equal(runtime.removedAtendimentoCount, 0, "Removed atendimento section must stay absent");
+  assert.equal(runtime.removedQuoteSectionCount, 0, "Removed quote section must stay absent");
+  assert.equal(runtime.serviceLinkCount, 8);
+  assert.equal(runtime.whatsappServiceLinkCount, 4);
+  assert.equal(runtime.floatingWhatsAppCount, 1);
+  assert.equal(runtime.footerCount, 1);
+
+  await page.locator(".v04-head").screenshot({ path: `${artifactDir}/nonfleet-header-1440.png` });
+  await page.locator("#servicos").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(80);
+  const floatBetweenSections = await page.locator(".wa-float").evaluate((element) => ({
+    hidden: element.classList.contains("is-hidden"),
+    opacity: getComputedStyle(element).opacity,
+    pointerEvents: getComputedStyle(element).pointerEvents,
+    ariaHidden: element.getAttribute("aria-hidden"),
+    tabIndex: element.tabIndex,
+    expectedOverlap: (() => {
+      const floatRect = element.getBoundingClientRect();
+      const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary")];
+      return targets.some((target) => {
+        const rect = target.getBoundingClientRect();
+        return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
+      });
+    })(),
+  }));
+  assert.equal(floatBetweenSections.hidden, floatBetweenSections.expectedOverlap, "Floating WhatsApp visibility must match real overlap with non-fleet controls");
+  assert.equal(floatBetweenSections.ariaHidden, String(floatBetweenSections.expectedOverlap));
+  assert.equal(floatBetweenSections.tabIndex, floatBetweenSections.expectedOverlap ? -1 : 0);
+  assert.equal(floatBetweenSections.opacity, floatBetweenSections.expectedOverlap ? "0" : "1");
+  assert.equal(floatBetweenSections.pointerEvents, floatBetweenSections.expectedOverlap ? "none" : "auto");
+
+  await page.locator("#rodape").scrollIntoViewIfNeeded();
+  await page.locator("#rodape img").evaluateAll((images) => {
+    images.forEach((image) => { image.loading = "eager"; });
+  });
+  await page.waitForFunction(
+    () => [...document.querySelectorAll("#rodape img")].every((image) => image.complete && image.naturalWidth > 0),
+    null,
+    { timeout: 15000 },
+  );
+  const floatAtFooter = await page.locator(".wa-float").evaluate((element) => ({
+    hidden: element.classList.contains("is-hidden"),
+    opacity: getComputedStyle(element).opacity,
+    pointerEvents: getComputedStyle(element).pointerEvents,
+    ariaHidden: element.getAttribute("aria-hidden"),
+    tabIndex: element.tabIndex,
+    expectedOverlap: (() => {
+      const floatRect = element.getBoundingClientRect();
+      const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary")];
+      return targets.some((target) => {
+        const rect = target.getBoundingClientRect();
+        return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
+      });
+    })(),
+  }));
+  assert.equal(floatAtFooter.expectedOverlap, true, "Footer must overlap the floating WhatsApp action");
+  assert.equal(floatAtFooter.hidden, true);
+  assert.equal(floatAtFooter.opacity, "0");
+  assert.equal(floatAtFooter.pointerEvents, "none");
+  assert.equal(floatAtFooter.ariaHidden, "true");
+  assert.equal(floatAtFooter.tabIndex, -1);
+
+  const identityAssets = await page.evaluate(() => ({
+    headerLogo: document.querySelector(".v04-head .brand img")?.getAttribute("src"),
+    footerLogo: document.querySelector("#rodape .foot-brand .brand img")?.getAttribute("src"),
+    headerLogoLoaded: (document.querySelector(".v04-head .brand img")?.naturalWidth || 0) > 0,
+    footerLogoLoaded: (document.querySelector("#rodape .foot-brand .brand img")?.naturalWidth || 0) > 0,
+  }));
+  assert.equal(identityAssets.headerLogo, "/v2/assets/logo-main-original-4k.webp");
+  assert.equal(identityAssets.footerLogo, "/v2/assets/logo-main-approved.webp");
+  assert.equal(identityAssets.headerLogoLoaded, true, "Official header logo must load");
+  assert.equal(identityAssets.footerLogoLoaded, true, "Official footer logo must load");
+
+  await page.locator("#inicio").screenshot({ path: `${artifactDir}/nonfleet-hero-1440.png` });
+  await page.locator("#servicos").screenshot({ path: `${artifactDir}/nonfleet-services-1440.png` });
+  await page.locator("#avaliacoes").screenshot({ path: `${artifactDir}/nonfleet-reviews-1440.png` });
+  await page.locator("#duvidas").screenshot({ path: `${artifactDir}/nonfleet-faq-1440.png` });
+  await page.locator("#rodape").screenshot({ path: `${artifactDir}/nonfleet-footer-1440.png` });
+
+  for (const width of [1440, 1280, 1024, 768]) {
+    await page.setViewportSize({ width, height: 1000 });
+    const layout = await page.evaluate(() => {
+      const rail = document.querySelector("#srail");
+      const cards = [...rail.children];
+      const card = cards[0];
+      const icon = rail.querySelector(".service-symbol");
+      const cardStyle = getComputedStyle(card);
+      return {
+        viewportWidth: innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        gridColumns: getComputedStyle(rail).gridTemplateColumns.split(" ").filter(Boolean).length,
+        lastRowColumns: cards.slice(5, 8).map((item) => getComputedStyle(item).gridColumnStart),
+        radius: cardStyle.borderRadius,
+        shadow: cardStyle.boxShadow,
+        iconWidth: icon ? getComputedStyle(icon).width : null,
+      };
+    });
+
+    assert.ok(layout.documentWidth <= width + 1, `Horizontal overflow at ${width}px: ${layout.documentWidth}px`);
+    assert.equal(layout.radius, "12px", `Service card radius mismatch at ${width}px`);
+    assert.equal(layout.shadow, "none", `Unexpected service card shadow at ${width}px`);
+    assert.equal(layout.iconWidth, "32px", `Service icon size mismatch at ${width}px`);
+    if (width >= 901) {
+      assert.equal(layout.gridColumns, 5, `Desktop grid must have five columns at ${width}px`);
+      assert.deepEqual(layout.lastRowColumns, ["2", "3", "4"], `Final service row must be centered at ${width}px`);
+    }
+    if (width === 1024) {
+      await page.locator("#servicos").screenshot({ path: `${artifactDir}/nonfleet-services-1024.png` });
+      await page.waitForTimeout(80);
+      const serviceFloat = await page.locator(".wa-float").evaluate((element) => {
+        const floatRect = element.getBoundingClientRect();
+        const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary")];
+        const overlaps = targets.some((target) => {
+          const rect = target.getBoundingClientRect();
+          return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
+        });
+        return { overlaps, hidden: element.classList.contains("is-hidden") };
+      });
+      assert.equal(serviceFloat.overlaps, true, "At 1024px the floating WhatsApp must not cover the last service card action");
+      assert.equal(serviceFloat.hidden, true, "Floating WhatsApp must hide on service-card overlap at 1024px");
+    }
+    if (width === 768) {
+      await page.locator("#servicos").screenshot({ path: `${artifactDir}/nonfleet-services-768.png` });
+      await page.waitForTimeout(80);
+      const serviceFloat = await page.locator(".wa-float").evaluate((element) => {
+        const floatRect = element.getBoundingClientRect();
+        const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary")];
+        const overlaps = targets.some((target) => {
+          const rect = target.getBoundingClientRect();
+          return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
+        });
+        return { overlaps, hidden: element.classList.contains("is-hidden") };
+      });
+      assert.equal(serviceFloat.hidden, serviceFloat.overlaps, "Floating WhatsApp must match real non-fleet overlap at 768px");
+    }
+  }
+
+  await page.keyboard.press("Tab");
+  await page.locator("#srail > .card").first().evaluate((element) => element.focus());
+  const serviceFocus = await page.locator("#srail > .card").first().evaluate((element) => ({
+    visible: element.matches(":focus-visible"),
+    outlineColor: getComputedStyle(element).outlineColor,
+    outlineWidth: getComputedStyle(element).outlineWidth,
+  }));
+  assert.equal(serviceFocus.visible, true, "Keyboard focus must use the visible focus treatment");
+  assert.equal(serviceFocus.outlineColor, "rgb(21, 21, 24)");
+  assert.equal(serviceFocus.outlineWidth, "3px");
+
+  await page.locator("#duvidas summary").first().evaluate((element) => element.focus());
+  const faqFocus = await page.locator("#duvidas summary").first().evaluate((element) => ({
+    visible: element.matches(":focus-visible"),
+    outlineColor: getComputedStyle(element).outlineColor,
+    outlineWidth: getComputedStyle(element).outlineWidth,
+  }));
+  assert.equal(faqFocus.visible, true);
+  assert.equal(faqFocus.outlineColor, "rgb(21, 21, 24)");
+  assert.equal(faqFocus.outlineWidth, "3px");
+
+  const reducedMotion = await page.locator("#srail > .card").first().evaluate((element) => getComputedStyle(element).transitionDuration);
+  assert.equal(reducedMotion, "0s", "Service cards must respect prefers-reduced-motion");
+
+  assert.deepEqual(pageErrors, [], "The V2 non-fleet page must not emit runtime errors");
+  assert.deepEqual(consoleErrors, [], "The V2 non-fleet page must not emit console errors");
+  assert.deepEqual(failedRequests, [], "The V2 non-fleet page must not contain failed asset requests");
+  console.log("MotoristaOPS V2 non-fleet browser QA: PASS");
+  console.log("Viewports: 1440, 1280, 1024 and 768 CSS px; fleet section excluded.");
+  console.log("Screenshots: header, hero, services, reviews, FAQ, footer, 1024px and 768px services.");
+} finally {
+  await browser.close();
+}

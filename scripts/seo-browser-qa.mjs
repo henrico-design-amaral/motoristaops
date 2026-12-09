@@ -102,7 +102,25 @@ for (const [index, item] of pages.entries()) {
         assert.equal(data.fleetRailDisplay, 'flex', item.name+' fleet must use a horizontal carousel');
       }
       const float = page.locator('.wa-float');
-      assert.ok(await float.isVisible(), item.name+' floating WhatsApp must be visible');
+      const heroFloatState = await float.evaluate(element => {
+        const floatRect = element.getBoundingClientRect();
+        const targets = [...document.querySelectorAll('.v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary')];
+        const overlaps = targets.some(target => {
+          const rect = target.getBoundingClientRect();
+          return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
+        });
+        return {
+          overlaps,
+          hidden: element.classList.contains('is-hidden'),
+          opacity: getComputedStyle(element).opacity,
+          ariaHidden: element.getAttribute('aria-hidden'),
+          tabIndex: element.tabIndex
+        };
+      });
+      assert.equal(heroFloatState.hidden, heroFloatState.overlaps, item.name+' WhatsApp visibility must match real overlap');
+      assert.equal(heroFloatState.ariaHidden, String(heroFloatState.overlaps));
+      assert.equal(heroFloatState.tabIndex, heroFloatState.overlaps ? -1 : 0);
+      assert.equal(heroFloatState.opacity, heroFloatState.overlaps ? '0' : '1');
       const boxes = await page.evaluate(() => {
         const floating = document.querySelector('.wa-float').getBoundingClientRect();
         const cta = document.querySelector('.v04-hero-cta').getBoundingClientRect();
@@ -118,13 +136,34 @@ for (const [index, item] of pages.entries()) {
       assert.equal(overlaps, false, item.name+' floating WhatsApp must not overlap the hero quote CTA');
       await page.locator('#servicos').evaluate(element => element.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(450);
-      assert.ok(await float.isVisible(), item.name+' WhatsApp should remain visible at services');
+      const servicesFloatState = await float.evaluate(element => ({
+        hidden: element.classList.contains('is-hidden'),
+        opacity: getComputedStyle(element).opacity
+      }));
+      assert.equal(servicesFloatState.hidden, false, item.name+' WhatsApp must be available between contact areas');
+      assert.ok(Number(servicesFloatState.opacity) > 0.9, item.name+' WhatsApp must remain visually present at services');
       await page.locator('.v2-footer').evaluate(element => element.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(450);
-      assert.ok(await float.isVisible(), item.name+' WhatsApp should remain visible at the footer');
+      const footerFloatState = await float.evaluate(element => ({
+        hidden: element.classList.contains('is-hidden'),
+        opacity: getComputedStyle(element).opacity,
+        pointerEvents: getComputedStyle(element).pointerEvents,
+        ariaHidden: element.getAttribute('aria-hidden'),
+        tabIndex: element.tabIndex
+      }));
+      assert.equal(footerFloatState.hidden, true, item.name+' WhatsApp must hide while it overlaps the footer');
+      assert.equal(footerFloatState.opacity, '0', item.name+' hidden WhatsApp must be visually transparent');
+      assert.equal(footerFloatState.pointerEvents, 'none', item.name+' hidden WhatsApp must not intercept pointer input');
+      assert.equal(footerFloatState.ariaHidden, 'true', item.name+' hidden WhatsApp must be removed from the accessibility tree');
+      assert.equal(footerFloatState.tabIndex, -1, item.name+' hidden WhatsApp must leave keyboard navigation');
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(450);
-      assert.ok(await float.isVisible(), item.name+' WhatsApp should remain visible at the hero');
+      const heroRestored = await float.evaluate(element => ({
+        hidden: element.classList.contains('is-hidden'),
+        opacity: getComputedStyle(element).opacity
+      }));
+      assert.equal(heroRestored.hidden, false, item.name+' WhatsApp should return after leaving the footer');
+      assert.ok(Number(heroRestored.opacity) > 0.9, item.name+' WhatsApp should remain visible at the hero');
       assert.ok(fontResponses.length >= 1, item.name+' must request the self-hosted Instrument Serif font');
       for (const font of fontResponses) {
         assert.equal(font.status, 200, item.name+' font HTTP status: '+font.url);

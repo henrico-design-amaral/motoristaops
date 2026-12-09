@@ -44,6 +44,8 @@ Escopo aprovado:
 QA de produção e aceite visual devem ser registrados após execução do deploy.
 
 
+**Atualização do Visual Lock — 08/12/2026:** as notas históricas desta seção sobre Instrument Serif em títulos editoriais e títulos de cards estão superadas. Instrument Serif permanece restrita ao H1 de duas linhas da Hero V2 (Roman na primeira linha, Italic na segunda). Títulos de seções, cards de serviço, FAQ, navegação, corpo e controles usam Instrument Sans. A seção Frota está sendo tratada em alteração separada e não faz parte desta correção.
+
 ## 05/12/2026 — estrutura de serviços e frota alinhada ao HTML de referência
 
 - Serviços: oito cards em grade de cinco colunas no desktop, com trilho horizontal abaixo de 901px.
@@ -70,3 +72,26 @@ QA de produção e aceite visual devem ser registrados após execução do deplo
 **Limite de validação:** o texto “Atendimento 24 horas” foi publicado conforme solicitação. A QA técnica verifica presença e funcionamento do link, não a capacidade operacional de responder ou prestar serviço durante todas as 24 horas. Essa disponibilidade deve corresponder à operação real.
 
 **Aceite humano final:** conteúdo e promessa de atendimento 24 horas permanecem sujeitos à confirmação operacional do responsável pela marca.
+
+
+## 08/12/2026 — refinamento técnico da V2 desktop fora da Frota
+
+**Status: READY FOR MERGE — PR #200; CI/Playwright PASS; deploy de produção pendente.**
+
+Escopo exclusivo: V2 desktop fora da seção `#veiculos`.
+
+- MotoristaIconSystem estático com Lucide 0.574.0, sem CDN ou pacote de runtime.
+- Oito cards de serviços com ícones semânticos oficiais, 32 px, stroke 1,75.
+- Correção de atributos `target`/`rel` duplicados nos links externos dos serviços.
+- Lazy loading das oito imagens dos serviços.
+- Cards de serviço com radius de 12 px, sem sombra/elevacão decorativa e sem deslocamento vertical no hover.
+- Grid de cinco colunas mantido; última linha centralizada em 2/3/4.
+- Foco de teclado com contraste adequado em cards e FAQ.
+- WhatsApp flutuante oculto quando sua caixa realmente sobrepõe CTAs do header/Hero, links e controles das seções não-Frota ou o rodapé; estado também remove o link da ordem de foco. A seção Frota permanece excluída desta lógica.
+- Nenhuma alteração no HTML da Frota, nos assets de veículos ou na home mobile oficial.
+
+**Evidência de fonte:** auditoria estrutural em memória do snapshot do branch confirmou Frota byte a byte idêntica à `main`, oito serviços, oito imagens lazy, textos/links preservados, 31 ícones funcionais mapeados, 81 IDs de tradução cobertos e ausência de atributos duplicados.
+
+**Evidência:** GitHub Actions run 48210389340 PASS; Playwright/Chromium PASS nos viewports 1440, 1280, 1024 e 768 CSS px. Capturas do artifact 16240158729 inspecionadas por seção. A correção do WhatsApp que cobria o último card em 1024 px está incluída e testada.
+
+**Pendente:** merge do PR #200, deploy de produção, confirmação de assets servidos, byte-identidade mobile e QA pós-deploy. A aprovação de CI e capturas locais não equivale à publicação.
