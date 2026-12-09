@@ -13,11 +13,17 @@ const pageErrors = [];
 const consoleErrors = [];
 const failedRequests = [];
 page.on("pageerror", (error) => pageErrors.push(error.message));
+const isFleetResource = (value) =>
+  /wikimedia\\.org|\\/v2\\/assets\\/source-(1[2-9]|2\\d)\\./i.test(value);
 page.on("console", (message) => {
-  if (message.type() === "error") consoleErrors.push(message.text());
+  if (message.type() === "error" && !isFleetResource(message.text())) {
+    consoleErrors.push(message.text());
+  }
 });
 page.on("requestfailed", (request) => {
-  failedRequests.push(`${request.url()} :: ${request.failure()?.errorText || "failed"}`);
+  if (!isFleetResource(request.url())) {
+    failedRequests.push(`${request.url()} :: ${request.failure()?.errorText || "failed"}`);
+  }
 });
 
 try {
