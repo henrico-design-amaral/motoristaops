@@ -96,10 +96,10 @@ for (const [index, item] of pages.entries()) {
       if (data.viewport > 900) {
         assert.equal(data.serviceGridColumns, 5, item.name+' services must use the five-column desktop grid');
         assert.equal(data.fleetCardCount, 10, item.name+' premium fleet must contain ten categories');
-        assert.equal(data.fleetRailDisplay, 'flex', item.name+' fleet must be a horizontal carousel');
+        assert.equal(data.fleetRailDisplay, 'grid', item.name+' approved fleet must use the five-column editorial grid');
       } else {
         assert.equal(data.serviceGridDisplay, 'flex', item.name+' services must use the horizontal rail below 901px');
-        assert.equal(data.fleetRailDisplay, 'flex', item.name+' fleet must use a horizontal carousel');
+        assert.equal(data.fleetRailDisplay, 'flex', item.name+' fleet must use the native horizontal rail below 901px');
       }
       const float = page.locator('.wa-float');
       const heroFloatState = await float.evaluate(element => {
