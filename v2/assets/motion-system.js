@@ -150,6 +150,7 @@
     const pinQuery = matchMedia("(min-width: 1200px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     let pinDistance = 0;
     let pinFrame = 0;
+    let measureFrame = 0;
 
     const resetPin = () => {
       reviewSection.style.removeProperty("height");
@@ -168,7 +169,7 @@
     };
 
     const measurePin = () => {
-      pinFrame = 0;
+      measureFrame = 0;
       if (!pinQuery.matches || reduced.matches) {
         resetPin();
         state.pinnedScrollytellingEnabled = false;
@@ -206,15 +207,14 @@
     function schedulePin() {
       if (!pinFrame) pinFrame = requestAnimationFrame(paintPin);
     }
+    function scheduleMeasure() {
+      if (!measureFrame) measureFrame = requestAnimationFrame(measurePin);
+    }
 
     addEventListener("scroll", schedulePin, { passive: true });
-    addEventListener("resize", () => {
-      if (!pinFrame) pinFrame = requestAnimationFrame(measurePin);
-    }, { passive: true });
+    addEventListener("resize", scheduleMeasure, { passive: true });
     if ("ResizeObserver" in window) {
-      const observer = new ResizeObserver(() => {
-        if (!pinFrame) pinFrame = requestAnimationFrame(measurePin);
-      });
+      const observer = new ResizeObserver(scheduleMeasure);
       observer.observe(reviewWindow);
       observer.observe(reviewTrack);
     }
