@@ -102,16 +102,25 @@ for (const [index, item] of pages.entries()) {
         assert.equal(data.fleetRailDisplay, 'flex', item.name+' fleet must use a horizontal carousel');
       }
       const float = page.locator('.wa-float');
-      const heroFloatState = await float.evaluate(element => ({
-        hidden: element.classList.contains('is-hidden'),
-        opacity: getComputedStyle(element).opacity,
-        ariaHidden: element.getAttribute('aria-hidden'),
-        tabIndex: element.tabIndex
-      }));
-      assert.equal(heroFloatState.hidden, false, item.name+' WhatsApp must not be hidden without overlap');
-      assert.ok(Number(heroFloatState.opacity) > 0.9, item.name+' WhatsApp must be visually present outside contact overlap');
-      assert.equal(heroFloatState.ariaHidden, 'false', item.name+' visible WhatsApp must remain accessible');
-      assert.equal(heroFloatState.tabIndex, 0, item.name+' visible WhatsApp must remain keyboard accessible');
+      const heroFloatState = await float.evaluate(element => {
+        const floatRect = element.getBoundingClientRect();
+        const targets = [...document.querySelectorAll('.v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary')];
+        const overlaps = targets.some(target => {
+          const rect = target.getBoundingClientRect();
+          return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
+        });
+        return {
+          overlaps,
+          hidden: element.classList.contains('is-hidden'),
+          opacity: getComputedStyle(element).opacity,
+          ariaHidden: element.getAttribute('aria-hidden'),
+          tabIndex: element.tabIndex
+        };
+      });
+      assert.equal(heroFloatState.hidden, heroFloatState.overlaps, item.name+' WhatsApp visibility must match real overlap');
+      assert.equal(heroFloatState.ariaHidden, String(heroFloatState.overlaps));
+      assert.equal(heroFloatState.tabIndex, heroFloatState.overlaps ? -1 : 0);
+      assert.equal(heroFloatState.opacity, heroFloatState.overlaps ? '0' : '1');
       const boxes = await page.evaluate(() => {
         const floating = document.querySelector('.wa-float').getBoundingClientRect();
         const cta = document.querySelector('.v04-hero-cta').getBoundingClientRect();
