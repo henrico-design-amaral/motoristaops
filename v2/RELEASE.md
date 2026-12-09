@@ -87,7 +87,7 @@ Escopo exclusivo: V2 desktop fora da seção `#veiculos`.
 - Cards de serviço com radius de 12 px, sem sombra/elevacão decorativa e sem deslocamento vertical no hover.
 - Grid de cinco colunas mantido; última linha centralizada em 2/3/4.
 - Foco de teclado com contraste adequado em cards e FAQ.
-- WhatsApp flutuante oculto quando sua caixa realmente sobrepõe CTAs do header/Hero, links e controles das seções não-Frota ou o rodapé; estado também remove o link da ordem de foco. A seção Frota permanece excluída desta lógica.
+- WhatsApp flutuante oculto quando sua caixa realmente sobrepõe CTAs do header/Hero, links e controles das seções não-Frota, e durante a presença do rodapé no viewport; estado também remove o link da ordem de foco. A seção Frota permanece excluída desta lógica.
 - Nenhuma alteração no HTML da Frota, nos assets de veículos ou na home mobile oficial.
 
 **Evidência de fonte:** auditoria estrutural em memória do snapshot do branch confirmou Frota byte a byte idêntica à `main`, oito serviços, oito imagens lazy, textos/links preservados, 31 ícones funcionais mapeados, 81 IDs de tradução cobertos e ausência de atributos duplicados.
