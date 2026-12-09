@@ -11,7 +11,6 @@
 
   .section-heading h2,
   #srail .card-body h3,
-  .fleet-card h3 {
     clip-path: inset(0 0 0 0);
   }
 }
