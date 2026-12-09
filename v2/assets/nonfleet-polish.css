@@ -61,6 +61,12 @@
   }
 }
 
+/* Visual Lock: Instrument Serif is reserved for the two-line Hero H1. */
+main section .section-heading h2,
+#srail .card-body h3 {
+  font-family: "Instrument Sans", sans-serif;
+}
+
 /* Avoid layout measurement oscillation while the floating action is hidden. */
 .wa-float.is-hidden {
   transform: none;
