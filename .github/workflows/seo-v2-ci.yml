@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'v2/**'
+      - 'source/ICONOGRAPHY.md'
       - 'motion-v06/**'
       - 'source/landing/scripts/mobile-router.php'
       - 'source/landing/tests/mobile-official.test.mjs'
@@ -16,7 +17,7 @@ permissions:
 jobs:
   verify-v2:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -45,3 +46,43 @@ jobs:
           ! grep -qi 'v2-desktop-2026-12-05' source/landing/public/mobile/index.html
           grep -qF 'ErrorDocument 404 /v2/404.html' v2/.htaccess
           ! grep -qi 'noindex' v2/index.html
+      - name: Run non-fleet static quality gate
+        run: |
+          node --check v2/assets/motorista-icons.js
+          node --check v2/scripts/nonfleet-quality-check.mjs
+          node --check v2/scripts/nonfleet-browser-check.mjs
+          node v2/scripts/nonfleet-quality-check.mjs
+      - name: Install isolated Playwright browser runner
+        run: |
+          mkdir -p /tmp/v2-qa
+          npm install --prefix /tmp/v2-qa playwright
+          /tmp/v2-qa/node_modules/.bin/playwright install --with-deps chromium
+      - name: Start local V2 preview
+        run: |
+          python3 -m http.server 4173 --directory . > /tmp/v2-http.log 2>&1 &
+          echo $! > /tmp/v2-http.pid
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/v2/ >/dev/null; then
+              echo "V2 preview ready."
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/v2-http.log
+          exit 1
+      - name: Run non-fleet responsive and browser QA
+        env:
+          PLAYWRIGHT_MODULE: /tmp/v2-qa/node_modules/playwright/index.mjs
+          V2_BASE_URL: http://127.0.0.1:4173
+        run: node v2/scripts/nonfleet-browser-check.mjs
+      - name: Upload non-fleet visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: motoristaops-v2-nonfleet-visual-qa
+          path: artifacts/nonfleet-*.png
+          if-no-files-found: ignore
+      - name: Stop local V2 preview
+        if: always()
+        run: |
+          if [ -f /tmp/v2-http.pid ]; then kill "$(cat /tmp/v2-http.pid)" || true; fi
