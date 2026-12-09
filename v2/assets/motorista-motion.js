@@ -81,6 +81,26 @@
     revealTargets.forEach((element) => element.classList.add("is-visible"));
   }
 
+  // Scroll-position fallback also covers browsers with partial IntersectionObserver clipping behavior.
+  let revealFrame = 0;
+  const revealVisibleHeadings = () => {
+    revealFrame = 0;
+    revealTargets.forEach((element) => {
+      if (element.classList.contains("is-visible")) return;
+      const rect = element.getBoundingClientRect();
+      if (rect.top < innerHeight * 0.92 && rect.bottom > 0) {
+        element.classList.add("is-visible");
+      }
+    });
+  };
+  const scheduleRevealCheck = () => {
+    if (revealFrame) return;
+    revealFrame = requestAnimationFrame(revealVisibleHeadings);
+  };
+  addEventListener("scroll", scheduleRevealCheck, { passive: true });
+  addEventListener("resize", scheduleRevealCheck, { passive: true });
+  revealVisibleHeadings();
+
   // The Hero headline reveals by line, without rebuilding or replacing translated text.
   if (heading) {
     const lines = [...heading.children].filter((element) => element.matches("span"));
