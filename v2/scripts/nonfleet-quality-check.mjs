@@ -9,6 +9,8 @@ const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
 
 const html = read("v2/index.html");
 const css = read("v2/assets/nonfleet-polish.css");
+const motionCss = read("v2/assets/motion-system.css");
+const motionSource = read("v2/assets/motion-system.js");
 const iconSource = read("v2/assets/motorista-icons.js");
 const contentSource = read("v2/content.js");
 const appSource = read("v2/app.js");
@@ -84,7 +86,7 @@ assert.match(cssRules, /#srail\s*>\s*\.card\s*\{[^}]*border-radius:\s*12px/i, "S
 assert.match(cssRules, /#srail\s*>\s*\.card\s*\{[^}]*box-shadow:\s*none/i, "Service cards must not introduce shadows");
 assert.match(cssRules, /#srail\s*\.service-symbol\s*\{[^}]*width:\s*32px/i, "Service icons must use the canonical 32px size");
 assert.match(cssRules, /#srail\s*\.service-symbol\s*\{[^}]*color:\s*var\(--ink\)/i, "Service icons on Marfim must use Graphite");
-assert.ok(cssRules.includes('main section:not(#veiculos) .section-heading h2,\n#srail .card-body h3 {\n  font-family: "Instrument Sans", sans-serif;'), "All non-fleet section and service-card headings must use Instrument Sans");
+assert.ok(cssRules.includes('main section:not(#veiculos) .section-heading h2,\n#srail .card-body h3 {\n  font-family: "Instrument Serif", Georgia, serif;'), "Non-fleet editorial section and service-card headings must use Instrument Serif");
 
 assert.match(cssRules, /#srail\s*>\s*\.card:focus-visible\s*,\s*#duvidas\s+summary:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--ink\)/i, "Focus indicators on light surfaces must use a high-contrast outline");
 assert.match(cssRules, /\.wa-float:focus-visible/i, "Floating WhatsApp focus state must remain explicit");
@@ -97,6 +99,18 @@ assert.doesNotMatch(cssRules, /linear-gradient|transition\s*:\s*all/i, "Non-flee
 assert.doesNotMatch(cssRules, /#vrail|fleet-premium|fleet-card|data-fleet/i, "This stylesheet must not touch the separately managed fleet section");
 
 assert.ok(html.includes('/v2/assets/nonfleet-polish.css?v=20261208-nonfleet'), "Non-fleet CSS must be loaded after the V2 motion stylesheet");
+assert.ok(html.includes('/v2/assets/motion-system.css?v=20261209-editorial-motion'), "Editorial motion CSS must be loaded after the non-fleet polish layer");
+assert.ok(html.includes('/v2/assets/motion-system.js?v=20261209-editorial-motion'), "Editorial motion JS must be loaded after the base V2 app");
+assert.match(motionCss, /#avaliacoes\\.reviews[\\s\\S]*height:\\s*calc\\(100svh\\s*\\+\\s*var\\(--review-pin-distance/i, "Pinned scrollytelling must use the measured review rail distance");
+assert.match(motionCss, /#avaliacoes \\.review-grid[\\s\\S]*position:\\s*sticky/i, "Review narrative must use a sticky pinned frame");
+assert.match(motionCss, /::view-transition-old\\(v2-editorial-heading\\)/i, "View Transition heading choreography must be defined");
+assert.match(motionSource, /event\\.preventDefault\\(\\)[\\s\\S]*targetY[\\s\\S]*requestAnimationFrame/i, "Desktop wheel scrolling must use an interruptible inertial animation loop");
+assert.match(motionSource, /pointermove[\\s\\S]*scale\\(1\\.085\\)/i, "Hero photography must respond to pointer movement with restrained scale");
+assert.match(motionSource, /startViewTransition/i, "In-page navigation must use the View Transition API when available");
+assert.match(appSource, /clipPath:\\s*"inset\\(0 0 100% 0\\)"/i, "Editorial text must reveal through a vertical mask");
+assert.doesNotMatch(motionCss, /fleet-premium|fleet-card|#vrail|data-fleet/i, "Editorial motion CSS must not alter the separately managed fleet");
+assert.doesNotMatch(motionSource, /fleet-premium|fleet-card|#vrail|data-fleet/i, "Editorial motion JS must not alter the separately managed fleet");
+
 assert.ok(html.includes('/v2/assets/motorista-icons.js?v=20261208-icons'), "Canonical icon system must be loaded before V2 content scripts");
 
 function luminance(hex) {
