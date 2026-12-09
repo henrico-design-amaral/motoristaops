@@ -217,9 +217,32 @@ try {
     }
     if (width === 1024) {
       await page.locator("#servicos").screenshot({ path: `${artifactDir}/nonfleet-services-1024.png` });
+      await page.waitForTimeout(80);
+      const serviceFloat = await page.locator(".wa-float").evaluate((element) => {
+        const floatRect = element.getBoundingClientRect();
+        const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary")];
+        const overlaps = targets.some((target) => {
+          const rect = target.getBoundingClientRect();
+          return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
+        });
+        return { overlaps, hidden: element.classList.contains("is-hidden") };
+      });
+      assert.equal(serviceFloat.overlaps, true, "At 1024px the floating WhatsApp must not cover the last service card action");
+      assert.equal(serviceFloat.hidden, true, "Floating WhatsApp must hide on service-card overlap at 1024px");
     }
     if (width === 768) {
       await page.locator("#servicos").screenshot({ path: `${artifactDir}/nonfleet-services-768.png` });
+      await page.waitForTimeout(80);
+      const serviceFloat = await page.locator(".wa-float").evaluate((element) => {
+        const floatRect = element.getBoundingClientRect();
+        const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary")];
+        const overlaps = targets.some((target) => {
+          const rect = target.getBoundingClientRect();
+          return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
+        });
+        return { overlaps, hidden: element.classList.contains("is-hidden") };
+      });
+      assert.equal(serviceFloat.hidden, serviceFloat.overlaps, "Floating WhatsApp must match real non-fleet overlap at 768px");
     }
   }
 
