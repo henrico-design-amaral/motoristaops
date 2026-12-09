@@ -52,6 +52,11 @@ try {
   await page.evaluate(() => document.fonts.ready.then(() => true));
 
   await page.waitForFunction(
+    () => document.querySelector(".hero-copy h1")?.hasAttribute("data-motion-mask"),
+    null,
+    { timeout: 5000 },
+  );
+  await page.waitForFunction(
     () => document.querySelector(".hero-copy h1")?.classList.contains("is-revealed"),
     null,
     { timeout: 5000 },
