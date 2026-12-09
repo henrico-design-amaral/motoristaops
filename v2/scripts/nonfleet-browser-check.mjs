@@ -203,11 +203,11 @@ try {
       return footerVisible || overlaps;
     })(),
   }));
-  assert.equal(floatBetweenSections.hidden, floatBetweenSections.expectedOverlap, "Floating WhatsApp visibility must match real overlap with non-fleet controls");
-  assert.equal(floatBetweenSections.ariaHidden, String(floatBetweenSections.expectedOverlap));
-  assert.equal(floatBetweenSections.tabIndex, floatBetweenSections.expectedOverlap ? -1 : 0);
-  assert.equal(floatBetweenSections.opacity, floatBetweenSections.expectedOverlap ? "0" : "1");
-  assert.equal(floatBetweenSections.pointerEvents, floatBetweenSections.expectedOverlap ? "none" : "auto");
+  assert.equal(floatBetweenSections.hidden, floatBetweenSections.expectedHidden, "Floating WhatsApp visibility must match footer visibility and real non-fleet overlap");
+  assert.equal(floatBetweenSections.ariaHidden, String(floatBetweenSections.expectedHidden));
+  assert.equal(floatBetweenSections.tabIndex, floatBetweenSections.expectedHidden ? -1 : 0);
+  assert.equal(floatBetweenSections.opacity, floatBetweenSections.expectedHidden ? "0" : "1");
+  assert.equal(floatBetweenSections.pointerEvents, floatBetweenSections.expectedHidden ? "none" : "auto");
 
   await page.locator("#rodape").scrollIntoViewIfNeeded();
   await page.locator("#rodape img").evaluateAll((images) => {
