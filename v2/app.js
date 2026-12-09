@@ -129,6 +129,9 @@
     $(".v04-hero-cta"),
     $(".v04-nav-contact"),
     $(".v2-footer"),
+    ...document.querySelectorAll(
+      "main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary",
+    ),
   ].filter(Boolean);
   if (floatingContact && contactExclusions.length) {
     let contactLayoutFrame = 0;
