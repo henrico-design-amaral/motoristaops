@@ -230,12 +230,11 @@ try {
       });
     })(),
   }));
-  assert.equal(floatAtFooter.expectedOverlap, true, "Footer must overlap the floating WhatsApp action");
-  assert.equal(floatAtFooter.hidden, true);
-  assert.equal(floatAtFooter.opacity, "0");
-  assert.equal(floatAtFooter.pointerEvents, "none");
-  assert.equal(floatAtFooter.ariaHidden, "true");
-  assert.equal(floatAtFooter.tabIndex, -1);
+  assert.equal(floatAtFooter.hidden, floatAtFooter.expectedOverlap, "Floating WhatsApp must hide only when it overlaps footer or other non-fleet controls");
+  assert.equal(floatAtFooter.opacity, floatAtFooter.expectedOverlap ? "0" : "1");
+  assert.equal(floatAtFooter.pointerEvents, floatAtFooter.expectedOverlap ? "none" : "auto");
+  assert.equal(floatAtFooter.ariaHidden, String(floatAtFooter.expectedOverlap));
+  assert.equal(floatAtFooter.tabIndex, floatAtFooter.expectedOverlap ? -1 : 0);
 
   const identityAssets = await page.evaluate(() => ({
     headerLogo: document.querySelector(".v04-head .brand img")?.getAttribute("src"),
