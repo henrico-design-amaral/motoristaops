@@ -210,6 +210,12 @@ try {
   assert.equal(floatBetweenSections.pointerEvents, floatBetweenSections.expectedHidden ? "none" : "auto");
 
   await page.locator("#rodape").scrollIntoViewIfNeeded();
+  await page.waitForFunction(
+    () => document.querySelector(".v2-footer")?.getBoundingClientRect().top < innerHeight &&
+      document.querySelector(".wa-float")?.classList.contains("is-hidden"),
+    null,
+    { timeout: 5000 },
+  );
   await page.locator("#rodape img").evaluateAll((images) => {
     images.forEach((image) => { image.loading = "eager"; });
   });
