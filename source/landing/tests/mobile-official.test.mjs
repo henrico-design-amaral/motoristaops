@@ -39,3 +39,21 @@ test('the root URL uses the cache-safe PHP router for both device variants',()=>
  assert.ok(router.includes("? $mobileDocument"),'Smartphones must continue receiving the official mobile document');
  assert.ok(router.includes("is_file($desktopV2Document) ? $desktopV2Document : $legacyDesktopDocument"),'Desktop must prefer V2 and retain V1 only as a safe fallback');
 });
+
+
+test('published mobile fleet uses all ten optimized locally hosted generated illustrations',()=>{
+ const manifest=JSON.parse(fs.readFileSync('FLEET_GENERATED_ASSETS_MANIFEST.json','utf8'));
+ assert.equal(manifest.files.length,10);
+ const html=fs.readFileSync('dist/mobile/index.html','utf8');
+ assert.equal((html.match(/class="fleet-mobile-card"/g)||[]).length,10);
+ assert.ok(!html.includes('data-image-status="pending"'));
+ assert.ok(html.includes('Imagens ilustrativas geradas digitalmente'));
+ assert.ok(html.includes('data-fleet-dot="9"'));
+ for(const asset of manifest.files){
+  assert.ok(html.includes('/assets/fleet/'+asset.filename),asset.filename);
+  const bytes=fs.readFileSync('dist/assets/fleet/'+asset.filename);
+  assert.equal(bytes.length,asset.bytes,asset.filename);
+  assert.equal(bytes.toString('ascii',0,4),'RIFF',asset.filename);
+  assert.equal(bytes.toString('ascii',8,12),'WEBP',asset.filename);
+ }
+});
