@@ -39,7 +39,7 @@ def verify():
         raise AssertionError('Expected HTTP 404 for a nonexistent public URL')
     html_bytes,headers,_=get(BASE+'?verify='+str(time.time_ns()));html=html_bytes.decode()
     assert 'noindex' not in headers.get('X-Robots-Tag','').lower()
-    for text in ['name="motoristaops-desktop-release" content="v2-desktop-2026-12-05"','rel="canonical" href="'+BASE+'"','class="v04-stage"','class="v04-hero-cta"','class="v04-nav-contact"','id="veiculos"','class="foot v2-footer"','class="wa-float"','Atendimento disponível','Atendimento 24 horas','logo-main-original-4k.webp']:
+    for text in ['name="motoristaops-desktop-release" content="v2-desktop-2026-12-09"','rel="canonical" href="'+BASE+'"','class="v04-stage"','class="v04-hero-cta"','class="v04-nav-contact"','id="veiculos"','class="foot v2-footer"','class="wa-float"','Atendimento disponível','Atendimento 24 horas','logo-main-original-4k.webp']:
         assert text in html,text
     for removed in ['<form','class="v04-form"','id="orcamento"','href="#orcamento"']:
         assert removed not in html,('desktop removed form/quote marker',removed)
