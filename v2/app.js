@@ -168,66 +168,68 @@
     updateFloatingContact();
   }
 
-  // Smooth transitions belong to section entry; the reader never loses content on exit.
+  // Editorial text is revealed by a vertical mask; all copy remains visible without JS.
   const animated = new Set();
-  if ("IntersectionObserver" in window) {
+  const maskTargets = $(".section-heading h2, .fleet-intro h2, #srail .card-body h3, .fleet-card h3");
+  if ("IntersectionObserver" in window && motion()) {
     const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          observer.unobserve(el);
-          if (!motion()) return;
-          const animation = el.animate(
-            [
-              { opacity: 0.62, transform: "translateY(24px)" },
-              { opacity: 1, transform: "translateY(0)" },
-            ],
-            { duration: 700, easing: "cubic-bezier(.23,1,.32,1)" },
-          );
-          animated.add(animation);
-          animation.onfinish = () => animated.delete(animation);
-        }),
-      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" },
+      (entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        observer.unobserve(el);
+        if (!motion()) {
+          el.dataset.motionRevealed = "true";
+          return;
+        }
+        const index = maskTargets.indexOf(el);
+        const animation = el.animate(
+          [
+            { clipPath: "inset(0 0 100% 0)" },
+            { clipPath: "inset(0 0 0 0)" },
+          ],
+          {
+            duration: 880,
+            delay: Math.max(0, index % 8) * 38,
+            easing: "cubic-bezier(.22,1,.36,1)",
+            fill: "both",
+          },
+        );
+        animated.add(animation);
+        animation.onfinish = () => {
+          el.style.clipPath = "none";
+          el.dataset.motionRevealed = "true";
+          animated.delete(animation);
+        };
+      }),
+      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
     );
-    $$("main>section:not(.hero)>.wrap").forEach((el) => observer.observe(el));
+    maskTargets.forEach((el) => observer.observe(el));
+  } else {
+    maskTargets.forEach((el) => { el.dataset.motionRevealed = "true"; });
   }
-  const hero = $(".v04-stage"),
-    heroImage = $(".hero-bg"),
-    reviews = $(".reviews"),
+  const reviews = $(".reviews"),
     reviewImage = $(".v06-scene img"),
     head = $(".v04-head");
   let pending = 0;
   function paint() {
     pending = 0;
-    const h = hero.getBoundingClientRect(),
-      r = reviews.getBoundingClientRect(),
+    const r = reviews.getBoundingClientRect(),
       height = innerHeight;
     head.classList.toggle("v04-scrolled", scrollY > 40);
     if (reduced.matches) {
-      heroImage.style.transform = "none";
       reviewImage.style.transform = "none";
       return;
     }
-    const changes = [];
-    if (h.bottom >= 0 && h.top <= height)
-      changes.push([
-        heroImage,
-        Math.max(-72, Math.min(72, (-h.top / h.height) * 72)),
-      ]);
-    if (r.bottom >= 0 && r.top <= height)
-      changes.push([
-        reviewImage,
-        Math.max(
-          -32,
-          Math.min(
-            32,
-            ((height / 2 - r.top - r.height / 2) / (height + r.height)) * 64,
-          ),
+    if (r.bottom >= 0 && r.top <= height) {
+      const offset = Math.max(
+        -32,
+        Math.min(
+          32,
+          ((height / 2 - r.top - r.height / 2) / (height + r.height)) * 64,
         ),
-      ]);
-    for (const [el, offset] of changes)
-      el.style.transform = el === heroImage ? `translate3d(0,${offset.toFixed(2)}px,0) scale(1.08)` : `translate3d(0,${offset.toFixed(2)}px,0)`;
+      );
+      reviewImage.style.transform = `translate3d(0,${offset.toFixed(2)}px,0)`;
+    }
   }
   function schedule() {
     if (!pending) pending = requestAnimationFrame(paint);
