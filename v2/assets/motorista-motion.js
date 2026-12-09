@@ -66,7 +66,7 @@
         entry.target.classList.add("is-visible");
         revealObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: 0.01, rootMargin: "0px 0px 8% 0px" });
     revealTargets.forEach((element) => {
       element.classList.add("mops-mask-reveal");
       revealObserver.observe(element);
