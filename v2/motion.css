@@ -1757,6 +1757,7 @@ html.mops-vt-content::view-transition-new(root) {
   }
   #avaliacoes .review-track {
     scroll-behavior: auto;
+    scroll-snap-type: none;
     scrollbar-width: none;
     overscroll-behavior-x: contain;
   }
