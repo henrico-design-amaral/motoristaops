@@ -88,7 +88,7 @@
     revealTargets.forEach((element) => {
       if (element.classList.contains("is-visible")) return;
       const rect = element.getBoundingClientRect();
-      if (rect.top < innerHeight * 0.92 && rect.bottom > 0) {
+      if (rect.top < innerHeight * 1.15 && rect.bottom > 0) {
         element.classList.add("is-visible");
       }
     });
