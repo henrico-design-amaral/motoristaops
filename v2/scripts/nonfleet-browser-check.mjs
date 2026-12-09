@@ -10,7 +10,15 @@ fs.mkdirSync(artifactDir, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const pageErrors = [];
+const consoleErrors = [];
+const failedRequests = [];
 page.on("pageerror", (error) => pageErrors.push(error.message));
+page.on("console", (message) => {
+  if (message.type() === "error") consoleErrors.push(message.text());
+});
+page.on("requestfailed", (request) => {
+  failedRequests.push(`${request.url()} :: ${request.failure()?.errorText || "failed"}`);
+});
 
 try {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -23,29 +31,74 @@ try {
     null,
     { timeout: 10000 },
   );
+  await page.evaluate(() => document.fonts.ready);
+
+  await page.locator("#servicos").scrollIntoViewIfNeeded();
+  await page.locator("#servicos img").evaluateAll((images) => {
+    images.forEach((image) => { image.loading = "eager"; });
+  });
+  await page.waitForFunction(
+    () => [...document.querySelectorAll("#servicos img")].every((image) => image.complete && image.naturalWidth > 0),
+    null,
+    { timeout: 15000 },
+  );
 
   const runtime = await page.evaluate(() => {
     const icons = [...document.querySelectorAll("svg[data-mo-icon]")];
     const serviceCards = [...document.querySelectorAll("#srail > .card")];
     const serviceIcon = document.querySelector("#srail .service-symbol");
+    const heroHeading = document.querySelector(".hero .hero-copy h1");
+    const serviceHeading = document.querySelector("#srail h3");
+    const serviceLinks = [...document.querySelectorAll("#srail > .card")];
     return {
       iconSystemVersion: window.MotoristaIconSystem?.version,
       iconCount: icons.length,
       allIconsRendered: icons.every((icon) => icon.children.length > 0 && icon.getAttribute("stroke-width") === "1.75"),
       serviceCards: serviceCards.length,
+      serviceImageCount: document.querySelectorAll("#servicos img").length,
+      serviceImagesLoaded: [...document.querySelectorAll("#servicos img")].every((image) => image.complete && image.naturalWidth > 0),
       serviceIconWidth: serviceIcon ? getComputedStyle(serviceIcon).width : null,
       serviceIconColor: serviceIcon ? getComputedStyle(serviceIcon).color : null,
+      heroFont: heroHeading ? getComputedStyle(heroHeading).fontFamily : "",
+      serviceFont: serviceHeading ? getComputedStyle(serviceHeading).fontFamily : "",
+      instrumentSansLoaded: document.fonts.check('16px "Instrument Sans"'),
+      instrumentSerifLoaded: document.fonts.check('16px "Instrument Serif"'),
+      formCount: document.querySelectorAll("form").length,
+      removedAtendimentoCount: document.querySelectorAll("#atendimento").length,
+      removedQuoteSectionCount: document.querySelectorAll("#orcamento").length,
+      serviceLinkCount: serviceLinks.length,
+      whatsappServiceLinkCount: serviceLinks.filter((link) => link.href.startsWith("https://wa.me/")).length,
+      floatingWhatsAppCount: document.querySelectorAll(".wa-float[href^='https://wa.me/']").length,
+      footerCount: document.querySelectorAll(".v2-footer").length,
     };
   });
+
   assert.equal(runtime.iconSystemVersion, "0.574.0");
   assert.equal(runtime.iconCount, 31);
   assert.equal(runtime.allIconsRendered, true, "Every non-fleet icon must render through MotoristaIconSystem");
   assert.equal(runtime.serviceCards, 8);
+  assert.equal(runtime.serviceImageCount, 8);
+  assert.equal(runtime.serviceImagesLoaded, true, "All eight service images must load");
   assert.equal(runtime.serviceIconWidth, "32px");
   assert.equal(runtime.serviceIconColor, "rgb(21, 21, 24)");
+  assert.ok(runtime.heroFont.includes("Instrument Serif"), "The approved hero H1 must use Instrument Serif");
+  assert.ok(runtime.serviceFont.includes("Instrument Sans"), "Service headings must use Instrument Sans");
+  assert.equal(runtime.instrumentSansLoaded, true, "Instrument Sans must load locally");
+  assert.equal(runtime.instrumentSerifLoaded, true, "Instrument Serif must load locally");
+  assert.equal(runtime.formCount, 0, "V2 desktop must not restore quote forms");
+  assert.equal(runtime.removedAtendimentoCount, 0, "Removed atendimento section must stay absent");
+  assert.equal(runtime.removedQuoteSectionCount, 0, "Removed quote section must stay absent");
+  assert.equal(runtime.serviceLinkCount, 8);
+  assert.equal(runtime.whatsappServiceLinkCount, 4);
+  assert.equal(runtime.floatingWhatsAppCount, 1);
+  assert.equal(runtime.footerCount, 1);
 
+  await page.locator(".v04-head").screenshot({ path: `${artifactDir}/nonfleet-header-1440.png` });
   await page.locator("#inicio").screenshot({ path: `${artifactDir}/nonfleet-hero-1440.png` });
   await page.locator("#servicos").screenshot({ path: `${artifactDir}/nonfleet-services-1440.png` });
+  await page.locator("#avaliacoes").screenshot({ path: `${artifactDir}/nonfleet-reviews-1440.png` });
+  await page.locator("#duvidas").screenshot({ path: `${artifactDir}/nonfleet-faq-1440.png` });
+  await page.locator("#rodape").screenshot({ path: `${artifactDir}/nonfleet-footer-1440.png` });
 
   for (const width of [1440, 1280, 1024, 768]) {
     await page.setViewportSize({ width, height: 1000 });
@@ -69,6 +122,7 @@ try {
     assert.ok(layout.documentWidth <= width + 1, `Horizontal overflow at ${width}px: ${layout.documentWidth}px`);
     assert.equal(layout.radius, "12px", `Service card radius mismatch at ${width}px`);
     assert.equal(layout.shadow, "none", `Unexpected service card shadow at ${width}px`);
+    assert.equal(layout.iconWidth, "32px", `Service icon size mismatch at ${width}px`);
     if (width >= 901) {
       assert.equal(layout.gridColumns, 5, `Desktop grid must have five columns at ${width}px`);
       assert.deepEqual(layout.lastRowColumns, ["2", "3", "4"], `Final service row must be centered at ${width}px`);
@@ -105,13 +159,12 @@ try {
   const reducedMotion = await page.locator("#srail > .card").first().evaluate((element) => getComputedStyle(element).transitionDuration);
   assert.equal(reducedMotion, "0s", "Service cards must respect prefers-reduced-motion");
 
-  await page.evaluate(() => document.activeElement?.blur());
-  await page.locator("#avaliacoes").screenshot({ path: `${artifactDir}/nonfleet-reviews-1440.png` });
-  await page.locator("#duvidas").screenshot({ path: `${artifactDir}/nonfleet-faq-1440.png` });
-
   assert.deepEqual(pageErrors, [], "The V2 non-fleet page must not emit runtime errors");
+  assert.deepEqual(consoleErrors, [], "The V2 non-fleet page must not emit console errors");
+  assert.deepEqual(failedRequests, [], "The V2 non-fleet page must not contain failed asset requests");
   console.log("MotoristaOPS V2 non-fleet browser QA: PASS");
   console.log("Viewports: 1440, 1280, 1024 and 768 CSS px; fleet section excluded.");
+  console.log("Screenshots: header, hero, services, reviews, FAQ, footer, 1024px and 768px services.");
 } finally {
   await browser.close();
 }
