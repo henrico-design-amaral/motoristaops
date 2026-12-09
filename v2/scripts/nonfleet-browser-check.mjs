@@ -14,7 +14,7 @@ const consoleErrors = [];
 const failedRequests = [];
 page.on("pageerror", (error) => pageErrors.push(error.message));
 const isFleetResource = (value) =>
-  /wikimedia\\.org|\\/v2\\/assets\\/source-(1[2-9]|2\\d)\\./i.test(value);
+  /wikimedia\.org|\/v2\/assets\/source-(1[2-9]|2\d)\./i.test(value);
 page.on("console", (message) => {
   if (message.type() === "error" && !isFleetResource(message.text())) {
     consoleErrors.push(message.text());
