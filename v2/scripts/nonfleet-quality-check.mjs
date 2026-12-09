@@ -12,6 +12,7 @@ const css = read("v2/assets/nonfleet-polish.css");
 const iconSource = read("v2/assets/motorista-icons.js");
 const contentSource = read("v2/content.js");
 const appSource = read("v2/app.js");
+const motionCss = read("v2/motion.css");
 
 const fleetStartMarker = '<section class="dark fleet-premium" id="veiculos"';
 const fleetStart = html.indexOf(fleetStartMarker);
@@ -112,5 +113,24 @@ function contrastRatio(a, b) {
 assert.ok(contrastRatio("#151518", "#F3EFE4") >= 4.5, "Graphite on Marfim must meet normal-text contrast");
 assert.ok(contrastRatio("#947546", "#F3EFE4") >= 3, "Champagne Sombra on Marfim must meet non-text contrast");
 
-console.log("MotoristaOPS V2 non-fleet quality gate: PASS");
-console.log(`Services: 8 cards, 8 lazy images, 16 service/next icons; non-fleet functional icons: ${functionalSvgs.length}; PT/EN/ES keys: ${translationIds.length}.`);
+const motionStart = motionCss.indexOf("/* MotoristaOPS V2 — motion system 2026-12-09.");
+assert.notEqual(motionStart, -1, "The approved V2 motion system must be present in motion.css");
+const motionSystem = motionCss.slice(motionStart);
+assert.doesNotMatch(motionSystem, /#vrail|fleet-premium|fleet-card|data-fleet/i, "The new motion layer must not alter the separately managed fleet");
+assert.equal((nonFleetHtml.match(/class="reviews-pin-stage"/g) || []).length, 1, "Pinned scrollytelling must use one dedicated non-fleet stage");
+
+assert.ok(appSource.includes("handleWheelInertia") && appSource.includes("wheelInertiaFrame"), "Desktop inertial scrolling must use a requestAnimationFrame controller");
+assert.ok(appSource.includes('window.addEventListener("wheel", handleWheelInertia, { passive: false })'), "The inertial wheel controller must receive cancellable desktop wheel events");
+assert.ok(appSource.includes("finePointer.matches") && appSource.includes("innerWidth < 1200") && appSource.includes("reduced.matches"), "Inertial scrolling must be limited to wide, fine-pointer, reduced-motion-safe contexts");
+assert.ok(appSource.includes("data-motion-mask") && appSource.includes("IntersectionObserver") && appSource.includes("is-revealed"), "Text masks must reveal progressively through IntersectionObserver");
+assert.ok(motionSystem.includes("clip-path: inset(0 0 100% 0)") && motionSystem.includes("clip-path: inset(0)"), "Text reveal must use a real clipping mask");
+assert.ok(appSource.includes("pointermove") && appSource.includes("--mops-hero-x") && appSource.includes("--mops-hero-y"), "The Hero photo must respond to subtle pointer and scroll parallax");
+assert.ok(appSource.includes("updateReviewStory") && appSource.includes("reviews-pin-stage") && appSource.includes("is-pinned"), "Review scrollytelling must be pinned and driven by vertical progress");
+assert.ok(motionSystem.includes("@view-transition") && motionSystem.includes("view-transition-name") && appSource.includes("document.startViewTransition"), "View Transitions must be progressive-enhanced and used for same-document content changes");
+assert.match(motionSystem, /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*clip-path:\s*none\s*!important/i, "Reduced motion must expose all masked text without animation");
+assert.match(motionSystem, /@media\s*\(min-width:\s*1200px\)[\s\S]*#avaliacoes\.is-pinned[\s\S]*position:\s*sticky/i, "Pinned scrollytelling must be restricted to wide desktop");
+assert.ok(html.includes('content="v2-desktop-2026-12-09"'), "The new motion release marker must be present");
+
+
+console.log("MotoristaOPS V2 non-fleet and motion quality gate: PASS");
+console.log(`Services: 8 cards, 8 lazy images; icons: ${functionalSvgs.length}; PT/EN/ES keys: ${translationIds.length}; motion contracts: inertia, mask, hero parallax, pinned reviews, View Transitions.`);
