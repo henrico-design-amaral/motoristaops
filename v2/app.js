@@ -100,6 +100,7 @@
   function initServiceCarousel(section) {
   if (!section) return;
   const rail = section.querySelector("[data-services-rail]");
+  if (!rail) return;
   const cards = [...rail.querySelectorAll("[data-service-slide]")];
   const prev = section.querySelector("[data-services-prev]");
   const next = section.querySelector("[data-services-next]");
@@ -157,7 +158,7 @@
     const lang = document.documentElement.lang.slice(0,2);
     const labels = {pt:["Serviço anterior","Próximo serviço","Carrossel de serviços","Conhecer serviço"],en:["Previous service","Next service","Services carousel","Explore service"],es:["Servicio anterior","Siguiente servicio","Carrusel de servicios","Conocer servicio"]}[lang] || ["Serviço anterior","Próximo serviço","Carrossel de serviços","Conhecer serviço"];
     const section = $("#servicos");
-    if (!section) return;
+    if (!section?.querySelector("[data-services-rail]")) return;
     ["[data-services-prev]","[data-services-next]","[data-services-rail]"].forEach((s,i)=>section.querySelector(s).setAttribute("aria-label",labels[i]));
     section.querySelectorAll("[data-service-detail-label]").forEach(el=>el.textContent=labels[3]);
   };
