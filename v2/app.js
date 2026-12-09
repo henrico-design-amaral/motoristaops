@@ -201,6 +201,7 @@
   function paint() {
     pending = 0;
     const h = hero.getBoundingClientRect(),
+      pin = $(".hero.v04-hero").getBoundingClientRect(),
       r = reviews.getBoundingClientRect(),
       height = innerHeight;
     head.classList.toggle("v04-scrolled", scrollY > 40);
@@ -211,10 +212,10 @@
       hero.style.setProperty("--mops-pin-progress", "0");
       return;
     }
-    const pinDistance = Math.max(1, h.height - height);
-    const pinProgress = Math.max(0, Math.min(1, -h.top / pinDistance));
+    const pinDistance = Math.max(1, pin.height - height);
+    const pinProgress = Math.max(0, Math.min(1, -pin.top / pinDistance));
     hero.style.setProperty("--mops-pin-progress", pinProgress.toFixed(4));
-    const heroOffset = Math.max(-34, Math.min(34, (-h.top / h.height) * 34));
+    const heroOffset = -24 + pinProgress * 48;
     const heroScale = 1.075 + pinProgress * 0.055;
     if (h.bottom >= 0 && h.top <= height) {
       heroImage.style.setProperty("--mops-hero-y", `${heroOffset.toFixed(2)}px`);
