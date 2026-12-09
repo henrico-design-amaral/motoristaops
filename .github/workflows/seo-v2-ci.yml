@@ -55,6 +55,7 @@ jobs:
       - name: Run non-fleet static quality gate
         run: |
           node --check v2/assets/motorista-icons.js
+          node --check v2/assets/motion-system.js
           node --check v2/scripts/nonfleet-quality-check.mjs
           node --check v2/scripts/nonfleet-browser-check.mjs
           node v2/scripts/nonfleet-quality-check.mjs

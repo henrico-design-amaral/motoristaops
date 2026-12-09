@@ -2,7 +2,7 @@
   "schema": "henricoops.visual-lock.v1",
   "project": "MotoristaOPS",
   "status": "READY",
-  "version": "2.5.1-2026-11-06",
+  "version": "2.6.0-2026-12-09",
   "authority": {
     "sources": [
       "Current explicit operator-approved decision",
@@ -17,7 +17,7 @@
       "design/tokens.json",
       "source/ICONOGRAPHY.md"
     ],
-    "last_reviewed": "2026-11-06",
+    "last_reviewed": "2026-12-09",
     "legacy_note": "No Brand Book V12 exists. Any legacy V12 reference is invalid and has no authority."
   },
   "tokens": {
@@ -59,21 +59,24 @@
   },
   "typography": {
     "locked": [
-      "Instrument Sans is the default type family across MotoristaOPS production surfaces",
-      "Instrument Serif is permitted only for the approved MotoristaOPS V2 hero H1: Roman first line and Italic second line",
-      "Navigation, interface, body, forms, labels, controls and all other production text remain Instrument Sans",
-      "Allowed Instrument Sans weights/variants: Regular, Medium/Semibold, Bold, ExtraBold and legitimate Instrument Sans variants",
-      "Typography embedded in exact official logo/signature assets is protected artwork and is never retyped"
+      "Instrument Sans is the default family across MotoristaOPS production surfaces for navigation, interface, body copy, forms, labels, controls, data, utility text and CTAs.",
+      "Instrument Serif is approved for editorial display headings on the MotoristaOPS V2 desktop landing: Hero H1, section H2 headings, service-card H3 headings and fleet editorial headings.",
+      "The approved editorial hierarchy follows the supplied Hero & Scroll reference: Instrument Serif for display headlines; Instrument Sans for all supporting and functional text.",
+      "Navigation, interface, body, forms, labels, controls, counters, descriptions, captions and buttons remain Instrument Sans.",
+      "Typography embedded in exact official logo/signature assets is protected artwork and is never retyped."
     ],
     "bounded": [
-      "Instrument Serif scope is limited to the V2 hero H1; it is not a general display family",
-      "Size, weight, tracking and line breaks may vary only within Instrument Sans and the approved V2 hero Instrument Serif exception"
+      "Instrument Serif is limited to editorial heading roles on the V2 desktop landing. It is not permitted for paragraphs, navigation, labels, controls, buttons, counters, legal copy or other functional text.",
+      "Instrument Sans remains the default for every production surface and for the complete official mobile surface.",
+      "Other brand surfaces and deliverables do not inherit this V2 desktop exception unless separately approved.",
+      "Size, weight, tracking and line breaks may vary only within the approved Instrument Sans and Instrument Serif role mapping."
     ],
     "forbidden": [
-      "any non-Instrument Sans typeface outside the approved V2 hero H1 and exact official identity artwork",
+      "any non-Instrument Sans/Instrument Serif typography outside exact official identity artwork",
       "provider-default or substitute fonts",
       "Light/Thin for reading text",
-      "generative rendering of final branded text"
+      "generative rendering of final branded text",
+      "Instrument Serif in navigation, interface, body, forms, labels, controls, counters or CTAs"
     ]
   },
   "color": {
@@ -314,6 +317,19 @@
         "Instrument Sans only; all editable text >=12 CSS px",
         "Approved conceptual hero with supplied identity/outfit; original face portrait in about section",
         "Approved complete replacement per foundation/DECISION_MEMORY.md"
+      ]
+    },
+    {
+      "scope": "SURFACE / public landing V2 desktop — editorial typography and motion",
+      "authority": "Explicit operator approval, 2026-12-09, based on MotoristaOPS-Hero-Scroll(20261209-134041).html",
+      "rules": [
+        "Instrument Serif is used for the Hero H1, editorial section H2 headings, service-card H3 headings and fleet editorial headings, matching the serif roles in the supplied reference.",
+        "Instrument Sans is used for all supporting copy, navigation, labels, descriptions, controls, buttons, counters and data.",
+        "The exception applies to the V2 desktop surface only; it does not change the official mobile surface or other brand deliverables.",
+        "Apply five bounded motion systems: inertial smooth wheel scroll on desktop fine pointers; mask-based editorial text reveal; subtle living Hero photography; pinned horizontal review scrollytelling; and View Transitions for in-page section navigation.",
+        "Preserve original approved images, logo assets, section meaning, copy, routes, fleet content, SEO, and functional links.",
+        "Use native browser APIs and CSS/JavaScript only; no animation framework or new runtime dependency.",
+        "All motion must respect prefers-reduced-motion, keyboard use, touch input, interruption and responsive fallbacks."
       ]
     }
   ],

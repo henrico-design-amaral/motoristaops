@@ -87,7 +87,7 @@ Escopo exclusivo: V2 desktop fora da seção `#veiculos`.
 - Cards de serviço com radius de 12 px, sem sombra/elevacão decorativa e sem deslocamento vertical no hover.
 - Grid de cinco colunas mantido; última linha centralizada em 2/3/4.
 - Foco de teclado com contraste adequado em cards e FAQ.
-- WhatsApp flutuante oculto quando sua caixa realmente sobrepõe CTAs do header/Hero, links e controles das seções não-Frota ou o rodapé; estado também remove o link da ordem de foco. A seção Frota permanece excluída desta lógica.
+- WhatsApp flutuante oculto quando sua caixa realmente sobrepõe CTAs do header/Hero, links e controles das seções não-Frota, e durante a presença do rodapé no viewport; estado também remove o link da ordem de foco. A seção Frota permanece excluída desta lógica.
 - Nenhuma alteração no HTML da Frota, nos assets de veículos ou na home mobile oficial.
 
 **Evidência de fonte:** auditoria estrutural em memória do snapshot do branch confirmou Frota byte a byte idêntica à `main`, oito serviços, oito imagens lazy, textos/links preservados, 31 ícones funcionais mapeados, 81 IDs de tradução cobertos e ausência de atributos duplicados.
@@ -95,3 +95,24 @@ Escopo exclusivo: V2 desktop fora da seção `#veiculos`.
 **Evidência:** GitHub Actions run 48210389340 PASS; Playwright/Chromium PASS nos viewports 1440, 1280, 1024 e 768 CSS px. Capturas do artifact 16240158729 inspecionadas por seção. A correção do WhatsApp que cobria o último card em 1024 px está incluída e testada.
 
 **Pendente:** merge do PR #200, deploy de produção, confirmação de assets servidos, byte-identidade mobile e QA pós-deploy. A aprovação de CI e capturas locais não equivale à publicação.
+
+
+## 09/12/2026 — Hero & Scroll editorial / atualização da V2 desktop
+
+**Status: PENDENTE — branch de implementação; CI, merge e deploy ainda não comprovados.**
+
+A partir do HTML de referência fornecido pelo operador, foi aprovada uma exceção de hierarquia tipográfica para a V2 desktop:
+- Instrument Serif: Hero H1, H2 editoriais das seções, H3 dos cards de Serviços e títulos editoriais da Frota.
+- Instrument Sans: navegação, texto de apoio, descrições, captions, labels, counters, controles e CTAs.
+- O HTML mobile oficial e demais materiais de marca não herdam essa exceção.
+
+Motion implementado com APIs nativas:
+1. Smooth wheel scroll com inércia em desktop com ponteiro fino; teclado e touch mantêm o comportamento nativo.
+2. Revelação de títulos por máscara vertical.
+3. Fotografia original da Hero com parallax sutil de scroll e ponteiro.
+4. Avaliações com quadro sticky e trilho horizontal dirigido pelo scroll vertical.
+5. View Transitions na navegação interna por âncoras.
+
+Fallback responsivo: abaixo de 1200px, Avaliações retorna ao trilho horizontal nativo; abaixo de 901px, o movimento de Hero e a inércia são desativados. `prefers-reduced-motion` desativa todos os movimentos não essenciais.
+
+**QA pendente:** executar gates estático e Playwright/Chromium, inspecionar capturas completas, testar teclado/reduced motion e confirmar que o pin não afeta a Frota. Não publicar antes de merge, deploy e QA de produção.

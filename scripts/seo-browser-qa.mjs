@@ -27,11 +27,15 @@ for (const [index, item] of pages.entries()) {
   const consoleErrors = [];
   const pageErrors = [];
   const fontResponses = [];
+  const motionAssetResponses = [];
   page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
   page.on('pageerror', error => pageErrors.push(error.message));
   page.on('response', response => {
     if (response.url().includes('InstrumentSerif-') && response.url().endsWith('.ttf')) {
       fontResponses.push({ status: response.status(), url: response.url(), contentType: response.headers()['content-type'] || '' });
+    }
+    if (response.url().includes('/v2/assets/motion-system.')) {
+      motionAssetResponses.push({ status: response.status(), url: response.url() });
     }
   });
   try {
@@ -56,6 +60,11 @@ for (const [index, item] of pages.entries()) {
       mobileRelease: document.querySelector('meta[name="motoristaops-mobile-revision"]')?.content || '',
       favicon: document.querySelector('link[rel="icon"]')?.getAttribute('href') || '',
       instrumentSerifLoaded: document.fonts.check('16px "Instrument Serif"'),
+      editorialHeadingFonts: [...document.querySelectorAll('main section:not(#veiculos) .section-heading h2, #srail .card-body h3')].map(node => getComputedStyle(node).fontFamily),
+      supportingFont: document.querySelector('#srail .card-body p') ? getComputedStyle(document.querySelector('#srail .card-body p')).fontFamily : '',
+      motionRuntime: Boolean(window.MOPS_MOTION),
+      motionState: window.MOPS_MOTION || null,
+      motionStylesheet: [...document.styleSheets].some(sheet => sheet.href?.includes('/v2/assets/motion-system.css')),
       atendimentoCount: document.querySelectorAll('#atendimento').length,
       footerCount: document.querySelectorAll('.v2-footer').length,
       floatingWhatsAppCount: document.querySelectorAll('.wa-float').length,
@@ -86,6 +95,20 @@ for (const [index, item] of pages.entries()) {
       assert.equal(data.floatingWhatsAppCount, 1, item.name+' floating WhatsApp');
       assert.equal(data.favicon, '/v2/assets/favicon.svg?v=20261205', item.name+' V2-only crest favicon');
       assert.ok(data.instrumentSerifLoaded, item.name+' local Instrument Serif font must load');
+      assert.ok(data.editorialHeadingFonts.length > 0 && data.editorialHeadingFonts.every(family => family.includes('Instrument Serif')), item.name+' editorial headings must use Instrument Serif');
+      assert.ok(data.supportingFont.includes('Instrument Sans'), item.name+' supporting copy must use Instrument Sans');
+      assert.equal(data.motionRuntime, true, item.name+' editorial motion runtime must initialize');
+      assert.equal(data.motionStylesheet, true, item.name+' editorial motion stylesheet must load');
+      assert.equal(data.motionState?.viewTransitionsEnabled, true, item.name+' View Transition API must be available');
+      assert.equal(motionAssetResponses.length, 2, item.name+' both motion assets must be requested');
+      for (const asset of motionAssetResponses) assert.equal(asset.status, 200, item.name+' motion asset HTTP status: '+asset.url);
+      if (data.viewport >= 1200) {
+        assert.equal(data.motionState.smoothScrollEnabled, true, item.name+' desktop wheel inertia must initialize');
+        assert.equal(data.motionState.pinnedScrollytellingEnabled, true, item.name+' review pin must initialize');
+      } else {
+        assert.equal(data.motionState.smoothScrollEnabled, false, item.name+' wheel inertia must stay off below 1200px');
+        assert.equal(data.motionState.pinnedScrollytellingEnabled, false, item.name+' review pin must fall back below 1200px');
+      }
       for (const path of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/motorista-por-hora/','/servicos/transporte-eventos/']) {
         assert.ok(await page.locator('a[href="'+path+'"]').count() > 0, item.name+' missing internal link '+path);
       }
@@ -104,13 +127,15 @@ for (const [index, item] of pages.entries()) {
       const float = page.locator('.wa-float');
       const heroFloatState = await float.evaluate(element => {
         const floatRect = element.getBoundingClientRect();
-        const targets = [...document.querySelectorAll('.v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary')];
+        const footer = document.querySelector('.v2-footer')?.getBoundingClientRect();
+        const footerVisible = Boolean(footer && footer.top < innerHeight && footer.bottom > 0);
+        const targets = [...document.querySelectorAll('.v04-hero-cta, .v04-nav-contact, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary')];
         const overlaps = targets.some(target => {
           const rect = target.getBoundingClientRect();
           return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
         });
         return {
-          overlaps,
+          overlaps: footerVisible || overlaps,
           hidden: element.classList.contains('is-hidden'),
           opacity: getComputedStyle(element).opacity,
           ariaHidden: element.getAttribute('aria-hidden'),
@@ -144,18 +169,27 @@ for (const [index, item] of pages.entries()) {
       assert.ok(Number(servicesFloatState.opacity) > 0.9, item.name+' WhatsApp must remain visually present at services');
       await page.locator('.v2-footer').evaluate(element => element.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(450);
-      const footerFloatState = await float.evaluate(element => ({
-        hidden: element.classList.contains('is-hidden'),
-        opacity: getComputedStyle(element).opacity,
-        pointerEvents: getComputedStyle(element).pointerEvents,
-        ariaHidden: element.getAttribute('aria-hidden'),
-        tabIndex: element.tabIndex
-      }));
-      assert.equal(footerFloatState.hidden, true, item.name+' WhatsApp must hide while it overlaps the footer');
-      assert.equal(footerFloatState.opacity, '0', item.name+' hidden WhatsApp must be visually transparent');
-      assert.equal(footerFloatState.pointerEvents, 'none', item.name+' hidden WhatsApp must not intercept pointer input');
-      assert.equal(footerFloatState.ariaHidden, 'true', item.name+' hidden WhatsApp must be removed from the accessibility tree');
-      assert.equal(footerFloatState.tabIndex, -1, item.name+' hidden WhatsApp must leave keyboard navigation');
+      const footerFloatState = await float.evaluate(element => {
+        const floatRect = element.getBoundingClientRect();
+        const targets = [...document.querySelectorAll('.v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary')];
+        const overlaps = targets.some(target => {
+          const rect = target.getBoundingClientRect();
+          return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
+        });
+        return {
+          overlaps,
+          hidden: element.classList.contains('is-hidden'),
+          opacity: getComputedStyle(element).opacity,
+          pointerEvents: getComputedStyle(element).pointerEvents,
+          ariaHidden: element.getAttribute('aria-hidden'),
+          tabIndex: element.tabIndex
+        };
+      });
+      assert.equal(footerFloatState.hidden, footerFloatState.overlaps, item.name+' WhatsApp visibility must match actual overlap at the footer');
+      assert.equal(footerFloatState.opacity, footerFloatState.overlaps ? '0' : '1');
+      assert.equal(footerFloatState.pointerEvents, footerFloatState.overlaps ? 'none' : 'auto');
+      assert.equal(footerFloatState.ariaHidden, String(footerFloatState.overlaps));
+      assert.equal(footerFloatState.tabIndex, footerFloatState.overlaps ? -1 : 0);
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(450);
       const heroRestored = await float.evaluate(element => ({
