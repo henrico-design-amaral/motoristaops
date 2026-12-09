@@ -99,7 +99,7 @@ O Brand Book V2 aprovado (decisões efetivas em 18/09/2026) contém referência 
 
 ## 2026-12-08 — V2 desktop fora da Frota / PR #200
 
-**Status: PENDENTE — implementação versionada; CI e browser QA não observados; não publicado.**
+**Status: READY FOR MERGE — CI e browser QA aprovados; deploy de produção pendente.**
 
 - Branch: `fix/v2-nonfleet-quality-20261208`.
 - PR: https://github.com/henrico-design-amaral/motoristaops/pull/200
@@ -108,7 +108,10 @@ O Brand Book V2 aprovado (decisões efetivas em 18/09/2026) contém referência 
 - Mobile: nenhum arquivo da home mobile oficial, assets mobile ou roteador foi alterado.
 - Auditoria estrutural do snapshot: PASS — oito cards de serviço; oito imagens com lazy loading; 31 ícones funcionais semânticos; uma marca WhatsApp preservada; 81 IDs de tradução com conteúdo PT/EN/ES; textos, links e fontes das imagens de serviços preservados; zero atributos `target`/`rel` duplicados.
 - Contraste calculado: Grafite/Marfim 15,86:1; Champagne Sombra/Marfim 3,74:1. O primeiro excede WCAG AA para texto normal; o segundo excede 3:1 para elementos não textuais.
-- GitHub Actions: nenhuma execução associada ao HEAD foi retornada pelo conector nesta sessão. O workflow foi incluído no PR, mas não se considera executado.
-- Playwright, screenshots, inspeção visual e deploy: PENDENTES.
+- GitHub Actions: **PASS** — run [48210389340](https://github.com/henrico-design-amaral/motoristaops/actions/runs/48210389340). Gate estático e Playwright/Chromium concluídos com sucesso.
+- Viewports verificados: 1440, 1280, 1024 e 768 CSS px. Sem overflow horizontal; Instrument Sans nas seções/cards; Instrument Serif apenas na Hero; 31 ícones funcionais renderizados; oito imagens de serviço carregadas; foco de teclado e reduced motion aprovados.
+- Capturas do run: artifact **16240158729** (`motoristaops-v2-nonfleet-visual-qa`). Inspeção visual realizada em header, Hero, Serviços, Avaliações, FAQ, rodapé e grades de serviços em 1024/768 px.
+- Achado visual corrigido: a primeira captura de 1024 px mostrou o WhatsApp flutuante sobre o CTA do último card de serviço. O controlador passou a medir sobreposição real com links/controles não-Frota e o teste agora exige ocultação nesse caso. A captura final confirma o CTA do card desobstruído.
+- Deploy de produção e QA pós-deploy: PENDENTES.
 - Não declarar release aprovado ou publicado antes dos gates e da verificação de produção.
 
