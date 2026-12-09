@@ -166,9 +166,15 @@ try {
       viewport: innerHeight,
       distance: section.offsetHeight - innerHeight,
       stickyTop: getComputedStyle(document.querySelector("#avaliacoes .review-grid")).position,
+      gridColumns: getComputedStyle(document.querySelector("#avaliacoes .review-grid")).gridTemplateColumns.split(" ").length,
+      reviewWindowWidth: document.querySelector("#avaliacoes .review-window").clientWidth,
+      reviewTrackWidth: document.querySelector("#avaliacoes .review-track").scrollWidth,
     };
   });
   assert.equal(pinStart.stickyTop, "sticky");
+  assert.equal(pinStart.gridColumns, 2, "Pinned review narrative must use a two-column editorial composition");
+  assert.ok(pinStart.reviewWindowWidth > 320, "Pinned review viewport must retain a useful reading width");
+  assert.ok(pinStart.reviewTrackWidth > pinStart.reviewWindowWidth + 400, "Review cards must create a meaningful horizontal story distance");
   assert.ok(pinStart.distance > 400, "Pinned review story must have a meaningful vertical scroll distance");
   await page.evaluate(({ top, distance }) => window.scrollTo(0, top + distance * 0.5), pinStart);
   await page.waitForTimeout(120);
@@ -262,6 +268,12 @@ try {
 
   await page.locator("#inicio").screenshot({ path: `${artifactDir}/nonfleet-hero-1440.png` });
   await page.locator("#servicos").screenshot({ path: `${artifactDir}/nonfleet-services-1440.png` });
+  const reviewStartTop = await page.evaluate(() => {
+    const section = document.querySelector("#avaliacoes");
+    return window.scrollY + section.getBoundingClientRect().top;
+  });
+  await page.evaluate((top) => window.scrollTo(0, top + 8), reviewStartTop);
+  await page.waitForTimeout(120);
   await page.locator("#avaliacoes .review-grid").screenshot({ path: `${artifactDir}/nonfleet-reviews-1440.png` });
   await page.locator("#duvidas").screenshot({ path: `${artifactDir}/nonfleet-faq-1440.png` });
   await page.locator("#rodape").screenshot({ path: `${artifactDir}/nonfleet-footer-1440.png` });
