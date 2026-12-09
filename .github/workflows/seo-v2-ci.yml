@@ -1,5 +1,11 @@
 name: Verify MotoristaOPS V2 desktop release
 on:
+  push:
+    branches: [fix/v2-nonfleet-quality-20261208]
+    paths:
+      - 'v2/**'
+      - 'source/ICONOGRAPHY.md'
+      - '.github/workflows/seo-v2-ci.yml'
   pull_request:
     paths:
       - 'v2/**'
