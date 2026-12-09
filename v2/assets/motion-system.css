@@ -51,7 +51,7 @@
     scroll-snap-type: none;
     overscroll-behavior: auto;
     padding: 8px 0 22px;
-    transform: translate3d(var(--review-pin-x, 0px), 0, 0);
+    transform: translate3d(0, 0, 0);
     will-change: transform;
   }
 
