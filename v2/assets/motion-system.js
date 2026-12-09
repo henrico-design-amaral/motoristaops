@@ -200,7 +200,7 @@
       const sectionTop = reviewSection.getBoundingClientRect().top + scrollY;
       const scrollRange = Math.max(1, reviewSection.offsetHeight - innerHeight);
       const progress = clamp((scrollY - sectionTop) / scrollRange, 0, 1);
-      reviewTrack.style.setProperty("--review-pin-x", `${(-pinDistance * progress).toFixed(2)}px`);
+      reviewTrack.style.transform = `translate3d(${(-pinDistance * progress).toFixed(2)}px, 0, 0)`;
       reviewSection.style.setProperty("--review-progress", progress.toFixed(4));
     };
 
