@@ -15,7 +15,7 @@ test('official mobile page is indexable and has no redundant site button',()=>{
  assert.equal((html.match(/class="mini-card service-card"/g)||[]).length,5);
  const services=html.match(/<section[^>]*id="servicos"[\s\S]*?<\/section>/)?.[0];
  assert.ok(services);
- assert.equal((services.match(/data-service-slide/g)||[]).length,5);
+ assert.equal((services.match(/<a\b[^>]*\bdata-service-slide(?=[\s>])/g)||[]).length,5);
  assert.equal((services.match(/data-services-dot="\d+"/g)||[]).length,5);
  for(const marker of ['data-services-prev','data-services-next','data-services-position','id="mobile-services-track"','data-fill-service='])assert.ok(services.includes(marker),marker);
  assert.equal((html.match(/class="fleet-mobile-card"/g)||[]).length,10);
