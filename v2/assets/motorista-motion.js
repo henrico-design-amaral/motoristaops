@@ -109,6 +109,12 @@
   }
 
   // 4. The Hero stage stays pinned while the photo and headline progress through one short scene.
+  addEventListener("popstate", () => {
+    const target = location.hash ? document.querySelector(decodeURIComponent(location.hash)) : null;
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    else scrollTo({ top: 0, behavior: "smooth" });
+  });
+
   if (hero && matchMedia("(min-width: 901px)").matches) {
     let frame = 0;
     const updatePinState = () => {
