@@ -4,11 +4,11 @@ A V2 é a versão desktop oficial em substituição à experiência desktop V1 n
 
 ## Estrutura
 - `index.html`: estrutura semântica, navegação, conteúdo, contato direto por WhatsApp e metadados da versão desktop.
-- `reference.css` e `motion.css`: identidade visual, layout responsivo, estados e movimento.
+- `reference.css` e `motion.css`: identidade visual, layout responsivo, estados e o sistema de movimento progressivo da V2.
 - `assets/nonfleet-polish.css`: refinamentos isolados de serviços, foco e contato flutuante; não contém seletores da Frota.
 - `assets/motorista-icons.js`: MotoristaIconSystem, com Lucide Icons 0.574.0, renderização estática por DOM e sem CDN.
 - `content.js`: conteúdo em português, inglês e espanhol.
-- `app.js`: menu, idiomas, carrosséis, movimento e controle contextual do WhatsApp flutuante.
+- `app.js`: menu, idiomas, carrosséis, inércia de scroll desktop, máscaras de texto, parallax da Hero, scrollytelling fixado nas avaliações, View Transitions e controle contextual do WhatsApp flutuante.
 - `assets/`: fontes locais, fotografias, logos aprovados, favicon exclusiva da V2 e mídias de interface. Google Places não é carregado na V2 atual, pois os formulários foram removidos.
 
 ## Identidade e tipografia
@@ -24,6 +24,18 @@ A V2 é a versão desktop oficial em substituição à experiência desktop V1 n
 - O WhatsApp flutuante mede sobreposição real com CTAs do header/Hero, links e controles das seções não-Frota e rodapé; quando cruza uma ação, fica visualmente oculto e sai da ordem de foco do teclado. A seção Frota permanece sob alteração independente.
 - O canonical, Open Graph e Schema.org apontam para a URL desktop oficial na raiz.
 - Os formulários foram removidos da V2 desktop. Os CTAs de orçamento e contato abrem diretamente uma conversa no WhatsApp; a versão mobile oficial permanece separada e inalterada.
+
+## Motion system V2 — 09/12/2026
+
+A referência HTML enviada em 09/12 orienta estrutura e ritmo visual. Não reintroduz as seções removidas nem substitui o Visual Lock.
+
+1. **Smooth scroll com inércia:** interpolação via requestAnimationFrame para wheel vertical em desktop a partir de 1200 CSS px e ponteiro fino. Touch, trackpad horizontal, teclado e zoom preservam comportamento nativo.
+2. **Texto revelado por máscara:** clip-path progressivo no eyebrow/H1/intro da Hero, títulos das seções não-Frota e títulos dos cards de Serviços. A revelação é única e mantém o texto acessível.
+3. **Foto viva na Hero:** parallax de scroll e mouse discreto na fotografia original aprovada; sem gerar ou substituir a imagem.
+4. **Scrollytelling com pin:** o trilho de Avaliações fica fixado abaixo do header em desktop amplo; o progresso vertical move horizontalmente os depoimentos. O pin é desativado abaixo de 1200 px e com movimento reduzido. Frota permanece independente.
+5. **View Transitions:** API nativa para troca de idioma e navegação entre documentos, com fallback quando indisponível.
+
+Todos os movimentos respeitam `prefers-reduced-motion`. A versão mobile oficial permanece separada e byte-idêntica. Não há dependência de Lenis, GSAP, CDN ou novo pacote de runtime.
 
 ## Separação desktop/mobile
 - `source/landing/scripts/mobile-router.php` mantém `/mobile/index.html` para User-Agents de smartphone.
