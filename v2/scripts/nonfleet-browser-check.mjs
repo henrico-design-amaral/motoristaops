@@ -273,7 +273,17 @@ try {
     return window.scrollY + section.getBoundingClientRect().top;
   });
   await page.evaluate((top) => window.scrollTo(0, top + 8), reviewStartTop);
-  await page.waitForTimeout(120);
+  await page.waitForTimeout(160);
+  const reviewCaptureState = await page.evaluate(() => ({
+    scrollY,
+    sectionTop: document.querySelector("#avaliacoes").getBoundingClientRect().top,
+    frame: (() => { const r = document.querySelector("#avaliacoes .review-grid").getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; })(),
+    heading: (() => { const r = document.querySelector("#avaliacoes .section-heading").getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height, gridColumn: getComputedStyle(document.querySelector("#avaliacoes .section-heading")).gridColumn }; })(),
+    window: (() => { const r = document.querySelector("#avaliacoes .review-window").getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; })(),
+    track: (() => { const r = document.querySelector("#avaliacoes .review-track").getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height, transform: getComputedStyle(document.querySelector("#avaliacoes .review-track")).transform }; })(),
+    progress: document.querySelector("#avaliacoes").dataset.pinProgress || getComputedStyle(document.querySelector("#avaliacoes")).getPropertyValue("--review-progress"),
+  }));
+  console.log("Review pin capture geometry:", JSON.stringify(reviewCaptureState));
   await page.locator("#avaliacoes .review-grid").screenshot({ path: `${artifactDir}/nonfleet-reviews-1440.png` });
   await page.locator("#duvidas").screenshot({ path: `${artifactDir}/nonfleet-faq-1440.png` });
   await page.locator("#rodape").screenshot({ path: `${artifactDir}/nonfleet-footer-1440.png` });
