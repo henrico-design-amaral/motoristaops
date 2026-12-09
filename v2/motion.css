@@ -1561,13 +1561,12 @@ main section .section-heading h2,
 @media (min-width: 901px) and (max-width: 1199px) {
   #srail {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: stretch;
-    gap: 18px;
+    gap: 14px;
   }
-  #srail > .card { grid-column: span 2; }
-  #srail > .card:nth-child(7) { grid-column: 2 / span 2; }
-  #srail > .card:nth-child(8) { grid-column: 4 / span 2; }
+  #srail > .card:nth-child(7) { grid-column: 2; }
+  #srail > .card:nth-child(8) { grid-column: 4; }
 }
 @media (min-width: 901px) {
   #srail > .card {
