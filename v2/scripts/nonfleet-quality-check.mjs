@@ -101,13 +101,13 @@ assert.doesNotMatch(cssRules, /#vrail|fleet-premium|fleet-card|data-fleet/i, "Th
 assert.ok(html.includes('/v2/assets/nonfleet-polish.css?v=20261208-nonfleet'), "Non-fleet CSS must be loaded after the V2 motion stylesheet");
 assert.ok(html.includes('/v2/assets/motion-system.css?v=20261209-editorial-motion'), "Editorial motion CSS must be loaded after the non-fleet polish layer");
 assert.ok(html.includes('/v2/assets/motion-system.js?v=20261209-editorial-motion'), "Editorial motion JS must be loaded after the base V2 app");
-assert.match(motionCss, /#avaliacoes\\.reviews[\\s\\S]*height:\\s*calc\\(100svh\\s*\\+\\s*var\\(--review-pin-distance/i, "Pinned scrollytelling must use the measured review rail distance");
-assert.match(motionCss, /#avaliacoes \\.review-grid[\\s\\S]*position:\\s*sticky/i, "Review narrative must use a sticky pinned frame");
-assert.match(motionCss, /::view-transition-old\\(v2-editorial-heading\\)/i, "View Transition heading choreography must be defined");
-assert.match(motionSource, /event\\.preventDefault\\(\\)[\\s\\S]*targetY[\\s\\S]*requestAnimationFrame/i, "Desktop wheel scrolling must use an interruptible inertial animation loop");
-assert.match(motionSource, /pointermove[\\s\\S]*scale\\(1\\.085\\)/i, "Hero photography must respond to pointer movement with restrained scale");
-assert.match(motionSource, /startViewTransition/i, "In-page navigation must use the View Transition API when available");
-assert.match(appSource, /clipPath:\\s*"inset\\(0 0 100% 0\\)"/i, "Editorial text must reveal through a vertical mask");
+assert.ok(motionCss.includes("#avaliacoes.reviews") && motionCss.includes("var(--review-pin-distance"), "Pinned scrollytelling must use the measured review rail distance");
+assert.ok(motionCss.includes("#avaliacoes .review-grid") && motionCss.includes("position: sticky"), "Review narrative must use a sticky pinned frame");
+assert.ok(motionCss.includes("::view-transition-old(v2-editorial-heading)"), "View Transition heading choreography must be defined");
+assert.ok(motionSource.includes("event.preventDefault();") && motionSource.includes("targetY") && motionSource.includes("requestAnimationFrame(tick)"), "Desktop wheel scrolling must use an interruptible inertial animation loop");
+assert.ok(motionSource.includes("pointermove") && motionSource.includes("scale(1.085)"), "Hero photography must respond to pointer movement with restrained scale");
+assert.ok(motionSource.includes("startViewTransition"), "In-page navigation must use the View Transition API when available");
+assert.ok(appSource.includes('clipPath: "inset(0 0 100% 0)"'), "Editorial text must reveal through a vertical mask");
 assert.doesNotMatch(motionCss, /fleet-premium|fleet-card|#vrail|data-fleet/i, "Editorial motion CSS must not alter the separately managed fleet");
 assert.doesNotMatch(motionSource, /fleet-premium|fleet-card|#vrail|data-fleet/i, "Editorial motion JS must not alter the separately managed fleet");
 
