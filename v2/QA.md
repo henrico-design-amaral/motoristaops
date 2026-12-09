@@ -115,3 +115,18 @@ O Brand Book V2 aprovado (decisões efetivas em 18/09/2026) contém referência 
 - Deploy de produção e QA pós-deploy: PENDENTES.
 - Não declarar release aprovado ou publicado antes dos gates e da verificação de produção.
 
+
+## 2026-12-09 — Motion system / referência Hero-Scroll
+
+**Status: PENDENTE — branch de implementação; CI, inspeção visual final, merge e deploy ainda não comprovados.**
+
+Referência estrutural: `MotoristaOPS-Hero-Scroll(20261209-134041).html`. A sequência editorial usada como referência é Header, Hero, Serviços, Frota, Avaliações, FAQ e Footer. As partes "Quem atende" e formulário não foram reintroduzidas, pois a V2 vigente removeu essas áreas. Conteúdo, rotas, logo e assets oficiais são preservados.
+
+Movimentos previstos na implementação:
+1. Smooth scroll nativo para navegação interna, preservando a inércia natural de trackpad/roda e gestos touch; sem interceptar a rolagem física.
+2. Revelação por máscara nos títulos de Hero e seções, mantendo os nós de texto e os identificadores de tradução.
+3. Foto viva na Hero, combinando drift de scroll, escala sutil e parallax de ponteiro em desktop.
+4. Scrollytelling com pin curto da stage da Hero (138svh de trilha, stage 100svh sticky), apenas acima de 900 CSS px.
+5. View Transitions nativas entre seções, com fallback para scroll suave.
+
+QA planejado: Playwright em 1440, 1280, 1024 e 768 CSS px; validação de suporte a View Transitions, pin, máscara, transformação da foto, navegação, ausência de overflow e `prefers-reduced-motion`. O HTML mobile oficial continua isolado e inalterado.
