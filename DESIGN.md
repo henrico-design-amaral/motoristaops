@@ -171,7 +171,7 @@ Default narrative grammar:
 
 Motion observes; it does not perform.
 - restrained;
-- short;
+- short for interface feedback; one-time editorial masks may extend to 860 ms;
 - supports hierarchy/continuity;
 - never competes with the service/message;
 - reduced-motion behavior is required when applicable.
