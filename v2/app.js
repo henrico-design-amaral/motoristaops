@@ -135,12 +135,11 @@
   ].filter(Boolean);
   if (floatingContact && contactExclusions.length) {
     let contactLayoutFrame = 0;
+    let footerVisible = false;
+    const footer = $(".v2-footer");
     const updateFloatingContact = () => {
       contactLayoutFrame = 0;
       const floatRect = floatingContact.getBoundingClientRect();
-      const footer = $(".v2-footer");
-      const footerRect = footer?.getBoundingClientRect();
-      const footerVisible = Boolean(footerRect && footerRect.top < innerHeight && footerRect.bottom > 0);
       const overlapsContact = footerVisible || contactExclusions.some((element) => {
         const rect = element.getBoundingClientRect();
         return (
@@ -161,6 +160,13 @@
       if (contactLayoutFrame) return;
       contactLayoutFrame = requestAnimationFrame(updateFloatingContact);
     };
+    if (footer && "IntersectionObserver" in window) {
+      const footerObserver = new IntersectionObserver(([entry]) => {
+        footerVisible = entry.isIntersecting;
+        scheduleFloatingContactUpdate();
+      }, { threshold: 0.01 });
+      footerObserver.observe(footer);
+    }
     window.addEventListener("scroll", scheduleFloatingContactUpdate, { passive: true });
     window.addEventListener("resize", scheduleFloatingContactUpdate, { passive: true });
     if ("ResizeObserver" in window) {
