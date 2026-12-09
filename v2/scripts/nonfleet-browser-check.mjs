@@ -191,13 +191,16 @@ try {
     pointerEvents: getComputedStyle(element).pointerEvents,
     ariaHidden: element.getAttribute("aria-hidden"),
     tabIndex: element.tabIndex,
-    expectedOverlap: (() => {
+    expectedHidden: (() => {
       const floatRect = element.getBoundingClientRect();
-      const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary")];
-      return targets.some((target) => {
+      const footer = document.querySelector(".v2-footer")?.getBoundingClientRect();
+      const footerVisible = Boolean(footer && footer.top < innerHeight && footer.bottom > 0);
+      const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary")];
+      const overlaps = targets.some((target) => {
         const rect = target.getBoundingClientRect();
         return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
       });
+      return footerVisible || overlaps;
     })(),
   }));
   assert.equal(floatBetweenSections.hidden, floatBetweenSections.expectedOverlap, "Floating WhatsApp visibility must match real overlap with non-fleet controls");
@@ -230,11 +233,11 @@ try {
       });
     })(),
   }));
-  assert.equal(floatAtFooter.hidden, floatAtFooter.expectedOverlap, "Floating WhatsApp must hide only when it overlaps footer or other non-fleet controls");
-  assert.equal(floatAtFooter.opacity, floatAtFooter.expectedOverlap ? "0" : "1");
-  assert.equal(floatAtFooter.pointerEvents, floatAtFooter.expectedOverlap ? "none" : "auto");
-  assert.equal(floatAtFooter.ariaHidden, String(floatAtFooter.expectedOverlap));
-  assert.equal(floatAtFooter.tabIndex, floatAtFooter.expectedOverlap ? -1 : 0);
+  assert.equal(floatAtFooter.hidden, floatAtFooter.expectedHidden, "Floating WhatsApp must hide while the footer is visible or when it overlaps a non-fleet control");
+  assert.equal(floatAtFooter.opacity, floatAtFooter.expectedHidden ? "0" : "1");
+  assert.equal(floatAtFooter.pointerEvents, floatAtFooter.expectedHidden ? "none" : "auto");
+  assert.equal(floatAtFooter.ariaHidden, String(floatAtFooter.expectedHidden));
+  assert.equal(floatAtFooter.tabIndex, floatAtFooter.expectedHidden ? -1 : 0);
 
   const identityAssets = await page.evaluate(() => ({
     headerLogo: document.querySelector(".v04-head .brand img")?.getAttribute("src"),
