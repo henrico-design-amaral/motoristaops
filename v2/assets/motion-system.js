@@ -5,6 +5,7 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const fineDesktop = matchMedia("(min-width: 1200px) and (hover: hover) and (pointer: fine)");
+  const heroMotionQuery = matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)");
   const heroStage = $(".v04-stage");
   const heroImage = $(".hero-bg");
   const reviewSection = $("#avaliacoes");
@@ -74,13 +75,23 @@
     });
     state.smoothScrollEnabled = true;
     document.documentElement.classList.add("v2-inertial-scroll");
+    fineDesktop.addEventListener("change", (event) => {
+      if (!event.matches) stopInertia();
+      state.smoothScrollEnabled = event.matches && !reduced.matches;
+      document.documentElement.classList.toggle("v2-inertial-scroll", state.smoothScrollEnabled);
+    });
+    reduced.addEventListener("change", (event) => {
+      if (event.matches) stopInertia();
+      state.smoothScrollEnabled = fineDesktop.matches && !event.matches;
+      document.documentElement.classList.toggle("v2-inertial-scroll", state.smoothScrollEnabled);
+    });
   }
 
   // 2. The app.js observer performs mask reveals for editorial headings.
-  state.maskRevealEnabled = Boolean("IntersectionObserver" in window && !reduced.matches);
+  state.maskRevealEnabled = Boolean("IntersectionObserver" in window && !reduced.matches && matchMedia("(min-width: 901px)").matches);
 
   // 3. Living Hero photography: slow scroll depth plus restrained pointer parallax.
-  if (heroStage && heroImage && matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine)").matches && !reduced.matches) {
+  if (heroStage && heroImage && heroMotionQuery.matches && !reduced.matches) {
     let pointerX = 0;
     let pointerY = 0;
     let heroFrame = 0;
@@ -119,6 +130,16 @@
     addEventListener("resize", scheduleHero, { passive: true });
     reduced.addEventListener("change", scheduleHero);
     state.heroPhotoEnabled = true;
+    heroMotionQuery.addEventListener("change", (event) => {
+      state.heroPhotoEnabled = event.matches && !reduced.matches;
+      if (!state.heroPhotoEnabled) heroImage.style.transform = "none";
+      else scheduleHero();
+    });
+    reduced.addEventListener("change", (event) => {
+      state.heroPhotoEnabled = heroMotionQuery.matches && !event.matches;
+      if (!state.heroPhotoEnabled) heroImage.style.transform = "none";
+      else scheduleHero();
+    });
     scheduleHero();
   }
 
@@ -227,15 +248,18 @@
       destination.scrollIntoView({ behavior: "instant", block: "start" });
     });
     state.viewTransitionCount += 1;
-    transition.finished.finally(() => {
+    const cleanup = () => {
       if (destinationHeading) destinationHeading.style.viewTransitionName = "none";
-    });
+    };
+    transition.finished.then(cleanup, cleanup);
   });
 
   // Reset custom motion immediately when reduced motion is enabled at runtime.
   reduced.addEventListener("change", (event) => {
     if (!event.matches) return;
     if (heroImage) heroImage.style.transform = "none";
+    state.viewTransitionsEnabled = false;
+    state.maskRevealEnabled = false;
     resetPinIfNeeded();
   });
 
