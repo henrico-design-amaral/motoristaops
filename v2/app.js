@@ -379,11 +379,13 @@
     const heroRect = hero.getBoundingClientRect();
     head.classList.toggle("v04-scrolled", scrollY > 40);
     if (reduced.matches) {
-      heroImage.style.transform = "none";
-      if (reviewImage) reviewImage.style.transform = "none";
+      heroImage.style.removeProperty("transform");
+      if (reviewImage) reviewImage.style.removeProperty("transform");
       updateReviewStory();
       return;
     }
+    heroImage.style.removeProperty("transform");
+    if (reviewImage) reviewImage.style.removeProperty("transform");
 
     const scrollOffset = heroRect.bottom >= 0 && heroRect.top <= height
       ? clamp((-heroRect.top / Math.max(1, heroRect.height)) * 72, -72, 72)
