@@ -40,7 +40,6 @@ page.on("requestfailed", (request) => {
 });
 
 try {
-  await page.emulateMedia({ reducedMotion: "reduce" });
   const response = await page.goto(`${baseUrl}/v2/`, { waitUntil: "domcontentloaded" });
   assert.equal(response?.status(), 200, "V2 desktop preview must return HTTP 200");
 
@@ -51,6 +50,109 @@ try {
     { timeout: 10000 },
   );
   await page.evaluate(() => document.fonts.ready.then(() => true));
+
+  await page.waitForFunction(
+    () => document.querySelector(".hero-copy h1")?.classList.contains("is-revealed"),
+    null,
+    { timeout: 5000 },
+  );
+  const maskRuntime = await page.locator(".hero-copy h1").evaluate((element) => ({
+    hasMask: element.hasAttribute("data-motion-mask"),
+    revealed: element.classList.contains("is-revealed"),
+    clipPath: getComputedStyle(element).clipPath,
+  }));
+  assert.equal(maskRuntime.hasMask, true, "Hero heading must use the text-mask system");
+  assert.equal(maskRuntime.revealed, true, "Hero heading mask must reveal on entry");
+
+  const viewTransitionSupport = await page.evaluate(() => ({
+    api: typeof document.startViewTransition === "function",
+    heroName: getComputedStyle(document.querySelector(".hero-copy h1")).viewTransitionName,
+  }));
+  assert.equal(viewTransitionSupport.api, true, "Chromium QA must exercise the native View Transition API");
+  assert.equal(viewTransitionSupport.heroName, "mops-hero-title");
+  await page.evaluate(() => {
+    const nativeTransition = document.startViewTransition.bind(document);
+    window.__mopsViewTransitionCount = 0;
+    document.startViewTransition = (update, options) => {
+      window.__mopsViewTransitionCount += 1;
+      return nativeTransition(update, options);
+    };
+  });
+  await page.locator('[data-lang="en"]').first().click();
+  await page.waitForFunction(() => document.documentElement.lang === "en");
+  const languageTransitionCount = await page.evaluate(() => window.__mopsViewTransitionCount);
+  assert.equal(languageTransitionCount, 1, "Language changes must use a native View Transition");
+  await page.locator('[data-lang="pt"]').first().click();
+  await page.waitForFunction(() => document.documentElement.lang === "pt-BR");
+
+  await page.mouse.move(140, 420);
+  await page.waitForTimeout(100);
+  const heroTransformBefore = await page.locator(".hero-bg").evaluate((element) => getComputedStyle(element).transform);
+  await page.mouse.move(1280, 520);
+  await page.waitForTimeout(140);
+  const heroTransformAfter = await page.locator(".hero-bg").evaluate((element) => getComputedStyle(element).transform);
+  assert.notEqual(heroTransformAfter, heroTransformBefore, "Hero photograph must respond to restrained pointer parallax");
+
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForTimeout(80);
+  await page.mouse.move(700, 500);
+  await page.mouse.wheel(0, 420);
+  await page.waitForTimeout(40);
+  const inertialIntermediate = await page.evaluate(() => window.scrollY);
+  assert.ok(inertialIntermediate > 0 && inertialIntermediate < 380, "Desktop wheel scrolling must ease through intermediate positions");
+  await page.waitForFunction(() => window.scrollY > 300, null, { timeout: 4000 });
+
+  const pinGeometry = await page.evaluate(() => {
+    const section = document.querySelector("#avaliacoes");
+    const stage = section.querySelector(".reviews-pin-stage");
+    const rail = section.querySelector(".review-track");
+    return {
+      pinned: section.classList.contains("is-pinned"),
+      position: getComputedStyle(stage).position,
+      sectionTop: window.scrollY + section.getBoundingClientRect().top,
+      sectionHeight: section.offsetHeight,
+      stageHeight: stage.offsetHeight,
+      railMax: rail.scrollWidth - rail.clientWidth,
+      headerHeight: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--v04-header")) || 88,
+    };
+  });
+  assert.equal(pinGeometry.pinned, true, "Reviews must enter pinned scrollytelling on wide desktop");
+  assert.equal(pinGeometry.position, "sticky");
+  assert.ok(pinGeometry.sectionHeight > pinGeometry.stageHeight);
+  assert.ok(pinGeometry.railMax > 0, "Pinned review story must have horizontal travel");
+  await page.evaluate(({ sectionTop, sectionHeight, stageHeight }) => {
+    const distance = sectionHeight - stageHeight;
+    window.scrollTo({ top: sectionTop + distance * 0.5, behavior: "instant" });
+  }, pinGeometry);
+  await page.waitForTimeout(100);
+  const pinMidpoint = await page.evaluate(() => {
+    const section = document.querySelector("#avaliacoes");
+    const stage = section.querySelector(".reviews-pin-stage");
+    const rail = section.querySelector(".review-track");
+    const distance = section.offsetHeight - stage.offsetHeight;
+    return {
+      progress: Math.max(0, Math.min(1, -section.getBoundingClientRect().top / distance)),
+      scrollLeft: rail.scrollLeft,
+      max: rail.scrollWidth - rail.clientWidth,
+      stageTop: stage.getBoundingClientRect().top,
+      stickyTop: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--v04-header")) || 88,
+    };
+  });
+  assert.ok(pinMidpoint.progress > 0.4 && pinMidpoint.progress < 0.6, "Pinned story must track vertical scroll progress");
+  assert.ok(pinMidpoint.scrollLeft > pinMidpoint.max * 0.35 && pinMidpoint.scrollLeft < pinMidpoint.max * 0.65, "Review rail must move horizontally with the pinned story");
+  assert.ok(Math.abs(pinMidpoint.stageTop - pinMidpoint.stickyTop) < 3, "Review stage must remain pinned below the header");
+
+  const pinTop = pinGeometry.sectionTop;
+  const pinDistance = pinGeometry.sectionHeight - pinGeometry.stageHeight;
+  await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), pinTop);
+  await page.waitForTimeout(80);
+  await page.locator("#avaliacoes .reviews-pin-stage").screenshot({ path: `${artifactDir}/nonfleet-reviews-pin-start-1440.png` });
+  await page.evaluate(({ top, distance }) => window.scrollTo({ top: top + distance * 0.5, behavior: "instant" }), { top: pinTop, distance: pinDistance });
+  await page.waitForTimeout(80);
+  await page.locator("#avaliacoes .reviews-pin-stage").screenshot({ path: `${artifactDir}/nonfleet-reviews-pin-middle-1440.png` });
+  await page.evaluate(({ top, distance }) => window.scrollTo({ top: top + distance * 0.92, behavior: "instant" }), { top: pinTop, distance: pinDistance });
+  await page.waitForTimeout(80);
+  await page.locator("#avaliacoes .reviews-pin-stage").screenshot({ path: `${artifactDir}/nonfleet-reviews-pin-end-1440.png` });
 
   await page.locator("#servicos").scrollIntoViewIfNeeded();
   await page.locator("#servicos img").evaluateAll((images) => {
@@ -184,7 +286,7 @@ try {
 
   await page.locator("#inicio").screenshot({ path: `${artifactDir}/nonfleet-hero-1440.png` });
   await page.locator("#servicos").screenshot({ path: `${artifactDir}/nonfleet-services-1440.png` });
-  await page.locator("#avaliacoes").screenshot({ path: `${artifactDir}/nonfleet-reviews-1440.png` });
+  await page.locator("#avaliacoes .reviews-pin-stage").screenshot({ path: `${artifactDir}/nonfleet-reviews-1440.png` });
   await page.locator("#duvidas").screenshot({ path: `${artifactDir}/nonfleet-faq-1440.png` });
   await page.locator("#rodape").screenshot({ path: `${artifactDir}/nonfleet-footer-1440.png` });
 
@@ -204,6 +306,8 @@ try {
         radius: cardStyle.borderRadius,
         shadow: cardStyle.boxShadow,
         iconWidth: icon ? getComputedStyle(icon).width : null,
+      reviewPinned: document.querySelector("#avaliacoes").classList.contains("is-pinned"),
+      reviewStagePosition: getComputedStyle(document.querySelector("#avaliacoes .reviews-pin-stage")).position,
       };
     });
 
@@ -211,6 +315,12 @@ try {
     assert.equal(layout.radius, "12px", `Service card radius mismatch at ${width}px`);
     assert.equal(layout.shadow, "none", `Unexpected service card shadow at ${width}px`);
     assert.equal(layout.iconWidth, "32px", `Service icon size mismatch at ${width}px`);
+    if (width >= 1200) {
+      assert.equal(layout.reviewPinned, true, `Review scrollytelling must pin at ${width}px`);
+      assert.equal(layout.reviewStagePosition, "sticky");
+    } else {
+      assert.equal(layout.reviewPinned, false, `Review pin must remain disabled below 1200px (${width}px)`);
+    }
     if (width >= 901) {
       assert.equal(layout.gridColumns, 5, `Desktop grid must have five columns at ${width}px`);
       assert.deepEqual(layout.lastRowColumns, ["2", "3", "4"], `Final service row must be centered at ${width}px`);
@@ -267,15 +377,34 @@ try {
   assert.equal(faqFocus.outlineColor, "rgb(21, 21, 24)");
   assert.equal(faqFocus.outlineWidth, "3px");
 
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.waitForTimeout(80);
+  assert.equal(await page.locator("#avaliacoes").evaluate((element) => element.classList.contains("is-pinned")), true);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForTimeout(100);
+  const reducedState = await page.evaluate(() => ({
+    pinned: document.querySelector("#avaliacoes").classList.contains("is-pinned"),
+    scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+    heroTransform: getComputedStyle(document.querySelector(".hero-bg")).transform,
+    heroMask: getComputedStyle(document.querySelector(".hero-copy h1")).clipPath,
+    heroOpacity: getComputedStyle(document.querySelector(".hero-copy h1")).opacity,
+  }));
+  assert.equal(reducedState.pinned, false, "Reduced motion must disable the pinned story");
+  assert.equal(reducedState.scrollBehavior, "auto");
+  assert.equal(reducedState.heroTransform, "none");
+  assert.equal(reducedState.heroMask, "none");
+  assert.equal(reducedState.heroOpacity, "1");
+
   const reducedMotion = await page.locator("#srail > .card").first().evaluate((element) => getComputedStyle(element).transitionDuration);
   assert.equal(reducedMotion, "0s", "Service cards must respect prefers-reduced-motion");
 
   assert.deepEqual(pageErrors, [], "The V2 non-fleet page must not emit runtime errors");
   assert.deepEqual(consoleErrors, [], "The V2 non-fleet page must not emit console errors");
   assert.deepEqual(failedRequests, [], "The V2 non-fleet page must not contain failed asset requests");
-  console.log("MotoristaOPS V2 non-fleet browser QA: PASS");
+  console.log("MotoristaOPS V2 non-fleet and motion browser QA: PASS");
   console.log("Viewports: 1440, 1280, 1024 and 768 CSS px; fleet section excluded.");
-  console.log("Screenshots: header, hero, services, reviews, FAQ, footer, 1024px and 768px services.");
+  console.log("Motion: inertial wheel, mask reveal, Hero parallax, pinned reviews and View Transitions; reduced motion verified.");
+  console.log("Screenshots: header, hero, services, pinned reviews start/middle/end, FAQ, footer, 1024px and 768px services.");
 } finally {
   await browser.close();
 }
