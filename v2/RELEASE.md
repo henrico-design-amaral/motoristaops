@@ -70,3 +70,24 @@ QA de produção e aceite visual devem ser registrados após execução do deplo
 **Limite de validação:** o texto “Atendimento 24 horas” foi publicado conforme solicitação. A QA técnica verifica presença e funcionamento do link, não a capacidade operacional de responder ou prestar serviço durante todas as 24 horas. Essa disponibilidade deve corresponder à operação real.
 
 **Aceite humano final:** conteúdo e promessa de atendimento 24 horas permanecem sujeitos à confirmação operacional do responsável pela marca.
+
+
+## 08/12/2026 — refinamento técnico da V2 desktop fora da Frota
+
+**Status: PENDENTE — PR #200 aberto; CI, inspeção visual de navegador e deploy ainda não comprovados.**
+
+Escopo exclusivo: V2 desktop fora da seção `#veiculos`.
+
+- MotoristaIconSystem estático com Lucide 0.574.0, sem CDN ou pacote de runtime.
+- Oito cards de serviços com ícones semânticos oficiais, 32 px, stroke 1,75.
+- Correção de atributos `target`/`rel` duplicados nos links externos dos serviços.
+- Lazy loading das oito imagens dos serviços.
+- Cards de serviço com radius de 12 px, sem sombra/elevacão decorativa e sem deslocamento vertical no hover.
+- Grid de cinco colunas mantido; última linha centralizada em 2/3/4.
+- Foco de teclado com contraste adequado em cards e FAQ.
+- WhatsApp flutuante oculto apenas quando sua caixa realmente sobrepõe a CTA da Hero, a CTA do header ou o rodapé; estado também remove o link da ordem de foco.
+- Nenhuma alteração no HTML da Frota, nos assets de veículos ou na home mobile oficial.
+
+**Evidência de fonte:** auditoria estrutural em memória do snapshot do branch confirmou Frota byte a byte idêntica à `main`, oito serviços, oito imagens lazy, textos/links preservados, 31 ícones funcionais mapeados, 81 IDs de tradução cobertos e ausência de atributos duplicados.
+
+**Pendente:** execução real do workflow GitHub Actions, Playwright/Chromium, inspeção das capturas renderizadas, merge e deploy. A auditoria estrutural não substitui o QA de navegador nem o aceite visual.
