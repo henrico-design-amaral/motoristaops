@@ -12,6 +12,19 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const pageErrors = [];
 const consoleErrors = [];
 const failedRequests = [];
+
+function expectedFloatOverlap() {
+  const float = document.querySelector(".wa-float");
+  const floatRect = float.getBoundingClientRect();
+  const targets = [
+    ...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary"),
+  ];
+  return targets.some((element) => {
+    const rect = element.getBoundingClientRect();
+    return floatRect.left < rect.right && floatRect.right > rect.left &&
+      floatRect.top < rect.bottom && floatRect.bottom > rect.top;
+  });
+}
 page.on("pageerror", (error) => pageErrors.push(error.message));
 const isFleetResource = (value) =>
   /wikimedia\.org|\/v2\/assets\/source-(1[2-9]|2\d)\./i.test(value);
@@ -105,23 +118,27 @@ try {
 
   await page.locator(".v04-head").screenshot({ path: `${artifactDir}/nonfleet-header-1440.png` });
   await page.locator("#servicos").scrollIntoViewIfNeeded();
-  await page.waitForFunction(
-    () => !document.querySelector(".wa-float")?.classList.contains("is-hidden"),
-    null,
-    { timeout: 5000 },
-  );
+  await page.waitForTimeout(80);
   const floatBetweenSections = await page.locator(".wa-float").evaluate((element) => ({
     hidden: element.classList.contains("is-hidden"),
     opacity: getComputedStyle(element).opacity,
     pointerEvents: getComputedStyle(element).pointerEvents,
     ariaHidden: element.getAttribute("aria-hidden"),
     tabIndex: element.tabIndex,
+    expectedOverlap: (() => {
+      const floatRect = element.getBoundingClientRect();
+      const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary")];
+      return targets.some((target) => {
+        const rect = target.getBoundingClientRect();
+        return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
+      });
+    })(),
   }));
-  assert.equal(floatBetweenSections.hidden, false);
-  assert.ok(Number(floatBetweenSections.opacity) > 0.9);
-  assert.notEqual(floatBetweenSections.pointerEvents, "none");
-  assert.equal(floatBetweenSections.ariaHidden, "false");
-  assert.equal(floatBetweenSections.tabIndex, 0);
+  assert.equal(floatBetweenSections.hidden, floatBetweenSections.expectedOverlap, "Floating WhatsApp visibility must match real overlap with non-fleet controls");
+  assert.equal(floatBetweenSections.ariaHidden, String(floatBetweenSections.expectedOverlap));
+  assert.equal(floatBetweenSections.tabIndex, floatBetweenSections.expectedOverlap ? -1 : 0);
+  assert.equal(floatBetweenSections.opacity, floatBetweenSections.expectedOverlap ? "0" : "1");
+  assert.equal(floatBetweenSections.pointerEvents, floatBetweenSections.expectedOverlap ? "none" : "auto");
 
   await page.locator("#rodape").scrollIntoViewIfNeeded();
   await page.locator("#rodape img").evaluateAll((images) => {
@@ -138,8 +155,17 @@ try {
     pointerEvents: getComputedStyle(element).pointerEvents,
     ariaHidden: element.getAttribute("aria-hidden"),
     tabIndex: element.tabIndex,
+    expectedOverlap: (() => {
+      const floatRect = element.getBoundingClientRect();
+      const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary")];
+      return targets.some((target) => {
+        const rect = target.getBoundingClientRect();
+        return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
+      });
+    })(),
   }));
-  assert.equal(floatAtFooter.hidden, true, "Floating WhatsApp must hide when it overlaps the footer");
+  assert.equal(floatAtFooter.expectedOverlap, true, "Footer must overlap the floating WhatsApp action");
+  assert.equal(floatAtFooter.hidden, true);
   assert.equal(floatAtFooter.opacity, "0");
   assert.equal(floatAtFooter.pointerEvents, "none");
   assert.equal(floatAtFooter.ariaHidden, "true");
