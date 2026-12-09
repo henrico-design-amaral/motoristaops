@@ -123,6 +123,48 @@
     update();
   }
 
+  // Keep the floating WhatsApp action out of the way of primary contact controls.
+  const floatingContact = $(".wa-float");
+  const contactExclusions = [
+    $(".v04-hero-cta"),
+    $(".v04-nav-contact"),
+    $(".v2-footer"),
+  ].filter(Boolean);
+  if (floatingContact && contactExclusions.length) {
+    let contactLayoutFrame = 0;
+    const updateFloatingContact = () => {
+      contactLayoutFrame = 0;
+      const floatRect = floatingContact.getBoundingClientRect();
+      const overlapsContact = contactExclusions.some((element) => {
+        const rect = element.getBoundingClientRect();
+        return (
+          floatRect.left < rect.right &&
+          floatRect.right > rect.left &&
+          floatRect.top < rect.bottom &&
+          floatRect.bottom > rect.top
+        );
+      });
+      floatingContact.classList.toggle("is-hidden", overlapsContact);
+      floatingContact.setAttribute("aria-hidden", String(overlapsContact));
+      floatingContact.tabIndex = overlapsContact ? -1 : 0;
+      if (overlapsContact && document.activeElement === floatingContact) {
+        floatingContact.blur();
+      }
+    };
+    const scheduleFloatingContactUpdate = () => {
+      if (contactLayoutFrame) return;
+      contactLayoutFrame = requestAnimationFrame(updateFloatingContact);
+    };
+    window.addEventListener("scroll", scheduleFloatingContactUpdate, { passive: true });
+    window.addEventListener("resize", scheduleFloatingContactUpdate, { passive: true });
+    if ("ResizeObserver" in window) {
+      const contactResizeObserver = new ResizeObserver(scheduleFloatingContactUpdate);
+      contactExclusions.forEach((element) => contactResizeObserver.observe(element));
+      contactResizeObserver.observe(floatingContact);
+    }
+    updateFloatingContact();
+  }
+
   // Smooth transitions belong to section entry; the reader never loses content on exit.
   const animated = new Set();
   if ("IntersectionObserver" in window) {
