@@ -146,6 +146,7 @@ try {
 
   await page.locator('a[href="#servicos"]').first().click();
   await page.waitForFunction(() => window.MOPS_MOTION.viewTransitionCount > 0, null, { timeout: 5000 });
+  await page.waitForFunction(() => location.hash === "#servicos", null, { timeout: 5000 });
   assert.equal(await page.evaluate(() => location.hash), "#servicos", "View Transition navigation must preserve the destination hash");
   await page.waitForFunction(
     () => document.querySelector("#servicos h2")?.dataset.motionRevealed === "true",
