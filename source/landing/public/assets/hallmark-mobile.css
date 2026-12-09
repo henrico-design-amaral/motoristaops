@@ -62,3 +62,17 @@ textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--champag
 .compact-fleet .fleet-mobile-credit a{color:#C79C5B;text-decoration:underline;}
 @media(max-width:390px){.compact-fleet .fleet-mobile-card{flex-basis:88vw;}.compact-fleet .fleet-mobile-photo img{height:185px;}}
 @media(prefers-reduced-motion:reduce){.compact-fleet .fleet-mobile-track{scroll-behavior:auto;}}
+
+
+
+/* 2026-12-09 — update only the official mobile fleet carousel. */
+.compact-fleet .fleet-mobile-photo-wrap{position:relative;background:var(--noite);overflow:hidden;}
+.compact-fleet .fleet-mobile-photo{position:relative;background:var(--noite);}
+.compact-fleet .fleet-mobile-photo--pending{display:grid;place-items:center;min-height:205px;padding:24px;background:linear-gradient(145deg,#171719,#0b0b0d);border-bottom:1px solid rgba(148,117,70,.28);}
+.compact-fleet .fleet-mobile-photo--pending span{max-width:18ch;text-align:center;color:var(--pedra);font:500 13px/1.5 "Instrument Sans",sans-serif;}
+.compact-fleet .fleet-mobile-dots{display:flex;justify-content:center;align-items:center;gap:9px;margin:4px 0 0;}
+.compact-fleet .fleet-mobile-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(199,156,91,.35);min-width:7px;min-height:7px;}
+.compact-fleet .fleet-mobile-dots button[aria-current="true"]{width:24px;border-radius:999px;background:var(--champagne);}
+.compact-fleet .fleet-mobile-controls button:disabled{opacity:.42;cursor:default;}
+@media(max-width:390px){.compact-fleet .fleet-mobile-photo--pending{min-height:185px;}}
+@media(prefers-reduced-motion:reduce){.compact-fleet .fleet-mobile-dots button{transition:none !important;}}

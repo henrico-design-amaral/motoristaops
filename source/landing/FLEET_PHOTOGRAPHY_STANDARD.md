@@ -1,5 +1,13 @@
 # MotoristaOPS — padrão fotográfico da seção Frota
 
+## Decisão posterior do operador — 09/12/2026 (prevalece no escopo da Frota)
+O operador autorizou expressamente **dez imagens sintéticas próprias geradas por IA** (os seis modelos de automóveis e quatro referências de transporte) no mesmo cenário executivo. Esta exceção substitui a regra histórica de preservar os arquivos dos cards 07–10 e dispensa licença fotográfica de terceiros, pois a entrega usa material originalmente gerado para o projeto. **Não implica validação documental de fidelidade absoluta** dos acabamentos nem existência ou blindagem de qualquer unidade da operação.
+
+A comunicação deve usar “imagens ilustrativas geradas digitalmente”, nunca “fotografias reais da frota” ou “veículos próprios/confirmados”. O modelo efetivo, passageiros, bagagem, blindagem e disponibilidade continuam sujeitos a confirmação anterior à reserva.
+
+Fonte verificável da arte publicada: `source/landing/FLEET_GENERATED_ASSETS_MANIFEST.json` com os dez caminhos WebP, SHA-256, resoluções e autoria gerada sob solicitação do operador. As imagens não incorporam o logotipo oficial MotoristaOPS; a identidade permanece no HTML/CSS aprovado.
+
+
 Status: **APPROVED — requisitos de qualidade e ordem; seleção de uma referência de modelo ainda PENDENTE.**  
 Escopo: seção Frota da landing V2 desktop. Não altera a página mobile oficial.
 
