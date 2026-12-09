@@ -62,7 +62,7 @@
 }
 
 /* Visual Lock: Instrument Serif is reserved for the two-line Hero H1. */
-main section .section-heading h2,
+main section:not(#veiculos) .section-heading h2,
 #srail .card-body h3 {
   font-family: "Instrument Sans", sans-serif;
 }
