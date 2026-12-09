@@ -10,7 +10,7 @@
   }
 
   .section-heading h2,
-  #srail .card-body h3,
+  #srail .card-body h3 {
     clip-path: inset(0 0 0 0);
   }
 }
@@ -42,6 +42,29 @@
     overflow: hidden;
   }
 
+  #avaliacoes .review-grid > .section-heading {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    margin: 0;
+    text-align: left;
+  }
+
+  #avaliacoes .review-grid > .section-heading .kicker {
+    justify-content: flex-start;
+  }
+
+  #avaliacoes .review-grid > .section-heading h2 {
+    max-width: 14ch;
+    margin: 12px 0 0;
+    text-align: left;
+  }
+
+  #avaliacoes .review-window {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
   #avaliacoes .review-window {
     margin-top: 0;
   }
@@ -53,6 +76,7 @@
 
   #avaliacoes .review-track {
     display: flex;
+    justify-content: flex-start;
     width: max-content;
     max-width: none;
     overflow: visible;
