@@ -21,7 +21,7 @@ A V2 é a versão desktop oficial em substituição à experiência desktop V1 n
 ## Superfície V2 — 05/12/2026
 - A seção `#atendimento` foi removida integralmente da V2.
 - O rodapé responsivo concentra assinatura aprovada, navegação, contato, redes, links legais e identificação empresarial.
-- O WhatsApp flutuante mede sobreposição real com a CTA principal da Hero, a CTA de contato do header e o rodapé; quando há sobreposição, fica visualmente oculto e sai da ordem de foco do teclado.
+- O WhatsApp flutuante mede sobreposição real com CTAs do header/Hero, links e controles das seções não-Frota e rodapé; quando cruza uma ação, fica visualmente oculto e sai da ordem de foco do teclado. A seção Frota permanece sob alteração independente.
 - O canonical, Open Graph e Schema.org apontam para a URL desktop oficial na raiz.
 - Os formulários foram removidos da V2 desktop. Os CTAs de orçamento e contato abrem diretamente uma conversa no WhatsApp; a versão mobile oficial permanece separada e inalterada.
 
