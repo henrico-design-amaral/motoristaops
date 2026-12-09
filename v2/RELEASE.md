@@ -76,7 +76,7 @@ QA de produção e aceite visual devem ser registrados após execução do deplo
 
 ## 08/12/2026 — refinamento técnico da V2 desktop fora da Frota
 
-**Status: PENDENTE — PR #200 aberto; CI, inspeção visual de navegador e deploy ainda não comprovados.**
+**Status: READY FOR MERGE — PR #200; CI/Playwright PASS; deploy de produção pendente.**
 
 Escopo exclusivo: V2 desktop fora da seção `#veiculos`.
 
@@ -92,4 +92,6 @@ Escopo exclusivo: V2 desktop fora da seção `#veiculos`.
 
 **Evidência de fonte:** auditoria estrutural em memória do snapshot do branch confirmou Frota byte a byte idêntica à `main`, oito serviços, oito imagens lazy, textos/links preservados, 31 ícones funcionais mapeados, 81 IDs de tradução cobertos e ausência de atributos duplicados.
 
-**Pendente:** execução real do workflow GitHub Actions, Playwright/Chromium, inspeção das capturas renderizadas, merge e deploy. A auditoria estrutural não substitui o QA de navegador nem o aceite visual.
+**Evidência:** GitHub Actions run 48210389340 PASS; Playwright/Chromium PASS nos viewports 1440, 1280, 1024 e 768 CSS px. Capturas do artifact 16240158729 inspecionadas por seção. A correção do WhatsApp que cobria o último card em 1024 px está incluída e testada.
+
+**Pendente:** merge do PR #200, deploy de produção, confirmação de assets servidos, byte-identidade mobile e QA pós-deploy. A aprovação de CI e capturas locais não equivale à publicação.
