@@ -4,7 +4,8 @@ A V2 é a versão desktop oficial em substituição à experiência desktop V1 n
 
 ## Estrutura
 - `index.html`: estrutura semântica, navegação, conteúdo, contato direto por WhatsApp e metadados da versão desktop.
-- `reference.css` e `motion.css`: identidade visual, layout responsivo, estados e movimento.
+- `reference.css` e `motion.css`: identidade visual, layout responsivo e movimentos base.
+- `assets/motion-system.css` e `assets/motion-system.js`: os cinco movimentos editoriais da V2 desktop, sem dependências externas.
 - `assets/nonfleet-polish.css`: refinamentos isolados de serviços, foco e contato flutuante; não contém seletores da Frota.
 - `assets/motorista-icons.js`: MotoristaIconSystem, com Lucide Icons 0.574.0, renderização estática por DOM e sem CDN.
 - `content.js`: conteúdo em português, inglês e espanhol.
@@ -13,8 +14,9 @@ A V2 é a versão desktop oficial em substituição à experiência desktop V1 n
 
 ## Identidade e tipografia
 - Usar somente os masters aprovados `logo-main-original-4k.webp`, `logo-main-approved.webp` e `logo-mobile-approved.webp` nos contextos previstos.
-- Instrument Sans é a família padrão de toda a interface, navegação, corpo, títulos de seção, cards, formulários e controles.
-- Exceção V2 aprovada e restrita: Instrument Serif no H1 da Hero, com primeira linha Roman e segunda linha Italic. Não usar Instrument Serif em títulos de cards, outras seções ou controles.
+- Instrument Sans é a família padrão da interface, navegação, corpo, descrições, formulários, controles, labels, counters e CTAs.
+- Instrument Serif é usada nos títulos editoriais da V2 desktop: H1 da Hero, H2 das seções, H3 dos cards de serviços e títulos editoriais da Frota. O corpo e os elementos funcionais permanecem Instrument Sans.
+- Esta exceção tipográfica e os novos movimentos são exclusivos da V2 desktop; a página mobile oficial e outros materiais da marca permanecem inalterados.
 - Instrument Serif Regular e Italic são servidas localmente em `assets/InstrumentSerif-*.ttf`, sob SIL Open Font License 1.1. O fallback editorial é `"Instrument Serif", Georgia, serif`.
 - A favicon exclusiva da V2 usa o brasão do master mobile por viewport SVG não destrutiva. A favicon compartilhada da home mobile permanece inalterada.
 
@@ -34,7 +36,7 @@ A V2 é a versão desktop oficial em substituição à experiência desktop V1 n
 ## Verificação e publicação
 - Gate SEO: `node v2/scripts/seo-check.mjs`.
 - Gate estático fora da Frota: `node v2/scripts/nonfleet-quality-check.mjs`.
-- Browser QA fora da Frota: `node v2/scripts/nonfleet-browser-check.mjs` (Playwright, Chromium local).
+- Browser QA fora da Frota: `node v2/scripts/nonfleet-browser-check.mjs` (Playwright, Chromium local), incluindo inércia, máscara, Hero viva, pin de avaliações, View Transitions e reduced motion.
 - Build de integridade/portabilidade: `cd motion-v06 && npm run build && npm run check`.
 - CI de PR: `.github/workflows/seo-v2-ci.yml`, incluindo os gates estático e de navegador fora da Frota.
 - Deploy/cutover desktop: `.github/workflows/deploy-v2-hostinger.yml`.
