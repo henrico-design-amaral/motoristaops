@@ -13,6 +13,11 @@ test('official mobile page is indexable and has no redundant site button',()=>{
  for(const bad of ['noindex','Visitar o site oficial','fonts.googleapis.com','Bio Executiva','__MOPS_FONT_','class="action site-action"','data:image/'])assert.ok(!html.includes(bad),bad);
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
  assert.equal((html.match(/class="mini-card service-card"/g)||[]).length,5);
+ const services=html.match(/<section[^>]*id="servicos"[\s\S]*?<\/section>/)?.[0];
+ assert.ok(services);
+ assert.equal((services.match(/data-service-slide/g)||[]).length,5);
+ assert.equal((services.match(/data-services-dot="\d+"/g)||[]).length,5);
+ for(const marker of ['data-services-prev','data-services-next','data-services-position','id="mobile-services-track"','data-fill-service='])assert.ok(services.includes(marker),marker);
  assert.equal((html.match(/class="fleet-mobile-card"/g)||[]).length,10);
  for(const url of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/motorista-por-hora/','/servicos/transporte-eventos/'])assert.ok(html.includes('href="'+url+'"'),url);
  assert.ok(html.includes('.compact-section{padding:30px 0 16px;background:var(--noite);border-top:0;}'));
