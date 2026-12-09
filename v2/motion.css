@@ -1794,3 +1794,29 @@ html.mops-motion-ready main section:not(#veiculos) .section-heading h2 {
 }
 @media(max-width:900px){#veiculos .fleet-intro-grid{grid-template-columns:1fr;}}
 @media(prefers-reduced-motion:reduce){#veiculos .fleet-quote{transition:none !important;}}
+
+
+/* Responsividade da Frota: grade editorial no desktop; trilho nativo em tablet e telas estreitas. */
+@media (max-width: 900px) {
+  #vrail.fleet-track.fleet-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    grid-template-columns: none !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 12px;
+  }
+  #vrail.fleet-grid > .fleet-card {
+    flex: 0 0 min(54vw, 360px);
+    width: auto;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  #veiculos .fleet-board { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  #vrail.fleet-grid > .fleet-card { flex-basis: min(84vw, 360px); }
+}
