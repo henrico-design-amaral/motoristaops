@@ -40,7 +40,7 @@ page.on("requestfailed", (request) => {
 });
 
 try {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   const response = await page.goto(`${baseUrl}/v2/`, { waitUntil: "domcontentloaded" });
   assert.equal(response?.status(), 200, "V2 desktop preview must return HTTP 200");
 
@@ -80,6 +80,8 @@ try {
       serviceIconColor: serviceIcon ? getComputedStyle(serviceIcon).color : null,
       heroFont: heroHeading ? getComputedStyle(heroHeading).fontFamily : "",
       serviceFont: serviceHeading ? getComputedStyle(serviceHeading).fontFamily : "",
+      serviceBodyFont: document.querySelector("#srail .card-body p") ? getComputedStyle(document.querySelector("#srail .card-body p")).fontFamily : "",
+      kickerFont: document.querySelector("#servicos .kicker") ? getComputedStyle(document.querySelector("#servicos .kicker")).fontFamily : "",
       sectionHeadingFonts: [...document.querySelectorAll("main section:not(#veiculos) .section-heading h2, #srail .card-body h3")].map((heading) => getComputedStyle(heading).fontFamily),
 
       instrumentSansLoaded: document.fonts.check('16px "Instrument Sans"'),
@@ -103,8 +105,10 @@ try {
   assert.equal(runtime.serviceIconWidth, "32px");
   assert.equal(runtime.serviceIconColor, "rgb(21, 21, 24)");
   assert.ok(runtime.heroFont.includes("Instrument Serif"), "The approved hero H1 must use Instrument Serif");
-  assert.ok(runtime.serviceFont.includes("Instrument Sans"), "Service headings must use Instrument Sans");
-  assert.ok(runtime.sectionHeadingFonts.length > 0 && runtime.sectionHeadingFonts.every((family) => family.includes("Instrument Sans")), "All non-fleet section and service-card headings must use Instrument Sans");
+  assert.ok(runtime.serviceFont.includes("Instrument Serif"), "Service-card editorial headings must use Instrument Serif");
+  assert.ok(runtime.serviceBodyFont.includes("Instrument Sans"), "Service supporting copy must use Instrument Sans");
+  assert.ok(runtime.kickerFont.includes("Instrument Sans"), "Section labels and kickers must use Instrument Sans");
+  assert.ok(runtime.sectionHeadingFonts.length > 0 && runtime.sectionHeadingFonts.every((family) => family.includes("Instrument Serif")), "All non-fleet editorial section and service-card headings must use Instrument Serif");
 
   assert.equal(runtime.instrumentSansLoaded, true, "Instrument Sans must load locally");
   assert.equal(runtime.instrumentSerifLoaded, true, "Instrument Serif must load locally");
@@ -115,6 +119,64 @@ try {
   assert.equal(runtime.whatsappServiceLinkCount, 4);
   assert.equal(runtime.floatingWhatsAppCount, 1);
   assert.equal(runtime.footerCount, 1);
+
+  const initialMotion = await page.evaluate(() => window.MOPS_MOTION);
+  assert.equal(initialMotion.smoothScrollEnabled, true, "Desktop fine-pointer wheel inertia must be enabled");
+  assert.equal(initialMotion.maskRevealEnabled, true, "Editorial mask reveals must be enabled");
+  assert.equal(initialMotion.heroPhotoEnabled, true, "Living Hero photography must be enabled");
+  assert.equal(initialMotion.pinnedScrollytellingEnabled, true, "Desktop review scrollytelling must be pinned");
+  assert.equal(initialMotion.viewTransitionsEnabled, true, "Chromium must expose View Transitions");
+
+  await page.mouse.move(1180, 480);
+  await page.waitForTimeout(100);
+  const heroTransform = await page.locator(".hero-bg").evaluate((element) => getComputedStyle(element).transform);
+  assert.notEqual(heroTransform, "none", "Hero photography must respond to scroll/pointer parallax");
+
+  const startScroll = await page.evaluate(() => window.scrollY);
+  await page.mouse.move(1200, 820);
+  await page.mouse.wheel(0, 600);
+  await page.waitForTimeout(80);
+  const intermediateScroll = await page.evaluate(() => window.scrollY);
+  await page.waitForTimeout(420);
+  const settledScroll = await page.evaluate(() => window.scrollY);
+  assert.ok(intermediateScroll > startScroll && intermediateScroll < startScroll + 600, "Wheel scrolling must ease rather than jump to the target");
+  assert.ok(settledScroll > intermediateScroll, "Wheel scrolling must continue with inertial interpolation");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(450);
+
+  await page.locator('a[href="#servicos"]').first().click();
+  await page.waitForFunction(() => window.MOPS_MOTION.viewTransitionCount > 0, null, { timeout: 5000 });
+  assert.equal(new URL(location.href).hash, "#servicos", "View Transition navigation must preserve the destination hash");
+  await page.waitForFunction(
+    () => document.querySelector("#servicos h2")?.dataset.motionRevealed === "true",
+    null,
+    { timeout: 5000 },
+  );
+
+  await page.locator("#avaliacoes").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(100);
+  const pinStart = await page.evaluate(() => {
+    const section = document.querySelector("#avaliacoes");
+    return {
+      top: window.scrollY + section.getBoundingClientRect().top,
+      height: section.offsetHeight,
+      viewport: innerHeight,
+      distance: section.offsetHeight - innerHeight,
+      stickyTop: getComputedStyle(document.querySelector("#avaliacoes .review-grid")).position,
+    };
+  });
+  assert.equal(pinStart.stickyTop, "sticky");
+  assert.ok(pinStart.distance > 400, "Pinned review story must have a meaningful vertical scroll distance");
+  await page.evaluate(({ top, distance }) => window.scrollTo(0, top + distance * 0.5), pinStart);
+  await page.waitForTimeout(120);
+  const pinMiddle = await page.evaluate(() => ({
+    transform: getComputedStyle(document.querySelector("#avaliacoes .review-track")).transform,
+    frameTop: document.querySelector("#avaliacoes .review-grid").getBoundingClientRect().top,
+  }));
+  assert.notEqual(pinMiddle.transform, "none", "Review cards must move horizontally during pinned vertical scroll");
+  assert.ok(Math.abs(pinMiddle.frameTop - 64) < 3, "Review narrative frame must remain pinned beneath the header");
+  await page.locator("#duvidas").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(100);
 
   await page.locator(".v04-head").screenshot({ path: `${artifactDir}/nonfleet-header-1440.png` });
   await page.locator("#servicos").scrollIntoViewIfNeeded();
@@ -184,12 +246,25 @@ try {
 
   await page.locator("#inicio").screenshot({ path: `${artifactDir}/nonfleet-hero-1440.png` });
   await page.locator("#servicos").screenshot({ path: `${artifactDir}/nonfleet-services-1440.png` });
-  await page.locator("#avaliacoes").screenshot({ path: `${artifactDir}/nonfleet-reviews-1440.png` });
+  await page.locator("#avaliacoes .review-grid").screenshot({ path: `${artifactDir}/nonfleet-reviews-1440.png` });
   await page.locator("#duvidas").screenshot({ path: `${artifactDir}/nonfleet-faq-1440.png` });
   await page.locator("#rodape").screenshot({ path: `${artifactDir}/nonfleet-footer-1440.png` });
 
   for (const width of [1440, 1280, 1024, 768]) {
     await page.setViewportSize({ width, height: 1000 });
+    await page.waitForTimeout(120);
+    const pinResponsive = await page.evaluate(() => ({
+      enabled: window.MOPS_MOTION.pinnedScrollytellingEnabled,
+      sticky: getComputedStyle(document.querySelector("#avaliacoes .review-grid")).position,
+      sectionHeight: document.querySelector("#avaliacoes").offsetHeight,
+    }));
+    if (width >= 1200) {
+      assert.equal(pinResponsive.enabled, true, `Pinned scrollytelling must remain enabled at ${width}px`);
+      assert.equal(pinResponsive.sticky, "sticky");
+    } else {
+      assert.equal(pinResponsive.enabled, false, `Pinned scrollytelling must fall back to native review rail at ${width}px`);
+      assert.notEqual(pinResponsive.sticky, "sticky");
+    }
     const layout = await page.evaluate(() => {
       const rail = document.querySelector("#srail");
       const cards = [...rail.children];
@@ -266,6 +341,23 @@ try {
   assert.equal(faqFocus.visible, true);
   assert.equal(faqFocus.outlineColor, "rgb(21, 21, 24)");
   assert.equal(faqFocus.outlineWidth, "3px");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.waitForTimeout(120);
+  const reducedState = await page.evaluate(() => ({
+    smoothScroll: window.MOPS_MOTION.smoothScrollEnabled,
+    heroPhoto: window.MOPS_MOTION.heroPhotoEnabled,
+    pinned: window.MOPS_MOTION.pinnedScrollytellingEnabled,
+    viewTransitions: window.MOPS_MOTION.viewTransitionsEnabled,
+    heroTransform: getComputedStyle(document.querySelector(".hero-bg")).transform,
+    reviewPosition: getComputedStyle(document.querySelector("#avaliacoes .review-grid")).position,
+  }));
+  assert.equal(reducedState.smoothScroll, false, "Reduced motion must disable inertial wheel scrolling");
+  assert.equal(reducedState.heroPhoto, false, "Reduced motion must disable Hero parallax");
+  assert.equal(reducedState.pinned, false, "Reduced motion must disable pinned scrollytelling");
+  assert.equal(reducedState.viewTransitions, false, "Reduced motion must disable View Transitions");
+  assert.equal(reducedState.heroTransform, "none", "Reduced motion must keep the Hero photo static");
+  assert.notEqual(reducedState.reviewPosition, "sticky", "Reduced motion must restore the native review rail");
 
   const reducedMotion = await page.locator("#srail > .card").first().evaluate((element) => getComputedStyle(element).transitionDuration);
   assert.equal(reducedMotion, "0s", "Service cards must respect prefers-reduced-motion");
