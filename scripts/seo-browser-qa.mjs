@@ -97,6 +97,7 @@ for (const [index, item] of pages.entries()) {
         assert.equal(data.serviceGridColumns, 5, item.name+' services must use the five-column desktop grid');
         assert.equal(data.fleetCardCount, 10, item.name+' premium fleet must contain ten categories');
         assert.equal(data.fleetRailDisplay, 'grid', item.name+' approved fleet must use the five-column editorial grid');
+        assert.equal(data.fleetGridColumns, 5, item.name+' fleet must have FIVE actual CSS grid columns');
       } else {
         assert.equal(data.serviceGridDisplay, 'flex', item.name+' services must use the horizontal rail below 901px');
         assert.equal(data.fleetRailDisplay, 'flex', item.name+' fleet must use the native horizontal rail below 901px');
