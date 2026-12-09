@@ -60,16 +60,22 @@
 
   // 2. Text reveal by mask. The original text nodes and translation hooks remain untouched.
   if ("IntersectionObserver" in window) {
+    const revealTargetsBySentinel = new Map();
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
+        const target = revealTargetsBySentinel.get(entry.target);
+        if (target) target.classList.add("is-visible");
         revealObserver.unobserve(entry.target);
+        revealTargetsBySentinel.delete(entry.target);
       });
     }, { threshold: 0.01, rootMargin: "0px 0px 8% 0px" });
     revealTargets.forEach((element) => {
       element.classList.add("mops-mask-reveal");
-      revealObserver.observe(element);
+      // Observe the unclipped parent: observing a fully masked heading can report zero intersection.
+      const sentinel = element.parentElement || element;
+      revealTargetsBySentinel.set(sentinel, element);
+      revealObserver.observe(sentinel);
     });
   } else {
     revealTargets.forEach((element) => element.classList.add("is-visible"));
