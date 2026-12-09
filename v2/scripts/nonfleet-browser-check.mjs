@@ -344,6 +344,60 @@ try {
   assert.deepEqual(pageErrors, [], "The V2 non-fleet page must not emit runtime errors");
   assert.deepEqual(consoleErrors, [], "The V2 non-fleet page must not emit console errors");
   assert.deepEqual(failedRequests, [], "The V2 non-fleet page must not contain failed asset requests");
+
+  // Official independent mobile source; substitute exactly the canonical local font files,
+  // as the production landing build does when assigning its hashed URLs.
+  const mobile = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+  const mobileErrors=[];
+  mobile.on("pageerror",error=>mobileErrors.push(error.message));
+  const mobilePath="/source/landing/public/mobile/index.html";
+  await mobile.route("**"+mobilePath, async route=>{
+    const response=await route.fetch();
+    const html=(await response.text())
+      .replaceAll("__MOPS_FONT_NORMAL__","/source/landing/src/fonts/instrument-sans-normal.woff2")
+      .replaceAll("__MOPS_FONT_ITALIC__","/source/landing/src/fonts/instrument-sans-italic.woff2");
+    await route.fulfill({response,body:html});
+  });
+  await mobile.goto(baseUrl+mobilePath,{waitUntil:"domcontentloaded"});
+  await mobile.evaluate(()=>document.fonts.ready.then(()=>true));
+  const mr=mobile.locator("#mobile-services-track");
+  const section=mobile.locator("#servicos");
+  const mobilePrev=section.locator("[data-services-prev]");
+  const mobileNext=section.locator("[data-services-next]");
+  assert.equal(await mr.locator("[data-service-slide]").count(),5);
+  assert.equal(await mobile.locator("#veiculos [data-fleet-card]").count(),10);
+  await section.locator("img").evaluateAll(images=>images.forEach(i=>i.loading="eager"));
+  await mobile.waitForFunction(()=>[...document.querySelectorAll("#servicos img")].every(i=>i.complete&&i.naturalWidth>0),null,{timeout:10000});
+  for(const width of [430,390,320]){
+    await mobile.setViewportSize({width,height:844});
+    await mobile.emulateMedia({reducedMotion:"reduce"});
+    await mr.focus();
+    await mobile.keyboard.press("Home");
+    await mobile.waitForFunction(()=>document.querySelector("#servicos [data-services-prev]").disabled);
+    const layout=await mr.evaluate(rail=>({
+      snap:getComputedStyle(rail).scrollSnapType, display:getComputedStyle(rail).display,
+      overflow:rail.scrollWidth>rail.clientWidth, documentWidth:document.documentElement.scrollWidth,
+      row:[...rail.children].every(c=>Math.abs(c.offsetTop-rail.children[0].offsetTop)<2),
+      cards:[...rail.children].map(c=>c.getBoundingClientRect().width)
+    }));
+    assert.equal(layout.display,"flex");assert.equal(layout.snap,"x mandatory");assert.ok(layout.overflow&&layout.row);
+    assert.ok(layout.documentWidth<=width+1);assert.ok(layout.cards.every(w=>w<=width));
+    await section.screenshot({path:artifactDir+"/nonfleet-services-mobile-"+width+".png"});
+    await mobileNext.click();
+    await mobile.waitForFunction(()=>document.querySelector("#mobile-services-track").scrollLeft>5);
+    await section.locator("[data-services-dot='4']").click();
+    await mobile.waitForFunction(()=>document.querySelector("#servicos [data-services-next]").disabled);
+    assert.equal(await section.locator("[data-services-position]").textContent(),"05 / 05");
+    assert.equal(await section.locator("[data-services-dot='4']").getAttribute("aria-current"),"true");
+    await mobilePrev.click();
+    await mobile.waitForFunction(()=>!document.querySelector("#servicos [data-services-next]").disabled);
+  }
+  await section.locator("[data-services-dot='1']").click();
+  await mr.locator("[data-service-slide]").nth(1).click();
+  assert.equal(await mobile.locator("#servico").inputValue(),"Agenda corporativa","Mobile card must still preselect the original quote service");
+  assert.deepEqual(mobileErrors,[],"Mobile services must have no uncaught page errors");
+  await mobile.close();
+
   console.log("MotoristaOPS V2 non-fleet browser QA: PASS");
   console.log("Viewports: 1440, 1280, 1024 and 768 CSS px; fleet section excluded.");
   console.log("Screenshots: header, hero, services, reviews, FAQ, footer, 1024px and 768px services.");
