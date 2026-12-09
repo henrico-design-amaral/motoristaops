@@ -205,29 +205,31 @@
       height = innerHeight;
     head.classList.toggle("v04-scrolled", scrollY > 40);
     if (reduced.matches) {
-      heroImage.style.transform = "none";
+      heroImage.style.removeProperty("--mops-hero-y");
+      heroImage.style.removeProperty("--mops-hero-scale");
       reviewImage.style.transform = "none";
+      hero.style.setProperty("--mops-pin-progress", "0");
       return;
     }
-    const changes = [];
-    if (h.bottom >= 0 && h.top <= height)
-      changes.push([
-        heroImage,
-        Math.max(-72, Math.min(72, (-h.top / h.height) * 72)),
-      ]);
-    if (r.bottom >= 0 && r.top <= height)
-      changes.push([
-        reviewImage,
-        Math.max(
-          -32,
-          Math.min(
-            32,
-            ((height / 2 - r.top - r.height / 2) / (height + r.height)) * 64,
-          ),
+    const pinDistance = Math.max(1, h.height - height);
+    const pinProgress = Math.max(0, Math.min(1, -h.top / pinDistance));
+    hero.style.setProperty("--mops-pin-progress", pinProgress.toFixed(4));
+    const heroOffset = Math.max(-34, Math.min(34, (-h.top / h.height) * 34));
+    const heroScale = 1.075 + pinProgress * 0.055;
+    if (h.bottom >= 0 && h.top <= height) {
+      heroImage.style.setProperty("--mops-hero-y", `${heroOffset.toFixed(2)}px`);
+      heroImage.style.setProperty("--mops-hero-scale", heroScale.toFixed(4));
+    }
+    if (r.bottom >= 0 && r.top <= height) {
+      const reviewOffset = Math.max(
+        -32,
+        Math.min(
+          32,
+          ((height / 2 - r.top - r.height / 2) / (height + r.height)) * 64,
         ),
-      ]);
-    for (const [el, offset] of changes)
-      el.style.transform = el === heroImage ? `translate3d(0,${offset.toFixed(2)}px,0) scale(1.08)` : `translate3d(0,${offset.toFixed(2)}px,0)`;
+      );
+      reviewImage.style.transform = `translate3d(0,${reviewOffset.toFixed(2)}px,0)`;
+    }
   }
   function schedule() {
     if (!pending) pending = requestAnimationFrame(paint);
