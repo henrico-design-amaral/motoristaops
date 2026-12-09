@@ -93,6 +93,10 @@ After a successful V2 deployment, `.github/workflows/seo-browser-qa.yml` runs Pl
 The browser run checks canonical URLs, release markers, H1, SEO metadata, overflow, console/page errors, local Instrument Serif requests, WhatsApp visibility between contact areas and automatic hiding on actual overlap with the Hero CTA, header contact CTA or footer; hidden state must set `aria-hidden=true` and `tabIndex=-1`. Full-page screenshots and a JSON result are uploaded as the `motoristaops-production-browser-qa` artifact for manual inspection. Automated browser success is not human visual approval.
 
 
+## Reconciliação de autoridade tipográfica
+
+O Brand Book V2 aprovado (decisões efetivas em 18/09/2026) contém referência histórica a Bebas Neue para chamadas editoriais. O Visual Lock operacional 2.5.1 (revisado em 06/11/2026) e o `DESIGN.md` atualizado em 08/12/2026 proíbem Bebas Neue e restringem Instrument Serif ao H1 de duas linhas da Hero V2. A implementação deste PR segue o lock operacional vigente: Instrument Sans em todos os demais títulos, cards, navegação, corpo e controles. O arquivo-fonte do Brand Book não foi alterado; a divergência permanece registrada para futura consolidação documental.
+
 ## 2026-12-08 — V2 desktop fora da Frota / PR #200
 
 **Status: PENDENTE — implementação versionada; CI e browser QA não observados; não publicado.**
