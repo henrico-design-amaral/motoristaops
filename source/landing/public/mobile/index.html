@@ -352,14 +352,25 @@ h2{font-size:29px;line-height:1.14;font-weight:600;letter-spacing:-.05em;margin:
  </section>
 <script>
 (function(){
-const track=document.getElementById('mobile-fleet-track'), section=document.querySelector('.compact-fleet');
+const track=document.getElementById('mobile-fleet-track'),section=document.querySelector('.compact-fleet');
 if(!track||!section)return;
 const cards=[...track.querySelectorAll('[data-fleet-card]')];
 const counter=section.querySelector('[data-fleet-position]');
-const sync=()=>{const left=track.getBoundingClientRect().left;const index=cards.reduce((best,item,i)=>Math.abs(item.getBoundingClientRect().left-left)<Math.abs(cards[best].getBoundingClientRect().left-left)?i:best,0);counter.textContent=String(index+1).padStart(2,'0')+' / '+cards.length;};
-section.querySelector('[data-fleet-prev]').addEventListener('click',()=>{const current=Number(counter.textContent.slice(0,2))-1;cards[Math.max(0,current-1)].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',inline:'start',block:'nearest'});});
-section.querySelector('[data-fleet-next]').addEventListener('click',()=>{const current=Number(counter.textContent.slice(0,2))-1;cards[Math.min(cards.length-1,current+1)].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',inline:'start',block:'nearest'});});
-track.addEventListener('scroll',sync,{passive:true});sync();
+const prev=section.querySelector('[data-fleet-prev]');
+const next=section.querySelector('[data-fleet-next]');
+const dots=[...section.querySelectorAll('[data-fleet-dot]')];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let frame=0;
+const index=()=>{const left=track.getBoundingClientRect().left;return cards.reduce((best,item,i)=>Math.abs(item.getBoundingClientRect().left-left)<Math.abs(cards[best].getBoundingClientRect().left-left)?i:best,0);};
+const sync=()=>{frame=0;const active=index();counter.textContent=String(active+1).padStart(2,'0')+' / '+cards.length;prev.disabled=active===0;next.disabled=active===cards.length-1;dots.forEach((dot,i)=>{if(i===active)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});};
+const schedule=()=>{if(!frame)frame=requestAnimationFrame(sync);};
+const go=i=>{const target=Math.max(0,Math.min(cards.length-1,i));cards[target].scrollIntoView({behavior:reduced.matches?'instant':'smooth',inline:'start',block:'nearest'});};
+prev.addEventListener('click',()=>go(index()-1));
+next.addEventListener('click',()=>go(index()+1));
+dots.forEach((dot,i)=>dot.addEventListener('click',()=>go(i)));
+track.addEventListener('scroll',schedule,{passive:true});
+track.addEventListener('keydown',event=>{if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;event.preventDefault();go(index()+(event.key==='ArrowRight'?1:-1));});
+sync();
 })();
 </script>
 <section class="quote" id="orcamento" aria-labelledby="quote-title">
