@@ -218,21 +218,25 @@ try {
     null,
     { timeout: 15000 },
   );
-  const floatAtFooter = await page.locator(".wa-float").evaluate((element) => ({
-    hidden: element.classList.contains("is-hidden"),
-    opacity: getComputedStyle(element).opacity,
-    pointerEvents: getComputedStyle(element).pointerEvents,
-    ariaHidden: element.getAttribute("aria-hidden"),
-    tabIndex: element.tabIndex,
-    expectedOverlap: (() => {
-      const floatRect = element.getBoundingClientRect();
-      const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary")];
-      return targets.some((target) => {
-        const rect = target.getBoundingClientRect();
-        return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
-      });
-    })(),
-  }));
+  const floatAtFooter = await page.locator(".wa-float").evaluate((element) => {
+    const floatRect = element.getBoundingClientRect();
+    const footer = document.querySelector(".v2-footer")?.getBoundingClientRect();
+    const footerVisible = Boolean(footer && footer.top < innerHeight && footer.bottom > 0);
+    const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary")];
+    const overlaps = targets.some((target) => {
+      const rect = target.getBoundingClientRect();
+      return floatRect.left < rect.right && floatRect.right > rect.left &&
+        floatRect.top < rect.bottom && floatRect.bottom > rect.top;
+    });
+    return {
+      hidden: element.classList.contains("is-hidden"),
+      opacity: getComputedStyle(element).opacity,
+      pointerEvents: getComputedStyle(element).pointerEvents,
+      ariaHidden: element.getAttribute("aria-hidden"),
+      tabIndex: element.tabIndex,
+      expectedHidden: footerVisible || overlaps,
+    };
+  });
   assert.equal(floatAtFooter.hidden, floatAtFooter.expectedHidden, "Floating WhatsApp must hide while the footer is visible or when it overlaps a non-fleet control");
   assert.equal(floatAtFooter.opacity, floatAtFooter.expectedHidden ? "0" : "1");
   assert.equal(floatAtFooter.pointerEvents, floatAtFooter.expectedHidden ? "none" : "auto");
