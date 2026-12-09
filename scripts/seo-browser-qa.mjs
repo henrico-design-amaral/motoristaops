@@ -27,11 +27,15 @@ for (const [index, item] of pages.entries()) {
   const consoleErrors = [];
   const pageErrors = [];
   const fontResponses = [];
+  const motionAssetResponses = [];
   page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
   page.on('pageerror', error => pageErrors.push(error.message));
   page.on('response', response => {
     if (response.url().includes('InstrumentSerif-') && response.url().endsWith('.ttf')) {
       fontResponses.push({ status: response.status(), url: response.url(), contentType: response.headers()['content-type'] || '' });
+    }
+    if (response.url().includes('/v2/assets/motion-system.')) {
+      motionAssetResponses.push({ status: response.status(), url: response.url() });
     }
   });
   try {
@@ -56,6 +60,11 @@ for (const [index, item] of pages.entries()) {
       mobileRelease: document.querySelector('meta[name="motoristaops-mobile-revision"]')?.content || '',
       favicon: document.querySelector('link[rel="icon"]')?.getAttribute('href') || '',
       instrumentSerifLoaded: document.fonts.check('16px "Instrument Serif"'),
+      editorialHeadingFonts: [...document.querySelectorAll('main section:not(#veiculos) .section-heading h2, #srail .card-body h3')].map(node => getComputedStyle(node).fontFamily),
+      supportingFont: document.querySelector('#srail .card-body p') ? getComputedStyle(document.querySelector('#srail .card-body p')).fontFamily : '',
+      motionRuntime: Boolean(window.MOPS_MOTION),
+      motionState: window.MOPS_MOTION || null,
+      motionStylesheet: [...document.styleSheets].some(sheet => sheet.href?.includes('/v2/assets/motion-system.css')),
       atendimentoCount: document.querySelectorAll('#atendimento').length,
       footerCount: document.querySelectorAll('.v2-footer').length,
       floatingWhatsAppCount: document.querySelectorAll('.wa-float').length,
@@ -86,6 +95,20 @@ for (const [index, item] of pages.entries()) {
       assert.equal(data.floatingWhatsAppCount, 1, item.name+' floating WhatsApp');
       assert.equal(data.favicon, '/v2/assets/favicon.svg?v=20261205', item.name+' V2-only crest favicon');
       assert.ok(data.instrumentSerifLoaded, item.name+' local Instrument Serif font must load');
+      assert.ok(data.editorialHeadingFonts.length > 0 && data.editorialHeadingFonts.every(family => family.includes('Instrument Serif')), item.name+' editorial headings must use Instrument Serif');
+      assert.ok(data.supportingFont.includes('Instrument Sans'), item.name+' supporting copy must use Instrument Sans');
+      assert.equal(data.motionRuntime, true, item.name+' editorial motion runtime must initialize');
+      assert.equal(data.motionStylesheet, true, item.name+' editorial motion stylesheet must load');
+      assert.equal(data.motionState?.viewTransitionsEnabled, true, item.name+' View Transition API must be available');
+      assert.equal(motionAssetResponses.length, 2, item.name+' both motion assets must be requested');
+      for (const asset of motionAssetResponses) assert.equal(asset.status, 200, item.name+' motion asset HTTP status: '+asset.url);
+      if (data.viewport >= 1200) {
+        assert.equal(data.motionState.smoothScrollEnabled, true, item.name+' desktop wheel inertia must initialize');
+        assert.equal(data.motionState.pinnedScrollytellingEnabled, true, item.name+' review pin must initialize');
+      } else {
+        assert.equal(data.motionState.smoothScrollEnabled, false, item.name+' wheel inertia must stay off below 1200px');
+        assert.equal(data.motionState.pinnedScrollytellingEnabled, false, item.name+' review pin must fall back below 1200px');
+      }
       for (const path of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/motorista-por-hora/','/servicos/transporte-eventos/']) {
         assert.ok(await page.locator('a[href="'+path+'"]').count() > 0, item.name+' missing internal link '+path);
       }
