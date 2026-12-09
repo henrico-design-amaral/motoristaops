@@ -176,6 +176,22 @@ Motion observes; it does not perform.
 - never competes with the service/message;
 - reduced-motion behavior is required when applicable.
 
+## V2 desktop motion system — 2026-12-09
+
+The supplied `MotoristaOPS-Hero-Scroll(20261209-134041).html` is a structural and choreography reference, not a replacement for the approved Brand Book, Visual Lock, copy, logo, photography or the desktop/mobile governance split. The existing V2 removals remain in force: do not restore `#atendimento`, forms or `#orcamento`.
+
+The five approved motion patterns are implemented as progressive enhancement:
+
+1. **Smooth scroll with inertia:** custom requestAnimationFrame interpolation for vertical mouse-wheel input only at 1200 CSS px and wider with a fine pointer. Wheel delta is accumulated and eased with damping 0.82 and 0.9 input scaling. The document scroll behavior is temporarily set to `auto` during interpolation and restored on completion or interruption. Touch, horizontal trackpad gestures, keyboard navigation, zoom gestures and reduced-motion remain native.
+2. **Text revealed by mask:** one-time bottom-up `clip-path` reveal for the Hero eyebrow/H1/intro, non-fleet section headings and service-card titles. Reveal uses 860 ms `cubic-bezier(.23, 1, .32, 1)`, with 620 ms opacity. Text remains in the accessibility tree; keyboard use exposes all text immediately.
+3. **Living Hero photograph:** the approved original photograph receives scroll parallax up to 72 px and restrained mouse parallax (maximum 10 px horizontal / 8 px vertical), with scale between 1.08 and 1.105. No generated/replaced image and no continuous decorative loop.
+4. **Pinned scrollytelling:** the existing Reviews rail becomes a sticky stage below the header at 1200 CSS px and wider. Vertical scroll progress drives the native horizontal review rail; existing controls map to the same progress. The pin is disabled below 1200 CSS px and under reduced motion. Fleet markup, vehicle assets and fleet-specific motion remain outside this change.
+5. **View Transitions:** use the native View Transition API for language changes and CSS cross-document navigation transitions. Feature detection is mandatory; unsupported browsers fall back to immediate content updates. No runtime dependency or CDN.
+
+All five patterns must respect `prefers-reduced-motion`. The official mobile route remains byte-identical and does not inherit the V2 desktop implementation. The existing native horizontal rails remain usable on tablet/mobile.
+
+Acceptance evidence: Playwright/Chromium at 1440, 1280, 1024 and 768 CSS px; wheel interruption, pointer parallax, mask visibility, pinned progress, language View Transition, reduced-motion fallback, keyboard focus, no console/page errors and no horizontal overflow. Inspect rendered screenshots at the beginning, middle and end of the pinned Reviews story before release. CI success alone is not human visual acceptance.
+
 ## Image creation engine
 
 For MotoristaOPS image creation, the production route is locked:
