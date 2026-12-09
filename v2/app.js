@@ -359,7 +359,12 @@
       }),
       { threshold: 0.01, rootMargin: "0px" },
     );
-    revealTargets.forEach((element) => {
+    const heroTargets = revealTargets.filter((element) => element.closest("#inicio"));
+    const sectionTargets = revealTargets.filter((element) => !element.closest("#inicio"));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      heroTargets.forEach((element) => element.classList.add("is-revealed"));
+    }));
+    sectionTargets.forEach((element) => {
       const rect = element.getBoundingClientRect();
       if (rect.top < innerHeight && rect.bottom > 0) {
         element.classList.add("is-revealed");
