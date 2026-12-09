@@ -1,4 +1,4 @@
-/** Progressive V06 behavior. Photography follows scroll; text and native scrolling stay stable. */
+/** Progressive V06 behavior: inertial scroll, masked text, living photography and pinned reviews. */
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s),
@@ -64,7 +64,6 @@
     },
     { passive: true },
   );
-  matchMedia("(min-width:1061px)")
   // Desktop wheel inertia: touch, horizontal rails and reduced-motion remain native.
   let wheelTarget = window.scrollY;
   let wheelFrame = 0;
@@ -158,7 +157,7 @@
   $$("[data-lang]").forEach((button) =>
     button.addEventListener("click", () => translate(langs.indexOf(button.dataset.lang))),
   );
-  // Carousel:  // Reviews remain a native horizontal rail; on wide desktop, vertical scroll drives the pinned story.
+  // Reviews remain a native horizontal rail; on wide desktop, vertical scroll drives the pinned story.
   const reviewSection = $("#avaliacoes");
   const reviewStage = $(".reviews-pin-stage");
   const rail = $(".review-track");
@@ -240,7 +239,7 @@
   );
   rail.addEventListener("scroll", syncReview, { passive: true });
 
-  // Fleet carousel:  // Fleet carousel: one long, keyboard-accessible rail for the ten categories.
+  // Fleet carousel: one long, keyboard-accessible rail for the ten categories.
   const fleet = $("#vrail");
   if (fleet) {
     const items = [...fleet.querySelectorAll("[data-fleet-card]")];
