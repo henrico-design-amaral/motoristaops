@@ -127,13 +127,15 @@ for (const [index, item] of pages.entries()) {
       const float = page.locator('.wa-float');
       const heroFloatState = await float.evaluate(element => {
         const floatRect = element.getBoundingClientRect();
-        const targets = [...document.querySelectorAll('.v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary')];
+        const footer = document.querySelector('.v2-footer')?.getBoundingClientRect();
+        const footerVisible = Boolean(footer && footer.top < innerHeight && footer.bottom > 0);
+        const targets = [...document.querySelectorAll('.v04-hero-cta, .v04-nav-contact, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary')];
         const overlaps = targets.some(target => {
           const rect = target.getBoundingClientRect();
           return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
         });
         return {
-          overlaps,
+          overlaps: footerVisible || overlaps,
           hidden: element.classList.contains('is-hidden'),
           opacity: getComputedStyle(element).opacity,
           ariaHidden: element.getAttribute('aria-hidden'),
