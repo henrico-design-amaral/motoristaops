@@ -1,7 +1,7 @@
 name: Verify MotoristaOPS V2 desktop release
 on:
   push:
-    branches: [fix/v2-nonfleet-quality-20261208]
+    branches: [fix/v2-nonfleet-quality-20261208, feat/v2-motion-system-20261209]
     paths:
       - 'v2/**'
       - 'source/ICONOGRAPHY.md'
@@ -38,7 +38,7 @@ jobs:
           node --check v2/app.js
           node --check v2/content.js
           node v2/scripts/seo-check.mjs
-          grep -qF 'name="motoristaops-desktop-release" content="v2-desktop-2026-12-05"' v2/index.html
+          grep -qF 'name="motoristaops-desktop-release" content="v2-desktop-2026-12-09"' v2/index.html
           grep -qF "dirname(__DIR__) . '/v2/index.html'" source/landing/scripts/mobile-router.php
           grep -qF "\$mobileDocument = __DIR__ . '/index.html';" source/landing/scripts/mobile-router.php
           ! grep -qi 'fonts.googleapis.com' v2/index.html
@@ -49,7 +49,7 @@ jobs:
           test -s motion-v06/assets/InstrumentSerif-Italic.ttf
           grep -qF 'Instrument Serif' third-party-licenses/InstrumentSerif-OFL.txt
           grep -qF 'mobile-oficial-2026-11-21' source/landing/public/mobile/index.html
-          ! grep -qi 'v2-desktop-2026-12-05' source/landing/public/mobile/index.html
+          ! grep -qi 'v2-desktop-2026-12-09' source/landing/public/mobile/index.html
           grep -qF 'ErrorDocument 404 /v2/404.html' v2/.htaccess
           ! grep -qi 'noindex' v2/index.html
       - name: Run non-fleet static quality gate
