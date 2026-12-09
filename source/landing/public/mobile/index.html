@@ -193,35 +193,93 @@ h2{font-size:29px;line-height:1.14;font-weight:600;letter-spacing:-.05em;margin:
 <section class="compact-section compact-services" id="servicos" aria-labelledby="services-title">
 <div class="compact-header"><div><p class="kicker">Nossos serviços</p><h2 id="services-title">Uma solução para cada trajeto.</h2></div></div>
 <p class="compact-intro">Aeroportos, compromissos e ocasiões especiais com atendimento coordenado.</p>
-<div class="compact-rail" aria-label="Serviços da MotoristaOPS; deslize para explorar">
-<a class="mini-card service-card" href="#orcamento" data-fill-service="Traslado para aeroporto" aria-label="Solicitar orçamento para Traslados para aeroportos">
+<div class="services-carousel-controls" data-services-controls hidden><button type="button" data-services-prev aria-label="Serviço anterior" aria-controls="mobile-services-track" disabled>←</button><output data-services-position aria-live="polite">01 / 05</output><button type="button" data-services-next aria-label="Próximo serviço" aria-controls="mobile-services-track">→</button></div>
+<div class="compact-rail services-carousel-track" id="mobile-services-track" data-services-rail role="region" tabindex="0" aria-label="Serviços da MotoristaOPS; deslize para explorar">
+<a class="mini-card service-card" data-service-slide href="#orcamento" data-fill-service="Traslado para aeroporto" aria-label="Solicitar orçamento para Traslados para aeroportos">
 <img src="/assets/mops-mobile-servico-aeroporto.webp" alt="" loading="lazy" decoding="async" width="420" height="260">
-<div class="mini-body"><span class="mini-overline">Aeroportos</span><div class="mini-heading"><h3>Traslados para aeroportos</h3><span class="mini-arrow" aria-hidden="true">↗</span></div></div>
+<div class="mini-body"><span class="services-slide-counter">01 / 05</span><span class="mini-overline">Aeroportos</span><div class="mini-heading"><h3>Traslados para aeroportos</h3></div><span class="services-mobile-action">Solicitar orçamento <span aria-hidden="true">→</span></span></div>
 </a>
-<a class="mini-card service-card" href="#orcamento" data-fill-service="Agenda corporativa" aria-label="Solicitar orçamento para Agenda corporativa">
+<a class="mini-card service-card" data-service-slide href="#orcamento" data-fill-service="Agenda corporativa" aria-label="Solicitar orçamento para Agenda corporativa">
 <img src="/assets/mops-mobile-servico-corporativo.webp" alt="" loading="lazy" decoding="async" width="420" height="260">
-<div class="mini-body"><span class="mini-overline">Compromissos</span><div class="mini-heading"><h3>Agenda corporativa</h3><span class="mini-arrow" aria-hidden="true">↗</span></div></div>
+<div class="mini-body"><span class="services-slide-counter">02 / 05</span><span class="mini-overline">Compromissos</span><div class="mini-heading"><h3>Agenda corporativa</h3></div><span class="services-mobile-action">Solicitar orçamento <span aria-hidden="true">→</span></span></div>
 </a>
-<a class="mini-card service-card" href="#orcamento" data-fill-service="Motorista à disposição" aria-label="Solicitar orçamento para Motorista à disposição">
+<a class="mini-card service-card" data-service-slide href="#orcamento" data-fill-service="Motorista à disposição" aria-label="Solicitar orçamento para Motorista à disposição">
 <img src="/assets/mops-mobile-servico-disposicao.webp" alt="" loading="lazy" decoding="async" width="420" height="260">
-<div class="mini-body"><span class="mini-overline">À disposição</span><div class="mini-heading"><h3>Motorista à disposição</h3><span class="mini-arrow" aria-hidden="true">↗</span></div></div>
+<div class="mini-body"><span class="services-slide-counter">03 / 05</span><span class="mini-overline">À disposição</span><div class="mini-heading"><h3>Motorista à disposição</h3></div><span class="services-mobile-action">Solicitar orçamento <span aria-hidden="true">→</span></span></div>
 </a>
-<a class="mini-card service-card" href="#orcamento" data-fill-service="Eventos e receptivo" aria-label="Solicitar orçamento para Eventos e receptivo">
+<a class="mini-card service-card" data-service-slide href="#orcamento" data-fill-service="Eventos e receptivo" aria-label="Solicitar orçamento para Eventos e receptivo">
 <img src="/assets/mops-mobile-servico-eventos.webp" alt="" loading="lazy" decoding="async" width="420" height="260">
-<div class="mini-body"><span class="mini-overline">Eventos</span><div class="mini-heading"><h3>Eventos e receptivo</h3><span class="mini-arrow" aria-hidden="true">↗</span></div></div>
+<div class="mini-body"><span class="services-slide-counter">04 / 05</span><span class="mini-overline">Eventos</span><div class="mini-heading"><h3>Eventos e receptivo</h3></div><span class="services-mobile-action">Solicitar orçamento <span aria-hidden="true">→</span></span></div>
 </a>
-<a class="mini-card service-card" href="#orcamento" data-fill-service="Viagem programada" aria-label="Solicitar orçamento para Viagens programadas">
+<a class="mini-card service-card" data-service-slide href="#orcamento" data-fill-service="Viagem programada" aria-label="Solicitar orçamento para Viagens programadas">
 <img src="/assets/mops-mobile-servico-viagens.webp" alt="" loading="lazy" decoding="async" width="420" height="260">
-<div class="mini-body"><span class="mini-overline">Viagens</span><div class="mini-heading"><h3>Viagens programadas</h3><span class="mini-arrow" aria-hidden="true">↗</span></div></div>
+<div class="mini-body"><span class="services-slide-counter">05 / 05</span><span class="mini-overline">Viagens</span><div class="mini-heading"><h3>Viagens programadas</h3></div><span class="services-mobile-action">Solicitar orçamento <span aria-hidden="true">→</span></span></div>
 </a>
 </div>
+<div class="services-carousel-dots" role="group" aria-label="Selecionar serviço"><button type="button" data-services-dot="0" aria-label="Ir para Traslados para aeroportos" aria-current="true"></button><button type="button" data-services-dot="1" aria-label="Ir para Agenda corporativa"></button><button type="button" data-services-dot="2" aria-label="Ir para Motorista à disposição"></button><button type="button" data-services-dot="3" aria-label="Ir para Eventos e receptivo"></button><button type="button" data-services-dot="4" aria-label="Ir para Viagens programadas"></button></div>
 <nav class="service-detail-links" aria-label="Páginas detalhadas dos serviços">
 <a href="/servicos/transfer-aeroportos/">Detalhes do transfer para aeroportos</a>
 <a href="/servicos/transporte-corporativo/">Detalhes do transporte corporativo</a>
 <a href="/servicos/motorista-por-hora/">Detalhes do motorista por hora</a>
 <a href="/servicos/transporte-eventos/">Detalhes do transporte para eventos</a>
 </nav>
-<p class="rail-hint" aria-hidden="true">Deslize para conhecer os serviços <span>→</span></p>
+
+<script>
+(function initServiceCarousel(section) {
+  if (!section) return;
+  const rail = section.querySelector("[data-services-rail]");
+  const cards = [...rail.querySelectorAll("[data-service-slide]")];
+  const prev = section.querySelector("[data-services-prev]");
+  const next = section.querySelector("[data-services-next]");
+  const position = section.querySelector("[data-services-position]");
+  const dots = [...section.querySelectorAll("[data-services-dot]")];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const fmt = n => String(n).padStart(2,"0");
+  let frame = 0, current = 0;
+  const max = () => Math.max(0, rail.scrollWidth - rail.clientWidth);
+  const offset = card => card.getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft - rail.clientLeft - parseFloat(getComputedStyle(rail).paddingLeft || "0");
+  const index = () => {
+    if (max() <= 2) return 0;
+    if (rail.scrollLeft >= max() - 2) return cards.length - 1;
+    return cards.reduce((best, card, i) => Math.abs(offset(card)-rail.scrollLeft) < Math.abs(offset(cards[best])-rail.scrollLeft) ? i : best, 0);
+  };
+  const sync = () => {
+    frame = 0;
+    current = index();
+    position.textContent = fmt(current+1)+" / "+fmt(cards.length);
+    prev.disabled = rail.scrollLeft <= 2;
+    next.disabled = rail.scrollLeft >= max()-2;
+    dots.forEach((dot,i) => i===current ? dot.setAttribute("aria-current","true") : dot.removeAttribute("aria-current"));
+  };
+  const schedule = () => { if (!frame) frame=requestAnimationFrame(sync); };
+  const go = (i, keyboard=false) => {
+    const target = Math.max(0,Math.min(cards.length-1,i));
+    rail.scrollTo({left:Math.max(0,Math.min(max(),offset(cards[target]))),behavior:reduced.matches||keyboard?"instant":"smooth"});
+  };
+  prev.addEventListener("click", () => {
+    // At the clamped end, step back to the preceding visible snap point.
+    const target = cards.findLastIndex(card => offset(card) < rail.scrollLeft-2);
+    go(target < 0 ? 0 : target, prev.matches(":focus-visible"));
+  });
+  next.addEventListener("click", () => {
+    const target = cards.findIndex(card => offset(card) > rail.scrollLeft+2);
+    go(target < 0 ? cards.length-1 : target, next.matches(":focus-visible"));
+  });
+  dots.forEach((dot,i)=>dot.addEventListener("click",()=>go(i,dot.matches(":focus-visible"))));
+  rail.addEventListener("scroll",schedule,{passive:true});
+  rail.addEventListener("keydown",event=>{
+    if (!["ArrowLeft","ArrowRight","Home","End"].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key==="Home"||event.key==="End") { go(event.key==="Home"?0:cards.length-1,true); return; }
+    const delta=event.key==="ArrowRight"?1:-1;
+    const i=delta>0?cards.findIndex(card=>offset(card)>rail.scrollLeft+2):cards.findLastIndex(card=>offset(card)<rail.scrollLeft-2);
+    go(i<0?(delta>0?cards.length-1:0):i,true);
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(rail);
+  sync();
+  section.querySelector("[data-services-controls]").hidden=false;
+})(document.getElementById("servicos"));
+</script>
 </section>
 <section class="compact-section compact-fleet" id="veiculos" aria-labelledby="fleet-title">
  <div class="compact-header"><div><p class="kicker">Nossa frota</p><h2 id="fleet-title">Uma categoria para cada necessidade.</h2></div></div>

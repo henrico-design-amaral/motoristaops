@@ -96,6 +96,75 @@
   rail.addEventListener("scroll", syncReview, { passive: true });
 
 
+  // Services carousel: independent of fleet and review tracks.
+  function initServiceCarousel(section) {
+  if (!section) return;
+  const rail = section.querySelector("[data-services-rail]");
+  if (!rail) return;
+  const cards = [...rail.querySelectorAll("[data-service-slide]")];
+  const prev = section.querySelector("[data-services-prev]");
+  const next = section.querySelector("[data-services-next]");
+  const position = section.querySelector("[data-services-position]");
+  const dots = [...section.querySelectorAll("[data-services-dot]")];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const fmt = n => String(n).padStart(2,"0");
+  let frame = 0, current = 0;
+  const max = () => Math.max(0, rail.scrollWidth - rail.clientWidth);
+  const offset = card => card.getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft - rail.clientLeft - parseFloat(getComputedStyle(rail).paddingLeft || "0");
+  const index = () => {
+    if (max() <= 2) return 0;
+    if (rail.scrollLeft >= max() - 2) return cards.length - 1;
+    return cards.reduce((best, card, i) => Math.abs(offset(card)-rail.scrollLeft) < Math.abs(offset(cards[best])-rail.scrollLeft) ? i : best, 0);
+  };
+  const sync = () => {
+    frame = 0;
+    current = index();
+    position.textContent = fmt(current+1)+" / "+fmt(cards.length);
+    prev.disabled = rail.scrollLeft <= 2;
+    next.disabled = rail.scrollLeft >= max()-2;
+    dots.forEach((dot,i) => i===current ? dot.setAttribute("aria-current","true") : dot.removeAttribute("aria-current"));
+  };
+  const schedule = () => { if (!frame) frame=requestAnimationFrame(sync); };
+  const go = (i, keyboard=false) => {
+    const target = Math.max(0,Math.min(cards.length-1,i));
+    rail.scrollTo({left:Math.max(0,Math.min(max(),offset(cards[target]))),behavior:reduced.matches||keyboard?"instant":"smooth"});
+  };
+  prev.addEventListener("click", () => {
+    // At the clamped end, step back to the preceding visible snap point.
+    const target = cards.findLastIndex(card => offset(card) < rail.scrollLeft-2);
+    go(target < 0 ? 0 : target, prev.matches(":focus-visible"));
+  });
+  next.addEventListener("click", () => {
+    const target = cards.findIndex(card => offset(card) > rail.scrollLeft+2);
+    go(target < 0 ? cards.length-1 : target, next.matches(":focus-visible"));
+  });
+  dots.forEach((dot,i)=>dot.addEventListener("click",()=>go(i,dot.matches(":focus-visible"))));
+  rail.addEventListener("scroll",schedule,{passive:true});
+  rail.addEventListener("keydown",event=>{
+    if (!["ArrowLeft","ArrowRight","Home","End"].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key==="Home"||event.key==="End") { go(event.key==="Home"?0:cards.length-1,true); return; }
+    const delta=event.key==="ArrowRight"?1:-1;
+    const i=delta>0?cards.findIndex(card=>offset(card)>rail.scrollLeft+2):cards.findLastIndex(card=>offset(card)<rail.scrollLeft-2);
+    go(i<0?(delta>0?cards.length-1:0):i,true);
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(rail);
+  sync();
+  section.querySelector("[data-services-controls]").hidden=false;
+}
+  initServiceCarousel($("#servicos"));
+  // Keep the added controls and internal service action label localized.
+  const serviceLanguage = () => {
+    const lang = document.documentElement.lang.slice(0,2);
+    const labels = {pt:["Serviço anterior","Próximo serviço","Carrossel de serviços","Conhecer serviço"],en:["Previous service","Next service","Services carousel","Explore service"],es:["Servicio anterior","Siguiente servicio","Carrusel de servicios","Conocer servicio"]}[lang] || ["Serviço anterior","Próximo serviço","Carrossel de serviços","Conhecer serviço"];
+    const section = $("#servicos");
+    if (!section?.querySelector("[data-services-rail]")) return;
+    ["[data-services-prev]","[data-services-next]","[data-services-rail]"].forEach((s,i)=>section.querySelector(s).setAttribute("aria-label",labels[i]));
+    section.querySelectorAll("[data-service-detail-label]").forEach(el=>el.textContent=labels[3]);
+  };
+  new MutationObserver(serviceLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  serviceLanguage();
+
   // Fleet carousel: one long, keyboard-accessible rail for the ten categories.
   const fleet = $("#vrail");
   if (fleet) {

@@ -46,11 +46,6 @@
   box-shadow: none;
 }
 
-@media (min-width: 901px) {
-  #srail > .card:nth-child(6) { grid-column: 2; }
-  #srail > .card:nth-child(7) { grid-column: 3; }
-  #srail > .card:nth-child(8) { grid-column: 4; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   #srail > .card,
@@ -71,3 +66,25 @@ main section:not(#veiculos) .section-heading h2,
 .wa-float.is-hidden {
   transform: none;
 }
+
+/* Services only — native horizontal rail using fleet's editorial card hierarchy. */
+#servicos .services-carousel-controls{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin:0 0 16px}
+#servicos .services-carousel-controls[hidden]{display:none}
+#servicos .services-carousel-controls button{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--shadow);border-radius:50%;background:var(--ink);color:var(--ivory);font:500 22px/1 "Instrument Sans",sans-serif;cursor:pointer}
+#servicos .services-carousel-controls button:disabled{opacity:.42;cursor:default}
+#servicos .services-carousel-controls output{font:600 13px/1 "Instrument Sans",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.12em}
+#servicos #srail.services-carousel-track{display:flex !important;flex-wrap:nowrap !important;align-items:stretch;grid-template-columns:none !important;gap:24px;overflow-x:auto !important;overflow-y:hidden !important;scroll-snap-type:x mandatory;scroll-padding-inline:4px;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--shadow) var(--ivory);padding:4px 4px 18px;margin:0;-webkit-overflow-scrolling:touch}
+#servicos #srail > .card{display:flex;flex:0 0 clamp(280px,27vw,365px);flex-direction:column;min-width:0;max-width:calc(100% - 12px);width:auto;height:auto;min-height:0;scroll-snap-align:start;background:var(--ivory);border:1px solid var(--shadow);border-radius:12px;overflow:hidden;box-shadow:none;text-decoration:none}
+#servicos #srail > .card img{display:block;width:100%;height:auto;aspect-ratio:1.62;object-fit:cover}
+#servicos #srail .card-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:12px;padding:22px;min-height:240px}
+#servicos #srail .services-slide-counter{color:var(--ink);font:500 11px/1 "Instrument Sans",sans-serif;letter-spacing:.12em}
+#servicos #srail .service-symbol{margin:0}
+#servicos #srail h3{font:600 clamp(21px,1.9vw,27px)/1.14 "Instrument Sans",sans-serif;letter-spacing:-.025em;color:var(--ink);margin:0;text-wrap:balance}
+#servicos #srail p{font:400 15px/1.5 "Instrument Sans",sans-serif;color:var(--ink);margin:0}
+#servicos #srail .roundarr{position:static;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:auto;min-height:48px;padding:12px 16px;margin-top:auto;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:var(--night);font:600 14px/1.2 "Instrument Sans",sans-serif}
+#servicos #srail .roundarr .mo-icon{flex:0 0 24px}
+#servicos #srail > .card:hover .roundarr,#servicos #srail > .card:focus-visible .roundarr{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+#servicos #srail:focus-visible,#servicos #srail>.card:focus-visible,#servicos .services-carousel-controls button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+@media(max-width:900px){#servicos #srail.services-carousel-track{gap:16px}#servicos #srail>.card{flex-basis:min(76vw,340px)}}
+@media(max-width:600px){#servicos .services-carousel-controls{justify-content:center}#servicos #srail>.card{flex-basis:84vw}#servicos #srail .card-body{padding:18px}}
+@media(prefers-reduced-motion:reduce){#servicos #srail.services-carousel-track{scroll-behavior:auto}}
