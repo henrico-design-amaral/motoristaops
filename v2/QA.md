@@ -43,7 +43,7 @@ Evidence:
 Escopo:
 - Remoção de `#atendimento` somente da V2 e remoção da âncora correspondente no rodapé.
 - Rodapé responsivo inspirado na landing principal, com assinatura aprovada, navegação válida, telefone, WhatsApp, Google, Instagram, TikTok, links legais e identificação empresarial.
-- WhatsApp flutuante visível quando não há sobreposição e oculto quando sua caixa cruza a CTA da Hero, a CTA do header ou o rodapé; o estado oculto também remove o link da ordem de foco.
+- WhatsApp flutuante visível quando não há sobreposição e oculto quando cruza CTAs do header/Hero, cards de serviço, controles de avaliações/FAQ ou rodapé; o estado oculto também remove o link da ordem de foco. Frota permanece excluída.
 - Favicon compartilhada com brasão derivado por viewport SVG não destrutiva do master mobile aprovado.
 - Instrument Serif restrita ao H1 da Hero V2; Instrument Sans preservada em títulos de seção, cards, navegação, corpo e controles.
 
