@@ -263,10 +263,20 @@ try {
     assert.equal(layout.radius, "12px", `Service card radius mismatch at ${width}px`);
     assert.equal(layout.shadow, "none", `Unexpected service card shadow at ${width}px`);
     assert.equal(layout.iconWidth, "32px", `Service icon size mismatch at ${width}px`);
-    if (width >= 901) {
-      assert.equal(layout.gridColumns, 5, `Desktop grid must have five columns at ${width}px`);
-      assert.deepEqual(layout.lastRowColumns, ["2", "3", "4"], `Final service row must be centered at ${width}px`);
-    }
+    const carousel = await page.locator("#srail").evaluate(rail => ({display:getComputedStyle(rail).display,snap:getComputedStyle(rail).scrollSnapType,overflow:rail.scrollWidth>rail.clientWidth,allOneRow:[...rail.children].every(card=>Math.abs(card.offsetTop-rail.children[0].offsetTop)<2)}));
+    assert.equal(carousel.display,"flex");
+    assert.equal(carousel.snap,"x mandatory");
+    assert.equal(carousel.overflow,true);
+    assert.equal(carousel.allOneRow,true);
+    await page.locator("#srail").focus();
+    await page.keyboard.press("Home");
+    await page.waitForFunction(()=>document.querySelector("#servicos [data-services-prev]").disabled);
+    await page.keyboard.press("ArrowRight");
+    await page.waitForFunction(()=>document.querySelector("#srail").scrollLeft>5);
+    await page.keyboard.press("End");
+    await page.waitForFunction(()=>document.querySelector("#servicos [data-services-next]").disabled);
+    await page.keyboard.press("Home");
+    await page.waitForFunction(()=>document.querySelector("#servicos [data-services-prev]").disabled);
     if (width === 1024) {
       await page.locator("#servicos").screenshot({ path: `${artifactDir}/nonfleet-services-1024.png` });
       await page.waitForTimeout(80);
@@ -279,8 +289,7 @@ try {
         });
         return { overlaps, hidden: element.classList.contains("is-hidden") };
       });
-      assert.equal(serviceFloat.overlaps, true, "At 1024px the floating WhatsApp must not cover the last service card action");
-      assert.equal(serviceFloat.hidden, true, "Floating WhatsApp must hide on service-card overlap at 1024px");
+      assert.equal(serviceFloat.hidden, serviceFloat.overlaps, "Floating WhatsApp must match actual overlap at 1024px");
     }
     if (width === 768) {
       await page.locator("#servicos").screenshot({ path: `${artifactDir}/nonfleet-services-768.png` });
