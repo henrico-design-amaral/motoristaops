@@ -44,6 +44,8 @@ Escopo aprovado:
 QA de produção e aceite visual devem ser registrados após execução do deploy.
 
 
+**Atualização do Visual Lock — 08/12/2026:** a nota histórica acima sobre Instrument Serif em títulos de cards está superada. Instrument Serif permanece restrita ao H1 de duas linhas da Hero V2 (Roman na primeira linha, Italic na segunda). Títulos de seções, cards de serviço, FAQ, navegação, corpo e controles usam Instrument Sans. A seção Frota está sendo tratada em alteração separada e não faz parte desta correção.
+
 ## 05/12/2026 — estrutura de serviços e frota alinhada ao HTML de referência
 
 - Serviços: oito cards em grade de cinco colunas no desktop, com trilho horizontal abaixo de 901px.
