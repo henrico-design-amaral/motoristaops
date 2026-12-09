@@ -50,6 +50,7 @@
     const onWheel = (event) => {
       if (
         reduced.matches ||
+        !fineDesktop.matches ||
         event.defaultPrevented ||
         event.ctrlKey ||
         event.metaKey ||
@@ -258,8 +259,8 @@
   reduced.addEventListener("change", (event) => {
     if (!event.matches) return;
     if (heroImage) heroImage.style.transform = "none";
-    state.viewTransitionsEnabled = false;
-    state.maskRevealEnabled = false;
+    state.viewTransitionsEnabled = "startViewTransition" in document && !event.matches;
+    state.maskRevealEnabled = !event.matches && Boolean("IntersectionObserver" in window && matchMedia("(min-width: 901px)").matches);
     resetPinIfNeeded();
   });
 
