@@ -105,9 +105,15 @@ try {
     { timeout: 5000 },
   );
   const floatBetweenSections = await page.locator(".wa-float").evaluate((element) => ({
+    hidden: element.classList.contains("is-hidden"),
+    opacity: getComputedStyle(element).opacity,
+    pointerEvents: getComputedStyle(element).pointerEvents,
     ariaHidden: element.getAttribute("aria-hidden"),
     tabIndex: element.tabIndex,
   }));
+  assert.equal(floatBetweenSections.hidden, false);
+  assert.ok(Number(floatBetweenSections.opacity) > 0.9);
+  assert.notEqual(floatBetweenSections.pointerEvents, "none");
   assert.equal(floatBetweenSections.ariaHidden, "false");
   assert.equal(floatBetweenSections.tabIndex, 0);
 
@@ -122,10 +128,14 @@ try {
   );
   const floatAtFooter = await page.locator(".wa-float").evaluate((element) => ({
     hidden: element.classList.contains("is-hidden"),
+    opacity: getComputedStyle(element).opacity,
+    pointerEvents: getComputedStyle(element).pointerEvents,
     ariaHidden: element.getAttribute("aria-hidden"),
     tabIndex: element.tabIndex,
   }));
   assert.equal(floatAtFooter.hidden, true, "Floating WhatsApp must hide when it overlaps the footer");
+  assert.equal(floatAtFooter.opacity, "0");
+  assert.equal(floatAtFooter.pointerEvents, "none");
   assert.equal(floatAtFooter.ariaHidden, "true");
   assert.equal(floatAtFooter.tabIndex, -1);
 
