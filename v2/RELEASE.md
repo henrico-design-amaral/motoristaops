@@ -95,3 +95,17 @@ Escopo exclusivo: V2 desktop fora da seção `#veiculos`.
 **Evidência:** GitHub Actions run 48210389340 PASS; Playwright/Chromium PASS nos viewports 1440, 1280, 1024 e 768 CSS px. Capturas do artifact 16240158729 inspecionadas por seção. A correção do WhatsApp que cobria o último card em 1024 px está incluída e testada.
 
 **Pendente:** merge do PR #200, deploy de produção, confirmação de assets servidos, byte-identidade mobile e QA pós-deploy. A aprovação de CI e capturas locais não equivale à publicação.
+
+## 09/12/2026 — Motion system baseado em Hero-Scroll
+
+**Status: PENDENTE — implementação em branch; aguardando CI/Playwright, inspeção de screenshots, aceite e deploy.**
+
+- Referência: `MotoristaOPS-Hero-Scroll(20261209-134041).html`.
+- Motion local, sem CDN e sem dependência externa.
+- Scroll: navegação interna suave, preservando inércia nativa de trackpad/roda/touch.
+- Texto: máscara de revelação nos títulos, sem substituir texto traduzível.
+- Hero: parallax de scroll + pointer, escala limitada e movimento de imagem separado do texto.
+- Scrollytelling: stage da Hero sticky por uma trilha curta em desktop; não fixa nem sequestra a rolagem do usuário.
+- View Transitions: transição de seção nativa quando suportada; fallback para scroll suave.
+- Acessibilidade: todos os movimentos são removidos com `prefers-reduced-motion: reduce`; navegação por teclado permanece nativa.
+- Escopo: V2 desktop; roteador e HTML mobile oficial não são alterados.
