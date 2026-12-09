@@ -138,7 +138,10 @@
     const updateFloatingContact = () => {
       contactLayoutFrame = 0;
       const floatRect = floatingContact.getBoundingClientRect();
-      const overlapsContact = contactExclusions.some((element) => {
+      const footer = $(".v2-footer");
+      const footerRect = footer?.getBoundingClientRect();
+      const footerVisible = Boolean(footerRect && footerRect.top < innerHeight && footerRect.bottom > 0);
+      const overlapsContact = footerVisible || contactExclusions.some((element) => {
         const rect = element.getBoundingClientRect();
         return (
           floatRect.left < rect.right &&
