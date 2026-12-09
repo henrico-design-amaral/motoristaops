@@ -170,7 +170,7 @@
 
   // Editorial text is revealed by a vertical mask; all copy remains visible without JS.
   const animated = new Set();
-  const maskTargets = $(".section-heading h2, #srail .card-body h3");
+  const maskTargets = [...document.querySelectorAll(".section-heading h2, #srail .card-body h3")];
   if ("IntersectionObserver" in window && motion()) {
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((entry) => {
