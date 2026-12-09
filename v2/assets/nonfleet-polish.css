@@ -61,10 +61,17 @@
   }
 }
 
-/* Visual Lock: Instrument Serif is reserved for the two-line Hero H1. */
+/* V2 editorial hierarchy approved 2026-12-09: serif display, sans supporting copy. */
 main section:not(#veiculos) .section-heading h2,
 #srail .card-body h3 {
-  font-family: "Instrument Sans", sans-serif;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.06;
+}
+
+#srail .card-body h3 {
+  font-size: clamp(1.2rem, 1.38vw, 1.58rem);
 }
 
 /* Avoid layout measurement oscillation while the floating action is hidden. */
