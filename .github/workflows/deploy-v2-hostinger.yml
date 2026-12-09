@@ -40,7 +40,7 @@ jobs:
           node v2/scripts/seo-check.mjs
           node v2/scripts/nonfleet-quality-check.mjs
           test -s v2/assets/nonfleet-polish.css
-          grep -qF 'name="motoristaops-desktop-release" content="v2-desktop-2026-12-05"' v2/index.html
+          grep -qF 'name="motoristaops-desktop-release" content="v2-desktop-2026-12-09"' v2/index.html
           grep -qF "dirname(__DIR__) . '/v2/index.html'" source/landing/scripts/mobile-router.php
           ! grep -qi 'fonts.googleapis.com' v2/index.html
           test -s v2/assets/InstrumentSerif-Regular.ttf
@@ -91,7 +91,7 @@ jobs:
           curl -4 -fsSL --retry 3 --retry-all-errors --retry-delay 3 --max-time 75 -A "$IPHONE_UA" "https://www.motoristaops.com.br/?audit=$GITHUB_SHA" -o /tmp/mobile-after.html
           curl -4 -fsSL --retry 3 --retry-all-errors --retry-delay 3 --max-time 75 "https://www.motoristaops.com.br/v2/index.html?audit=$GITHUB_SHA" -o /tmp/v2-file.html
           curl -4 -fsSL --retry 3 --retry-all-errors --retry-delay 3 --max-time 75 "https://www.motoristaops.com.br/v2/?audit=$GITHUB_SHA" -o /tmp/v2-route.html
-          grep -qF 'name="motoristaops-desktop-release" content="v2-desktop-2026-12-05"' /tmp/desktop-after.html
+          grep -qF 'name="motoristaops-desktop-release" content="v2-desktop-2026-12-09"' /tmp/desktop-after.html
           grep -qF 'rel="canonical" href="https://www.motoristaops.com.br/"' /tmp/desktop-after.html
           grep -qF 'class="foot v2-footer"' /tmp/desktop-after.html
           grep -qF 'class="wa-float"' /tmp/desktop-after.html
@@ -100,7 +100,7 @@ jobs:
           cmp /tmp/desktop-after.html /tmp/v2-file.html
           cmp /tmp/v2-file.html /tmp/v2-route.html
           grep -qF 'mobile-oficial-2026-11-21' /tmp/mobile-after.html
-          ! grep -qF 'v2-desktop-2026-12-05' /tmp/mobile-after.html
+          ! grep -qF 'v2-desktop-2026-12-09' /tmp/mobile-after.html
           cmp /tmp/mobile-before.html /tmp/mobile-after.html
           for file in reference.css motion.css content.js app.js assets/logo-main-original-4k.webp assets/logo-main-approved.webp assets/logo-mobile-approved.webp assets/favicon.svg assets/InstrumentSerif-Regular.ttf assets/InstrumentSerif-Italic.ttf assets/motorista-icons.js assets/nonfleet-polish.css assets/places-autocomplete.js assets/places-autocomplete.css assets/places-v2.js assets/source-00.woff2 assets/source-02.woff2 assets/source-05.png assets/source-05-4k.webp; do
             curl -4 -fsSL --retry 2 --max-time 60 "https://www.motoristaops.com.br/v2/$file?audit=$GITHUB_SHA" -o /tmp/preview-asset
