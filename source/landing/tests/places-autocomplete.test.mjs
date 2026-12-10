@@ -49,7 +49,9 @@ test('legacy form retains Places; official mobile does not load it',()=>{
   assert.equal(typeof config.enabled,'boolean');
   if(config.enabled)assert.ok(isValidPlacesConfig(config));
   else assert.equal(config.browserKey,'');
-  assert.ok(mobile.includes('Nenhuma reserva') || mobile.includes('reserva'));
+  assert.doesNotMatch(mobile,/<form\b|id="orcamento"|href="#orcamento"/i);
+  const directLinks=[...mobile.matchAll(/<a\b[^>]*href="https:\/\/wa\.me\/5511988329725\?text=[^"]+"/g)];
+  assert.ok(directLinks.length>=15,"Official mobile keeps contextual direct WhatsApp requests, without a quote form");
   const policy=fs.readFileSync('scripts/legal-pages.mjs','utf8');
   assert.ok(policy.includes('Google Maps Platform'));
   assert.ok(policy.includes('https://policies.google.com/privacy'));
