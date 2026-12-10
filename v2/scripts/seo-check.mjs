@@ -32,9 +32,16 @@ assert.ok(graph["@graph"].some(node => node["@type"] === "Person"), "Person sche
 assert.ok(graph["@graph"].some(node => node["@type"] === "Service"), "Service schema missing");
 assert.ok(graph["@graph"].some(node => node["@type"] === "WebPage"), "WebPage schema missing");
 assert.ok(graph["@graph"].some(node => node["@type"] === "ImageObject" && node.width === 1200 && node.height === 630), "Primary OG ImageObject missing");
-for (const url of ["/servicos/transfer-aeroportos/","/servicos/transporte-corporativo/","/servicos/motorista-por-hora/","/servicos/transporte-eventos/"]) {
-  assert.ok(body.includes('href="'+url+'"'), "Missing internal service link "+url);
+const serviceSection=body.match(/<section class="light" id="servicos">[\s\S]*?<\/section>/)?.[0]||"";
+const serviceLinks=[...serviceSection.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)];
+assert.equal(serviceLinks.length,8,"Eight desktop service cards are required");
+assert.equal(new Set(serviceLinks.map(m=>m[1])).size,8,"Every service has a distinct direct request");
+for(const [tag,href] of serviceLinks){
+ const url=new URL(href);assert.equal(url.origin,"https://wa.me");assert.equal(url.pathname,"/5511988329725");assert.ok(url.searchParams.get("text"));
+ assert.match(tag,/target="_blank"/);assert.match(tag,/rel="noopener noreferrer"/);
 }
+assert.doesNotMatch(serviceSection,/href="\/servicos\//);
+assert.equal((serviceSection.match(/>Falar pelo WhatsApp<\/span>/g)||[]).length,8);
 assert.doesNotMatch(html, /lorem ipsum|placeholder text|your title here/i, "Placeholder copy found");
 assert.doesNotMatch(html, /sourceMappingURL=/i, "Source map reference found");
 for (const file of ["app.js","content.js"]) {

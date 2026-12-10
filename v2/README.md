@@ -40,3 +40,10 @@ A V2 é a versão desktop oficial em substituição à experiência desktop V1 n
 - CI de PR: `.github/workflows/seo-v2-ci.yml`, incluindo os gates estático e de navegador fora da Frota.
 - Deploy/cutover desktop: `.github/workflows/deploy-v2-hostinger.yml`.
 - A publicação só está concluída após o workflow confirmar a V2 na raiz desktop, a resposta mobile byte-idêntica e o dashboard inalterado. QA visual desktop continua sendo um gate separado.
+
+
+## 10/12/2026 — Correção de serviços e grade da Frota
+
+- Os oito cards de serviços desktop direcionam exclusivamente para o WhatsApp oficial, com mensagem contextual no idioma selecionado. As quatro páginas informativas continuam disponíveis por URL e sitemap, sem links na seção de serviços da home.
+- Corrigido conflito de especificidade CSS que anulava as cinco colunas da grade desktop da Frota; abaixo de 901px permanece o trilho nativo. Fotos, dados, estrutura da Frota, identidade e demais seções preservados.
+- O mobile publicado pelo PR #208 permanece independente. Gates de navegador devem verificar o número real de colunas, os oito links e o carregamento do CSS/JS publicado. Status inicial: implementação candidata; publicar somente após os checks aplicáveis.

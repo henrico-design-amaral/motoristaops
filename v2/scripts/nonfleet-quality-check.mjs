@@ -27,6 +27,10 @@ assert.ok(servicesStart >= 0 && servicesEnd > servicesStart, "Services section m
 const services = nonFleetHtml.slice(servicesStart, servicesEnd);
 
 assert.equal((services.match(/data-svc="/g) || []).length, 8, "V2 services must retain eight service cards");
+const directServiceLinks=[...services.matchAll(/<a\b[^>]*\bdata-service-slide\b[^>]*href="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(directServiceLinks.length,8);
+assert.ok(directServiceLinks.every(href=>href.startsWith("https://wa.me/5511988329725?text=")));
+assert.doesNotMatch(services,/href="\/servicos\//);
 assert.equal((services.match(/class="icon mo-icon service-symbol"/g) || []).length, 8, "Every service card must use the canonical icon renderer");
 assert.equal((services.match(/data-mo-icon="next"/g) || []).length, 8, "Every service card must retain its next-action icon");
 
