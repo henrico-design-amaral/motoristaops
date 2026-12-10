@@ -41,7 +41,7 @@ jobs:
               scope=mobile
               while IFS= read -r file; do
                 case "$file" in
-                  source/landing/public/mobile/index.html|source/landing/public/assets/hallmark-mobile.css|source/landing/public/assets/InstrumentSerif-Regular.ttf|source/landing/public/assets/InstrumentSerif-Italic.ttf|source/landing/public/assets/InstrumentSerif-OFL.txt|source/landing/tests/*|source/landing/README.md|DESIGN.md|VISUAL_LOCK.json|design/tokens.json|foundation/DECISION_MEMORY.md|scripts/verify-public-landing.py|scripts/seo-browser-qa.mjs|scripts/mobile-refinement-browser-check.mjs|scripts/deploy-mobile-only.sh|.github/workflows/seo-v2-ci.yml|.github/workflows/seo-pages-ci.yml|.github/workflows/deploy-v2-hostinger.yml|.github/workflows/deploy-landing-hostinger.yml) ;;
+                  source/landing/public/mobile/index.html|source/landing/public/assets/hallmark-mobile.css|source/landing/public/assets/InstrumentSerif-Regular.ttf|source/landing/public/assets/InstrumentSerif-Italic.ttf|source/landing/public/assets/InstrumentSerif-OFL.txt|source/landing/tests/*|source/landing/README.md|DESIGN.md|VISUAL_LOCK.json|design/tokens.json|foundation/DECISION_MEMORY.md|scripts/verify-public-landing.py|scripts/seo-browser-qa.mjs|v2/scripts/nonfleet-browser-check.mjs|scripts/mobile-refinement-browser-check.mjs|scripts/deploy-mobile-only.sh|.github/workflows/seo-v2-ci.yml|.github/workflows/seo-pages-ci.yml|.github/workflows/deploy-v2-hostinger.yml|.github/workflows/deploy-landing-hostinger.yml) ;;
                   *) echo "Unexpected file in mobile-only release: $file"; exit 1 ;;
                 esac
               done < <(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA")
