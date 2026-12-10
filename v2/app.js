@@ -153,14 +153,18 @@
   section.querySelector("[data-services-controls]").hidden=false;
 }
   initServiceCarousel($("#servicos"));
-  // Keep the added controls and internal service action label localized.
+  // Localize carousel controls and direct WhatsApp service requests.
   const serviceLanguage = () => {
     const lang = document.documentElement.lang.slice(0,2);
-    const labels = {pt:["Serviço anterior","Próximo serviço","Carrossel de serviços","Conhecer serviço"],en:["Previous service","Next service","Services carousel","Explore service"],es:["Servicio anterior","Siguiente servicio","Carrusel de servicios","Conocer servicio"]}[lang] || ["Serviço anterior","Próximo serviço","Carrossel de serviços","Conhecer serviço"];
+    const labels = {pt:["Serviço anterior","Próximo serviço","Carrossel de serviços"],en:["Previous service","Next service","Services carousel"],es:["Servicio anterior","Siguiente servicio","Carrusel de servicios"]}[lang] || ["Serviço anterior","Próximo serviço","Carrossel de serviços"];
     const section = $("#servicos");
     if (!section?.querySelector("[data-services-rail]")) return;
     ["[data-services-prev]","[data-services-next]","[data-services-rail]"].forEach((s,i)=>section.querySelector(s).setAttribute("aria-label",labels[i]));
-    section.querySelectorAll("[data-service-detail-label]").forEach(el=>el.textContent=labels[3]);
+    const intro = {pt:"Olá, MotoristaOPS! Gostaria de consultar o serviço: ",en:"Hello, MotoristaOPS! I would like to enquire about: ",es:"¡Hola, MotoristaOPS! Me gustaría consultar el servicio: "}[lang] || "Olá, MotoristaOPS! Gostaria de consultar o serviço: ";
+    section.querySelectorAll("[data-service-slide]").forEach(card=>{
+      const title=card.querySelector("h3")?.textContent.trim();
+      if(title) card.href="https://wa.me/5511988329725?text="+encodeURIComponent(intro+title+".");
+    });
   };
   new MutationObserver(serviceLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   serviceLanguage();

@@ -86,15 +86,19 @@ for (const [index, item] of pages.entries()) {
       assert.equal(data.floatingWhatsAppCount, 1, item.name+' floating WhatsApp');
       assert.equal(data.favicon, '/v2/assets/favicon.svg?v=20261205', item.name+' V2-only crest favicon');
       assert.ok(data.instrumentSerifLoaded, item.name+' local Instrument Serif font must load');
-      for (const path of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/motorista-por-hora/','/servicos/transporte-eventos/']) {
-        assert.ok(await page.locator('a[href="'+path+'"]').count() > 0, item.name+' missing internal link '+path);
-      }
+      const desktopServiceLinks = await page.locator('#servicos a').evaluateAll(nodes=>nodes.map(a=>a.href));
+      assert.equal(desktopServiceLinks.length,8,item.name+' eight services');
+      assert.equal(new Set(desktopServiceLinks).size,8);
+      for(const href of desktopServiceLinks){const url=new URL(href);assert.equal(url.origin,'https://wa.me');assert.equal(url.pathname,'/5511988329725');assert.ok(url.searchParams.get('text'));}
+      assert.equal(await page.locator('#servicos a[href^="/servicos/"]').count(),0);
+      assert.equal(data.serviceGridDisplay,'flex',item.name+' desktop services must use the native horizontal carousel');
+      assert.equal(await page.locator('#srail').evaluate(e=>getComputedStyle(e).scrollSnapType),'x mandatory');
       assert.equal(data.formCount, 0, item.name+' V2 must not contain forms');
       assert.equal(data.bookingSectionCount, 0, item.name+' quote section must be removed');
       assert.equal(data.heroQuoteCtaCount, 1, item.name+' must have one direct hero quote CTA');
       assert.equal(data.headerContactCount, 2, item.name+' desktop and mobile nav must offer Fale conosco');
       if (data.viewport > 900) {
-        assert.equal(data.serviceGridColumns, 5, item.name+' services must use the five-column desktop grid');
+        assert.equal(data.fleetGridColumns, 5, item.name+' desktop fleet must render five actual columns');
         assert.equal(data.fleetCardCount, 10, item.name+' premium fleet must contain ten categories');
         assert.equal(data.fleetRailDisplay, 'grid', item.name+' approved fleet must use the five-column editorial grid');
       } else {

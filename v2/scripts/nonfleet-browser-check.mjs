@@ -136,10 +136,19 @@ try {
   assert.equal(runtime.removedAtendimentoCount, 0, "Removed atendimento section must stay absent");
   assert.equal(runtime.removedQuoteSectionCount, 0, "Removed quote section must stay absent");
   assert.equal(runtime.serviceLinkCount, 8);
-  assert.equal(runtime.whatsappServiceLinkCount, 4);
+  assert.equal(runtime.whatsappServiceLinkCount, 8);
   assert.equal(runtime.floatingWhatsAppCount, 1);
   assert.equal(runtime.footerCount, 1);
 
+  // All eight requests remain contextual when switching the existing language selector.
+  for(const lang of ["en","es","pt"]){
+    await page.locator('[data-lang="'+lang+'"]').first().evaluate(el=>el.click());
+    await page.waitForFunction(l=>document.documentElement.lang.startsWith(l),lang);
+    await page.waitForFunction(()=>[...document.querySelectorAll("#srail > .card")].every(a=>{
+      const title=a.querySelector("h3").textContent.trim();const u=new URL(a.href);
+      return u.origin==="https://wa.me"&&u.pathname==="/5511988329725"&&u.searchParams.get("text")?.includes(title);
+    }));
+  }
   await page.locator(".v04-head").screenshot({ path: `${artifactDir}/nonfleet-header-1440.png` });
   await page.locator("#servicos").scrollIntoViewIfNeeded();
   await page.waitForTimeout(80);
@@ -268,6 +277,21 @@ try {
     assert.equal(carousel.snap,"x mandatory");
     assert.equal(carousel.overflow,true);
     assert.equal(carousel.allOneRow,true);
+    const fleetGrid=await page.locator("#vrail").evaluate(rail=>({display:getComputedStyle(rail).display,columns:getComputedStyle(rail).gridTemplateColumns.split(" ").filter(Boolean).length,snap:getComputedStyle(rail).scrollSnapType,count:rail.querySelectorAll("[data-fleet-card]").length}));
+    assert.equal(fleetGrid.count,10);
+    if(width>900){assert.equal(fleetGrid.display,"grid");assert.equal(fleetGrid.columns,5,"Desktop fleet must render five actual columns rather than an accidental single stack");}
+    else{assert.equal(fleetGrid.display,"flex");assert.equal(fleetGrid.snap,"x mandatory");}
+    const facts=await page.locator("#veiculos .fleet-facts li").evaluateAll(items=>items.map(li=>{
+      const text=li.querySelector("[data-fleet-pt]");const style=getComputedStyle(text);
+      return {available:li.getBoundingClientRect().width,actual:text.getBoundingClientRect().width,font:parseFloat(style.fontSize),color:style.color,scroll:text.scrollWidth,client:text.clientWidth};
+    }));
+    assert.ok(facts.length>=30);
+    assert.ok(facts.every(x=>x.actual>=x.available-28&&x.font>=12&&x.scroll<=x.client+1),"Fleet facts must use available card width and remain legible");
+    if(width===1440||width===1024){
+      await page.evaluate(()=>document.activeElement?.blur());
+      await page.locator("#veiculos").evaluate(e=>e.scrollIntoView({block:"start",behavior:"instant"}));
+      await page.locator("#veiculos").screenshot({path:artifactDir+"/nonfleet-fleet-grid-"+width+".png",animations:"disabled"});
+    }
     await page.locator("#srail").focus();
     await page.keyboard.press("Home");
     await page.waitForFunction(()=>document.querySelector("#servicos [data-services-prev]").disabled);
