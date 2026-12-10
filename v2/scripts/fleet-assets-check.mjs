@@ -21,8 +21,14 @@ assert.equal(manifest.files.length,10, "Exactly 10 fleet assets must be present"
 assert.equal((d.match(/data-fleet-card/g)||[]).length,10);
 assert.equal((m.match(/data-fleet-card/g)||[]).length,10);
 assert.ok(!d.includes('data-image-status="pending"') && !m.includes('data-image-status="pending"'),"Unfilled fleet placeholders");
-assert.ok(d.includes("Imagens ilustrativas geradas digitalmente"));
-assert.ok(m.includes("Imagens ilustrativas geradas digitalmente"));
+for(const fleet of [d,m]){
+ assert.equal((fleet.match(/data-fleet-image-label/g)||[]).length,10);
+ assert.equal((fleet.match(/data-fleet-metric="passengers"/g)||[]).length,10);
+ assert.equal((fleet.match(/data-fleet-metric="luggage"/g)||[]).length,10);
+ assert.doesNotMatch(fleet,/class="fleet-(?:disclaimer|photo-credit|mobile-credit|model-reference|mobile-examples)"/);
+ assert.doesNotMatch(fleet.replace(/src="[^"]+"/g,""),/Toyota Corolla|Mercedes-Benz|Chery Arrizo|Chery Tiggo|Jeep Commander|Volvo XC90|Omoda 5/);
+}
+assert.equal(read("v2/assets/motorista-icons.js").toString("utf8"),read("source/landing/public/assets/motorista-icons.js").toString("utf8"),"Both surfaces must use byte-identical canonical icon renderer");
 
 let cumulative = 0;
 for (const [index,asset] of manifest.files.entries()) {
@@ -48,5 +54,5 @@ for (const [index,asset] of manifest.files.entries()) {
 }
 assert.ok(d.includes('data-fleet-revision="fleet-final-generated-2026-12-09"'));
 assert.ok(m.includes('data-fleet-dot="9"'));
-assert.ok(desktop.includes("fleet-live") && mobile.includes("hallmark-mobile.css?v=20261209-whatsapp"),"Fleet stylesheet cache keys missing");
+assert.ok(desktop.includes("fleet-live") && mobile.includes("hallmark-mobile.css?v=20261210-fleet-categories"),"Fleet stylesheet cache keys missing");
 console.log("Fleet asset gate PASS: 10 WebP illustrations, identical desktop/mobile bytes, "+Math.round(cumulative/1024)+" KiB across both copies.");

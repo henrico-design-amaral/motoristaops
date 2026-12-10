@@ -20,7 +20,10 @@ test('official mobile page is indexable and has no redundant site button',()=>{
  for(const marker of ['data-services-prev','data-services-next','data-services-position','id="mobile-services-track"'])assert.ok(services.includes(marker),marker);
  assert.equal((html.match(/class="fleet-mobile-card"/g)||[]).length,10);
   assert.ok(html.includes('.compact-section{padding:30px 0 16px;background:var(--noite);border-top:0;}'));
- assert.ok(html.includes('Você escolhe a categoria, não um carro específico.'));
+ assert.equal((html.match(/data-fleet-image-label/g)||[]).length,10);
+ assert.equal((html.match(/data-fleet-metric=/g)||[]).length,20);
+ const fleet=html.match(/<section\b[^>]*\bid="veiculos"[^>]*>[\s\S]*?<\/section>/)[0];
+ assert.doesNotMatch(fleet,/class="fleet-(?:disclaimer|mobile-credit|mobile-examples)"/);
  assert.ok(html.includes('data-fleet-next')&&html.includes('fleet-mobile-amenities'));
  assert.ok(html.includes('/assets/app/instrument-sans-normal-')&&html.includes('/assets/app/instrument-sans-italic-'));
  for(const asset of ['mops-mobile-hero.webp','mops-mobile-frota-sedan.webp','mops-mobile-frota-van.webp'])assert.ok(fs.existsSync('dist/assets/'+asset),asset);
@@ -50,7 +53,7 @@ test('published mobile fleet uses all ten optimized locally hosted generated ill
  const html=fs.readFileSync('dist/mobile/index.html','utf8');
  assert.equal((html.match(/class="fleet-mobile-card"/g)||[]).length,10);
  assert.ok(!html.includes('data-image-status="pending"'));
- assert.ok(html.includes('Imagens ilustrativas geradas digitalmente'));
+ assert.equal((html.match(/data-fleet-image-label/g)||[]).length,10);
  assert.ok(html.includes('data-fleet-dot="9"'));
  for(const asset of manifest.files){
   assert.ok(html.includes('/assets/fleet/'+asset.filename),asset.filename);
@@ -62,11 +65,11 @@ test('published mobile fleet uses all ten optimized locally hosted generated ill
 });
 
 
-test('mobile direct-contact revision retains protected fleet, header and footer',()=>{
+test('mobile direct-contact revision retains category fleet, protected header and footer',()=>{
  const source=fs.readFileSync('public/mobile/index.html','utf8');
  const css=fs.readFileSync('public/assets/hallmark-mobile.css','utf8');
  const fingerprint=s=>{let h=14695981039346656037n;for(let i=0;i<s.length;i++){h^=BigInt(s.charCodeAt(i));h=BigInt.asUintN(64,h*1099511628211n)}return h.toString(16).padStart(16,"0")};
- assert.equal(fingerprint(source.match(/<section\b[^>]*\bid="veiculos"[^>]*>[\s\S]*?<\/section>/)[0]),'e194e1e2e3d285ea');
+ assert.equal(fingerprint(source.match(/<section\b[^>]*\bid="veiculos"[^>]*>[\s\S]*?<\/section>/)[0]),'408747052ce13f5b');
  assert.equal(fingerprint(source.match(/<header\b[\s\S]*?<\/header>/)[0]),'485fcb450f26a0e7');
  assert.equal(fingerprint(source.match(/<footer\b[\s\S]*?<\/footer>/)[0]),'cf7fb852212ad3b2');
  assert.doesNotMatch(html,/<form\b|#orcamento|quote-form|Preencher orçamento|places-autocomplete|data-fill-service|service-detail-links|formulario_mobile/);

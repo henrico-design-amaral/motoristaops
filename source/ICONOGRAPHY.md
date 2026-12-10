@@ -93,3 +93,9 @@ A implementação estática da V2 usa `v2/assets/motorista-icons.js` como **Moto
 `menu`, `next`, `airport`, `corporate`, `hourly`, `events`, `planned-trip`, `multi-stop`, `medical`, `senior-care`, `review-previous`, `review-next`, `faq-expand` e `contact-phone`.
 
 Não inserir path SVG artesanal no HTML. Para uma nova necessidade, adicionar a semântica e o pictograma oficial ao MotoristaIconSystem, atualizar este contrato e validar tamanho, stroke, cor e estado acessível.
+
+
+## 2026-12-10 — Fleet capacity icons
+
+- `fleet-passengers` → Lucide `users-round`; `fleet-luggage` → Lucide `luggage`, exact 0.574.0 geometry from upstream SVGs, rendered at 24px, stroke 1.75, Champagne on Grafite/Noite.
+- `v2/assets/motorista-icons.js` is the canonical renderer; `source/landing/public/assets/motorista-icons.js` is a byte-identical local distribution copy. Both are checked for parity and browser rendering. Labels remain real accessible text.

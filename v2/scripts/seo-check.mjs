@@ -85,7 +85,10 @@ assert.match(motionCss, /box-shadow:\s*none !important/, "Decorative component s
 
 assert.equal(count(/data-fleet-card/g), 10, "Premium fleet must have ten categories");
 assert.ok(body.includes('id="vrail"') && body.includes('fleet-board'), "Premium fleet controls or amenities missing");
-assert.ok(body.includes('Você escolhe a categoria, não um modelo específico.'), "Category-not-model disclosure missing");
+const fleetSection=body.match(/<section\b[^>]*\bid="veiculos"[^>]*>[\s\S]*?<\/section>/)?.[0]||"";
+assert.equal((fleetSection.match(/data-fleet-image-label/g)||[]).length,10,"Digital illustration labels required");
+assert.doesNotMatch(fleetSection,/class="fleet-(?:disclaimer|photo-credit|model-reference)"/,"Removed model labels and text blocks must stay absent");
+assert.equal((fleetSection.match(/data-fleet-metric=/g)||[]).length,20,"Each category exposes passenger and luggage facts");
 assert.ok(motionCss.includes('#vrail.fleet-track'), "Fleet carousel stylesheet missing");
 const appSource = fs.readFileSync(new URL("../app.js",import.meta.url),"utf8");
 assert.doesNotMatch(appSource,/\$\$\$\(/,"Invalid carousel helper must not reach production");

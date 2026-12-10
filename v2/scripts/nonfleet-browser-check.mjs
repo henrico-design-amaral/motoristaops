@@ -119,7 +119,7 @@ try {
   assert.notEqual(runtime.heroImageTransform, "none", "Hero image must use a live scroll/pointer transform");
   assert.equal(runtime.heroMaskCount, 2, "Both approved Hero H1 lines must reveal by mask");
 
-  assert.equal(runtime.iconCount, 31);
+  assert.equal(runtime.iconCount, 51);
   assert.equal(runtime.allIconsRendered, true, "Every non-fleet icon must render through MotoristaIconSystem");
   assert.equal(runtime.serviceCards, 8);
   assert.equal(runtime.serviceImageCount, 8);
@@ -285,8 +285,11 @@ try {
       const text=li.querySelector("[data-fleet-pt]");const style=getComputedStyle(text);
       return {available:li.getBoundingClientRect().width,actual:text.getBoundingClientRect().width,font:parseFloat(style.fontSize),color:style.color,scroll:text.scrollWidth,client:text.clientWidth};
     }));
-    assert.ok(facts.length>=30);
-    assert.ok(facts.every(x=>x.actual>=x.available-28&&x.font>=12&&x.scroll<=x.client+1),"Fleet facts must use available card width and remain legible");
+    assert.equal(facts.length,20);
+    assert.ok(facts.every(x=>x.actual>=x.available-34&&x.font>=12&&x.scroll<=x.client+1),"Fleet facts must use available card width and remain legible");
+    const fleetMetrics=await page.locator("#veiculos").evaluate(el=>({icons:[...el.querySelectorAll("svg.fleet-metric-icon")].map(svg=>({width:svg.getBoundingClientRect().width,rendered:svg.children.length>0,stroke:svg.getAttribute("stroke-width")})),labels:el.querySelectorAll("[data-fleet-image-label]").length,removed:el.querySelectorAll(".fleet-model-reference,.fleet-disclaimer,.fleet-photo-credit").length}));
+    assert.equal(fleetMetrics.labels,10);assert.equal(fleetMetrics.removed,0);assert.equal(fleetMetrics.icons.length,20);
+    assert.ok(fleetMetrics.icons.every(i=>i.width===24&&i.rendered&&i.stroke==="1.75"));
     if(width===1440||width===1024){
       await page.evaluate(()=>document.activeElement?.blur());
       await page.locator("#veiculos").evaluate(e=>e.scrollIntoView({block:"start",behavior:"instant"}));

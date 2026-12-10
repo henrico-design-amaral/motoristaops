@@ -44,6 +44,16 @@ try{
   assert.equal(data.forms,0);assert.equal(data.fleet,10);assert.ok(data.photos&&data.brand);assert.ok(data.touch);assert.match(data.snap,/x mandatory/);
   assert.ok(responses.some(r=>r.url.endsWith('InstrumentSerif-Regular.ttf')&&r.status===200));
   assert.ok(responses.some(r=>r.url.endsWith('InstrumentSerif-Italic.ttf')&&r.status===200));
+  const fleetMetrics=await page.locator('#veiculos').evaluate(el=>({labels:el.querySelectorAll('[data-fleet-image-label]').length,removed:el.querySelectorAll('.fleet-disclaimer,.fleet-mobile-credit,.fleet-mobile-examples').length,icons:[...el.querySelectorAll('.fleet-metric-icon')].map(svg=>({width:svg.getBoundingClientRect().width,rendered:svg.children.length>0,stroke:svg.getAttribute('stroke-width')})),facts:[...el.querySelectorAll('.fleet-metrics li')].map(li=>({width:li.clientWidth,scroll:li.scrollWidth,font:parseFloat(getComputedStyle(li).fontSize)}))}));
+  assert.equal(fleetMetrics.labels,10);assert.equal(fleetMetrics.removed,0);assert.equal(fleetMetrics.icons.length,20);
+  assert.ok(fleetMetrics.icons.every(i=>i.width===24&&i.rendered&&i.stroke==='1.75'));
+  assert.equal(fleetMetrics.facts.length,20);assert.ok(fleetMetrics.facts.every(i=>i.scroll<=i.width+1&&i.font>=12));
+  await page.locator('#veiculos').screenshot({path:dir+'/fleet-'+width+'.png',animations:'disabled'});
+  await page.locator('[data-fleet-dot="9"]').click();
+  await page.waitForFunction(()=>document.querySelector('[data-fleet-position]').textContent.includes('10 / 10'));
+  await page.locator('#veiculos').screenshot({path:dir+'/fleet-last-'+width+'.png',animations:'disabled'});
+  await page.locator('#mobile-fleet-track').focus();await page.keyboard.press('Home');
+  await page.waitForFunction(()=>document.querySelector('[data-fleet-position]').textContent.includes('01 / 10'));
   const rail=page.locator('#mobile-services-track');
   await page.locator('[data-services-next]').click();await page.waitForFunction(()=>document.querySelector('[data-services-position]').textContent.includes('02 / 05'));
   await page.locator('[data-services-dot="4"]').click();await page.waitForFunction(()=>document.querySelector('[data-services-position]').textContent.includes('05 / 05')&&document.querySelector('[data-services-next]').disabled);
