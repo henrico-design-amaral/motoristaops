@@ -11,6 +11,11 @@ try{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const responses=[];page.on('response',r=>responses.push({url:r.url(),status:r.status()}));
   await page.goto('http://127.0.0.1:4185/mobile/index.html',{waitUntil:'networkidle'});
+  const reject=page.getByRole('button',{name:'Rejeitar opcionais',exact:true});
+  await reject.waitFor({state:'visible'});
+  await page.screenshot({path:dir+'/consent-'+width+'.png',animations:'disabled'});
+  await reject.click();
+  await reject.waitFor({state:'hidden'});
   const data=await page.evaluate(async()=>{
    await document.fonts.ready;
    const regular=await document.fonts.load('400 30px "Instrument Serif"');
@@ -43,7 +48,7 @@ try{
   await page.locator('[data-services-next]').click();await page.waitForFunction(()=>document.querySelector('[data-services-position]').textContent.includes('02 / 05'));
   await page.locator('[data-services-dot="4"]').click();await page.waitForFunction(()=>document.querySelector('[data-services-position]').textContent.includes('05 / 05')&&document.querySelector('[data-services-next]').disabled);
   await rail.focus();await page.keyboard.press('Home');await page.waitForFunction(()=>document.querySelector('[data-services-position]').textContent.includes('01 / 05'));
-  await page.evaluate(()=>window.scrollTo(0,0));
+  await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,0);});
   await page.screenshot({path:dir+'/full-'+width+'.png',fullPage:true,animations:'disabled'});
   await page.locator('#servicos').screenshot({path:dir+'/services-'+width+'.png',animations:'disabled'});
   assert.deepEqual(errors,[]);
