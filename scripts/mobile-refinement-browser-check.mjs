@@ -52,7 +52,7 @@ try{
   await page.locator('[data-fleet-dot="9"]').click();
   await page.waitForFunction(()=>document.querySelector('[data-fleet-position]').textContent.includes('10 / 10'));
   await page.locator('#veiculos').screenshot({path:dir+'/fleet-last-'+width+'.png',animations:'disabled'});
-  await page.locator('#mobile-fleet-track').focus();await page.keyboard.press('Home');
+  await page.locator('[data-fleet-dot="0"]').click();
   await page.waitForFunction(()=>document.querySelector('[data-fleet-position]').textContent.includes('01 / 10'));
   const rail=page.locator('#mobile-services-track');
   await page.locator('[data-services-next]').click();await page.waitForFunction(()=>document.querySelector('[data-services-position]').textContent.includes('02 / 05'));

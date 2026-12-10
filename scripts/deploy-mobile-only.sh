@@ -22,13 +22,15 @@ stage=Path(os.environ['STAGE'])
 dist=Path('source/landing/dist')
 live=json.loads((stage/'remote-manifest.json').read_text())
 build=json.loads((dist/'release-manifest.json').read_text())
-allowed={'mobile/index.html','assets/hallmark-mobile.css','assets/InstrumentSerif-Regular.ttf','assets/InstrumentSerif-Italic.ttf','assets/InstrumentSerif-OFL.txt'}
+allowed={'mobile/index.html','assets/hallmark-mobile.css','assets/InstrumentSerif-Regular.ttf','assets/InstrumentSerif-Italic.ttf','assets/InstrumentSerif-OFL.txt','assets/motorista-icons.js'}
 old={f['path']:f for f in live['files']}
 new={f['path']:f for f in build['files']}
 assert allowed<=new.keys(),'Missing approved mobile artifact'
 html=(dist/'mobile/index.html').read_text()
 css=(dist/'assets/hallmark-mobile.css').read_text()
-assert 'mobile-oficial-2026-12-09-whatsapp' in html
+assert 'mobile-oficial-2026-12-09-whatsapp-fleet-categories-20261210' in html
+assert html.count('data-fleet-image-label')==10 and html.count('data-fleet-metric=')==20
+assert 'class="fleet-mobile-examples"' not in html and 'class="fleet-disclaimer"' not in html and 'class="fleet-mobile-credit"' not in html
 assert '<form' not in html and 'href="#orcamento"' not in html and 'service-detail-links' not in html
 deps=set(re.findall(r'(?:src|href)="(/assets/[^"?]+)',html))
 deps.update(re.findall(r'url\(["\']?(/assets/[^)"\'?]+)',html+css))
@@ -50,6 +52,7 @@ cls -1 "$TARGET/mobile"
 put source/landing/dist/assets/InstrumentSerif-Regular.ttf -o "$TARGET/assets/InstrumentSerif-Regular.ttf"
 put source/landing/dist/assets/InstrumentSerif-Italic.ttf -o "$TARGET/assets/InstrumentSerif-Italic.ttf"
 put source/landing/dist/assets/InstrumentSerif-OFL.txt -o "$TARGET/assets/InstrumentSerif-OFL.txt"
+put source/landing/dist/assets/motorista-icons.js -o "$TARGET/assets/motorista-icons.js"
 put source/landing/dist/assets/hallmark-mobile.css -o "$TARGET/assets/hallmark-mobile.css"
 put source/landing/dist/mobile/index.html -o "$TARGET/mobile/index.html"
 put "$STAGE/release-manifest.json" -o "$TARGET/release-manifest.json"

@@ -64,7 +64,7 @@ def verify():
     phone=phone_bytes.decode()
     mobile_manifest=next(file for file in manifest['files'] if file['path']=='mobile/index.html')
     assert hashlib.sha256(phone_bytes).hexdigest()==mobile_manifest['sha256'],'The official mobile HTML response must remain byte-for-byte identical to mobile/index.html'
-    for marker in ['motoristaops-mobile-revision','mobile-oficial-2026-12-09-whatsapp','id="servicos"','id="veiculos"','index,follow','rel="canonical" href="'+BASE+'"']:
+    for marker in ['motoristaops-mobile-revision','mobile-oficial-2026-12-09-whatsapp-fleet-categories-20261210','id="servicos"','id="veiculos"','index,follow','rel="canonical" href="'+BASE+'"']:
         assert marker in phone,('mobile',marker)
     for removed in ['<form','id="orcamento"','href="#orcamento"','service-detail-links','data-fill-service','places-autocomplete']:
         assert removed not in phone,('mobile removed',removed)
@@ -76,6 +76,8 @@ def verify():
     phone_cache=phone_headers.get('Cache-Control','').lower()
     assert 'user-agent' in phone_vary or 'no-store' in phone_cache,('Mobile response must either Vary or be non-cacheable',phone_vary,phone_cache)
     assert 'mobile-oficial-2026-12-09-whatsapp' not in html,'Desktop must remain distinct'
+    assert phone.count('data-fleet-image-label')==10 and phone.count('data-fleet-metric=')==20,'Mobile category metrics missing'
+    assert all(marker not in phone for marker in ['class="fleet-mobile-examples"','class="fleet-disclaimer"','class="fleet-mobile-credit"']),'Removed mobile fleet text returned'
     desktop_vary=headers.get('Vary','').lower()
     desktop_cache=headers.get('Cache-Control','').lower()
     assert 'user-agent' in desktop_vary or 'no-store' in desktop_cache,('Desktop response must either Vary or be non-cacheable',desktop_vary,desktop_cache)

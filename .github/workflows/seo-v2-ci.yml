@@ -59,6 +59,7 @@ jobs:
           node --check v2/scripts/nonfleet-quality-check.mjs
           node --check v2/scripts/nonfleet-browser-check.mjs
           node v2/scripts/nonfleet-quality-check.mjs
+          node v2/scripts/fleet-assets-check.mjs
       - name: Install isolated Playwright browser runner
         run: |
           mkdir -p /tmp/v2-qa

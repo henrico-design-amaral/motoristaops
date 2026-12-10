@@ -189,7 +189,7 @@ for (const [index, item] of pages.entries()) {
       }
     }
     if (item.mobile) {
-      assert.equal(data.mobileRelease, 'mobile-oficial-2026-12-09-whatsapp', 'Root mobile route must serve the official mobile document');
+      assert.equal(data.mobileRelease, 'mobile-oficial-2026-12-09-whatsapp-fleet-categories-20261210', 'Root mobile route must serve the official mobile document');
       assert.equal(data.desktopRelease, '', 'Official mobile must not receive the desktop V2 document');
       assert.equal(data.favicon, '/assets/favicon.svg', 'Official mobile must keep its original shared favicon');
       assert.equal(data.footerCount, 0, 'Official mobile must remain the compact approved version');
@@ -204,6 +204,8 @@ for (const [index, item] of pages.entries()) {
     }
 
     if (item.v2 || item.mobile) {
+      const metrics=await page.locator('#veiculos').evaluate(el=>({labels:el.querySelectorAll('[data-fleet-image-label]').length,removed:el.querySelectorAll('.fleet-model-reference,.fleet-mobile-examples,.fleet-disclaimer,.fleet-photo-credit,.fleet-mobile-credit').length,icons:[...el.querySelectorAll('.fleet-metric-icon')].map(svg=>({width:svg.getBoundingClientRect().width,rendered:svg.children.length>0,stroke:svg.getAttribute('stroke-width')})),commercial:/Toyota Corolla|Mercedes-Benz|Chery Arrizo|Chery Tiggo|Jeep Commander|Volvo XC90|Omoda 5/.test(el.innerText+' '+[...el.querySelectorAll('img')].map(img=>img.alt).join(' '))}));
+      assert.equal(metrics.labels,10,item.name+' illustration labels');assert.equal(metrics.removed,0);assert.equal(metrics.commercial,false);assert.equal(metrics.icons.length,20);assert.ok(metrics.icons.every(i=>i.width===24&&i.rendered&&i.stroke==='1.75'));
       await page.locator('#veiculos').evaluate(element => element.scrollIntoView({ block: 'start', behavior: 'instant' }));
       const imageSelector = item.v2 ? '#vrail img[src*="/assets/fleet/"]' : '.fleet-mobile-track img[src*="/assets/fleet/"]';
       const pictures = await page.locator(imageSelector).evaluateAll(async (images) => {
