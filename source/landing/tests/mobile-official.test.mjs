@@ -23,7 +23,7 @@ test('official mobile page is indexable and has no redundant site button',()=>{
  assert.ok(html.includes('.compact-section{padding:30px 0 16px;background:var(--noite);border-top:0;}'));
  assert.ok(html.includes('Você escolhe a categoria, não um carro específico.'));
  assert.ok(html.includes('data-fleet-next')&&html.includes('fleet-mobile-amenities'));
- assert.ok(html.includes('<option>Helicóptero</option>'));
+ assert.ok(html.includes("<select name=\"veiculo\" id=\"veiculo\"><option value=\"\">Preciso de orientação</option><option>Sedan executivo</option><option>Sedan premium</option><option>SUV executivo</option><option>Minivan executiva</option><option>Van executiva</option></select>"));
  assert.ok(html.includes('/assets/app/instrument-sans-normal-')&&html.includes('/assets/app/instrument-sans-italic-'));
  for(const asset of ['mops-mobile-hero.webp','mops-mobile-frota-sedan.webp','mops-mobile-frota-van.webp'])assert.ok(fs.existsSync('dist/assets/'+asset),asset);
  for(const marker of ['site-preferences.js','cookie-consent.css','mobile-analytics.js','data-cookie-settings','motoristaops:consent-changed'])assert.ok(html.includes(marker),marker);
@@ -61,4 +61,20 @@ test('published mobile fleet uses all ten optimized locally hosted generated ill
   assert.equal(bytes.toString('ascii',0,4),'RIFF',asset.filename);
   assert.equal(bytes.toString('ascii',8,12),'WEBP',asset.filename);
  }
+});
+
+// Operator decision 2026-12-09: only the services and fleet sections may diverge
+// from the protected mobile base (7d56eb52d24dcd94343d92d570e4b9338a079ec6). Update the lock only
+// after explicit authorization to change another mobile surface.
+test('mobile base outside services and fleet remains protected',()=>{
+ const source=fs.readFileSync('public/mobile/index.html','utf8');
+ const css=fs.readFileSync('public/assets/hallmark-mobile.css','utf8');
+ const normalized=source.replace(/<section\b[^>]*\bid="servicos"[^>]*>[\s\S]*?<\/section>/,"<SERVICOS>")
+  .replace(/<section\b[^>]*\bid="veiculos"[^>]*>[\s\S]*?<\/section>/,"<FROTA>")
+  .replace(/\n?<script\b[^>]*>[\s\S]*?<\/script>/g,m=>m.includes("mobile-fleet-track")?"":m)
+  .replace(/hallmark-mobile\.css\?v=[^"]+/g,"hallmark-mobile.css?v=VERSION");
+ const fingerprint=s=>{let h=14695981039346656037n;for(let i=0;i<s.length;i++){h^=BigInt(s.charCodeAt(i));h=BigInt.asUintN(64,h*1099511628211n)}return h.toString(16).padStart(16,"0")};
+ assert.equal(fingerprint(normalized),'7a9e399daaf15cf3','Protected mobile HTML changed outside the authorized sections');
+ assert.equal(fingerprint(css.slice(0,2432)),'d49d30f3612b277d','Original mobile stylesheet changed');
+ assert.ok(source.includes("<select name=\"veiculo\" id=\"veiculo\"><option value=\"\">Preciso de orientação</option><option>Sedan executivo</option><option>Sedan premium</option><option>SUV executivo</option><option>Minivan executiva</option><option>Van executiva</option></select>"),'Original quote vehicle options must remain unchanged');
 });
