@@ -23,9 +23,23 @@
     "review-next": "chevron-right",
     "faq-expand": "plus",
     "contact-phone": "phone",
+    "fleet-passengers": "users-round",
+    "fleet-luggage": "luggage",
   });
 
   const ICON_PATHS = Object.freeze({
+    "users-round": [
+      ["path", { d: "M18 21a8 8 0 0 0-16 0" }],
+      ["circle", { cx: "10", cy: "8", r: "5" }],
+      ["path", { d: "M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" }],
+    ],
+    luggage: [
+      ["path", { d: "M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2" }],
+      ["path", { d: "M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14" }],
+      ["path", { d: "M10 20h4" }],
+      ["circle", { cx: "16", cy: "20", r: "2" }],
+      ["circle", { cx: "8", cy: "20", r: "2" }],
+    ],
     plane: [
       ["path", { d: "M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" }],
     ],

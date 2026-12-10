@@ -93,7 +93,7 @@ assert.ok(cssRules.includes('main section:not(#veiculos) .section-heading h2,\n#
 assert.match(cssRules, /#srail\s*>\s*\.card:focus-visible\s*,\s*#duvidas\s+summary:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--ink\)/i, "Focus indicators on light surfaces must use a high-contrast outline");
 assert.match(cssRules, /\.wa-float:focus-visible/i, "Floating WhatsApp focus state must remain explicit");
 assert.ok(appSource.includes('const floatingContact = $(".wa-float");'), "Floating WhatsApp must have a runtime visibility controller");
-assert.ok(appSource.includes('$(".v04-hero-cta")') && appSource.includes('$(".v2-footer")') && appSource.includes("main section:not(#veiculos) a") && !appSource.includes('$("#orcamento")'), "Floating WhatsApp exclusions must use non-fleet interactive controls and current contact areas, not the removed form or fleet");
+assert.ok(appSource.includes('$(".v04-hero-cta")') && appSource.includes('$(".v2-footer")') && appSource.includes("main section:not(#veiculos) a") && appSource.includes("#veiculos .fleet-card") && !appSource.includes('$("#orcamento")'), "Floating WhatsApp exclusions must protect interactive controls and fleet cards without restoring the removed form");
 assert.ok(appSource.includes("getBoundingClientRect") && appSource.includes("is-hidden") && appSource.includes("aria-hidden") && appSource.includes("tabIndex"), "Floating WhatsApp overlap must be measured and removed from keyboard navigation");
 
 assert.match(cssRules, /#servicos #srail\.services-carousel-track\{[^}]*display:flex !important[^}]*scroll-snap-type:x mandatory/i, "Services must use a native horizontal snap carousel on desktop");

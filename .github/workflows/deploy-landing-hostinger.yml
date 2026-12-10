@@ -37,11 +37,11 @@ jobs:
           if [[ "$EVENT_NAME" == push && -n "$BEFORE_SHA" ]]; then
             previous="$(git show "$BEFORE_SHA:source/landing/public/mobile/index.html" | grep -o 'mobile-oficial-[^"]*' | head -1 || true)"
             current="$(grep -o 'mobile-oficial-[^"]*' source/landing/public/mobile/index.html | head -1)"
-            if [[ "$previous" != "$current" && "$current" == mobile-oficial-2026-12-09-whatsapp ]]; then
+            if [[ "$previous" != "$current" && "$current" == mobile-oficial-2026-12-09-whatsapp-fleet-categories-20261210 ]]; then
               scope=mobile
               while IFS= read -r file; do
                 case "$file" in
-                  source/landing/public/mobile/index.html|source/landing/public/assets/hallmark-mobile.css|source/landing/public/assets/InstrumentSerif-Regular.ttf|source/landing/public/assets/InstrumentSerif-Italic.ttf|source/landing/public/assets/InstrumentSerif-OFL.txt|source/landing/tests/*|source/landing/README.md|DESIGN.md|VISUAL_LOCK.json|design/tokens.json|foundation/DECISION_MEMORY.md|scripts/verify-public-landing.py|scripts/seo-browser-qa.mjs|v2/scripts/nonfleet-browser-check.mjs|scripts/mobile-refinement-browser-check.mjs|scripts/deploy-mobile-only.sh|.github/workflows/seo-v2-ci.yml|.github/workflows/seo-pages-ci.yml|.github/workflows/deploy-v2-hostinger.yml|.github/workflows/deploy-landing-hostinger.yml) ;;
+                  source/landing/public/mobile/index.html|source/landing/public/assets/hallmark-mobile.css|source/landing/public/assets/InstrumentSerif-Regular.ttf|source/landing/public/assets/InstrumentSerif-Italic.ttf|source/landing/public/assets/InstrumentSerif-OFL.txt|source/landing/tests/*|source/landing/README.md|DESIGN.md|VISUAL_LOCK.json|design/tokens.json|foundation/DECISION_MEMORY.md|scripts/verify-public-landing.py|scripts/seo-browser-qa.mjs|v2/scripts/nonfleet-browser-check.mjs|scripts/mobile-refinement-browser-check.mjs|scripts/deploy-mobile-only.sh|.github/workflows/seo-v2-ci.yml|.github/workflows/seo-pages-ci.yml|.github/workflows/deploy-v2-hostinger.yml|.github/workflows/deploy-landing-hostinger.yml|source/landing/public/assets/motorista-icons.js|source/ICONOGRAPHY.md|v2/index.html|v2/motion.css|v2/assets/motorista-icons.js|v2/scripts/fleet-assets-check.mjs|v2/scripts/seo-check.mjs|v2/app.js|v2/scripts/nonfleet-quality-check.mjs) ;;
                   *) echo "Unexpected file in mobile-only release: $file"; exit 1 ;;
                 esac
               done < <(git diff --name-only "$BEFORE_SHA" "$GITHUB_SHA")
