@@ -1827,9 +1827,9 @@ html.mops-motion-ready main section:not(#veiculos) .section-heading h2 {
 #veiculos .fleet-card-copy{gap:10px;}
 #veiculos .fleet-sub{margin:0;min-height:2.7em;}
 #veiculos .fleet-metrics{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin:0 0 10px;padding:0;list-style:none;}
-#veiculos .fleet-metrics li{display:flex;align-items:flex-start;gap:8px;min-width:0;font:500 12px/1.45 "Instrument Sans",sans-serif;color:var(--ivory);}
+#veiculos .fleet-metrics li{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:start;gap:8px;min-width:0;font:500 12px/1.45 "Instrument Sans",sans-serif;color:var(--ivory);}
 #veiculos .fleet-metric-icon{display:block;flex:0 0 24px;width:24px;height:24px;color:var(--gold);}
-#veiculos .fleet-metrics li>span[data-fleet-pt]{flex:1 1 auto;min-width:0;font:inherit;color:var(--ivory);overflow-wrap:break-word;}
+#veiculos .fleet-metrics li>span[data-fleet-pt]{display:block;width:100%;min-width:0;font:inherit;color:var(--ivory);overflow-wrap:anywhere;}
 #veiculos .fleet-qualification{margin:0 0 4px;font:400 12px/1.45 "Instrument Sans",sans-serif;color:var(--stone);}
 #veiculos .fleet-quote{font-size:12px;min-height:44px;}
 #veiculos .fleet-board{margin-bottom:0;}

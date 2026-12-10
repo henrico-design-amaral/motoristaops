@@ -17,7 +17,7 @@ function expectedFloatOverlap() {
   const float = document.querySelector(".wa-float");
   const floatRect = float.getBoundingClientRect();
   const targets = [
-    ...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary"),
+    ...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary, #veiculos .fleet-card, #veiculos .fleet-carousel-controls button"),
   ];
   return targets.some((element) => {
     const rect = element.getBoundingClientRect();
@@ -160,7 +160,7 @@ try {
     tabIndex: element.tabIndex,
     expectedOverlap: (() => {
       const floatRect = element.getBoundingClientRect();
-      const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary")];
+      const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary, #veiculos .fleet-card, #veiculos .fleet-carousel-controls button")];
       return targets.some((target) => {
         const rect = target.getBoundingClientRect();
         return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
@@ -190,7 +190,7 @@ try {
     tabIndex: element.tabIndex,
     expectedOverlap: (() => {
       const floatRect = element.getBoundingClientRect();
-      const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary")];
+      const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary, #veiculos .fleet-card, #veiculos .fleet-carousel-controls button")];
       return targets.some((target) => {
         const rect = target.getBoundingClientRect();
         return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
@@ -281,18 +281,25 @@ try {
     assert.equal(fleetGrid.count,10);
     if(width>900){assert.equal(fleetGrid.display,"grid");assert.equal(fleetGrid.columns,5,"Desktop fleet must render five actual columns rather than an accidental single stack");}
     else{assert.equal(fleetGrid.display,"flex");assert.equal(fleetGrid.snap,"x mandatory");}
+    await page.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
     const facts=await page.locator("#veiculos .fleet-facts li").evaluateAll(items=>items.map(li=>{
       const text=li.querySelector("[data-fleet-pt]");const style=getComputedStyle(text);
-      return {available:li.getBoundingClientRect().width,actual:text.getBoundingClientRect().width,font:parseFloat(style.fontSize),color:style.color,scroll:text.scrollWidth,client:text.clientWidth};
+      return {label:text.textContent,available:li.clientWidth,actual:text.clientWidth,font:parseFloat(style.fontSize),color:style.color,scroll:text.scrollWidth,client:text.clientWidth};
     }));
     assert.equal(facts.length,20);
-    assert.ok(facts.every(x=>x.actual>=x.available-34&&x.font>=12&&x.scroll<=x.client+1),"Fleet facts must use available card width and remain legible");
+    const badFacts=facts.filter(x=>Math.abs(x.actual-(x.available-32))>2||x.font<12||x.scroll>x.client+1);
+    assert.deepEqual(badFacts,[],`Fleet facts must use their full grid cell and remain legible at ${width}px`);
     const fleetMetrics=await page.locator("#veiculos").evaluate(el=>({icons:[...el.querySelectorAll("svg.fleet-metric-icon")].map(svg=>({width:svg.getBoundingClientRect().width,rendered:svg.children.length>0,stroke:svg.getAttribute("stroke-width")})),labels:el.querySelectorAll("[data-fleet-image-label]").length,removed:el.querySelectorAll(".fleet-model-reference,.fleet-disclaimer,.fleet-photo-credit").length}));
     assert.equal(fleetMetrics.labels,10);assert.equal(fleetMetrics.removed,0);assert.equal(fleetMetrics.icons.length,20);
     assert.ok(fleetMetrics.icons.every(i=>i.width===24&&i.rendered&&i.stroke==="1.75"));
     if(width===1440||width===1024){
       await page.evaluate(()=>document.activeElement?.blur());
       await page.locator("#veiculos").evaluate(e=>e.scrollIntoView({block:"start",behavior:"instant"}));
+      await page.waitForFunction(()=>{
+        const floating=document.querySelector(".wa-float");const b=floating.getBoundingClientRect();
+        const overlaps=[...document.querySelectorAll("#veiculos .fleet-card, #veiculos .fleet-carousel-controls button")].some(el=>{const r=el.getBoundingClientRect();return b.left<r.right&&b.right>r.left&&b.top<r.bottom&&b.bottom>r.top;});
+        return !overlaps||floating.classList.contains("is-hidden");
+      });
       await page.locator("#veiculos").screenshot({path:artifactDir+"/nonfleet-fleet-grid-"+width+".png",animations:"disabled"});
     }
     await page.locator("#srail").focus();
@@ -309,7 +316,7 @@ try {
       await page.waitForTimeout(80);
       const serviceFloat = await page.locator(".wa-float").evaluate((element) => {
         const floatRect = element.getBoundingClientRect();
-        const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary")];
+        const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary, #veiculos .fleet-card, #veiculos .fleet-carousel-controls button")];
         const overlaps = targets.some((target) => {
           const rect = target.getBoundingClientRect();
           return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
@@ -323,7 +330,7 @@ try {
       await page.waitForTimeout(80);
       const serviceFloat = await page.locator(".wa-float").evaluate((element) => {
         const floatRect = element.getBoundingClientRect();
-        const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary")];
+        const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary, #veiculos .fleet-card, #veiculos .fleet-carousel-controls button")];
         const overlaps = targets.some((target) => {
           const rect = target.getBoundingClientRect();
           return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;

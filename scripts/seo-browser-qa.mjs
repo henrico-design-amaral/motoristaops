@@ -108,7 +108,7 @@ for (const [index, item] of pages.entries()) {
       const float = page.locator('.wa-float');
       const heroFloatState = await float.evaluate(element => {
         const floatRect = element.getBoundingClientRect();
-        const targets = [...document.querySelectorAll('.v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary')];
+        const targets = [...document.querySelectorAll('.v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary, #veiculos .fleet-card, #veiculos .fleet-carousel-controls button')];
         const overlaps = targets.some(target => {
           const rect = target.getBoundingClientRect();
           return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
@@ -142,7 +142,7 @@ for (const [index, item] of pages.entries()) {
       await page.waitForTimeout(450);
       const servicesFloatState = await float.evaluate(element => {
         const box = element.getBoundingClientRect();
-        const targets = document.querySelectorAll('.v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary');
+        const targets = document.querySelectorAll('.v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary, #veiculos .fleet-card, #veiculos .fleet-carousel-controls button');
         const overlaps = [...targets].some(target => {
           const rect = target.getBoundingClientRect();
           return box.left < rect.right && box.right > rect.left && box.top < rect.bottom && box.bottom > rect.top;
@@ -155,7 +155,7 @@ for (const [index, item] of pages.entries()) {
       await page.waitForTimeout(450);
       const footerFloatState = await float.evaluate(element => {
         const box = element.getBoundingClientRect();
-        const targets = document.querySelectorAll('.v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary');
+        const targets = document.querySelectorAll('.v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary, #veiculos .fleet-card, #veiculos .fleet-carousel-controls button');
         const overlaps = [...targets].some(target => {
           const rect = target.getBoundingClientRect();
           return box.left < rect.right && box.right > rect.left && box.top < rect.bottom && box.bottom > rect.top;

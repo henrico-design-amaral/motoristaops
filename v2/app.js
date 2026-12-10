@@ -203,7 +203,7 @@
     $(".v04-nav-contact"),
     $(".v2-footer"),
     ...document.querySelectorAll(
-      "main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary",
+      "main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary, #veiculos .fleet-card, #veiculos .fleet-carousel-controls button",
     ),
   ].filter(Boolean);
   if (floatingContact && contactExclusions.length) {
