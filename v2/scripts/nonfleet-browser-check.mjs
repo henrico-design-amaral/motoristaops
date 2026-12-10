@@ -148,6 +148,27 @@ try {
       const title=a.querySelector("h3").textContent.trim();const u=new URL(a.href);
       return u.origin==="https://wa.me"&&u.pathname==="/5511988329725"&&u.searchParams.get("text")?.includes(title);
     }));
+    const contacts = await page.locator("#vrail [data-fleet-card]").evaluateAll(cards =>
+      cards.map(card => {
+        const link = card.querySelector(".fleet-quote");
+        const url = new URL(link.href);
+        return {
+          category: card.querySelector("h3").textContent.trim(),
+          action: link.querySelector("[data-fleet-pt]").textContent.trim(),
+          label: link.getAttribute("aria-label"),
+          recipient: url.origin + url.pathname,
+          message: url.searchParams.get("text"),
+        };
+      })
+    );
+    assert.equal(contacts.length, 10);
+    for (const contact of contacts) {
+      assert.equal(contact.recipient, "https://wa.me/5511988329725");
+      assert.ok(contact.label.startsWith(contact.action));
+      assert.ok(contact.label.includes(contact.category));
+      assert.ok(contact.message.includes(contact.category));
+      assert.ok(contact.message.startsWith({ en: "Hello,", es: "¡Hola,", pt: "Olá," }[lang]));
+    }
   }
   await page.locator(".v04-head").screenshot({ path: `${artifactDir}/nonfleet-header-1440.png` });
   await page.locator("#servicos").scrollIntoViewIfNeeded();

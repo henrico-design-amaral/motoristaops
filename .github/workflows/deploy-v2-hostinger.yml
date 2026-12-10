@@ -103,7 +103,7 @@ jobs:
           grep -qF 'name="motoristaops-mobile-revision" content="mobile-oficial-' /tmp/mobile-after.html
           ! grep -qF 'v2-desktop-2026-12-05' /tmp/mobile-after.html
           cmp /tmp/mobile-before.html /tmp/mobile-after.html
-          curl -4 -fsSL --retry 2 --max-time 60 "https://www.motoristaops.com.br/v2/app.js?v=20261210-services-whatsapp-fleet" -o /tmp/desktop-app-after.js
+          curl -4 -fsSL --retry 2 --max-time 60 "https://www.motoristaops.com.br/v2/app.js?v=20261210-fleet-contact-i18n" -o /tmp/desktop-app-after.js
           cmp v2/app.js /tmp/desktop-app-after.js
           curl -4 -fsSL --retry 2 --max-time 60 "https://www.motoristaops.com.br/v2/motion.css?v=20261210-fleet-live-categories-r2" -o /tmp/desktop-motion-after.css
           cmp v2/motion.css /tmp/desktop-motion-after.css
