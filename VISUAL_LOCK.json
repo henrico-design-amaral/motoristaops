@@ -60,17 +60,17 @@
   "typography": {
     "locked": [
       "Instrument Sans is the default type family across MotoristaOPS production surfaces",
-      "Instrument Serif is permitted only for the approved MotoristaOPS V2 hero H1: Roman first line and Italic second line",
-      "Navigation, interface, body, forms, labels, controls and all other production text remain Instrument Sans",
+      "Instrument Serif is permitted for approved V2 hero H1 and the official mobile editorial H1/H2/H3 scope (2026-12-09). Roman headings; italic hero emphasis.",
+      "Navigation, interface, body, forms, labels and controls remain Instrument Sans.",
       "Allowed Instrument Sans weights/variants: Regular, Medium/Semibold, Bold, ExtraBold and legitimate Instrument Sans variants",
       "Typography embedded in exact official logo/signature assets is protected artwork and is never retyped"
     ],
     "bounded": [
-      "Instrument Serif scope is limited to the V2 hero H1; it is not a general display family",
+      "Instrument Serif scope is limited to the V2 hero H1 and approved official mobile H1/H2/H3; it is not a general display family",
       "Size, weight, tracking and line breaks may vary only within Instrument Sans and the approved V2 hero Instrument Serif exception"
     ],
     "forbidden": [
-      "any non-Instrument Sans typeface outside the approved V2 hero H1 and exact official identity artwork",
+      "any non-Instrument Sans typeface outside the approved V2 hero H1, official mobile editorial H1/H2/H3 and exact official identity artwork",
       "provider-default or substitute fonts",
       "Light/Thin for reading text",
       "generative rendering of final branded text"
@@ -314,6 +314,14 @@
         "Instrument Sans only; all editable text >=12 CSS px",
         "Approved conceptual hero with supplied identity/outfit; original face portrait in about section",
         "Approved complete replacement per foundation/DECISION_MEMORY.md"
+      ]
+    },
+    {
+      "scope": "SURFACE / official mobile landing",
+      "authority": "Operator instruction 2026-12-09",
+      "rules": [
+        "Direct WhatsApp service cards only; no quote form or internal service detail links in this surface.",
+        "Instrument Serif for H1/H2/editorial H3 only; Instrument Sans for all functional text. Desktop and other surfaces unchanged."
       ]
     }
   ],

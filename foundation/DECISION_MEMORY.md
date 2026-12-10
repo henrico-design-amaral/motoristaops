@@ -221,3 +221,8 @@ Pendências de identificação:
 - Jeep Commander MY2025 e Volvo XC90 atualizado MY2025 possuem fontes oficiais de referência. A versão/acabamento exatos ainda dependem da unidade ou do parceiro.
 
 Fontes de pesquisa e rastreabilidade estão em `source/landing/FLEET_PHOTOGRAPHY_STANDARD.md`. A pesquisa de modelo/ano não equivale a disponibilidade comercial nem a licença de publicação das fotografias.
+
+
+## 2026-12-09 — Official mobile direct WhatsApp refinement
+
+**Operator-authorized scope; implementation candidate, visual acceptance and deployment pending.** Remove the mobile quote form, its hero link, form event and Places imports. Keep five service cards with distinct prefilled WhatsApp messages; remove redundant intro/labels and all four detail-page links from the mobile carousel. Keep ten fleet cards, logo, header, legal footer and consent unchanged. Instrument Serif Roman/Italic is permitted for the official mobile H1, H2 and editorial card H3; all functional/body text stays Instrument Sans. This bounded exception does not alter Brand Book V2 or desktop typography. Native scroll and reduced-motion remain; browser inspection at 320/360/390/430 px required. Service pages remain indexable in sitemap. No production result asserted.

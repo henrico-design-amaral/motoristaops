@@ -27,7 +27,9 @@ test('typography is self-hosted Instrument Sans with no font below 12px',()=>{
  assert.ok(css.includes('Instrument Sans'));
  assert.equal(manifest.files.filter(f=>f.path.endsWith('.woff2')).length,2);
  for(const m of css.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g))assert.ok(+m[1]>=12,m[0]);
- assert.ok(!/Georgia|Times New Roman|Bebas|fonts\.googleapis/.test(css));
+ assert.ok(!/Times New Roman|Bebas|fonts\.googleapis/.test(css));
+ const otherCss=manifest.files.filter(f=>f.path.endsWith('.css')&&f.path!=='assets/hallmark-mobile.css').map(f=>fs.readFileSync('dist/'+f.path,'utf8')).join('\n');
+ assert.ok(!/Georgia|Instrument Serif/.test(otherCss));
 });
 test('approved assets, contact and removed CTAs remain intact',()=>{
  assert.ok(html.includes('/assets/hero-v4-3.webp'));assert.ok(html.includes('/assets/henrico-original.webp'));

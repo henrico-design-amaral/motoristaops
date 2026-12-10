@@ -53,20 +53,15 @@ test('all three legal pages are indexable and accessible from both home variants
   assert.ok(sitemap.includes('<loc>https://www.motoristaops.com.br/cancelamento/</loc>'));
 });
 
-test('desktop and mobile quote disclose purpose and terms without required consent',()=>{
+test('legacy desktop quote disclosures remain and mobile uses direct WhatsApp',()=>{
   for(const html of [root,en,es]){
     assert.ok(html.includes('class="mops-form-privacy"'));
     assert.ok(html.includes('href="/privacidade/"'));
     assert.ok(html.includes('class="trip-form"'));
   }
-  assert.ok(mobile.includes('class="privacy legal-form-links"'));
-  assert.ok(mobile.includes('Finalidade: solicitar orçamento'));
-  assert.ok(mobile.includes('<button id="open-whatsapp" type="button"'));
-  assert.ok(!mobile.includes('<a id="open-whatsapp"'));
-  assert.ok(!mobile.includes('open.href='));
-  assert.ok(mobile.includes('preparedWhatsappUrl='));
-  assert.ok(mobile.includes("window.open(preparedWhatsappUrl,'_blank','noopener,noreferrer')"));
-  assert.ok(mobile.includes("recordContact('formulario_mobile')"));
+  assert.doesNotMatch(mobile,/<form\b|id="orcamento"|quote-form|motoristaops:quote-open|formulario_mobile/);
+  assert.ok(mobile.includes('href="https://wa.me/5511988329725?text='));
+  assert.ok(mobile.includes('href="/privacidade/"'));
   assert.ok(!/<input[^>]*type="checkbox"[^>]*checked/i.test(mobile),'optional analytics cannot be prechecked');
 });
 
@@ -82,14 +77,14 @@ test('GA4 basic consent defaults denied and requires explicit opt-in; form PII s
     assert.ok(!source.includes('Nome:'));
     assert.ok(!source.includes('Origem:'));
   }
-  assert.ok(mobile.includes('motoristaops:quote-open'));
+  assert.ok(!mobile.includes('motoristaops:quote-open'));
   assert.ok(mobile.includes('/assets/mobile-analytics.js?v=20261124'));
 });
 
 test('mobile essential controls meet static AA contrast and minimum 12px typography',()=>{
   const source=get('public/mobile/index.html');
-  assert.ok(source.includes('.quote .kicker{color:var(--grafite)}'));
-  assert.ok(source.includes('border:1px solid var(--sombra);background:var(--marfim)'));
+  assert.ok(source.includes('button:focus-visible'));
+  assert.ok(source.includes('var(--champagne)'));
   assert.ok(contrast('#151518','#F3EFE4') >= 4.5);
   assert.ok(contrast('#947546','#F3EFE4') >= 3);
   for(const m of source.matchAll(/font-size:(\d+(?:\.\d+)?)px/g))assert.ok(Number(m[1])>=12,m[0]);

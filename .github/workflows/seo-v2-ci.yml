@@ -48,7 +48,7 @@ jobs:
           test -s motion-v06/assets/InstrumentSerif-Regular.ttf
           test -s motion-v06/assets/InstrumentSerif-Italic.ttf
           grep -qF 'Instrument Serif' third-party-licenses/InstrumentSerif-OFL.txt
-          grep -qF 'mobile-oficial-2026-11-21' source/landing/public/mobile/index.html
+          grep -qF 'name="motoristaops-mobile-revision" content="mobile-oficial-' source/landing/public/mobile/index.html
           ! grep -qi 'v2-desktop-2026-12-05' source/landing/public/mobile/index.html
           grep -qF 'ErrorDocument 404 /v2/404.html' v2/.htaccess
           ! grep -qi 'noindex' v2/index.html

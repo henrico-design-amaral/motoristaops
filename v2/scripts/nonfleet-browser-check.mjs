@@ -392,9 +392,19 @@ try {
     await mobilePrev.click();
     await mobile.waitForFunction(()=>!document.querySelector("#servicos [data-services-next]").disabled);
   }
-  await section.locator("[data-services-dot='1']").click();
-  await mr.locator("[data-service-slide]").nth(1).click();
-  assert.equal(await mobile.locator("#servico").inputValue(),"Agenda corporativa","Mobile card must still preselect the original quote service");
+  assert.equal(await mobile.locator('form, #orcamento, a[href="#orcamento"], .service-detail-links').count(),0,"Official mobile must not retain the removed quote flow or internal service links");
+  const mobileCards = await mr.locator("[data-service-slide]").evaluateAll(cards=>cards.map(a=>({href:a.href,target:a.target,rel:a.rel})));
+  assert.equal(mobileCards.length,5);
+  assert.equal(new Set(mobileCards.map(a=>a.href)).size,5);
+  for(const card of mobileCards){
+    const url = new URL(card.href);
+    assert.equal(url.origin,"https://wa.me");
+    assert.equal(url.pathname,"/5511988329725");
+    assert.ok(url.searchParams.get("text")?.includes("MotoristaOPS"));
+    assert.equal(card.target,"_blank");
+    assert.ok(card.rel.includes("noopener") && card.rel.includes("noreferrer"));
+  }
+  assert.match(new URL(mobileCards[1].href).searchParams.get("text"),/Agenda corporativa/,"Corporate card must open the contextual WhatsApp request");
   assert.deepEqual(mobileErrors,[],"Mobile services must have no uncaught page errors");
   await mobile.close();
 

@@ -4,11 +4,9 @@ on:
     branches: [main]
     paths:
       - 'v2/**'
+      - '!v2/scripts/**'
       - 'motion-v06/**'
       - 'source/landing/scripts/mobile-router.php'
-      - 'source/landing/tests/mobile-official.test.mjs'
-      - 'scripts/verify-public-landing.py'
-      - '.github/workflows/deploy-v2-hostinger.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -101,7 +99,7 @@ jobs:
           ! grep -qi 'mobile-oficial-2026-11-21' /tmp/desktop-after.html
           cmp /tmp/desktop-after.html /tmp/v2-file.html
           cmp /tmp/v2-file.html /tmp/v2-route.html
-          grep -qF 'mobile-oficial-2026-11-21' /tmp/mobile-after.html
+          grep -qF 'name="motoristaops-mobile-revision" content="mobile-oficial-' /tmp/mobile-after.html
           ! grep -qF 'v2-desktop-2026-12-05' /tmp/mobile-after.html
           cmp /tmp/mobile-before.html /tmp/mobile-after.html
           for file in reference.css motion.css content.js app.js assets/logo-main-original-4k.webp assets/logo-main-approved.webp assets/logo-mobile-approved.webp assets/favicon.svg assets/InstrumentSerif-Regular.ttf assets/InstrumentSerif-Italic.ttf assets/motorista-icons.js assets/motorista-motion.js assets/nonfleet-polish.css assets/places-autocomplete.js assets/places-autocomplete.css assets/places-v2.js assets/source-00.woff2 assets/source-02.woff2 assets/source-05.png assets/source-05-4k.webp; do

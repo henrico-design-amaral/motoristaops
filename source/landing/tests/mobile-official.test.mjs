@@ -9,7 +9,7 @@ const htaccess=fs.readFileSync('dist/.htaccess','utf8');
 
 test('official mobile page is indexable and has no redundant site button',()=>{
  assert.ok(htaccess.includes('AddType text/javascript .js .mjs'),'ES modules must be served with a JavaScript MIME type');
- for(const text of ['mobile-oficial-2026-11-21','name="robots" content="index,follow','rel="canonical" href="https://www.motoristaops.com.br/"','Falar pelo WhatsApp','Preencher orçamento','id="servicos"','id="veiculos"','id="orcamento"','Privacidade','Termos de Uso'])assert.ok(html.includes(text),text);
+ for(const text of ['mobile-oficial-2026-12-09-whatsapp','name="robots" content="index,follow','rel="canonical" href="https://www.motoristaops.com.br/"','Falar pelo WhatsApp','id="servicos"','id="veiculos"','Privacidade','Termos de Uso'])assert.ok(html.includes(text),text);
  for(const bad of ['noindex','Visitar o site oficial','fonts.googleapis.com','Bio Executiva','__MOPS_FONT_','class="action site-action"','data:image/'])assert.ok(!html.includes(bad),bad);
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
  assert.equal((html.match(/class="mini-card service-card"/g)||[]).length,5);
@@ -17,13 +17,11 @@ test('official mobile page is indexable and has no redundant site button',()=>{
  assert.ok(services);
  assert.equal((services.match(/<a\b[^>]*\bdata-service-slide(?=[\s>])/g)||[]).length,5);
  assert.equal((services.match(/data-services-dot="\d+"/g)||[]).length,5);
- for(const marker of ['data-services-prev','data-services-next','data-services-position','id="mobile-services-track"','data-fill-service='])assert.ok(services.includes(marker),marker);
+ for(const marker of ['data-services-prev','data-services-next','data-services-position','id="mobile-services-track"'])assert.ok(services.includes(marker),marker);
  assert.equal((html.match(/class="fleet-mobile-card"/g)||[]).length,10);
- for(const url of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/motorista-por-hora/','/servicos/transporte-eventos/'])assert.ok(html.includes('href="'+url+'"'),url);
- assert.ok(html.includes('.compact-section{padding:30px 0 16px;background:var(--noite);border-top:0;}'));
+  assert.ok(html.includes('.compact-section{padding:30px 0 16px;background:var(--noite);border-top:0;}'));
  assert.ok(html.includes('Você escolhe a categoria, não um carro específico.'));
  assert.ok(html.includes('data-fleet-next')&&html.includes('fleet-mobile-amenities'));
- assert.ok(html.includes('<option>Helicóptero</option>'));
  assert.ok(html.includes('/assets/app/instrument-sans-normal-')&&html.includes('/assets/app/instrument-sans-italic-'));
  for(const asset of ['mops-mobile-hero.webp','mops-mobile-frota-sedan.webp','mops-mobile-frota-van.webp'])assert.ok(fs.existsSync('dist/assets/'+asset),asset);
  for(const marker of ['site-preferences.js','cookie-consent.css','mobile-analytics.js','data-cookie-settings','motoristaops:consent-changed'])assert.ok(html.includes(marker),marker);
@@ -61,4 +59,24 @@ test('published mobile fleet uses all ten optimized locally hosted generated ill
   assert.equal(bytes.toString('ascii',0,4),'RIFF',asset.filename);
   assert.equal(bytes.toString('ascii',8,12),'WEBP',asset.filename);
  }
+});
+
+
+test('mobile direct-contact revision retains protected fleet, header and footer',()=>{
+ const source=fs.readFileSync('public/mobile/index.html','utf8');
+ const css=fs.readFileSync('public/assets/hallmark-mobile.css','utf8');
+ const fingerprint=s=>{let h=14695981039346656037n;for(let i=0;i<s.length;i++){h^=BigInt(s.charCodeAt(i));h=BigInt.asUintN(64,h*1099511628211n)}return h.toString(16).padStart(16,"0")};
+ assert.equal(fingerprint(source.match(/<section\b[^>]*\bid="veiculos"[^>]*>[\s\S]*?<\/section>/)[0]),'e194e1e2e3d285ea');
+ assert.equal(fingerprint(source.match(/<header\b[\s\S]*?<\/header>/)[0]),'485fcb450f26a0e7');
+ assert.equal(fingerprint(source.match(/<footer\b[\s\S]*?<\/footer>/)[0]),'cf7fb852212ad3b2');
+ assert.doesNotMatch(html,/<form\b|#orcamento|quote-form|Preencher orçamento|places-autocomplete|data-fill-service|service-detail-links|formulario_mobile/);
+ const services=html.match(/<section\b[^>]*\bid="servicos"[^>]*>[\s\S]*?<\/section>/)[0];
+ const links=[...services.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(links.length,5);
+ for(const link of links){const url=new URL(link);assert.equal(url.origin,'https://wa.me');assert.equal(url.pathname,'/5511988329725');assert.ok(url.searchParams.get('text').includes('MotoristaOPS'));}
+ assert.equal(new Set(links).size,5);
+ assert.ok(!services.includes('compact-intro'));
+ assert.ok(css.includes('font-family:"Instrument Serif"'));
+ for(const font of ['InstrumentSerif-Regular.ttf','InstrumentSerif-Italic.ttf'])assert.ok(fs.existsSync('dist/assets/'+font),font);
+ assert.ok(css.includes('min-width:44px;min-height:44px'));
 });
