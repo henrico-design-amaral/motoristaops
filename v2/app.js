@@ -41,6 +41,20 @@
   matchMedia("(min-width:1061px)").addEventListener("change", (e) => {
     if (e.matches) closeMenu();
   });
+  const fleetContactCopy = [
+    {
+      label: category => `Consultar categoria ${category} no WhatsApp`,
+      message: category => `Olá, MotoristaOPS! Gostaria de consultar a categoria ${category}. Data e trajeto: [informar]. Passageiros e bagagens: [informar]. Poderiam confirmar opções e disponibilidade?`,
+    },
+    {
+      label: category => `Ask about this category on WhatsApp: ${category}`,
+      message: category => `Hello, MotoristaOPS! I would like to enquire about the ${category} category. Date and itinerary: [please specify]. Passengers and luggage: [please specify]. Could you confirm the options and availability?`,
+    },
+    {
+      label: category => `Consultar categoría en WhatsApp: ${category}`,
+      message: category => `¡Hola, MotoristaOPS! Me gustaría consultar la categoría ${category}. Fecha y trayecto: [indicar]. Pasajeros y equipaje: [indicar]. ¿Podrían confirmar las opciones y la disponibilidad?`,
+    },
+  ];
   function translate(n) {
     document.documentElement.lang = langCodes[n];
     $$("[data-l]").forEach((el) => {
@@ -53,6 +67,15 @@
       ),
     );
     $$("[data-fleet-pt]").forEach((el) => { el.textContent = el.dataset[["fleetPt","fleetEn","fleetEs"][n]]; });
+    const contact = fleetContactCopy[n];
+    $$("#vrail [data-fleet-card]").forEach(card => {
+      const category = card.querySelector("h3").textContent.trim();
+      const link = card.querySelector(".fleet-quote");
+      const target = new URL(link.href);
+      target.search = "?text=" + encodeURIComponent(contact.message(category));
+      link.href = target.href;
+      link.setAttribute("aria-label", contact.label(category));
+    });
     $$("[data-review]").forEach((b) =>
       b.setAttribute(
         "aria-label",
