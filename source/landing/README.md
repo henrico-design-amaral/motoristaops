@@ -48,3 +48,8 @@ Imagens são WebP separados e verificáveis no release-manifest.json; o build re
 ## Frota — fotografia e referência de modelo
 
 O contrato de categoria, ano/modelo, fidelidade fotográfica, origem, licença e QA das imagens está em `FLEET_PHOTOGRAPHY_STANDARD.md`. Não publicar imagens aproximadas de modelos específicos nem assumir que uma imagem pública de fabricante tem licença comercial.
+
+
+## 2026-12-09 — Official mobile direct WhatsApp refinement
+
+**Operator-authorized scope; implementation candidate, visual acceptance and deployment pending.** Remove the mobile quote form, its hero link, form event and Places imports. Keep five service cards with distinct prefilled WhatsApp messages; remove redundant intro/labels and all four detail-page links from the mobile carousel. Keep ten fleet cards, logo, header, legal footer and consent unchanged. Instrument Serif Roman/Italic is permitted for the official mobile H1, H2 and editorial card H3; all functional/body text stays Instrument Sans. This bounded exception does not alter Brand Book V2 or desktop typography. Native scroll and reduced-motion remain; browser inspection at 320/360/390/430 px required. Service pages remain indexable in sitemap. No production result asserted.

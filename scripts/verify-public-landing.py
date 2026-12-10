@@ -64,8 +64,10 @@ def verify():
     phone=phone_bytes.decode()
     mobile_manifest=next(file for file in manifest['files'] if file['path']=='mobile/index.html')
     assert hashlib.sha256(phone_bytes).hexdigest()==mobile_manifest['sha256'],'The official mobile HTML response must remain byte-for-byte identical to mobile/index.html'
-    for marker in ['motoristaops-mobile-revision','mobile-oficial-2026-11-21','id="servicos"','id="veiculos"','id="orcamento"','index,follow','rel="canonical" href="'+BASE+'"']:
+    for marker in ['motoristaops-mobile-revision','mobile-oficial-2026-12-09-whatsapp','id="servicos"','id="veiculos"','index,follow','rel="canonical" href="'+BASE+'"']:
         assert marker in phone,('mobile',marker)
+    for removed in ['<form','id="orcamento"','href="#orcamento"','service-detail-links','data-fill-service','places-autocomplete']:
+        assert removed not in phone,('mobile removed',removed)
     for marker in ['cookie-consent.css','site-preferences.js','mobile-analytics.js','data-cookie-settings']:
         assert marker in phone,('mobile-consent',marker)
     for invalid in ['noindex','Visitar o site oficial','fonts.googleapis.com','Bio Executiva','Acompanhe a MotoristaOPS','Nos canais oficiais','class="social-grid"']:
@@ -73,7 +75,7 @@ def verify():
     phone_vary=phone_headers.get('Vary','').lower()
     phone_cache=phone_headers.get('Cache-Control','').lower()
     assert 'user-agent' in phone_vary or 'no-store' in phone_cache,('Mobile response must either Vary or be non-cacheable',phone_vary,phone_cache)
-    assert 'mobile-oficial-2026-11-21' not in html,'Desktop must remain distinct'
+    assert 'mobile-oficial-2026-12-09-whatsapp' not in html,'Desktop must remain distinct'
     desktop_vary=headers.get('Vary','').lower()
     desktop_cache=headers.get('Cache-Control','').lower()
     assert 'user-agent' in desktop_vary or 'no-store' in desktop_cache,('Desktop response must either Vary or be non-cacheable',desktop_vary,desktop_cache)

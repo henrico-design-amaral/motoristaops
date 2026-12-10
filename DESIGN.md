@@ -332,3 +332,8 @@ A instalação documentada pelo fornecedor é voltada a Claude Code/CLI. Neste a
 
 ### Fleet photography preflight
 Before selecting, generating, editing or publishing fleet-category imagery, read `source/landing/FLEET_PHOTOGRAPHY_STANDARD.md`. Verify model, generation, year/model, trim, color, image provenance and commercial usage rights. Do not use approximate or generated vehicle imagery as proof of a named model.
+
+
+### Official mobile landing typography exception — 2026-12-09
+
+Instrument Serif is permitted for the official mobile hero H1, section H2 and editorial service/fleet H3 only; keep Instrument Sans for supporting and functional roles. The V2 desktop exception and other surfaces remain unchanged. Earlier V2-hero-only language remains applicable outside this explicit mobile scope.

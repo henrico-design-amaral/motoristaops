@@ -185,14 +185,20 @@ for (const [index, item] of pages.entries()) {
       }
     }
     if (item.mobile) {
-      assert.equal(data.mobileRelease, 'mobile-oficial-2026-11-21', 'Root mobile route must serve the official mobile document');
+      assert.equal(data.mobileRelease, 'mobile-oficial-2026-12-09-whatsapp', 'Root mobile route must serve the official mobile document');
       assert.equal(data.desktopRelease, '', 'Official mobile must not receive the desktop V2 document');
       assert.equal(data.favicon, '/assets/favicon.svg', 'Official mobile must keep its original shared favicon');
       assert.equal(data.footerCount, 0, 'Official mobile must remain the compact approved version');
-      for (const path of ['/servicos/transfer-aeroportos/','/servicos/transporte-corporativo/','/servicos/motorista-por-hora/','/servicos/transporte-eventos/']) {
-        assert.ok(await page.locator('a[href="'+path+'"]').count() > 0, 'Official mobile missing internal link '+path);
-      }
+      
+      assert.equal(await page.locator('form, #orcamento, a[href="#orcamento"]').count(),0,'Mobile form removed');
+      const serviceLinks = await page.locator('#servicos a').evaluateAll(nodes=>nodes.map(n=>n.href));
+      assert.equal(serviceLinks.length,5,'Five service cards');
+      for(const href of serviceLinks){const url=new URL(href);assert.equal(url.origin,'https://wa.me');assert.equal(url.pathname,'/5511988329725');assert.ok(url.searchParams.get('text'));}
+      assert.equal(await page.locator('#servicos .service-detail-links').count(),0);
+      await page.evaluate(()=>document.fonts.ready);
+      assert.match(await page.locator('#servicos h2').evaluate(e=>getComputedStyle(e).fontFamily),/Instrument Serif/);
     }
+
     if (item.v2 || item.mobile) {
       await page.locator('#veiculos').evaluate(element => element.scrollIntoView({ block: 'start', behavior: 'instant' }));
       const imageSelector = item.v2 ? '#vrail img[src*="/assets/fleet/"]' : '.fleet-mobile-track img[src*="/assets/fleet/"]';
