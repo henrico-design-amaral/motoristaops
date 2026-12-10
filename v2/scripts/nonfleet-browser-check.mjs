@@ -281,7 +281,17 @@ try {
     assert.equal(fleetGrid.count,10);
     if(width>900){assert.equal(fleetGrid.display,"grid");assert.equal(fleetGrid.columns,5,"Desktop fleet must render five actual columns rather than an accidental single stack");}
     else{assert.equal(fleetGrid.display,"flex");assert.equal(fleetGrid.snap,"x mandatory");}
-    if(width===1440||width===1024)await page.locator("#veiculos").screenshot({path:artifactDir+"/nonfleet-fleet-grid-"+width+".png"});
+    const facts=await page.locator("#veiculos .fleet-facts li").evaluateAll(items=>items.map(li=>{
+      const text=li.querySelector("[data-fleet-pt]");const style=getComputedStyle(text);
+      return {available:li.getBoundingClientRect().width,actual:text.getBoundingClientRect().width,font:parseFloat(style.fontSize),color:style.color,scroll:text.scrollWidth,client:text.clientWidth};
+    }));
+    assert.ok(facts.length>=30);
+    assert.ok(facts.every(x=>x.actual>=x.available-28&&x.font>=12&&x.scroll<=x.client+1),"Fleet facts must use available card width and remain legible");
+    if(width===1440||width===1024){
+      await page.evaluate(()=>document.activeElement?.blur());
+      await page.locator("#veiculos").evaluate(e=>e.scrollIntoView({block:"start",behavior:"instant"}));
+      await page.locator("#veiculos").screenshot({path:artifactDir+"/nonfleet-fleet-grid-"+width+".png",animations:"disabled"});
+    }
     await page.locator("#srail").focus();
     await page.keyboard.press("Home");
     await page.waitForFunction(()=>document.querySelector("#servicos [data-services-prev]").disabled);
