@@ -46,3 +46,23 @@ jobs:
       - name: Test service pages and existing landing contracts
         working-directory: source/landing
         run: npm test
+      - name: Install isolated mobile browser runner
+        run: |
+          npm install --prefix /tmp/mops-mobile-qa playwright
+          /tmp/mops-mobile-qa/node_modules/.bin/playwright install --with-deps chromium
+      - name: Render and check the official mobile page at four widths
+        env:
+          PLAYWRIGHT_MODULE: /tmp/mops-mobile-qa/node_modules/playwright/index.mjs
+        run: |
+          python3 -m http.server 4185 --bind 127.0.0.1 --directory source/landing/dist > /tmp/mobile-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do curl -fsS http://127.0.0.1:4185/mobile/index.html >/dev/null && break; sleep 1; done
+          node scripts/mobile-refinement-browser-check.mjs
+      - name: Upload mobile browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-mobile-visual-qa
+          path: artifacts/mobile-qa/
+          if-no-files-found: warn
