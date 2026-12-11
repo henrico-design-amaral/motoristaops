@@ -37,7 +37,7 @@ jobs:
           if [[ "$EVENT_NAME" == push && -n "$BEFORE_SHA" ]]; then
             previous="$(git show "$BEFORE_SHA:source/landing/public/mobile/index.html" | grep -o 'mobile-oficial-[^"]*' | head -1 || true)"
             current="$(grep -o 'mobile-oficial-[^"]*' source/landing/public/mobile/index.html | head -1)"
-            if [[ "$previous" != "$current" && "$current" == mobile-oficial-2026-12-09-whatsapp-fleet-categories-20261210-r2 ]]; then
+            if [[ "$previous" != "$current" && "$current" == mobile-oficial-2026-12-09-whatsapp-fleet-categories-20261210-r3 ]]; then
               scope=mobile
               while IFS= read -r file; do
                 case "$file" in
