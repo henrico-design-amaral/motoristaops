@@ -66,7 +66,7 @@ def verify():
     assert hashlib.sha256(phone_bytes).hexdigest()==mobile_manifest['sha256'],'The official mobile HTML response must remain byte-for-byte identical to mobile/index.html'
     for marker in ['motoristaops-mobile-revision','mobile-oficial-2026-12-09-whatsapp-fleet-categories-20261210-r3','id="servicos"','id="veiculos"','index,follow','rel="canonical" href="'+BASE+'"']:
         assert marker in phone,('mobile',marker)
-    css_match=re.search(r'<link rel="stylesheet" href="([^\"]*hallmark-mobile\.css\\?v=20261211-mobile-layout-r3)"',phone)
+    css_match=re.search(r'<link rel="stylesheet" href="([^\"]*hallmark-mobile\.css\?v=20261211-mobile-layout-r3)"',phone)
     assert css_match,'Published mobile HTML must reference the cache-busted mobile stylesheet'
     css_bytes,_,_=get(BASE+css_match.group(1)+'&verify='+str(time.time_ns()))
     mobile_css=css_bytes.decode('utf-8','replace')
