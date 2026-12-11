@@ -24,13 +24,7 @@ try{
    images.forEach(img=>img.loading='eager');
    const decoded=await Promise.all(images.map(i=>i.decode().then(()=>i.naturalWidth>0).catch(()=>false)));
    const mobileStylesheet=[...document.querySelectorAll('link[rel="stylesheet"]')].find(link=>link.href.includes('hallmark-mobile.css'));
-   const mobileStylesheet=[...document.querySelectorAll('link[rel="stylesheet"]')].find(link=>link.href.includes('hallmark-mobile.css'));
    return {width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,
-    cssVersion:mobileStylesheet?new URL(mobileStylesheet.href).searchParams.get('v'):'',
-    quickNav:getComputedStyle(document.querySelector('.mobile-quick-nav')).display,
-    trustGrid:getComputedStyle(document.querySelector('.trust-highlights .hero-trust-strip')).display,
-    reviewsTrack:getComputedStyle(document.querySelector('.mobile-reviews-track')).display,
-    stepsGrid:getComputedStyle(document.querySelector('.mobile-steps-list')).display,
     cssVersion:mobileStylesheet?new URL(mobileStylesheet.href).searchParams.get('v'):'',
     quickNav:getComputedStyle(document.querySelector('.mobile-quick-nav')).display,
     trustGrid:getComputedStyle(document.querySelector('.trust-highlights .hero-trust-strip')).display,
@@ -49,8 +43,6 @@ try{
    };
   });
   assert.equal(data.width,width);assert.ok(data.scrollWidth<=width+1,'Horizontal overflow '+width);
-  assert.equal(data.cssVersion,'20261211-mobile-layout-r3','Latest mobile stylesheet must be requested');
-  assert.equal(data.quickNav,'flex');assert.equal(data.trustGrid,'grid');assert.equal(data.reviewsTrack,'flex');assert.equal(data.stepsGrid,'grid');
   assert.equal(data.cssVersion,'20261211-mobile-layout-r3','Latest mobile stylesheet must be requested');
   assert.equal(data.quickNav,'flex');assert.equal(data.trustGrid,'grid');assert.equal(data.reviewsTrack,'flex');assert.equal(data.stepsGrid,'grid');
   assert.ok(data.serifRegular&&data.serifItalic,'Official font faces must load');
