@@ -64,8 +64,14 @@ def verify():
     phone=phone_bytes.decode()
     mobile_manifest=next(file for file in manifest['files'] if file['path']=='mobile/index.html')
     assert hashlib.sha256(phone_bytes).hexdigest()==mobile_manifest['sha256'],'The official mobile HTML response must remain byte-for-byte identical to mobile/index.html'
-    for marker in ['motoristaops-mobile-revision','mobile-oficial-2026-12-09-whatsapp-fleet-categories-20261210-r2','id="servicos"','id="veiculos"','index,follow','rel="canonical" href="'+BASE+'"']:
+    for marker in ['motoristaops-mobile-revision','mobile-oficial-2026-12-09-whatsapp-fleet-categories-20261210-r3','id="servicos"','id="veiculos"','index,follow','rel="canonical" href="'+BASE+'"']:
         assert marker in phone,('mobile',marker)
+    css_match=re.search(r'<link rel="stylesheet" href="([^\"]*hallmark-mobile\.css\?v=20261211-mobile-layout-r3)"',phone)
+    assert css_match,'Published mobile HTML must reference the cache-busted mobile stylesheet'
+    css_bytes,_,_=get(BASE+css_match.group(1)+'&verify='+str(time.time_ns()))
+    mobile_css=css_bytes.decode('utf-8','replace')
+    for selector in ['.mobile-quick-nav', '.trust-highlights', '.mobile-reviews-track', '.mobile-steps-list']:
+        assert selector in mobile_css,('mobile stylesheet missing latest layout rule',selector)
     for removed in ['<form','id="orcamento"','href="#orcamento"','service-detail-links','data-fill-service','places-autocomplete']:
         assert removed not in phone,('mobile removed',removed)
     for marker in ['cookie-consent.css','site-preferences.js','mobile-analytics.js','data-cookie-settings']:

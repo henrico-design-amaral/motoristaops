@@ -9,7 +9,11 @@ const htaccess=fs.readFileSync('dist/.htaccess','utf8');
 
 test('official mobile page is indexable and has no redundant site button',()=>{
  assert.ok(htaccess.includes('AddType text/javascript .js .mjs'),'ES modules must be served with a JavaScript MIME type');
- for(const text of ['mobile-oficial-2026-12-09-whatsapp','name="robots" content="index,follow','rel="canonical" href="https://www.motoristaops.com.br/"','Falar pelo WhatsApp','id="servicos"','id="veiculos"','Privacidade','Termos de Uso'])assert.ok(html.includes(text),text);
+
+ const mobileCssHref=html.match(/<link rel="stylesheet" href="([^"]*hallmark-mobile\.css\?v=([^"]+))">/);
+ assert.ok(mobileCssHref,'Official mobile stylesheet must be explicitly versioned');
+ assert.equal(mobileCssHref[2],'20261211-mobile-layout-r3','Mobile CSS cache key must advance with layout changes');
+ for(const text of ['mobile-oficial-2026-12-09-whatsapp-fleet-categories-20261210-r3','name="robots" content="index,follow','rel="canonical" href="https://www.motoristaops.com.br/"','Falar pelo WhatsApp','id="servicos"','id="veiculos"','Privacidade','Termos de Uso'])assert.ok(html.includes(text),text);
  for(const bad of ['noindex','Visitar o site oficial','fonts.googleapis.com','Bio Executiva','__MOPS_FONT_','class="action site-action"','data:image/'])assert.ok(!html.includes(bad),bad);
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
  assert.equal((html.match(/class="mini-card service-card"/g)||[]).length,5);
