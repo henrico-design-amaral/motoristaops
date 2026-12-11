@@ -233,3 +233,17 @@ Fontes de pesquisa e rastreabilidade estão em `source/landing/FLEET_PHOTOGRAPHY
 Operator approved removing commercial model/brand names and both long explanatory text blocks from the desktop and official mobile fleet. Preserve all ten category names, image binaries, capacity facts and contextual WhatsApp CTAs. Replace typographic capacity glyphs with canonical Lucide users-round and luggage, 24px, and shorten redundant text. Non-numeric capacities remain conditional; armored and aviation restrictions remain concise in their relevant cards. A small 'Ilustração digital' label on each image replaces long disclosures and prevents suggesting the generated imagery is documentary. Remove commercial model names from alt text; preserve internal asset traceability and manifest. Existing typography, colors, desktop grid and mobile carousel remain. Publication and final browser QA pending at this entry.
 
 Fleet visual QA follow-up: protect the category cards and fleet controls from the floating WhatsApp widget only when their rectangles intersect. This narrowly extends the previous non-fleet overlap logic, keeping all other behavior intact. Use explicit 24px + remaining-width capacity grid and validate actual cell widths and overflow after viewport/font layout settles.
+
+
+## Datas especiais — multiplicador 1,4
+
+**CANONICAL · PROJECT / MotoristaOPS · 2026-12-11**
+
+O operador classificou como **datas especiais** os dias de Natal e Réveillon/Ano Novo. Nessas datas, aplicar **multiplicador ×1,4** ao valor técnico do serviço:
+
+- Natal: 24/12 e 25/12.
+- Réveillon / Ano Novo: 31/12 e 01/01.
+
+Aplicar uma única vez e não acumular outro multiplicador de “data quente” pela mesma justificativa. Outras datas dependem de classificação explícita posterior.
+
+Fonte operacional: `foundation/COMMERCIAL_PRICING_PAYMENT_2026-11-14.md`.
