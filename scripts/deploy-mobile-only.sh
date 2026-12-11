@@ -28,7 +28,7 @@ new={f['path']:f for f in build['files']}
 assert allowed<=new.keys(),'Missing approved mobile artifact'
 html=(dist/'mobile/index.html').read_text()
 css=(dist/'assets/hallmark-mobile.css').read_text()
-assert 'mobile-oficial-2026-12-09-whatsapp-fleet-categories-20261210-r1' in html
+assert 'mobile-oficial-2026-12-09-whatsapp-fleet-categories-20261210-r2' in html
 assert html.count('data-fleet-image-label')==10 and html.count('data-fleet-metric=')==20
 assert 'class="fleet-mobile-examples"' not in html and 'class="fleet-disclaimer"' not in html and 'class="fleet-mobile-credit"' not in html
 assert '<form' not in html and 'href="#orcamento"' not in html and 'service-detail-links' not in html
