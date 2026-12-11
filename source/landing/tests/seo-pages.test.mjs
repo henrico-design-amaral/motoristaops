@@ -61,8 +61,9 @@ test('XML sitemap keeps all three home language URLs, service pages and three le
     assert.ok(xml.includes('<loc>'+BASE+page.path+'</loc>'),page.path);
     assert.ok(!xml.includes('<loc>'+BASE+page.path.slice(0,-1)+'</loc>'));
   }
-  assert.ok(xml.includes('<loc>'+BASE+'/v2/</loc>'));
-  assert.equal((xml.match(/<url>/g)||[]).length,11);
+  // Canonical SEO decision: /v2/ canonicalizes to / so only the 10 canonical URLs stay in sitemap.xml.
+  assert.ok(!xml.includes('<loc>'+BASE+'/v2/</loc>'), 'Non-canonical /v2/ alias must not appear in sitemap');
+  assert.equal((xml.match(/<url>/g)||[]).length,10);
 });
 
 test('the production build emits four independent pages and one consented click tracker', () => {

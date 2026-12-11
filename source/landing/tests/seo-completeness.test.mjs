@@ -63,6 +63,7 @@ test('V1 build excludes source maps and emits a discoverable custom 404', () => 
     assert.ok(manifest.files.some(file=>file.path==='404.html'));
     assert.ok(manifest.files.every(file=>!file.path.endsWith('.map')));
     const sitemap = fs.readFileSync('dist/sitemap.xml','utf8');
-    assert.ok(sitemap.includes('<loc>https://www.motoristaops.com.br/v2/</loc>'));
+    // Canonical SEO decision: /v2/ canonicalizes to / and must not be listed in sitemap.xml.
+    assert.ok(!sitemap.includes('<loc>https://www.motoristaops.com.br/v2/</loc>'));
   }
 });

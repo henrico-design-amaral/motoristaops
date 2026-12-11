@@ -24,9 +24,12 @@ test('legal identity is from CCMEI and CPF is not included anywhere in release H
   assert.equal(legalIdentity.cnpj,'69.099.839/0001-25');
   assert.equal(legalIdentity.cnae,'4923-0/02');
   assert.ok(legalIdentity.registeredName.includes('CARLOS HENRICO AMARAL DE ASSIS'));
-  for(const html of [root,en,es,mobile,...legalPages.map(page=>renderLegalPage(page,'/assets/app/test.css'))]){
+  // Operator RC-20261211-006 kept official mobile footer discreet (business CNPJ/address live on the three legal pages).
+  for(const html of [root,en,es,...legalPages.map(page=>renderLegalPage(page,'/assets/app/test.css'))]){
     assert.ok(html.includes(legalIdentity.cnpj),'CNPJ must be displayed');
     assert.ok(html.includes(legalIdentity.registeredName),'registered business name must be displayed');
+  }
+  for(const html of [root,en,es,mobile,...legalPages.map(page=>renderLegalPage(page,'/assets/app/test.css'))]){
     assert.ok(!/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/.test(html),'CPF must never be public');
   }
 });
@@ -48,8 +51,9 @@ test('all three legal pages are indexable and accessible from both home variants
     for(const url of ['/privacidade/','/termos-de-uso/','/cancelamento/']) assert.ok(html.includes('href="'+url+'"'),url);
   }
   const sitemap=get('dist/sitemap.xml');
-  assert.equal((sitemap.match(/<loc>/g)||[]).length,11);
-  assert.ok(sitemap.includes('<loc>https://www.motoristaops.com.br/v2/</loc>'));
+  // Canonical SEO decision: /v2/ canonicalizes to / and must not be listed in sitemap.xml.
+  assert.equal((sitemap.match(/<loc>/g)||[]).length,10);
+  assert.ok(!sitemap.includes('<loc>https://www.motoristaops.com.br/v2/</loc>'));
   assert.ok(sitemap.includes('<loc>https://www.motoristaops.com.br/cancelamento/</loc>'));
 });
 

@@ -71,7 +71,8 @@ test('mobile direct-contact revision retains category fleet, protected header an
  const fingerprint=s=>{let h=14695981039346656037n;for(let i=0;i<s.length;i++){h^=BigInt(s.charCodeAt(i));h=BigInt.asUintN(64,h*1099511628211n)}return h.toString(16).padStart(16,"0")};
  assert.equal(fingerprint(source.match(/<section\b[^>]*\bid="veiculos"[^>]*>[\s\S]*?<\/section>/)[0]),'408747052ce13f5b');
  assert.equal(fingerprint(source.match(/<header\b[\s\S]*?<\/header>/)[0]),'485fcb450f26a0e7');
- assert.equal(fingerprint(source.match(/<footer\b[\s\S]*?<\/footer>/)[0]),'cf7fb852212ad3b2');
+ // Footer updated per operator decision RC-20261211-006 (Mobility/Apple-benchmarked discreet 2-column mobile footer without CNPJ/address); header and #veiculos stay byte-identical.
+ assert.equal(fingerprint(source.match(/<footer\b[\s\S]*?<\/footer>/)[0]),'fd8315d8ff562940');
  assert.doesNotMatch(html,/<form\b|#orcamento|quote-form|Preencher orçamento|places-autocomplete|data-fill-service|service-detail-links|formulario_mobile/);
  const services=html.match(/<section\b[^>]*\bid="servicos"[^>]*>[\s\S]*?<\/section>/)[0];
  const links=[...services.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m=>m[1]);

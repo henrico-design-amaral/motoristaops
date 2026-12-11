@@ -60,8 +60,9 @@ for(const locale of ['en','es'])test(`${locale}: form errors, schedule and Whats
 
 test('sitemap preserves the three language URLs, services, and three legal pages',()=>{
   const xml=fs.readFileSync('dist/sitemap.xml','utf8');
-  assert.equal((xml.match(/<loc>/g)||[]).length,11);
-  assert.ok(xml.includes('<loc>https://www.motoristaops.com.br/v2/</loc>'));
+  // Canonical SEO decision: /v2/ canonicalizes to / and must not be listed in sitemap.xml.
+  assert.equal((xml.match(/<loc>/g)||[]).length,10);
+  assert.ok(!xml.includes('<loc>https://www.motoristaops.com.br/v2/</loc>'));
   assert.equal((xml.match(/xhtml:link/g)||[]).length,12);
   for(const locale of languages)assert.ok(xml.includes(`<loc>https://www.motoristaops.com.br${locale.path}</loc>`));
 });

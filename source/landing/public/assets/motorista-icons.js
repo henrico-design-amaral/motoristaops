@@ -11,6 +11,10 @@
   const SEMANTIC_MAP = Object.freeze({
     menu: "menu",
     next: "arrow-right",
+    "nav-dropdown": "chevron-down",
+    "back-to-top": "arrow-up",
+    "carousel-prev": "chevron-left",
+    "carousel-next": "chevron-right",
     airport: "plane",
     corporate: "briefcase",
     hourly: "hourglass",
@@ -25,6 +29,14 @@
     "contact-phone": "phone",
     "fleet-passengers": "users-round",
     "fleet-luggage": "luggage",
+    "fleet-safety": "shield-check",
+    "fleet-executive": "award",
+    "fleet-categories": "layers",
+    "amenity-water": "droplets",
+    "amenity-chargers": "zap",
+    "amenity-wifi": "wifi",
+    "amenity-climate": "snowflake",
+    "amenity-comfort": "armchair",
   });
 
   const ICON_PATHS = Object.freeze({
@@ -94,12 +106,65 @@
     "chevron-right": [
       ["path", { d: "m9 18 6-6-6-6" }],
     ],
+    "chevron-down": [
+      ["path", { d: "m6 9 6 6 6-6" }],
+    ],
+    "arrow-up": [
+      ["path", { d: "m5 12 7-7 7 7" }],
+      ["path", { d: "M12 19V5" }],
+    ],
     plus: [
       ["path", { d: "M5 12h14" }],
       ["path", { d: "M12 5v14" }],
     ],
     phone: [
       ["path", { d: "M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" }],
+    ],
+    "shield-check": [
+      ["path", { d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" }],
+      ["path", { d: "m9 12 2 2 4-4" }],
+    ],
+    award: [
+      ["path", { d: "m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" }],
+      ["circle", { cx: "12", cy: "8", r: "6" }],
+    ],
+    layers: [
+      ["path", { d: "M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" }],
+      ["path", { d: "M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" }],
+      ["path", { d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" }],
+    ],
+    droplets: [
+      ["path", { d: "M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" }],
+      ["path", { d: "M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" }],
+    ],
+    zap: [
+      ["path", { d: "M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" }],
+    ],
+    wifi: [
+      ["path", { d: "M12 20h.01" }],
+      ["path", { d: "M2 8.82a15 15 0 0 1 20 0" }],
+      ["path", { d: "M5 12.859a10 10 0 0 1 14 0" }],
+      ["path", { d: "M8.5 16.429a5 5 0 0 1 7 0" }],
+    ],
+    snowflake: [
+      ["path", { d: "m10 20-1.25-2.5L6 18" }],
+      ["path", { d: "M10 4 8.75 6.5 6 6" }],
+      ["path", { d: "m14 20 1.25-2.5L18 18" }],
+      ["path", { d: "m14 4 1.25 2.5L18 6" }],
+      ["path", { d: "m17 21-3-6h-4" }],
+      ["path", { d: "m17 3-3 6 1.5 3" }],
+      ["path", { d: "M2 12h6.5L10 9" }],
+      ["path", { d: "m20 10-1.5 2 1.5 2" }],
+      ["path", { d: "M22 12h-6.5L14 15" }],
+      ["path", { d: "m4 10 1.5 2L4 14" }],
+      ["path", { d: "m7 21 3-6-1.5-3" }],
+      ["path", { d: "m7 3 3 6h4" }],
+    ],
+    armchair: [
+      ["path", { d: "M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" }],
+      ["path", { d: "M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" }],
+      ["path", { d: "M5 18v2" }],
+      ["path", { d: "M19 18v2" }],
     ],
   });
 
