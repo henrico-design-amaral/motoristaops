@@ -1,0 +1,11 @@
+{
+  "name": "motoristaops-premium-v05",
+  "private": true,
+  "version": "5.0.0",
+  "description": "Semantic, dependency-free MotoristaOPS landing experience",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check app.js && node --check scripts/build.mjs && node scripts/check-delivery.mjs",
+    "dev": "node scripts/serve.mjs"
+  }
+}
