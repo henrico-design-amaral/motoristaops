@@ -87,3 +87,10 @@ Adicionar um item quando uma correção explícita revelar risco reutilizável. 
 **Falha:** foto gerada, genérica, de geração diferente, acabamento incompatível ou baixa resolução apresentada como um modelo específico da seção Frota. Também falha quando os dez cards misturam cenários, perspectivas e padrões fotográficos sem intenção.
 
 **Gate:** cada imagem precisa ser conferida contra modelo, geração, ano/modelo (2023–2026), acabamento/versão quando identificável, carroceria, cor, grade, faróis, lanternas, rodas e proporções. Registrar origem e autorização de uso comercial. Não publicar imagem aproximada como se fosse o veículo nomeado; sem imagem fiel e autorizada, marcar PENDENTE. Preservar o padrão de ensaio neutro e aberto aprovado. Categorias blindadas exigem confirmação da configuração blindada e documentação do parceiro; a imagem do modelo-base não comprova blindagem.
+
+
+## FM-020 — stylesheet mobile com cache key obsoleta
+
+**Falha:** o HTML oficial mobile continuou apontando para uma URL versionada antiga de `hallmark-mobile.css` depois de alterações posteriores no arquivo. O HTML novo foi publicado, mas navegadores/CDN puderam reutilizar a folha antiga e combinar estruturas recentes com estilos anteriores, causando seções desalinhadas e componentes inconsistentes entre local e produção.
+
+**Gate:** toda alteração no CSS mobile deve avançar o parâmetro `?v=` no link do HTML no mesmo release. O teste de fonte deve exigir a chave atual; o QA de navegador deve verificar a URL efetivamente carregada e os estilos estruturais; o verificador de produção deve buscar a URL versionada e confirmar que contém as regras recentes. Não considerar o upload do CSS suficiente se a URL pública continuar com cache key antiga.
