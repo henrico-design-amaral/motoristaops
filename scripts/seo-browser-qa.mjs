@@ -2,7 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const BASE = 'https://www.motoristaops.com.br';
+const BASE = (process.env.BASE_URL || 'https://www.motoristaops.com.br').replace(/\/+$/, '');
 const IPHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 const pages = [
   { name: 'Desktop V2 root 1440', url: BASE+'/', canonical: BASE+'/', viewport: { width: 1440, height: 900 }, v2: true },
@@ -91,40 +91,32 @@ for (const [index, item] of pages.entries()) {
       assert.equal(new Set(desktopServiceLinks).size,8);
       for(const href of desktopServiceLinks){const url=new URL(href);assert.equal(url.origin,'https://wa.me');assert.equal(url.pathname,'/5511988329725');assert.ok(url.searchParams.get('text'));}
       assert.equal(await page.locator('#servicos a[href^="/servicos/"]').count(),0);
-      assert.equal(data.serviceGridDisplay,'flex',item.name+' desktop services must use the native horizontal carousel');
-      assert.equal(await page.locator('#srail').evaluate(e=>getComputedStyle(e).scrollSnapType),'x mandatory');
+      assert.equal(data.serviceGridDisplay,'grid',item.name+' desktop services must use the 2-row grid layout');
+      assert.equal(await page.locator('#srail').evaluate(e=>getComputedStyle(e).scrollSnapType),'none');
       assert.equal(data.formCount, 0, item.name+' V2 must not contain forms');
       assert.equal(data.bookingSectionCount, 0, item.name+' quote section must be removed');
       assert.equal(data.heroQuoteCtaCount, 1, item.name+' must have one direct hero quote CTA');
-      assert.equal(data.headerContactCount, 2, item.name+' desktop and mobile nav must offer Fale conosco');
-      if (data.viewport > 900) {
-        assert.equal(data.fleetGridColumns, 5, item.name+' desktop fleet must render five actual columns');
-        assert.equal(data.fleetCardCount, 10, item.name+' premium fleet must contain ten categories');
-        assert.equal(data.fleetRailDisplay, 'grid', item.name+' approved fleet must use the five-column editorial grid');
+      assert.equal(data.headerContactCount, 2, item.name+' desktop and mobile nav must offer WhatsApp');
+      assert.equal(data.fleetCardCount, 10, item.name+' premium fleet must contain ten categories');
+      assert.equal(data.fleetGridDisplay, 'grid', item.name+' desktop fleet must use the 2-row grid layout');
+      if (data.viewport >= 1121) {
+        assert.equal(data.serviceGridColumns, 4, item.name+' desktop services must render 4 columns');
+        assert.equal(data.fleetGridColumns, 5, item.name+' desktop fleet must render 5 columns');
       } else {
-        assert.equal(data.serviceGridDisplay, 'flex', item.name+' services must use the horizontal rail below 901px');
-        assert.equal(data.fleetRailDisplay, 'flex', item.name+' fleet must use the native horizontal rail below 901px');
+        assert.equal(data.serviceGridColumns, 2, item.name+' tablet services must render 2 columns');
+        assert.equal(data.fleetGridColumns, data.viewport > 820 ? 3 : 2, item.name+' tablet fleet columns mismatch');
       }
       const float = page.locator('.wa-float');
-      const heroFloatState = await float.evaluate(element => {
-        const floatRect = element.getBoundingClientRect();
-        const targets = [...document.querySelectorAll('.v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary, #veiculos .fleet-card, #veiculos .fleet-carousel-controls button')];
-        const overlaps = targets.some(target => {
-          const rect = target.getBoundingClientRect();
-          return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
-        });
-        return {
-          overlaps,
-          hidden: element.classList.contains('is-hidden'),
-          opacity: getComputedStyle(element).opacity,
-          ariaHidden: element.getAttribute('aria-hidden'),
-          tabIndex: element.tabIndex
-        };
-      });
-      assert.equal(heroFloatState.hidden, heroFloatState.overlaps, item.name+' WhatsApp visibility must match real overlap');
-      assert.equal(heroFloatState.ariaHidden, String(heroFloatState.overlaps));
-      assert.equal(heroFloatState.tabIndex, heroFloatState.overlaps ? -1 : 0);
-      assert.equal(heroFloatState.opacity, heroFloatState.overlaps ? '0' : '1');
+      const heroFloatState = await float.evaluate(element => ({
+        hidden: element.classList.contains('is-hidden'),
+        opacity: getComputedStyle(element).opacity,
+        ariaHidden: element.getAttribute('aria-hidden'),
+        tabIndex: element.tabIndex
+      }));
+      assert.equal(heroFloatState.hidden, false, item.name+' floating WhatsApp must remain permanently visible');
+      assert.equal(heroFloatState.ariaHidden, null);
+      assert.equal(heroFloatState.tabIndex, 0);
+      assert.ok(Number(heroFloatState.opacity) > 0.9, item.name+' floating WhatsApp must remain visible');
       const boxes = await page.evaluate(() => {
         const floating = document.querySelector('.wa-float').getBoundingClientRect();
         const cta = document.querySelector('.v04-hero-cta').getBoundingClientRect();
@@ -139,49 +131,29 @@ for (const [index, item] of pages.entries()) {
         boxes.floating.bottom > boxes.cta.top;
       assert.equal(overlaps, false, item.name+' floating WhatsApp must not overlap the hero quote CTA');
       await page.locator('#servicos').evaluate(element => element.scrollIntoView({ block: 'start' }));
-      await page.waitForTimeout(450);
-      const servicesFloatState = await float.evaluate(element => {
-        const box = element.getBoundingClientRect();
-        const targets = document.querySelectorAll('.v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary, #veiculos .fleet-card, #veiculos .fleet-carousel-controls button');
-        const overlaps = [...targets].some(target => {
-          const rect = target.getBoundingClientRect();
-          return box.left < rect.right && box.right > rect.left && box.top < rect.bottom && box.bottom > rect.top;
-        });
-        return {overlaps, hidden: element.classList.contains('is-hidden'), opacity: getComputedStyle(element).opacity};
-      });
-      assert.equal(servicesFloatState.hidden, servicesFloatState.overlaps, item.name+' WhatsApp must reflect overlap at services');
-      assert.equal(servicesFloatState.opacity, servicesFloatState.overlaps ? '0' : '1', item.name+' WhatsApp opacity must match overlap at services');
-      await page.locator('.v2-footer').evaluate(element => element.scrollIntoView({ block: 'start' }));
-      await page.waitForTimeout(450);
-      const footerFloatState = await float.evaluate(element => {
-        const box = element.getBoundingClientRect();
-        const targets = document.querySelectorAll('.v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary, #veiculos .fleet-card, #veiculos .fleet-carousel-controls button');
-        const overlaps = [...targets].some(target => {
-          const rect = target.getBoundingClientRect();
-          return box.left < rect.right && box.right > rect.left && box.top < rect.bottom && box.bottom > rect.top;
-        });
-        return {
-          overlaps,
-          hidden: element.classList.contains('is-hidden'),
-          opacity: getComputedStyle(element).opacity,
-          pointerEvents: getComputedStyle(element).pointerEvents,
-          ariaHidden: element.getAttribute('aria-hidden'),
-          tabIndex: element.tabIndex
-        };
-      });
-      assert.equal(footerFloatState.hidden, footerFloatState.overlaps, item.name+' WhatsApp must reflect actual overlap near footer');
-      assert.equal(footerFloatState.opacity, footerFloatState.overlaps ? '0' : '1', item.name+' WhatsApp opacity must match footer overlap');
-      assert.equal(footerFloatState.pointerEvents, footerFloatState.overlaps ? 'none' : 'auto', item.name+' WhatsApp pointer behavior must match footer overlap');
-      assert.equal(footerFloatState.ariaHidden, String(footerFloatState.overlaps), item.name+' WhatsApp accessibility must match footer overlap');
-      assert.equal(footerFloatState.tabIndex, footerFloatState.overlaps ? -1 : 0, item.name+' WhatsApp keyboard navigation must match footer overlap');
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await page.waitForTimeout(450);
-      const heroRestored = await float.evaluate(element => ({
+      await page.waitForTimeout(350);
+      const servicesFloatState = await float.evaluate(element => ({
         hidden: element.classList.contains('is-hidden'),
         opacity: getComputedStyle(element).opacity
       }));
-      assert.equal(heroRestored.hidden, false, item.name+' WhatsApp should return after leaving the footer');
-      assert.ok(Number(heroRestored.opacity) > 0.9, item.name+' WhatsApp should remain visible at the hero');
+      assert.equal(servicesFloatState.hidden, false, item.name+' WhatsApp remains visible at services');
+      assert.ok(Number(servicesFloatState.opacity) > 0.9, item.name+' WhatsApp remains visible at services');
+      await page.locator('.v2-footer').evaluate(element => element.scrollIntoView({ block: 'start' }));
+      await page.waitForTimeout(350);
+      const footerFloatState = await float.evaluate(element => ({
+        hidden: element.classList.contains('is-hidden'),
+        opacity: getComputedStyle(element).opacity,
+        pointerEvents: getComputedStyle(element).pointerEvents,
+        ariaHidden: element.getAttribute('aria-hidden'),
+        tabIndex: element.tabIndex
+      }));
+      assert.equal(footerFloatState.hidden, false, item.name+' WhatsApp remains permanently visible at footer');
+      assert.ok(Number(footerFloatState.opacity) > 0.9, item.name+' WhatsApp remains opaque at footer');
+      assert.equal(footerFloatState.pointerEvents, 'auto', item.name+' WhatsApp pointer events active at footer');
+      assert.equal(footerFloatState.ariaHidden, null);
+      assert.equal(footerFloatState.tabIndex, 0);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(250);
       assert.ok(fontResponses.length >= 1, item.name+' must request the self-hosted Instrument Serif font');
       for (const font of fontResponses) {
         assert.equal(font.status, 200, item.name+' font HTTP status: '+font.url);
@@ -191,7 +163,7 @@ for (const [index, item] of pages.entries()) {
     if (item.mobile) {
       assert.equal(data.mobileRelease, 'mobile-oficial-2026-12-09-whatsapp-fleet-categories-20261210', 'Root mobile route must serve the official mobile document');
       assert.equal(data.desktopRelease, '', 'Official mobile must not receive the desktop V2 document');
-      assert.equal(data.favicon, '/assets/favicon.svg', 'Official mobile must keep its original shared favicon');
+      assert.match(data.favicon, /^\/assets\/favicon\.svg(?:\?v=20261205)?$/, 'Official mobile must keep its shared crest favicon');
       assert.equal(data.footerCount, 0, 'Official mobile must remain the compact approved version');
       
       assert.equal(await page.locator('form, #orcamento, a[href="#orcamento"]').count(),0,'Mobile form removed');

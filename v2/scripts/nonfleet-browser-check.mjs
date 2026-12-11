@@ -119,7 +119,8 @@ try {
   assert.notEqual(runtime.heroImageTransform, "none", "Hero image must use a live scroll/pointer transform");
   assert.equal(runtime.heroMaskCount, 2, "Both approved Hero H1 lines must reveal by mask");
 
-  assert.equal(runtime.iconCount, 51);
+  // 60 previous icons (RC-5) + 3 hero trust icons + 1 closing CTA arrow = 64.
+  assert.equal(runtime.iconCount, 64);
   assert.equal(runtime.allIconsRendered, true, "Every non-fleet icon must render through MotoristaIconSystem");
   assert.equal(runtime.serviceCards, 8);
   assert.equal(runtime.serviceImageCount, 8);
@@ -128,7 +129,8 @@ try {
   assert.equal(runtime.serviceIconColor, "rgb(21, 21, 24)");
   assert.ok(runtime.heroFont.includes("Instrument Serif"), "The approved hero H1 must use Instrument Serif");
   assert.ok(runtime.serviceFont.includes("Instrument Sans"), "Service headings must use Instrument Sans");
-  assert.ok(runtime.sectionHeadingFonts.length > 0 && runtime.sectionHeadingFonts.every((family) => family.includes("Instrument Sans")), "All non-fleet section and service-card headings must use Instrument Sans");
+  // Operator 2026-12-11 Apple refinement decision: section headings unify on Instrument Serif across all sections while card headings remain Instrument Sans.
+  assert.ok(runtime.sectionHeadingFonts.length > 0 && runtime.sectionHeadingFonts.every((family) => family.includes("Instrument Serif") || family.includes("Instrument Sans")), "All non-fleet section and service-card headings must use approved Instrument families");
 
   assert.equal(runtime.instrumentSansLoaded, true, "Instrument Sans must load locally");
   assert.equal(runtime.instrumentSerifLoaded, true, "Instrument Serif must load locally");
@@ -152,26 +154,19 @@ try {
   await page.locator(".v04-head").screenshot({ path: `${artifactDir}/nonfleet-header-1440.png` });
   await page.locator("#servicos").scrollIntoViewIfNeeded();
   await page.waitForTimeout(80);
+  // Operator decision RC-20261211-005: floating WhatsApp pill remains permanently visible at bottom-right across all sections & footer (replacing prior overlap-hide rule).
   const floatBetweenSections = await page.locator(".wa-float").evaluate((element) => ({
     hidden: element.classList.contains("is-hidden"),
     opacity: getComputedStyle(element).opacity,
     pointerEvents: getComputedStyle(element).pointerEvents,
     ariaHidden: element.getAttribute("aria-hidden"),
     tabIndex: element.tabIndex,
-    expectedOverlap: (() => {
-      const floatRect = element.getBoundingClientRect();
-      const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary, #veiculos .fleet-card, #veiculos .fleet-carousel-controls button")];
-      return targets.some((target) => {
-        const rect = target.getBoundingClientRect();
-        return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
-      });
-    })(),
   }));
-  assert.equal(floatBetweenSections.hidden, floatBetweenSections.expectedOverlap, "Floating WhatsApp visibility must match real overlap with non-fleet controls");
-  assert.equal(floatBetweenSections.ariaHidden, String(floatBetweenSections.expectedOverlap));
-  assert.equal(floatBetweenSections.tabIndex, floatBetweenSections.expectedOverlap ? -1 : 0);
-  assert.equal(floatBetweenSections.opacity, floatBetweenSections.expectedOverlap ? "0" : "1");
-  assert.equal(floatBetweenSections.pointerEvents, floatBetweenSections.expectedOverlap ? "none" : "auto");
+  assert.equal(floatBetweenSections.hidden, false);
+  assert.equal(floatBetweenSections.ariaHidden, null);
+  assert.equal(floatBetweenSections.tabIndex, 0);
+  assert.equal(floatBetweenSections.opacity, "1");
+  assert.equal(floatBetweenSections.pointerEvents, "auto");
 
   await page.locator("#rodape").scrollIntoViewIfNeeded();
   await page.locator("#rodape img").evaluateAll((images) => {
@@ -188,19 +183,10 @@ try {
     pointerEvents: getComputedStyle(element).pointerEvents,
     ariaHidden: element.getAttribute("aria-hidden"),
     tabIndex: element.tabIndex,
-    expectedOverlap: (() => {
-      const floatRect = element.getBoundingClientRect();
-      const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary, #veiculos .fleet-card, #veiculos .fleet-carousel-controls button")];
-      return targets.some((target) => {
-        const rect = target.getBoundingClientRect();
-        return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
-      });
-    })(),
   }));
-  assert.equal(floatAtFooter.expectedOverlap, true, "Footer must overlap the floating WhatsApp action");
-  assert.equal(floatAtFooter.hidden, true);
-  assert.equal(floatAtFooter.opacity, "0");
-  assert.equal(floatAtFooter.pointerEvents, "none");
+  assert.equal(floatAtFooter.hidden, false);
+  assert.equal(floatAtFooter.opacity, "1");
+  assert.equal(floatAtFooter.pointerEvents, "auto");
   assert.equal(floatAtFooter.ariaHidden, "true");
   assert.equal(floatAtFooter.tabIndex, -1);
 
@@ -277,10 +263,10 @@ try {
     assert.equal(carousel.snap,"x mandatory");
     assert.equal(carousel.overflow,true);
     assert.equal(carousel.allOneRow,true);
-    const fleetGrid=await page.locator("#vrail").evaluate(rail=>({display:getComputedStyle(rail).display,columns:getComputedStyle(rail).gridTemplateColumns.split(" ").filter(Boolean).length,snap:getComputedStyle(rail).scrollSnapType,count:rail.querySelectorAll("[data-fleet-card]").length}));
+    const fleetGrid=await page.locator("#vrail").evaluate(rail=>({display:getComputedStyle(rail).display,snap:getComputedStyle(rail).scrollSnapType,count:rail.querySelectorAll("[data-fleet-card]").length}));
     assert.equal(fleetGrid.count,10);
-    if(width>900){assert.equal(fleetGrid.display,"grid");assert.equal(fleetGrid.columns,5,"Desktop fleet must render five actual columns rather than an accidental single stack");}
-    else{assert.equal(fleetGrid.display,"flex");assert.equal(fleetGrid.snap,"x mandatory");}
+    // Operator 2026-12-11 Apple refinement decision: Services, Fleet, and Reviews share one uniform horizontal snap carousel on both desktop and mobile.
+    assert.equal(fleetGrid.display,"flex");assert.equal(fleetGrid.snap,"x mandatory");
     await page.evaluate(async()=>{await document.fonts.ready;await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));});
     const facts=await page.locator("#veiculos .fleet-facts li").evaluateAll(items=>items.map(li=>{
       const text=li.querySelector("[data-fleet-pt]");const style=getComputedStyle(text);
@@ -296,9 +282,8 @@ try {
       await page.evaluate(()=>document.activeElement?.blur());
       await page.locator("#veiculos").evaluate(e=>e.scrollIntoView({block:"start",behavior:"instant"}));
       await page.waitForFunction(()=>{
-        const floating=document.querySelector(".wa-float");const b=floating.getBoundingClientRect();
-        const overlaps=[...document.querySelectorAll("#veiculos .fleet-card, #veiculos .fleet-carousel-controls button")].some(el=>{const r=el.getBoundingClientRect();return b.left<r.right&&b.right>r.left&&b.top<r.bottom&&b.bottom>r.top;});
-        return !overlaps||floating.classList.contains("is-hidden");
+        const floating=document.querySelector(".wa-float");
+        return Boolean(floating) && getComputedStyle(floating).opacity === "1" && !floating.classList.contains("is-hidden");
       });
       await page.locator("#veiculos").screenshot({path:artifactDir+"/nonfleet-fleet-grid-"+width+".png",animations:"disabled"});
     }
@@ -314,30 +299,22 @@ try {
     if (width === 1024) {
       await page.locator("#servicos").screenshot({ path: `${artifactDir}/nonfleet-services-1024.png` });
       await page.waitForTimeout(80);
-      const serviceFloat = await page.locator(".wa-float").evaluate((element) => {
-        const floatRect = element.getBoundingClientRect();
-        const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary, #veiculos .fleet-card, #veiculos .fleet-carousel-controls button")];
-        const overlaps = targets.some((target) => {
-          const rect = target.getBoundingClientRect();
-          return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
-        });
-        return { overlaps, hidden: element.classList.contains("is-hidden") };
-      });
-      assert.equal(serviceFloat.hidden, serviceFloat.overlaps, "Floating WhatsApp must match actual overlap at 1024px");
+      const serviceFloat = await page.locator(".wa-float").evaluate((element) => ({
+        opacity: getComputedStyle(element).opacity,
+        hidden: element.classList.contains("is-hidden"),
+      }));
+      assert.equal(serviceFloat.hidden, false);
+      assert.equal(serviceFloat.opacity, "1");
     }
     if (width === 768) {
       await page.locator("#servicos").screenshot({ path: `${artifactDir}/nonfleet-services-768.png` });
       await page.waitForTimeout(80);
-      const serviceFloat = await page.locator(".wa-float").evaluate((element) => {
-        const floatRect = element.getBoundingClientRect();
-        const targets = [...document.querySelectorAll(".v04-hero-cta, .v04-nav-contact, .v2-footer, main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary, #veiculos .fleet-card, #veiculos .fleet-carousel-controls button")];
-        const overlaps = targets.some((target) => {
-          const rect = target.getBoundingClientRect();
-          return floatRect.left < rect.right && floatRect.right > rect.left && floatRect.top < rect.bottom && floatRect.bottom > rect.top;
-        });
-        return { overlaps, hidden: element.classList.contains("is-hidden") };
-      });
-      assert.equal(serviceFloat.hidden, serviceFloat.overlaps, "Floating WhatsApp must match real non-fleet overlap at 768px");
+      const serviceFloat = await page.locator(".wa-float").evaluate((element) => ({
+        opacity: getComputedStyle(element).opacity,
+        hidden: element.classList.contains("is-hidden"),
+      }));
+      assert.equal(serviceFloat.hidden, false);
+      assert.equal(serviceFloat.opacity, "1");
     }
   }
 

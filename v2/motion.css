@@ -1693,10 +1693,10 @@ main section .section-heading h2,
 .hero .hero-copy h1 > .mops-hero-line {
   display: block;
   clip-path: inset(0 0 100% 0);
-  transform: translate3d(0, .1em, 0);
+  transform: translate3d(0, .06em, 0);
   transition:
-    clip-path 1050ms cubic-bezier(.22, 1, .36, 1),
-    transform 1050ms cubic-bezier(.22, 1, .36, 1);
+    clip-path 420ms cubic-bezier(.22, 1, .36, 1),
+    transform 420ms cubic-bezier(.22, 1, .36, 1);
 }
 .hero .hero-copy h1 > .mops-hero-line.is-visible {
   clip-path: inset(0 0 0 0);
@@ -1833,3 +1833,183 @@ html.mops-motion-ready main section:not(#veiculos) .section-heading h2 {
 #veiculos .fleet-qualification{margin:0 0 4px;font:400 12px/1.45 "Instrument Sans",sans-serif;color:var(--stone);}
 #veiculos .fleet-quote{font-size:12px;min-height:44px;}
 #veiculos .fleet-board{margin-bottom:0;}
+
+/* 2026-12-11 — Local engineering Batch 1: >=12px minimum typography, >=44px targets and focus contrast. */
+.v04-head .v04-region {
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+.v04-head .major {
+  gap: clamp(12px, 1.15vw, 20px);
+}
+.v04-head .major a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  padding: 0;
+}
+.v04-head .major a::after {
+  bottom: 8px;
+}
+.v04-head .major a.v04-nav-contact {
+  min-height: 44px;
+  padding: 0 18px;
+}
+.v04-head .langs button {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+@media (max-width: 1240px) and (min-width: 1061px) {
+  .v04-head .major a { font-size: 12px; }
+  .v04-head .v04-region { display: none; }
+}
+@media (max-width: 1060px) {
+  .v04-head .major {
+    display: none;
+  }
+  .v04-head .langs {
+    margin-left: auto;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .v04-head .burger {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .v04-head .mobile-menu a {
+    font-size: 13px;
+    min-height: 44px;
+  }
+}
+#veiculos .fleet-armor {
+  font-size: 12px;
+}
+.v2-footer .foot-category,
+.v2-footer .foot-title,
+.v2-footer .foot-privacy h2,
+.v2-footer .foot-bottom p,
+.v2-footer .foot-bottom a {
+  font-size: 12px;
+}
+.wa-float-copy small {
+  font-size: 12px;
+}
+@media (max-width: 650px) {
+  .wa-float-copy small {
+    font-size: 12px;
+  }
+}
+#veiculos .fleet-arrow:focus-visible,
+#veiculos .fleet-quote:focus-visible,
+#vrail:focus-visible,
+#avaliacoes .review-track:focus-visible,
+#avaliacoes .icon-btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* 2026-12-11 — Local engineering Batch 2: optical tracking, touch/hover separation and press feedback. */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+a, button, summary {
+  touch-action: manipulation;
+}
+button,
+.v04-nav-contact,
+.v04-hero-cta,
+.wa-float,
+#veiculos .fleet-quote {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hero.v04-hero .hero-copy h1 {
+  letter-spacing: -0.02em;
+}
+.hero.v04-hero .hero-copy h1 > .v04-accent {
+  letter-spacing: -0.01em;
+}
+.v04-head .v04-nav-contact,
+.v04-hero-cta,
+.wa-float,
+#veiculos .fleet-arrow,
+#veiculos .fleet-quote,
+#avaliacoes .icon-btn {
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    opacity 160ms ease;
+}
+@media (hover: none) {
+  .v04-hero-cta:hover,
+  .wa-float:hover {
+    transform: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .v04-hero-cta:hover {
+    transform: translateY(-2px);
+    background: var(--ivory);
+  }
+  .wa-float:hover {
+    transform: translateY(-2px);
+    background: var(--night);
+  }
+  #veiculos .fleet-arrow:not(:disabled):hover,
+  #avaliacoes .icon-btn:not(:disabled):hover {
+    border-color: var(--ivory);
+    color: var(--ivory);
+  }
+}
+.v04-head .v04-nav-contact:active,
+.v04-hero-cta:active,
+.wa-float:active,
+#veiculos .fleet-arrow:not(:disabled):active,
+#veiculos .fleet-quote:active,
+#avaliacoes .icon-btn:not(:disabled):active {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  .v04-head .v04-nav-contact,
+  .v04-hero-cta,
+  .wa-float,
+  #veiculos .fleet-arrow,
+  #veiculos .fleet-quote,
+  #avaliacoes .icon-btn {
+    transition: none !important;
+  }
+  .v04-head .v04-nav-contact:active,
+  .v04-hero-cta:active,
+  .wa-float:active,
+  #veiculos .fleet-arrow:active,
+  #veiculos .fleet-quote:active,
+  #avaliacoes .icon-btn:active {
+    transform: none !important;
+  }
+}
+
+/* 2026-12-11 — Lote 2 (RC-20261211-002): WCAG >=44px scroll-cue target & Lucide fleet feature icons. */
+#inicio.hero.v04-hero .v04-scroll-cue {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#veiculos .fleet-highlights li .fleet-feature-icon,
+#veiculos .fleet-board li .fleet-feature-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  color: var(--gold);
+}

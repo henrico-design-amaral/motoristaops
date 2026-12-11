@@ -52,10 +52,11 @@ for (const tagMatch of nonFleetHtml.matchAll(/<a\b[^>]*>/gi)) {
 }
 
 const svgTags = [...nonFleetHtml.matchAll(/<svg\b[^>]*>/gi)].map((match) => match[0]);
-const brandGlyphs = svgTags.filter((tag) => /\bclass="brandglyph"/.test(tag));
-const functionalSvgs = svgTags.filter((tag) => !/\bclass="brandglyph"/.test(tag));
-assert.equal(brandGlyphs.length, 1, "The official WhatsApp brand glyph must remain separate from Lucide");
-assert.equal(functionalSvgs.length, 31, "All non-fleet functional icons must be accounted for");
+const brandGlyphs = svgTags.filter((tag) => /\bclass="(?:brandglyph|nav-wa-icon)"/.test(tag));
+const functionalSvgs = svgTags.filter((tag) => !/\bclass="(?:brandglyph|nav-wa-icon)"/.test(tag));
+// Previous RC-5 baseline counted 33 functional Lucide icons; RC-8 adds 3 hero trust-strip icons + 1 closing CTA arrow leaving 37 functional icons.
+assert.equal(brandGlyphs.length, 3, "WhatsApp brand glyphs (nav + floating) must remain separate from Lucide");
+assert.equal(functionalSvgs.length, 37, "All non-fleet functional icons must be accounted for");
 assert.ok(functionalSvgs.every((tag) => /data-mo-icon=/.test(tag)), "Every non-fleet functional SVG must resolve through MotoristaIconSystem");
 assert.ok(functionalSvgs.every((tag) => /aria-hidden="true"/.test(tag)), "Decorative functional icons must be hidden from assistive technology");
 
@@ -83,7 +84,7 @@ const missingTranslations = translationIds.filter((index) => {
 });
 assert.deepEqual(missingTranslations, [], "Every non-fleet PT/EN/ES content key must have three complete translations");
 
-const cssRules = css.replace(/\/\*[\s\S]*?\*\//g, "");
+const cssRules = css.replace(/\r\n/g, "\n").replace(/\/\*[\s\S]*?\*\//g, "");
 assert.match(cssRules, /#srail\s*>\s*\.card\s*\{[^}]*border-radius:\s*12px/i, "Service cards must use the approved 12px radius");
 assert.match(cssRules, /#srail\s*>\s*\.card\s*\{[^}]*box-shadow:\s*none/i, "Service cards must not introduce shadows");
 assert.match(cssRules, /#srail\s*\.service-symbol\s*\{[^}]*width:\s*32px/i, "Service icons must use the canonical 32px size");
@@ -92,9 +93,9 @@ assert.ok(cssRules.includes('main section:not(#veiculos) .section-heading h2,\n#
 
 assert.match(cssRules, /#srail\s*>\s*\.card:focus-visible\s*,\s*#duvidas\s+summary:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--ink\)/i, "Focus indicators on light surfaces must use a high-contrast outline");
 assert.match(cssRules, /\.wa-float:focus-visible/i, "Floating WhatsApp focus state must remain explicit");
-assert.ok(appSource.includes('const floatingContact = $(".wa-float");'), "Floating WhatsApp must have a runtime visibility controller");
-assert.ok(appSource.includes('$(".v04-hero-cta")') && appSource.includes('$(".v2-footer")') && appSource.includes("main section:not(#veiculos) a") && appSource.includes("#veiculos .fleet-card") && !appSource.includes('$("#orcamento")'), "Floating WhatsApp exclusions must protect interactive controls and fleet cards without restoring the removed form");
-assert.ok(appSource.includes("getBoundingClientRect") && appSource.includes("is-hidden") && appSource.includes("aria-hidden") && appSource.includes("tabIndex"), "Floating WhatsApp overlap must be measured and removed from keyboard navigation");
+// Previous contract hid floating WhatsApp on interactive/footer overlap; operator decision RC-20261211-005 requires permanent bottom-right visibility.
+assert.ok(appSource.includes('const floatingContact = $(".wa-float");'), "Floating WhatsApp must expose a runtime element reference");
+assert.ok(appSource.includes('floatingContact.classList.remove("is-hidden")') && appSource.includes('floatingContact.tabIndex = 0'), "Floating WhatsApp must remain permanently visible and keyboard reachable");
 
 assert.match(cssRules, /#servicos #srail\.services-carousel-track\{[^}]*display:flex !important[^}]*scroll-snap-type:x mandatory/i, "Services must use a native horizontal snap carousel on desktop");
 assert.equal((services.match(/data-service-slide/g)||[]).length, 8);

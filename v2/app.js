@@ -1,4 +1,4 @@
-/** Progressive V06 behavior. Photography follows scroll; text and native scrolling stay stable. */
+/** Progressive V3 Apple-Grade Behavior: unified carousels, WhatsApp guard, i18n. */
 (() => {
   "use strict";
   const $ = (s) => document.querySelector(s),
@@ -11,23 +11,28 @@
     langCodes = ["pt-BR", "en", "es"];
   let keyboard = false;
   const motion = () => !reduced.matches && !keyboard;
+
   function closeMenu() {
+    if (!menu || !burger) return;
     menu.hidden = true;
     burger.setAttribute("aria-expanded", "false");
   }
-  burger.addEventListener("click", () => {
-    menu.hidden = !menu.hidden;
-    burger.setAttribute("aria-expanded", String(!menu.hidden));
-  });
-  menu
-    .querySelectorAll("a")
-    .forEach((a) => a.addEventListener("click", closeMenu));
+  if (burger && menu) {
+    burger.addEventListener("click", () => {
+      menu.hidden = !menu.hidden;
+      burger.setAttribute("aria-expanded", String(!menu.hidden));
+    });
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+  }
+
   addEventListener("keydown", (e) => {
     keyboard = true;
     document.documentElement.classList.add("v06-keyboard");
-    if (e.key === "Escape" && !menu.hidden) {
-      closeMenu();
-      burger.focus();
+    if (e.key === "Escape") {
+      if (menu && !menu.hidden) {
+        closeMenu();
+        burger?.focus();
+      }
     }
   });
   addEventListener(
@@ -41,10 +46,12 @@
   matchMedia("(min-width:1061px)").addEventListener("change", (e) => {
     if (e.matches) closeMenu();
   });
+
   function translate(n) {
     document.documentElement.lang = langCodes[n];
     $$("[data-l]").forEach((el) => {
-      el.textContent = copy[Number(el.dataset.l)][n];
+      const entry = copy[Number(el.dataset.l)];
+      if (entry) el.textContent = entry[n];
     });
     $$("[data-lang]").forEach((el) =>
       el.setAttribute(
@@ -52,7 +59,9 @@
         String(langs.indexOf(el.dataset.lang) === n),
       ),
     );
-    $$("[data-fleet-pt]").forEach((el) => { el.textContent = el.dataset[["fleetPt","fleetEn","fleetEs"][n]]; });
+    $$("[data-fleet-pt]").forEach((el) => {
+      el.textContent = el.dataset[["fleetPt", "fleetEn", "fleetEs"][n]];
+    });
     $$("[data-review]").forEach((b) =>
       b.setAttribute(
         "aria-label",
@@ -61,210 +70,211 @@
           : ["Avaliação anterior", "Previous review", "Reseña anterior"][n],
       ),
     );
+    const fleetPrev = $("[data-fleet-prev]"),
+      fleetNext = $("[data-fleet-next]");
+    if (fleetPrev) fleetPrev.setAttribute("aria-label", ["Categoria anterior", "Previous category", "Categoría anterior"][n]);
+    if (fleetNext) fleetNext.setAttribute("aria-label", ["Próxima categoria", "Next category", "Siguiente categoría"][n]);
   }
   $$("[data-lang]").forEach((b) =>
     b.addEventListener("click", () => translate(langs.indexOf(b.dataset.lang))),
   );
-  // Carousel: horizontal native scroll, without hiding reviews or requiring a timer.
-  const rail = $(".review-track"),
-    quotes = [...rail.querySelectorAll(".quote")],
-    output = $(".ctrls output");
-  function syncReview() {
-    const box = rail.getBoundingClientRect();
-    const index = quotes.reduce(
-      (best, q, i) =>
-        Math.abs(q.getBoundingClientRect().left - box.left) <
-        Math.abs(quotes[best].getBoundingClientRect().left - box.left)
-          ? i
-          : best,
-      0,
-    );
-    output.textContent = `${index + 1} / ${quotes.length}`;
+
+  // Unified Carousel Engine: shared horizontal scroll-snap, progress fill, keyboard and pointer-drag for Services, Fleet and Reviews.
+  function initUnifiedCarousel({ rail, cards, prev, next, output, progressFill }) {
+    if (!rail || !cards.length) return { sync: () => {} };
+    const fmt = (v) => String(v).padStart(2, "0");
+    let frame = 0;
+
+    const max = () => Math.max(0, rail.scrollWidth - rail.clientWidth);
+    const offset = (card) =>
+      card.getBoundingClientRect().left -
+      rail.getBoundingClientRect().left +
+      rail.scrollLeft -
+      rail.clientLeft -
+      parseFloat(getComputedStyle(rail).paddingLeft || "0");
+
+    const currentIndex = () => {
+      if (max() <= 2) return 0;
+      if (rail.scrollLeft >= max() - 2) return cards.length - 1;
+      return cards.reduce(
+        (best, card, i) =>
+          Math.abs(offset(card) - rail.scrollLeft) <
+          Math.abs(offset(cards[best]) - rail.scrollLeft)
+            ? i
+            : best,
+        0,
+      );
+    };
+
+    const sync = () => {
+      frame = 0;
+      const idx = currentIndex();
+      if (output) output.textContent = `${fmt(idx + 1)} / ${fmt(cards.length)}`;
+      if (progressFill) {
+        const ratio = cards.length > 0 ? (idx + 1) / cards.length : 1;
+        progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+      if (prev) prev.disabled = rail.scrollLeft <= 2;
+      if (next) next.disabled = rail.scrollLeft >= max() - 2;
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(sync);
+    };
+
+    const go = (i, forceInstant = false) => {
+      const target = Math.max(0, Math.min(cards.length - 1, i));
+      rail.scrollTo({
+        left: Math.max(0, Math.min(max(), offset(cards[target]))),
+        behavior: !motion() || forceInstant ? "instant" : "smooth",
+      });
+    };
+
+    if (prev) {
+      prev.addEventListener("click", () => {
+        const target = cards.findLastIndex((card) => offset(card) < rail.scrollLeft - 2);
+        go(target < 0 ? 0 : target, prev.matches(":focus-visible"));
+      });
+    }
+    if (next) {
+      next.addEventListener("click", () => {
+        const target = cards.findIndex((card) => offset(card) > rail.scrollLeft + 2);
+        go(target < 0 ? cards.length - 1 : target, next.matches(":focus-visible"));
+      });
+    }
+
+    rail.addEventListener("scroll", schedule, { passive: true });
+    rail.addEventListener("keydown", (event) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      if (event.key === "Home" || event.key === "End") {
+        go(event.key === "Home" ? 0 : cards.length - 1, true);
+        return;
+      }
+      const delta = event.key === "ArrowRight" ? 1 : -1;
+      const idx =
+        delta > 0
+          ? cards.findIndex((card) => offset(card) > rail.scrollLeft + 2)
+          : cards.findLastIndex((card) => offset(card) < rail.scrollLeft - 2);
+      go(idx < 0 ? (delta > 0 ? cards.length - 1 : 0) : idx, true);
+    });
+
+    // Pointer-drag on mouse with 8px hysteresis (never eats normal card clicks).
+    let dragging = false,
+      dragMoved = false,
+      startX = 0,
+      startScroll = 0;
+    rail.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      dragging = true;
+      dragMoved = false;
+      startX = e.clientX;
+      startScroll = rail.scrollLeft;
+    });
+    addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      if (!dragMoved && Math.abs(dx) > 8) {
+        dragMoved = true;
+        rail.classList.add("mops-is-dragging");
+      }
+      if (dragMoved) rail.scrollLeft = startScroll - dx;
+    }, { passive: true });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      rail.classList.remove("mops-is-dragging");
+      if (dragMoved) setTimeout(() => { dragMoved = false; }, 60);
+    };
+    addEventListener("pointerup", endDrag);
+    addEventListener("pointercancel", endDrag);
+    rail.addEventListener("click", (e) => {
+      if (dragMoved) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+
+    if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(rail);
+    sync();
+    return { sync };
   }
-  $$("[data-review]").forEach((button) =>
-    button.addEventListener("click", () => {
-      const step =
-        quotes[0].getBoundingClientRect().width +
-        parseFloat(getComputedStyle(rail).gap);
-      const max = rail.scrollWidth - rail.clientWidth;
-      let next = rail.scrollLeft + Number(button.dataset.review) * step;
-      if (next > max + 4) next = 0;
-      if (next < -4) next = max;
-      rail.scrollTo({ left: next, behavior: motion() ? "smooth" : "instant" });
-    }),
-  );
-  rail.addEventListener("scroll", syncReview, { passive: true });
 
+  // 1. Services Carousel (#servicos)
+  initUnifiedCarousel({
+    rail: $("#srail"),
+    cards: $$("#srail > [data-service-slide]"),
+    prev: $("[data-services-prev]"),
+    next: $("[data-services-next]"),
+    output: $("[data-services-position]"),
+    progressFill: $("[data-services-progress]"),
+  });
+  const svcControls = $("[data-services-controls]");
+  if (svcControls) svcControls.hidden = false;
 
-  // Services carousel: independent of fleet and review tracks.
-  function initServiceCarousel(section) {
-  if (!section) return;
-  const rail = section.querySelector("[data-services-rail]");
-  if (!rail) return;
-  const cards = [...rail.querySelectorAll("[data-service-slide]")];
-  const prev = section.querySelector("[data-services-prev]");
-  const next = section.querySelector("[data-services-next]");
-  const position = section.querySelector("[data-services-position]");
-  const dots = [...section.querySelectorAll("[data-services-dot]")];
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const fmt = n => String(n).padStart(2,"0");
-  let frame = 0, current = 0;
-  const max = () => Math.max(0, rail.scrollWidth - rail.clientWidth);
-  const offset = card => card.getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft - rail.clientLeft - parseFloat(getComputedStyle(rail).paddingLeft || "0");
-  const index = () => {
-    if (max() <= 2) return 0;
-    if (rail.scrollLeft >= max() - 2) return cards.length - 1;
-    return cards.reduce((best, card, i) => Math.abs(offset(card)-rail.scrollLeft) < Math.abs(offset(cards[best])-rail.scrollLeft) ? i : best, 0);
-  };
-  const sync = () => {
-    frame = 0;
-    current = index();
-    position.textContent = fmt(current+1)+" / "+fmt(cards.length);
-    prev.disabled = rail.scrollLeft <= 2;
-    next.disabled = rail.scrollLeft >= max()-2;
-    dots.forEach((dot,i) => i===current ? dot.setAttribute("aria-current","true") : dot.removeAttribute("aria-current"));
-  };
-  const schedule = () => { if (!frame) frame=requestAnimationFrame(sync); };
-  const go = (i, keyboard=false) => {
-    const target = Math.max(0,Math.min(cards.length-1,i));
-    rail.scrollTo({left:Math.max(0,Math.min(max(),offset(cards[target]))),behavior:reduced.matches||keyboard?"instant":"smooth"});
-  };
-  prev.addEventListener("click", () => {
-    // At the clamped end, step back to the preceding visible snap point.
-    const target = cards.findLastIndex(card => offset(card) < rail.scrollLeft-2);
-    go(target < 0 ? 0 : target, prev.matches(":focus-visible"));
-  });
-  next.addEventListener("click", () => {
-    const target = cards.findIndex(card => offset(card) > rail.scrollLeft+2);
-    go(target < 0 ? cards.length-1 : target, next.matches(":focus-visible"));
-  });
-  dots.forEach((dot,i)=>dot.addEventListener("click",()=>go(i,dot.matches(":focus-visible"))));
-  rail.addEventListener("scroll",schedule,{passive:true});
-  rail.addEventListener("keydown",event=>{
-    if (!["ArrowLeft","ArrowRight","Home","End"].includes(event.key)) return;
-    event.preventDefault();
-    if (event.key==="Home"||event.key==="End") { go(event.key==="Home"?0:cards.length-1,true); return; }
-    const delta=event.key==="ArrowRight"?1:-1;
-    const i=delta>0?cards.findIndex(card=>offset(card)>rail.scrollLeft+2):cards.findLastIndex(card=>offset(card)<rail.scrollLeft-2);
-    go(i<0?(delta>0?cards.length-1:0):i,true);
-  });
-  if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(rail);
-  sync();
-  section.querySelector("[data-services-controls]").hidden=false;
-}
-  initServiceCarousel($("#servicos"));
-  // Localize carousel controls and direct WhatsApp service requests.
+  // Keep WhatsApp service links & labels synced with active language
   const serviceLanguage = () => {
-    const lang = document.documentElement.lang.slice(0,2);
-    const labels = {pt:["Serviço anterior","Próximo serviço","Carrossel de serviços"],en:["Previous service","Next service","Services carousel"],es:["Servicio anterior","Siguiente servicio","Carrusel de servicios"]}[lang] || ["Serviço anterior","Próximo serviço","Carrossel de serviços"];
+    const lang = document.documentElement.lang.slice(0, 2);
+    const labels =
+      {
+        pt: ["Serviço anterior", "Próximo serviço", "Carrossel de serviços"],
+        en: ["Previous service", "Next service", "Services carousel"],
+        es: ["Servicio anterior", "Siguiente servicio", "Carrusel de servicios"],
+      }[lang] || ["Serviço anterior", "Próximo serviço", "Carrossel de serviços"];
     const section = $("#servicos");
     if (!section?.querySelector("[data-services-rail]")) return;
-    ["[data-services-prev]","[data-services-next]","[data-services-rail]"].forEach((s,i)=>section.querySelector(s).setAttribute("aria-label",labels[i]));
-    const intro = {pt:"Olá, MotoristaOPS! Gostaria de consultar o serviço: ",en:"Hello, MotoristaOPS! I would like to enquire about: ",es:"¡Hola, MotoristaOPS! Me gustaría consultar el servicio: "}[lang] || "Olá, MotoristaOPS! Gostaria de consultar o serviço: ";
-    section.querySelectorAll("[data-service-slide]").forEach(card=>{
-      const title=card.querySelector("h3")?.textContent.trim();
-      if(title) card.href="https://wa.me/5511988329725?text="+encodeURIComponent(intro+title+".");
+    ["[data-services-prev]", "[data-services-next]", "[data-services-rail]"].forEach((s, i) =>
+      section.querySelector(s)?.setAttribute("aria-label", labels[i])
+    );
+    const intro =
+      {
+        pt: "Olá, MotoristaOPS! Gostaria de consultar o serviço: ",
+        en: "Hello, MotoristaOPS! I would like to enquire about: ",
+        es: "¡Hola, MotoristaOPS! Me gustaría consultar el servicio: ",
+      }[lang] || "Olá, MotoristaOPS! Gostaria de consultar o serviço: ";
+    section.querySelectorAll("[data-service-slide]").forEach((card) => {
+      const title = card.querySelector("h3")?.textContent.trim();
+      if (title) {
+        card.href = `https://wa.me/5511988329725?text=${encodeURIComponent(intro + title + ".")}`;
+      }
     });
   };
-  new MutationObserver(serviceLanguage).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  new MutationObserver(serviceLanguage).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
   serviceLanguage();
 
-  // Fleet carousel: one long, keyboard-accessible rail for the ten categories.
-  const fleet = $("#vrail");
-  if (fleet) {
-    const items = [...fleet.querySelectorAll("[data-fleet-card]")];
-    const display = $("[data-fleet-position]");
-    const currentIndex = () => {
-      const left = fleet.getBoundingClientRect().left;
-      return items.reduce((best, item, i) =>
-        Math.abs(item.getBoundingClientRect().left - left) <
-        Math.abs(items[best].getBoundingClientRect().left - left) ? i : best, 0);
-    };
-    const update = () => { display.textContent = String(currentIndex()+1).padStart(2,"0")+" / "+items.length; };
-    $("[data-fleet-prev]").addEventListener("click", () => {
-      items[Math.max(0,currentIndex()-1)].scrollIntoView({ behavior: reduced.matches?"instant":"smooth", inline:"start", block:"nearest" });
-    });
-    $("[data-fleet-next]").addEventListener("click", () => {
-      items[Math.min(items.length-1,currentIndex()+1)].scrollIntoView({ behavior: reduced.matches?"instant":"smooth", inline:"start", block:"nearest" });
-    });
-    fleet.addEventListener("scroll", update, {passive:true});
-    fleet.addEventListener("keydown", event => {
-      if(event.key!=="ArrowLeft" && event.key!=="ArrowRight")return;
-      event.preventDefault();
-      items[Math.max(0,Math.min(items.length-1,currentIndex()+(event.key==="ArrowRight"?1:-1)))].scrollIntoView({behavior:reduced.matches?"instant":"smooth",inline:"start",block:"nearest"});
-    });
-    update();
-  }
+  // 2. Fleet Carousel (#veiculos)
+  initUnifiedCarousel({
+    rail: $("#vrail"),
+    cards: $$("#vrail > [data-fleet-card]"),
+    prev: $("[data-fleet-prev]"),
+    next: $("[data-fleet-next]"),
+    output: $("[data-fleet-position]"),
+    progressFill: $("[data-fleet-progress]"),
+  });
+  const fleetControls = $(".fleet-carousel-controls");
+  if (fleetControls) fleetControls.hidden = false;
 
-  // Keep the floating WhatsApp action out of the way of primary contact controls.
+  // 3. Reviews Carousel (#avaliacoes)
+  const reviewsApi = initUnifiedCarousel({
+    rail: $(".review-track"),
+    cards: $$(".review-track .quote"),
+    prev: $('[data-review="-1"]'),
+    next: $('[data-review="1"]'),
+    output: $("[data-review-position]"),
+    progressFill: $("[data-review-progress]"),
+  });
+
+  // Operator explicit decision (RC-20261211-005): floating WhatsApp stays permanently visible at bottom-right and never hides.
   const floatingContact = $(".wa-float");
-  const contactExclusions = [
-    $(".v04-hero-cta"),
-    $(".v04-nav-contact"),
-    $(".v2-footer"),
-    ...document.querySelectorAll(
-      "main section:not(#veiculos) a, main section:not(#veiculos) button, main section:not(#veiculos) summary, #veiculos .fleet-card, #veiculos .fleet-carousel-controls button",
-    ),
-  ].filter(Boolean);
-  if (floatingContact && contactExclusions.length) {
-    let contactLayoutFrame = 0;
-    const updateFloatingContact = () => {
-      contactLayoutFrame = 0;
-      const floatRect = floatingContact.getBoundingClientRect();
-      const overlapsContact = contactExclusions.some((element) => {
-        const rect = element.getBoundingClientRect();
-        return (
-          floatRect.left < rect.right &&
-          floatRect.right > rect.left &&
-          floatRect.top < rect.bottom &&
-          floatRect.bottom > rect.top
-        );
-      });
-      floatingContact.classList.toggle("is-hidden", overlapsContact);
-      floatingContact.setAttribute("aria-hidden", String(overlapsContact));
-      floatingContact.tabIndex = overlapsContact ? -1 : 0;
-      if (overlapsContact && document.activeElement === floatingContact) {
-        floatingContact.blur();
-      }
-    };
-    const scheduleFloatingContactUpdate = () => {
-      if (contactLayoutFrame) return;
-      contactLayoutFrame = requestAnimationFrame(updateFloatingContact);
-    };
-    window.addEventListener("scroll", scheduleFloatingContactUpdate, { passive: true });
-    window.addEventListener("resize", scheduleFloatingContactUpdate, { passive: true });
-    if ("ResizeObserver" in window) {
-      const contactResizeObserver = new ResizeObserver(scheduleFloatingContactUpdate);
-      contactExclusions.forEach((element) => contactResizeObserver.observe(element));
-      contactResizeObserver.observe(floatingContact);
-    }
-    updateFloatingContact();
+  if (floatingContact) {
+    floatingContact.classList.remove("is-hidden");
+    floatingContact.removeAttribute("aria-hidden");
+    floatingContact.tabIndex = 0;
   }
 
-  // Smooth transitions belong to section entry; the reader never loses content on exit.
-  const animated = new Set();
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          observer.unobserve(el);
-          if (!motion()) return;
-          const animation = el.animate(
-            [
-              { opacity: 0.62, transform: "translateY(24px)" },
-              { opacity: 1, transform: "translateY(0)" },
-            ],
-            { duration: 700, easing: "cubic-bezier(.23,1,.32,1)" },
-          );
-          animated.add(animation);
-          animation.onfinish = () => animated.delete(animation);
-        }),
-      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" },
-    );
-    $$("main>section:not(.hero)>.wrap").forEach((el) => observer.observe(el));
-  }
+  // Hero & Reviews subtle scroll parallax + sticky nav state
   const hero = $(".v04-stage"),
     heroImage = $(".hero-bg"),
     reviews = $(".reviews"),
@@ -311,14 +321,10 @@
   addEventListener("scroll", schedule, { passive: true });
   addEventListener("resize", () => {
     schedule();
-    syncReview();
+    reviewsApi.sync();
   });
-  reduced.addEventListener("change", () => {
-    animated.forEach((a) => a.cancel());
-    animated.clear();
-    schedule();
-  });
+  reduced.addEventListener("change", schedule);
   translate(0);
   schedule();
-  syncReview();
+  reviewsApi.sync();
 })();
