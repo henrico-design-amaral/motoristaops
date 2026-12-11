@@ -16,8 +16,20 @@ Para o Omoda 5 Luxury operado por Henrico, usar a referência de **Sedan Executi
 - Litoral: usar a aba `SEDAN - Litoral`, que já incorpora o adicional próprio dessa operação.
 - Respeitar saída mínima quando ela superar o cálculo por km.
 - Adicionais de evento, receptivo, disposição e demais itens só entram quando o serviço correspondente existir.
-- A anotação `DATA QUENTE - X TABELA POR 1,4` é um modificador condicional. A planilha não define sozinha quais datas são quentes; não aplicar automaticamente sem classificação operacional.
+- A anotação `DATA QUENTE - X TABELA POR 1,4` é um modificador de datas especiais, conforme classificação operacional abaixo.
 - Pedágios, estacionamento e outras despesas exigidas pelo canal ou pela proposta devem ser incorporados quando o preço prometido ao cliente/plataforma precisar ser final e completo.
+
+### Datas especiais — multiplicador ×1,4
+
+**CANONICAL · PROJECT / MotoristaOPS · decisão do operador em 2026-12-11**
+
+Aplicar o multiplicador **×1,4** sobre o valor técnico do serviço quando a data for classificada como **data especial**.
+
+Classificação aprovada:
+- **Natal** — 24/12 e 25/12.
+- **Réveillon / Ano Novo** — 31/12 e 01/01.
+
+O multiplicador deve ser aplicado uma única vez ao valor técnico correspondente ao serviço. Não acumular outro multiplicador de “data quente” sobre a mesma justificativa. Outras datas só entram como especiais mediante classificação explícita posterior do operador.
 
 ## Plataformas com comissão
 
