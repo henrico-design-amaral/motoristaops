@@ -162,7 +162,7 @@ for (const [index, item] of pages.entries()) {
       }
     }
     if (item.mobile) {
-      assert.equal(data.mobileRelease, 'mobile-oficial-2026-12-09-whatsapp-fleet-categories-20261210-r2', 'Root mobile route must serve the official mobile document');
+      assert.equal(data.mobileRelease, 'mobile-oficial-2026-12-09-whatsapp-fleet-categories-20261210-r3', 'Root mobile route must serve the official mobile document');
       assert.equal(data.mobileCssVersion, '20261211-mobile-layout-r3', 'Root mobile route must load the latest mobile layout stylesheet');
       assert.equal(data.desktopRelease, '', 'Official mobile must not receive the desktop V2 document');
       assert.equal(data.favicon, '/assets/favicon.svg?v=20261205', 'Official mobile must use the shared crest favicon');
