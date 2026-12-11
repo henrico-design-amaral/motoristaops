@@ -54,6 +54,7 @@ for (const [index, item] of pages.entries()) {
       bodyText: document.body.innerText,
       desktopRelease: document.querySelector('meta[name="motoristaops-desktop-release"]')?.content || '',
       mobileRelease: document.querySelector('meta[name="motoristaops-mobile-revision"]')?.content || '',
+      mobileCssVersion: (() => { const link = document.querySelector('link[rel="stylesheet"][href*="hallmark-mobile.css"]'); return link ? new URL(link.href).searchParams.get('v') : ''; })(),
       favicon: document.querySelector('link[rel="icon"]')?.getAttribute('href') || '',
       instrumentSerifLoaded: document.fonts.check('16px "Instrument Serif"'),
       atendimentoCount: document.querySelectorAll('#atendimento').length,
@@ -162,6 +163,7 @@ for (const [index, item] of pages.entries()) {
     }
     if (item.mobile) {
       assert.equal(data.mobileRelease, 'mobile-oficial-2026-12-09-whatsapp-fleet-categories-20261210-r2', 'Root mobile route must serve the official mobile document');
+      assert.equal(data.mobileCssVersion, '20261211-mobile-layout-r3', 'Root mobile route must load the latest mobile layout stylesheet');
       assert.equal(data.desktopRelease, '', 'Official mobile must not receive the desktop V2 document');
       assert.equal(data.favicon, '/assets/favicon.svg?v=20261205', 'Official mobile must use the shared crest favicon');
       assert.equal(data.footerCount, 0, 'Official mobile must remain the compact approved version');
