@@ -54,5 +54,5 @@ for (const [index,asset] of manifest.files.entries()) {
 }
 assert.ok(d.includes('data-fleet-revision="fleet-final-generated-2026-12-09"'));
 assert.ok(m.includes('data-fleet-dot="9"'));
-assert.ok(desktop.includes("fleet-live") && mobile.includes("hallmark-mobile.css?v=20261210-fleet-categories"),"Fleet stylesheet cache keys missing");
+assert.ok(desktop.includes("fleet-live") && mobile.includes("hallmark-mobile.css?v=20261211-mobile-layout-r3"),"Fleet stylesheet cache keys missing");
 console.log("Fleet asset gate PASS: 10 WebP illustrations, identical desktop/mobile bytes, "+Math.round(cumulative/1024)+" KiB across both copies.");
